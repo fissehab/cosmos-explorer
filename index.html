@@ -100,8 +100,22 @@ button.lb::after{content:"";position:absolute;inset:-9px -4px}
 dialog{background:#0d0f1a;color:var(--ink);border:1px solid var(--line);border-radius:10px;max-width:min(640px,calc(100% - 32px));padding:18px 20px}
 dialog::backdrop{background:rgba(0,0,0,.6)} dialog h2{font:600 18px var(--display);margin:0 0 8px} dialog h3{font:600 13px var(--text);margin:12px 0 2px}
 dialog p,dialog li{color:#cfcdc4} dialog ul{margin:4px 0;padding-left:18px} a{color:var(--data)}
+/* play: caption bar, Play popover, zoom buttons */
+#cap{position:fixed;z-index:6;left:var(--sl);right:calc(var(--sr) + 316px);bottom:calc(var(--sb) + 64px);margin:0 auto;max-width:520px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;backdrop-filter:blur(6px);font:500 16px/1.45 var(--display)}
+#capT{margin:0;text-wrap:pretty} #capT small{display:block;margin-top:4px;font:13px/1.4 var(--text);color:var(--dim)}
+#capAsk{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px} #capAsk button{flex:1 1 auto}
+#capAsk button.ok{opacity:1;border-color:var(--photo);color:var(--photo)}
+#capN{font:11px var(--mono);color:var(--dim)}
+button:disabled,button[aria-disabled="true"]{opacity:.45;cursor:default}
+.pl{display:block;width:100%;text-align:left;margin:1px 0;background:transparent;border-color:transparent} .pl:hover{background:#151828} .pl small{display:block;color:var(--dim);font-size:11px}
+#pPlay p{margin:4px 0;font-size:12px}
+#cardSay{float:right;padding:2px 8px;line-height:1.2;margin-right:6px}
+#zoomer{pointer-events:auto;display:flex;gap:4px} #zoomer button{width:36px;height:34px;padding:0;font-size:18px;background:var(--panel)}
+#time #date{padding:0 2px;border:0;background:none;font:500 12px var(--mono);color:var(--sun)} #time #date.warn{color:var(--radar)}
+@media (pointer:coarse){#cap button,#zoomer button,.pl,#pPlay input{min-height:44px} #cap button,#zoomer button{min-width:44px}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (max-width:760px){
+  #cap{left:8px;right:8px;bottom:calc(var(--sheet) + var(--sb) + 96px);font-size:15px}
   #brand{display:none}
   #rail{top:calc(var(--st) + 10px)}
   #railPill{display:inline-block;height:34px;border-color:var(--sun);color:var(--sun);background:var(--panel)}
@@ -131,6 +145,7 @@ dialog p,dialog li{color:#cfcdc4} dialog ul{margin:4px 0;padding-left:18px} a{co
   </ol>
 </nav>
 <div id="tools">
+  <button id="bPlay" aria-expanded="false" aria-controls="pPlay">Play</button>
   <button id="bSearch" aria-expanded="false" aria-controls="pSearch" title="Search ( / )"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="vertical-align:-2px"><circle cx="6.5" cy="6.5" r="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 10.5 15 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="lbl"> Search</span></button>
   <button id="bView" aria-expanded="false" aria-controls="pView">View<span class="lbl"> ▾</span></button>
   <button id="about" aria-label="Sources, dates and what is real" title="Sources, dates and what is real">ⓘ</button>
@@ -144,22 +159,51 @@ dialog p,dialog li{color:#cfcdc4} dialog ul{margin:4px 0;padding-left:18px} a{co
   <div class="l1"><h3>Solar system</h3><div class="row"><button id="scale" aria-pressed="true" title="Switch between true scale and an enlarged, compressed view">True scale</button><button id="tOrb" aria-pressed="true">Orbits</button></div></div>
   <h3>Labels</h3><div class="row" role="group" aria-label="Labels"><button data-lab="0" aria-pressed="true">Key</button><button data-lab="1" aria-pressed="false">All</button><button data-lab="2" aria-pressed="false">None</button></div>
 </div>
+<div id="pPlay" class="pop" hidden>
+  <h3>Tour</h3>
+  <button class="pl" data-play="tour">Journey out<small>About 4 minutes, from Earth to the edge of what we can see</small></button>
+  <h3>Guess first</h3>
+  <button class="pl" data-play="g-sun">How fast is sunlight?</button>
+  <button class="pl" data-play="g-jup">How big is Jupiter?</button>
+  <button class="pl" data-play="g-sea">Why do we have seasons?</button>
+  <button class="pl" data-play="g-mars">A message to Mars</button>
+  <h3>Find it</h3>
+  <div id="finds"></div>
+  <button class="pl dim" id="findReset" hidden>Start the list again</button>
+  <h3>About you</h3>
+  <div class="row"><label for="age">Your age</label><input id="age" type="number" min="0" max="3000" step="1" inputmode="numeric" placeholder="10" style="width:6em;cursor:text"><button id="bBday" disabled>Light-birthday star</button></div>
+  <p class="dim">Adds "You here" to planet cards. Your age stays on this device and is never sent anywhere. Clear the box to forget it.</p>
+  <h3>Share</h3>
+  <button class="pl" id="bLink">Copy a link to this view</button>
+  <input id="linkOut" readonly hidden aria-label="Link to this view" style="width:100%;cursor:text">
+</div>
 <div id="time" class="l1" role="group" aria-label="Time">
   <button id="tSlow" aria-label="Slower, then backwards" title="Slower / backwards">◀◀</button>
   <button id="tPlay" aria-label="Pause time" title="Pause / play">❚❚</button>
   <button id="tFast" aria-label="Faster" title="Faster">▶▶</button>
-  <div id="tRead"><span id="date" title="Date shown (UTC)"></span><span id="rateL">Real time</span></div>
+  <div id="tRead"><button id="date" aria-describedby="dateHint" title="Date shown (UTC). Choose a date"></button><span id="dateHint" class="vh">Choose a date</span><input id="dateIn" type="date" class="vh" tabindex="-1" min="1800-01-01" max="2050-12-31" aria-label="Go to date"><span id="rateL">Real time</span></div>
   <button id="now">Today</button>
 </div>
 <aside id="card" hidden></aside>
 <div id="toast" class="off" aria-hidden="true"></div>
 <div id="sr" role="status" class="vh"></div>
+<section id="cap" hidden aria-label="Guide">
+  <p id="capT" aria-live="polite"></p>
+  <div id="capAsk" role="group" hidden></div>
+  <div class="row">
+    <button id="capBack">Back</button><button id="capNext">Next</button><button id="capShow" hidden>Show me</button>
+    <span id="capN"></span><span class="sp"></span>
+    <button id="capSay" aria-pressed="false" aria-label="Read captions aloud" title="Read captions aloud"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="vertical-align:-2px"><path d="M2 6h3l4-3v10l-4-3H2z" fill="currentColor"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.5 3.5a6 6 0 0 1 0 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
+    <button id="capX" aria-label="Exit">✕</button>
+  </div>
+</section>
 
 <footer id="foot">
   <div id="ruler"><b></b><span id="rulerT"></span></div>
   <button id="chip" aria-expanded="false" aria-controls="note"></button>
   <div id="note" hidden></div>
   <span class="sp"></span>
+  <div id="zoomer" role="group" aria-label="Zoom"><button id="zOut" aria-label="Zoom out" title="Zoom out ( - )">−</button><button id="zIn" aria-label="Zoom in" title="Zoom in ( + )">+</button></div>
   <div id="load">Loading imagery…</div>
 </footer>
 
@@ -170,6 +214,8 @@ dialog p,dialog li{color:#cfcdc4} dialog ul{margin:4px 0;padding-left:18px} a{co
   <ul>
     <li>Planets and Pluto: JPL approximate Keplerian elements (Standish), J2000 ecliptic, valid 1800 to 2050. Accuracy is a fraction of a degree, good for viewing, not navigation.</li>
     <li>Earth's spin follows Greenwich sidereal time, so day and night fall on the right continents. The Moon uses a shortened lunar theory (Meeus, chapter 47), good to about 0.05°.</li>
+    <li>The Moon's orbit ring is drawn at its average distance, 384,400 km, tilted 5.1° to Earth's orbit and turning once every 18.6 years. The real distance swings between about 356,000 and 407,000 km.</li>
+    <li>Travel times use Voyager 1's speed from its tracking data, about 17 km/s, along a straight line at today's distance.</li>
     <li>Other moons: real orbit sizes and periods; where they sit along the orbit is approximate. Other bodies spin at the right rate and tilt, with an arbitrary starting angle.</li>
     <li>Ceres, Eris, Makemake, Haumea and Sedna: JPL small-body database elements for epoch 2026 June 30, moved along a simple two-body orbit, so marked approximate away from that date.</li>
     <li>Voyager 1: one light-day (173.14 AU) from Earth on 18 Nov 2026 (NASA), which puts it 172.4 AU from the Sun. Voyager 2 and New Horizons: extrapolated, about ±1 AU.</li>
@@ -206,7 +252,10 @@ dialog p,dialog li{color:#cfcdc4} dialog ul{margin:4px 0;padding-left:18px} a{co
 "use strict";
 const AU_KM=149597870.7, LIGHT_S_PER_AU=499.004784, D2R=Math.PI/180, EPS=23.4392911*D2R, J2000=Date.UTC(2000,0,1,12);
 const $=s=>document.querySelector(s);
-const say=t=>{const e=$("#sr");if(e)e.textContent=t;};
+const RM=matchMedia("(prefers-reduced-motion: reduce)");
+let driving=false;                       // true while the play engine itself moves the camera
+const say=t=>{if(driving)return;const e=$("#sr");if(e)e.textContent=t;};
+const hush=()=>{if(window.speechSynthesis)speechSynthesis.cancel();};
 
 /* ---------- small vector helpers (ecliptic x,y in plane, z north; doubles) ---------- */
 const V={add:(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],sub:(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],mul:(a,k)=>[a[0]*k,a[1]*k,a[2]*k],
@@ -315,6 +364,10 @@ function moonPos(ms){const T=(ms-J2000)/864e5/36525,Lp=218.3164477+481267.881234
   for(const[d,m,mp,f,c]of MB)sb+=c*(m?Math.pow(Ec,Math.abs(m)):1)*Math.sin(d*D+m*M+mp*Mp+f*F);
   sl+=3958*Math.sin(A1)+1962*Math.sin(L-F)+318*Math.sin(A2);sb+=-2235*Math.sin(L)+382*Math.sin(A3)+175*Math.sin(A1-F)+175*Math.sin(A1+F)+127*Math.sin(L-Mp)-115*Math.sin(L+Mp);
   return{lon:(Lp+sl/1e6-1.396971*T)*D2R,lat:sb/1e6*D2R,km:385000.56+sr/1000};}
+// The Moon's orbit plane: inclined 5.145° to the ecliptic, ascending node regressing once in 18.6 years (Meeus 47.7), J2000 frame like moonPos
+const _mq=new THREE.Quaternion(),_mm=new THREE.Matrix4();
+function moonNode(ms){const T=(ms-J2000)/864e5/36525,O=(125.0445479-1934.1362891*T-1.396971*T)*D2R,i=5.145*D2R;
+  return{ex:[Math.cos(O),Math.sin(O),0],n:[Math.sin(i)*Math.sin(O),-Math.sin(i)*Math.cos(O),Math.cos(i)]};}
 function moonAngle(b,ms){const d=(ms-J2000)/864e5;return(b.ph0||0)+2*Math.PI*d/b.P;}
 function compute(ms){
   for(const b of B){
@@ -450,15 +503,18 @@ function renderCard(){const c=$("#card");if(level!==1)return renderDeepCard();
     '</div><span class="tag '+tag[0]+'">'+tag[1]+'</span>';
   if(b.alt)h+='<div class="row"><button id="vAlt">'+(venusAlt?"Show cloud tops":"Show radar surface")+'</button></div>';
   const rows=rowsFor(b),isKey=r=>/^(Width|One orbit|Speed)/.test(r[0]);
-  h+=dlHtml(rows.filter(isKey))+'<div id="live"></div>';
+  h+=dlHtml(rows.filter(isKey))+'<div id="live"></div>';const you=youRows(b);
+  if(you.length)h+='<h3>You here</h3>'+dlHtml(you)+'<p class="dim" style="font-size:12px">'+YOU_NOTE+'</p>';
   if(b.id==="sun"||b.id==="earth")h+='<div class="row"><button id="bBeam">Ride a sunbeam to Earth</button></div>';
-  h+='<details class="more"'+(moreOpen?' open':'')+'><summary>More</summary>'+dlHtml(rows.filter(r=>!isKey(r)))+'<h3>Right now</h3><div id="liveMore"></div><h3>How we know</h3><p>'+b.how+'</p><h3>Still unknown</h3><p>'+b.unk+'</p>'+
+  h+='<details class="more"'+(moreOpen?' open':'')+'><summary>More</summary>'+dlHtml(rows.filter(r=>!isKey(r)))+'<h3>Right now</h3><div id="liveMore"></div>'+(b.kind==="star"?'':'<h3>'+(b.id==="earth"?"Getting to the Sun":"Getting there from Earth")+'</h3><div id="travel"></div><p class="dim" style="font-size:12px">'+TRAVEL_NOTE+'</p>')+'<h3>How we know</h3><p>'+b.how+'</p><h3>Still unknown</h3><p>'+b.unk+'</p>'+
     '<h3>Compare</h3><div class="row"><select id="cmpSel" aria-label="Compare with"><option value="">Compare with…</option>'+B.filter(x=>x.r&&x!==b).map(x=>'<option value="'+x.id+'"'+(cmp===x?" selected":"")+'>'+x.name+'</option>').join("")+'</select></div><div id="cmpOut"></div></details>';
   c.innerHTML=h;$("#cmpSel").onchange=e=>{cmp=byId[e.target.value]||null;renderCmp();};
   if(b.alt)$("#vAlt").onclick=()=>{venusAlt=!venusAlt;b.mesh.material.map=tex(venusAlt?b.alt:b.tex);b.mesh.material.needsUpdate=true;renderCard();};
   const bb=$("#bBeam");if(bb)bb.onclick=startBeam;
   renderCmp();updateLive();wireToggle();}
-function wireToggle(){const t=$("#cardToggle"),c=$("#card");c.hidden=!cardOpen;t.textContent="✕";t.setAttribute("aria-label","Close");t.onclick=()=>{cardOpen=false;c.hidden=true;};
+function wireToggle(){const t=$("#cardToggle"),c=$("#card");c.hidden=!cardOpen;t.textContent="✕";t.setAttribute("aria-label","Close");t.onclick=()=>{cardOpen=false;c.hidden=true;hush();};
+  if(window.speechSynthesis){const sb=document.createElement("button");sb.id="cardSay";sb.innerHTML=SPK_SVG;sb.setAttribute("aria-label","Read this card aloud");sb.title="Read this card aloud";sb.setAttribute("aria-pressed","false");t.after(sb);
+    sb.onclick=()=>{if(speechSynthesis.speaking){hush();sb.setAttribute("aria-pressed","false");return;}sb.setAttribute("aria-pressed","true");speakNow(cardText(),()=>sb.setAttribute("aria-pressed","false"));};}
   const mo=c.querySelector("details.more");if(mo)mo.ontoggle=()=>{moreOpen=mo.open;};}
 function renderCmp(){const o=$("#cmpOut");if(!o)return;if(!cmp||!sel.r){o.innerHTML="";return;}const a=sel,b=cmp,mx=Math.max(a.r,b.r),px=r=>Math.max(2,Math.round(r/mx*110));
   const row=(l,f)=>"<tr><td>"+l+"</td><td>"+f(a)+"</td><td>"+f(b)+"</td></tr>",dash="–";
@@ -467,13 +523,13 @@ function renderCmp(){const o=$("#cmpOut");if(!o)return;if(!cmp||!sel.r){o.innerH
    '<table class="cmp"><tr><th></th><th>'+a.name+'</th><th>'+b.name+'</th></tr>'+row("Radius, km",x=>nf(x.r,0))+row("Gravity, g",x=>x.g?nf(x.g/9.81,2):dash)+row("One spin",x=>x.rotH?fmtRot(spinH(x)).replace(", backwards"," ↺"):x.P?nf(Math.abs(x.P),1)+" days":dash)+
    row("Year",x=>x.year||dash)+row("Tilt",x=>x.tilt!=null?nf(x.tilt,1)+"°":dash)+row("Moons",x=>x.moons!=null?x.moons:dash)+row("From Sun",x=>x.kind==="star"?dash:nf(V.len(x.pos),2)+" AU")+"</table>";}
 let lastLive=0;
-function updateLive(){const e=$("#live");if(e&&sel.pos)e.innerHTML=dlHtml(liveKey(sel));const m=$("#liveMore");if(m)m.innerHTML=dlHtml(liveRows(sel));
+function updateLive(){const e=$("#live");if(e&&sel.pos)e.innerHTML=dlHtml(liveKey(sel));const m=$("#liveMore");if(m)m.innerHTML=dlHtml(liveRows(sel));const tv=$("#travel");if(tv&&sel.pos)tv.innerHTML=dlHtml(travelRows(sel));
   const bl=$("#beamLive");if(bl&&beam){const r=beam.s/LIGHT_S_PER_AU,marks=[["Mercury's orbit",.387],["Venus's orbit",.723],["Earth",beam.earthR],["Mars's orbit",1.524],["Jupiter's orbit",5.203],["Saturn's orbit",9.537],["Uranus's orbit",19.19],["Neptune's orbit",30.07],["the heliopause",120],["Voyager 1's distance",V.len(byId.voyager1.pos)]];
     const nx=marks.find(m=>m[1]>r),pv=marks.filter(m=>m[1]<=r).pop();
     bl.innerHTML=dlHtml([["Time since leaving the Sun",fmtLight(beam.s)],["Distance travelled",fmtDist(r)],["Last passed",pv?pv[0]:"the Sun's surface"],["Next",nx?nx[0]+" in "+fmtLight((nx[1]-r)*LIGHT_S_PER_AU):"interstellar space"]]);}}
 
 /* ---------- navigation ---------- */
-function buildNav(){const nav=$("#nav");nav.innerHTML="";const add=(par,text,fn,attr)=>{const bt=document.createElement("button");bt.textContent=text;bt.onclick=()=>{closePops();fn();};if(attr)bt.dataset[attr[0]]=attr[1];par.appendChild(bt);return bt;};
+function buildNav(){const nav=$("#nav");nav.innerHTML="";const add=(par,text,fn,attr)=>{const bt=document.createElement("button");bt.textContent=text;bt.onclick=()=>{closePops();fn();focusCard();};if(attr)bt.dataset[attr[0]]=attr[1];par.appendChild(bt);return bt;};
   const group=(title,open)=>{const d=document.createElement("details");d.open=open;const su=document.createElement("summary");su.textContent=title;d.appendChild(su);const w=document.createElement("div");d.appendChild(w);nav.appendChild(d);return w;};
   if(level===1){add(nav,"Whole system",()=>select("sun",compressed?34:80));
     for(const[title,k]of[["Star","star"],["Planets","planet"],["Moons","moon"],["Dwarf planets","dwarf"],["Spacecraft","craft"]]){const w=group(title,k==="planet");
@@ -483,14 +539,14 @@ function buildNav(){const nav=$("#nav");nav.innerHTML="";const add=(par,text,fn,
   L.objs.forEach((o,i)=>{if(o.zone)return;(gs[o.group||"Objects"]=gs[o.group||"Objects"]||[]).push([o,i]);});
   Object.keys(gs).forEach(g=>{const items=gs[g],w=group(g+(items.length>8?" ("+items.length+")":""),items.length<=10);items.sort((x,y)=>x[0].prio-y[0].prio).forEach(it=>add(w,it[0].name.replace(" (you are here)",""),()=>deepSelect(it[0]),["k",String(it[1])]));});}
 const fit=()=>4.2/Math.min(1,camera.aspect*.9);
-function select(id,over){if(level!==1)goLevel(1,"jump");if(beam)stopBeam(true);const b=byId[id];sel=b;cmp=null;
+function select(id,over){hush();if(level!==1)goLevel(1,"jump");if(beam)stopBeam(true);const b=byId[id];sel=b;cmp=null;
   const R=radAU(b),target=over||(b.r?Math.max(R*fit(),1e-7):(compressed?6:3));
-  fly={from:focus.slice(),fromDist:dist,to:b,toDist:target,t:0,dur:2.2};
-  document.querySelectorAll("#nav button").forEach(x=>x.setAttribute("aria-current",x.dataset.id===id));cardOpen=true;renderCard();say(b.name+" selected");}
+  fly={from:focus.slice(),fromDist:dist,to:b,toDist:target,t:0,dur:RM.matches?.6:2.2};
+  document.querySelectorAll("#nav button").forEach(x=>x.setAttribute("aria-current",x.dataset.id===id));cardOpen=true;renderCard();say(b.name+" selected");onPick(b);}
 function startBeam(){const t=499,e=byId.earth,o=elemsAt(e,simMs+t*1000),ep=kepler(o.a,o.e,o.i,o.O,o.w,o.M);
   beam={dir:V.norm(ep),earthR:V.len(ep),s:0,speed:1,pos:[0,0,0],dpos:[0,0,0],name:"Your sunbeam"};
   if(!beamLabel){beamLabel=mkLabel("Your sunbeam","k-star",beam,-1,false);}else beamLabel.obj=beam;
-  sel=beam;cardOpen=true;fly={from:focus.slice(),fromDist:dist,to:beam,toDist:compressed?3:.05,t:0,dur:1.5};renderCard();}
+  sel=beam;cardOpen=true;fly={from:focus.slice(),fromDist:dist,to:beam,toDist:compressed?3:.05,t:0,dur:RM.matches?.6:1.5};renderCard();}
 function stopBeam(quiet){if(!beam)return;beam=null;if(beamLabel){beamLabel.e.remove();L1labels.splice(L1labels.indexOf(beamLabel),1);beamLabel=null;}
   if(!quiet)select("earth");}
 
@@ -513,7 +569,7 @@ function zoom(k){
   if(nd>L.max){if(level<6)return goLevel(level+1,"up");dist=L.max;return;}
   if(nd<L.min&&sel===L.home)return goLevel(level-1,"down");
   if(nd<L.min*.2&&sel!==L.home){deepSelect(L.home,false,true);fly.toDist=L.min*1.05;fly.dur=1.6;return;}dist=Math.max(L.min*.2,nd);}
-addEventListener("keydown",e=>{if(e.key==="Escape"){if(openPop())closePops();else if(cardOpen){cardOpen=false;$("#card").hidden=true;}return;}
+addEventListener("keydown",e=>{if(e.key==="Escape"){if(openPop())closePops();else if(P.on)playExit();else if(cardOpen){cardOpen=false;$("#card").hidden=true;}return;}
   if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key==="/"){e.preventDefault();togglePop("pSearch",true);return;}if(e.key==="+"||e.key==="=")zoom(.8);if(e.key==="-")zoom(1.25);
   if(e.key==="ArrowLeft")az+=.08;if(e.key==="ArrowRight")az-=.08;if(e.key==="ArrowUp")el=Math.min(1.5,el+.06);if(e.key==="ArrowDown")el=Math.max(-1.5,el-.06);});
 /* rail, tools, time */
@@ -525,10 +581,11 @@ function railSync(){document.querySelectorAll(".rung").forEach(r=>{const c=+r.da
   $("#railName").textContent=LNAME[level];$("#railNum").textContent=level+"/6";}
 let railF=-1;function railProgress(){const lo=level===1?1e-5:deep[level].min*.2,hi=level===1?3000:deep[level].max,f=Math.max(0,Math.min(1,Math.log(dist/lo)/Math.log(hi/lo)));
   if(Math.abs(f-railF)>.004){railF=f;const r=$(".rung.cur");if(r)r.style.setProperty("--f",f.toFixed(3));}}
-const openPop=()=>!$("#pSearch").hidden||!$("#pView").hidden||$("#rail").classList.contains("open");
-function closePops(){for(const id of["pSearch","pView"]){$("#"+id).hidden=true;}$("#bSearch").setAttribute("aria-expanded","false");$("#bView").setAttribute("aria-expanded","false");
+const POPS=["pSearch","pView","pPlay"];
+const openPop=()=>POPS.some(id=>!$("#"+id).hidden)||$("#rail").classList.contains("open");
+function closePops(){for(const id of POPS){$("#"+id).hidden=true;$("#b"+id.slice(1)).setAttribute("aria-expanded","false");}
   $("#rail").classList.remove("open");$("#railPill").setAttribute("aria-expanded","false");}
-function togglePop(id,force){const el=$("#"+id),show=force!=null?force:el.hidden;closePops();el.hidden=!show;$(id==="pSearch"?"#bSearch":"#bView").setAttribute("aria-expanded",String(show));
+function togglePop(id,force){const el=$("#"+id),show=force!=null?force:el.hidden;closePops();el.hidden=!show;$("#b"+id.slice(1)).setAttribute("aria-expanded",String(show));if(show&&id==="pPlay")renderPlay();
   if(show&&id==="pSearch"){$("#q").value="";runSearch();setTimeout(()=>$("#q").focus(),0);}}
 $("#bSearch").onclick=()=>togglePop("pSearch");$("#bView").onclick=()=>togglePop("pView");
 const norm=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
@@ -537,11 +594,14 @@ function runSearch(){const q=norm($("#q").value.trim()),out=$("#results"),nav=$(
   const hits=all.filter(h=>norm(h.name).includes(q)).sort((a,b)=>(norm(b.name).startsWith(q)-norm(a.name).startsWith(q))||(a.n===level?-1:b.n===level?1:a.n-b.n)).slice(0,40);
   out.innerHTML=hits.length?"":'<p class="dim">Nothing found at any scale.</p>';
   hits.forEach(h=>{const bt=document.createElement("button");bt.innerHTML="";bt.append(h.name);const sm=document.createElement("small");sm.textContent=LNAME[h.n];bt.append(sm);
-    bt.onclick=()=>{closePops();if(h.n===1)select(h.o.id);else{if(level!==h.n)goLevel(h.n,"jump");deepSelect(h.o);}};out.appendChild(bt);});}
+    bt.onclick=()=>{closePops();if(h.n===1)select(h.o.id);else{if(level!==h.n)goLevel(h.n,"jump");deepSelect(h.o);}focusCard();};out.appendChild(bt);});}
 $("#q").oninput=runSearch;
 $("#q").onkeydown=e=>{if(e.key==="Enter"){const f=$("#results button");if(f)f.click();}};
-$("#scale").onclick=()=>{compressed=!compressed;const b=$("#scale");b.setAttribute("aria-pressed",String(!compressed));b.textContent=compressed?"Enlarged view":"True scale";
-  compute(simMs);buildOrbits();const o=sel;focus=(fly?fly.to:o).dpos.slice();fly=null;dist=o===byId.sun?(compressed?34:80):o.r?radAU(o)*fit():(compressed?6:3);note();};
+function setCompressed(v){compressed=v;const b=$("#scale");b.setAttribute("aria-pressed",String(!compressed));b.textContent=compressed?"Enlarged view":"True scale";
+  compute(simMs);buildOrbits();if(level===1){const o=sel;focus=(fly?fly.to:o).dpos.slice();fly=null;dist=o===byId.sun?(compressed?34:80):o.r?radAU(o)*fit():(compressed?6:3);}note();}
+$("#scale").onclick=()=>setCompressed(!compressed);
+$("#zOut").onclick=()=>zoom(2);$("#zIn").onclick=()=>zoom(.5);
+function focusCard(){requestAnimationFrame(()=>{const h=$("#card h2"),c=$("#card");if(h&&!c.hidden){h.tabIndex=-1;h.focus({preventScroll:true});}});}
 $("#tOrb").onclick=e=>{showOrb=!showOrb;e.target.setAttribute("aria-pressed",String(showOrb));};
 document.querySelectorAll("[data-lab]").forEach(b=>b.onclick=()=>{labMode=+b.dataset.lab;document.querySelectorAll("[data-lab]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));});
 const RATES=[-31557600,-2592000,-86400,-3600,1,3600,86400,2592000,31557600],RNAME={1:"real time",3600:"1 hour",86400:"1 day",2592000:"30 days",31557600:"1 year"};
@@ -578,7 +638,7 @@ function step(now){const dt=Math.min(.1,(now-last)/1000);last=now;
   if(level===1){if(beam){beam.s+=dt*beam.speed;simMs+=dt*beam.speed*1000;}else simMs+=dt*rate*1000;
     compute(simMs);if(Math.abs(simMs-orbBuiltMs)>20*365.25*864e5){buildOrbits();orbBuiltMs=simMs;}}
   if(fly){fly.t+=dt/fly.dur;const t=Math.min(1,fly.t),s=t*t*(3-2*t),sep=V.len(V.sub(fly.to.dpos,fly.from));
-    focus=V.lerp(fly.from,fly.to.dpos,s);dist=Math.exp(Math.log(fly.fromDist)+(Math.log(fly.toDist)-Math.log(fly.fromDist))*s)+sep*.9*Math.sin(Math.PI*s);if(t>=1)fly=null;}
+    focus=V.lerp(fly.from,fly.to.dpos,s);dist=Math.exp(Math.log(fly.fromDist)+(Math.log(fly.toDist)-Math.log(fly.fromDist))*s)+(RM.matches?0:sep*.9*Math.sin(Math.PI*s));if(t>=1)fly=null;}
   else focus=sel.dpos.slice();
   const ce=Math.cos(el);camera.position.set(dist*ce*Math.sin(az),dist*Math.sin(el),dist*ce*Math.cos(az));camera.lookAt(0,0,0);camera.near=dist*1e-3;camera.far=dist*1e3+1e4;camera.updateProjectionMatrix();camera.updateMatrixWorld();
   const perPx=2*dist*Math.tan(camera.fov*D2R/2)/innerHeight,len=perPx*96;
@@ -586,11 +646,12 @@ function step(now){const dt=Math.min(.1,(now-last)/1000);last=now;
     sunLight.position.copy(t3(V.sub(byId.sun.dpos,focus)));const d=(simMs-J2000)/864e5;
     for(const b of B){if(!b.grp)continue;b.grp.position.copy(t3(V.sub(b.dpos,focus)));b.grp.scale.setScalar(radAU(b));
       b.mesh.rotation.y=b.id==="earth"?gst(simMs):b.lockTo?byId[b.lockTo].th:b.lock?b.th+Math.PI:b.rotH?2*Math.PI*d/(b.rotH/24):0;
-      if(b.orbLine){b.orbLine.position.copy(t3(V.sub(byId[b.parent].dpos,focus)));b.orbLine.scale.setScalar(b.dOrb);b.orbLine.visible=showOrb;}}
+      if(b.orbLine){b.orbLine.position.copy(t3(V.sub(byId[b.parent].dpos,focus)));b.orbLine.scale.setScalar(b.dOrb);b.orbLine.visible=showOrb;
+        if(b.id==="moon"){const m=moonNode(simMs);b.orbLine.quaternion.copy(_mq.setFromRotationMatrix(_mm.makeBasis(t3(m.ex),t3(m.n),t3(V.cross(m.ex,m.n)))));}}}
     orbGroup.position.copy(t3(V.mul(focus,-1)));orbGroup.visible=showOrb&&dist>(compressed?.5:.02);
     belt.pts.material.opacity=dist<.2?.25:.8;updateBelt();renderer.render(scene,camera);
-    const ds=new Date(simMs),yr=ds.getUTCFullYear(),out=!(yr>=1800&&yr<=2050),de=$("#date");de.textContent=isFinite(ds)?ds.toISOString().slice(0,16).replace("T"," ")+" UTC"+(out?" ⚠":""):"";
-    if(de.classList.contains("warn")!==out){de.classList.toggle("warn",out);if(out)toast("Outside 1800–2050 the planet positions drift: the orbit data is only valid in that range.");de.title=out?"Planet positions use JPL elements valid from 1800 to 2050":"Date shown (UTC)";}
+    const ds=new Date(simMs),yr=ds.getUTCFullYear(),out=!(yr>=1800&&yr<=2050),de=$("#date");de.textContent=isFinite(ds)?DF.format(ds)+" UTC"+(out?" ⚠":""):"";
+    if(de.classList.contains("warn")!==out){de.classList.toggle("warn",out);if(out)toast("Outside 1800–2050 the planet positions drift: the orbit data is only valid in that range.");de.title=out?"Planet positions use JPL elements valid from 1800 to 2050. Choose a date":"Date shown (UTC). Choose a date";}
     $("#ruler").hidden=compressed;if(!compressed){$("#rulerT").textContent=fmtDist(len);$("#ruler").title="Light crosses this bar in "+fmtLight(len*LIGHT_S_PER_AU);}
     if(now-lastLive>500){lastLive=now;updateLive();}
   }else{const L=deep[level];L.root.position.copy(t3(V.mul(focus,-1)));if(L.tick)L.tick();renderer.render(L.scene,camera);
@@ -639,13 +700,13 @@ function buildStars(cat,posBuf,colBuf){
   const pts=new THREE.Points(g,L2.starMat);pts.frustumCulled=false;L2.root.add(pts);L2.count=n;
   const seen={};
   for(const s of cat.stars){let nm=(RENAME[s.n]||s.n).replace(/\s+/g," ");if(seen[nm])continue;seen[nm]=1;const dpc=s.d/PC_LY,ms=4.83+5*Math.log10(dpc/10);
-    addObj(L2,{name:nm,cls:"moon",prio:1+Math.max(0,s.m+2)/10+(s.d<16?-.35:0),p:s.p,group:s.d<=17?"Nearest stars":"Brightest stars",kind:"Star"+(s.con?" in "+s.con:""),tag:["data","Measured: parallax distance"],
+    addObj(L2,{name:nm,d:s.d,m:s.m,cls:"moon",prio:1+Math.max(0,s.m+2)/10+(s.d<16?-.35:0),p:s.p,group:s.d<=17?"Nearest stars":"Brightest stars",kind:"Star"+(s.con?" in "+s.con:""),tag:["data","Measured: parallax distance"],
       rows:[["Distance",nf(s.d,s.d<100?2:0)+" light-years"],["The light you see left in",s.d<1500?"about "+Math.round(1970+Date.now()/315576e5-s.d):fmtYears(s.d)+" ago"],["Brightness from Earth","magnitude "+nf(s.m,2)],
         ["Visible light output",s.M==null?"–":(lv=>lv<.01?"1/"+nf(1/lv,0)+" of the Sun":nf(lv,lv<10?2:0)+" × the Sun")(Math.pow(10,.4*(4.83-s.M)))],["Spectral type",s.sp||"–"],
         ["The Sun seen from here","magnitude "+nf(ms,1)+(ms<6?", visible to the eye":", too faint to see")]],
       how:(HOSTS[nm]?HOSTS[nm]+" ":"")+"Distance comes from parallax: the star's tiny yearly shift against the background as Earth orbits the Sun.",
       unk:s.d>300?"At this range the parallax distance is uncertain by 10% or more, so the star could sit noticeably nearer or farther along your line of sight.":"Whether it has planets we have not yet detected. Most stars do."});}
-  addObj(L2,{name:"TRAPPIST-1",cls:"dwarf",prio:1.5,p:galRD(346.6224,-5.0414,40.66),group:"Nearest stars",kind:"Red dwarf star, too faint for the catalogue",tag:["data","Measured: parallax distance"],
+  addObj(L2,{name:"TRAPPIST-1",d:40.66,cls:"dwarf",prio:1.5,p:galRD(346.6224,-5.0414,40.66),group:"Nearest stars",kind:"Red dwarf star, too faint for the catalogue",tag:["data","Measured: parallax distance"],
     rows:[["Distance","40.7 light-years"],["Known planets","7, all about Earth's size"]],how:"Added by hand because the star catalogue here does not reach stars this faint. Its seven planets were found by the dips in light as they cross the star.",unk:"Whether any of the planets kept an atmosphere. Webb is checking them one by one."});
 }
 (function(){const R=rnd(5),n=5000,p=new Float32Array(n*3),c=new Float32Array(n*3);for(let i=0;i<n;i++){const r=.03+Math.pow(R(),1.6)*1.55,u=R()*2-1,a=R()*2*Math.PI,s=Math.sqrt(1-u*u);
@@ -802,35 +863,246 @@ function build6(){const H0=L6.H0,cm=cosmo(1089,H0),c0=cosmo(0,H0);L6.cm=cm;
 build6();
 
 /* ---------- level engine ---------- */
-function deepSelect(o,jump,quiet){sel=o;if(!quiet)cardOpen=true;const L=deep[level],target=o===L.home?L.start:Math.max(o.view||L.view,L.min*.2);
-  if(jump){focus=o.dpos.slice();dist=target;fly=null;}else fly={from:focus.slice(),fromDist:dist,to:o,toDist:target,t:0,dur:2};
-  document.querySelectorAll("#nav button[data-k]").forEach(x=>x.setAttribute("aria-current",String(x.dataset.k===String(L.objs.indexOf(o)))));renderCard();say(o.name.replace(" (you are here)","")+" selected");}
-function goLevel(n,dir){if(n<1||n>6||n===level)return;if(beam)stopBeam(true);cardOpen=false;labels.forEach(L=>L.e.hidden=true);
+function deepSelect(o,jump,quiet){hush();sel=o;if(!quiet)cardOpen=true;const L=deep[level],target=o===L.home?L.start:Math.max(o.view||L.view,L.min*.2);
+  if(jump){focus=o.dpos.slice();dist=target;fly=null;}else fly={from:focus.slice(),fromDist:dist,to:o,toDist:target,t:0,dur:RM.matches?.6:2};
+  document.querySelectorAll("#nav button[data-k]").forEach(x=>x.setAttribute("aria-current",String(x.dataset.k===String(L.objs.indexOf(o)))));renderCard();say(o.name.replace(" (you are here)","")+" selected");if(!quiet)onPick(o);}
+function goLevel(n,dir){if(n<1||n>6||n===level)return;hush();if(beam)stopBeam(true);cardOpen=false;labels.forEach(L=>L.e.hidden=true);
   const physLy=dist*(level===1?LY_PER_AU:deep[level].unitLy);level=n;fly=null;railF=-1;
   document.querySelectorAll(".l1").forEach(e=>e.hidden=n!==1);
   if(n===1){labels=L1labels;sel=byId.sun;cmp=null;compute(simMs);focus=sel.dpos.slice();dist=dir==="down"?2900:compressed?34:80;}
   else{const L=deep[n];labels=L.labels;sel=L.home;focus=[0,0,0];dist=dir==="up"?L.min*1.04:dir==="down"?L.max*.96:L.start;if(n===6){L6.obs=L6.home;L6.hor.position.set(0,0,0);}}
-  buildNav();renderCard();note();resize();railSync();toast(HEAD[n]);say(HEAD[n]+" Level "+n+": "+LNAME[n]);
-  if(!matchMedia("(prefers-reduced-motion: reduce)").matches){canvas.style.transition="none";canvas.style.opacity="0";requestAnimationFrame(()=>requestAnimationFrame(()=>{canvas.style.transition="opacity .45s";canvas.style.opacity="1";}));}
+  buildNav();renderCard();note();resize();railSync();if(!driving)toast(HEAD[n]);say(HEAD[n]+" Level "+n+": "+LNAME[n]);
+  if(!RM.matches){canvas.style.transition="none";canvas.style.opacity="0";requestAnimationFrame(()=>requestAnimationFrame(()=>{canvas.style.transition="opacity .45s";canvas.style.opacity="1";}));}
   canvas.setAttribute("aria-label","3D view: "+(n===1?"the solar system":deep[n].name));}
 function renderDeepCard(){const c=$("#card"),o=sel,L=deep[level];
-  const rr=o.rows||[];let h='<button id="cardToggle">✕</button><h2>'+o.name.replace(" (you are here)","")+'</h2><div class="kind">'+(o.kind||"")+'</div><span class="tag '+o.tag[0]+'">'+o.tag[1]+'</span>'+dlHtml(rr.slice(0,2));
+  const rr=(o.rows||[]).concat(deepTravel(o));let h='<button id="cardToggle">✕</button><h2>'+o.name.replace(" (you are here)","")+'</h2><div class="kind">'+(o.kind||"")+'</div><span class="tag '+o.tag[0]+'">'+o.tag[1]+'</span>'+dlHtml(rr.slice(0,2));
   if(o.actions)h+='<div class="row">'+o.actions.map((a,i)=>'<button data-act="'+i+'">'+a.label(o)+'</button>').join("")+'</div>';
   h+='<details class="more"'+(moreOpen?' open':'')+'><summary>More</summary>'+dlHtml(rr.slice(2))+(o.how?'<h3>How we know</h3><p>'+o.how+'</p>':'')+(o.unk?'<h3>Still unknown</h3><p>'+o.unk+'</p>':'')+'</details>';
   c.innerHTML=h;c.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>{o.actions[+b.dataset.act].fn(o);renderCard();});
   wireToggle();}
 
+/* ---------- play: guided tour, guesses, missions, light birthday, links (see docs/IMPROVEMENTS.md "Play") ---------- */
+let readyRes;const ready=new Promise(r=>readyRes=r);           // resolves when the catalogues have loaded (or failed)
+const store=(()=>{try{return JSON.parse(localStorage.getItem("cosmos.v1"))||{};}catch(e){return{};}})(); // {age, found[], say}; never sent anywhere
+const save=()=>{try{localStorage.setItem("cosmos.v1",JSON.stringify(store));}catch(e){}};
+const DF=new Intl.DateTimeFormat("en-GB",{timeZone:"UTC",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+const SPK_SVG='<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="vertical-align:-2px"><path d="M2 6h3l4-3v10l-4-3H2z" fill="currentColor"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.5 3.5a6 6 0 0 1 0 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
+function speakNow(t,end){if(!window.speechSynthesis)return;hush();const u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g," "));
+  u.lang="en-GB";u.rate=.95;const v=speechSynthesis.getVoices().find(v=>/^en/i.test(v.lang)&&v.localService);if(v)u.voice=v;if(end)u.onend=u.onerror=end;speechSynthesis.speak(u);}
+const speak=t=>{if(store.say)speakNow(t);};
+function cardText(){const c=$("#card"),h=c.querySelector("h2"),k=c.querySelector(".kind"),pairs=dl=>dl?[...dl.querySelectorAll("dt")].map(d=>d.textContent+": "+d.nextElementSibling.textContent+".").join(" "):"";
+  const dls=[...c.querySelectorAll(":scope > dl")];return[h&&h.textContent+".",k&&k.textContent+".",pairs(dls[0]),dls[1]?"You here. "+pairs(dls[1]):""].filter(Boolean).join(" ");}
+const val=x=>typeof x==="function"?x():x;
+const LYDEF="A light-year is how far light travels in one year: about 9.5 trillion km.";
+const plural=(n,w)=>n+" "+w+(n===1?"":"s");
+const sig2=x=>{const p=Math.pow(10,Math.floor(Math.log10(x))-1);return Math.round(x/p)*p;};
+const nice=y=>y>=1e9?nf(y/1e9,y<1e10?1:0).replace(/\.0$/,"")+" billion":y>=1e6?nf(y/1e6,y<1e7?1:0).replace(/\.0$/,"")+" million":nf(sig2(y),0);
+const re=id=>V.len(V.sub(byId[id].pos,byId.earth.pos));       // AU from Earth, live
+const lsec=au=>au*LIGHT_S_PER_AU;
+const vVoy=()=>byId.voyager1.craft.v*AU_KM/31557600;          // km/s, from the tracking data above
+const dur=s=>s<172800?fmtLight(s):fmtYears(s/31557600);
+/* "You here" and "Getting there" card rows */
+const YOU_NOTE="A year here is one trip around the Sun. Jumps assume the same leg push and no spacesuit.";
+const TRAVEL_NOTE="Straight line at today's distance, never stopping. Real spacecraft fly curved paths.";
+function yearDays(b){const m=b&&b.year&&/([\d,.]+)\s*(day|year)/.exec(b.year);return m?parseFloat(m[1].replace(/,/g,""))*(m[2]==="day"?1:365.25):0;}
+function youRows(b){if(store.age==null||!b||!b.r||b.kind==="star")return[];const A=store.age,h=b.parent?byId[b.parent]:b,yd=yearDays(h),R=[];
+  if(yd){const v=A*365.25/yd;R.push(["Your age here",v>=9.95?nf(v,0)+" "+h.name+" years":v>=1?nf(v,1)+" "+h.name+" years":v*100>=1?nf(v*100,0)+"% of one "+h.name+" year":"under 1% of one "+h.name+" year"]);}
+  if(b.kind==="planet"&&b.r>20000)R.push(["A 30 cm Earth jump here","No ground to stand on"]);
+  else if(b.g&&b.id!=="earth"){const k=9.81/b.g,hh=.3*k;R.push(["A 30 cm Earth jump here",(hh<1?nf(hh*100,0)+" cm":nf(hh,1)+" m")+", "+nf(k,k<10?1:0)+"× as high"]);}
+  return R;}
+function travelRows(b){const km=(b.id==="earth"?V.len(b.pos):V.len(V.sub(b.pos,byId.earth.pos)))*AU_KM;
+  return[["Walking, non-stop",dur(km/5*3600)],["By car, 100 km/h",dur(km/100*3600)],["By airliner, 900 km/h",dur(km/900*3600)],["At Voyager 1's speed",dur(km/vVoy())]];}
+function deepTravel(o){if(!(level===2||level===3)||o===deep[level].home||o.zone)return[];return[["At Voyager 1's speed",fmtYears(V.len(o.p)*deep[level].unitLy*299792.458/vVoy())]];}
+/* light birthday: which named star is your birth-day light reaching? */
+function birthday(A){const S=deep[2].objs.filter(o=>!o.zone&&o!==L2.home).map(o=>({o,d:o.d??V.len(o.p),vis:o.m!=null&&o.m<6})).sort((a,b)=>a.d-b.d);
+  if(!S.length)return null;const tol=Math.max(1,A*.05),near=S.filter(s=>Math.abs(s.d-A)<=tol);let r;
+  if(A<S[0].d)r={kind:"under",star:S[0]};
+  else if(near.length){const pool=near.some(s=>s.vis)?near.filter(s=>s.vis):near;r={kind:"hit",star:pool.reduce((a,b)=>Math.abs(b.d-A)<Math.abs(a.d-A)?b:a)};}
+  else if(A>S[S.length-1].d)r={kind:"beyond",star:S[S.length-1]};
+  else r={kind:"gap",prev:S.filter(s=>s.d<A).pop(),star:S.find(s=>s.d>A)};
+  r.A=A;r.d=r.star.d;r.name=r.star.o.name;r.far=A>300;r.caps=bdayCaps(r);return r;}
+function bdayCaps(r){const A=r.A,N=r.name;let c2;
+  const c1="Light left Earth on the day you were born. "+(A>=1?"The gold ring shows how far it has gone: about "+plural(A,"light-year")+".":"It has gone less than one light-year so far.");
+  if(r.kind==="hit"){const d=r.d-A;c2=(Math.abs(d)<.5?"That light is reaching "+N+" about now.":d>0?"That light reaches "+N+" in about "+plural(Math.round(d),"year")+".":"That light passed "+N+" about "+plural(Math.round(-d),"year")+" ago.")+" Light from "+N+" reaching us tonight left it around your birth year.";}
+  else if(r.kind==="under"){const w=r.d-A,W=w<1?plural(Math.max(1,Math.round(w*12)),"month"):plural(Math.round(w),"year");c2="It has not reached any star yet. It reaches "+N+", the closest star, in about "+W+".";}
+  else if(r.kind==="gap")c2="Your light passed "+r.prev.o.name+" about "+plural(Math.round(A-r.prev.d),"year")+" ago. It reaches "+N+" in about "+plural(Math.round(r.d-A),"year")+".";
+  else c2="Your light is now past every named star here. Thousands of unnamed stars lie inside your ring.";
+  return[c1,c2+"<small>"+(r.far?"Star distances this far are uncertain by 10% or more, so this match is rough.":"We use whole years, so every match is approximate.")+"</small>"];}
+function bdayClear(){if(P.ring){L2.root.remove(P.ring);clearGroup(P.ring);P.ring=null;}}
+function bdayRing(A){bdayClear();if(A>=1)P.ring=ringSet(L2,[0,0,0],A,0xf2c66a,.6,false);}
+function bdaySteps(A){const r=A==null?null:birthday(A);if(!r)return[];
+  const s2=r.kind==="beyond"?{go:"2:home",dist:5400}:r.kind==="under"?{go:"2:"+r.name,dist:14}:{go:"2:"+r.name,dist:Math.min(5400,Math.max(6,A*5))};
+  return[{go:"2:home",dist:Math.min(5800,Math.max(8,A*3.2)),fx:()=>bdayRing(A),cap:r.caps[0]},Object.assign(s2,{cap:r.caps[1]})];}
+/* scripts. Captions: one idea, at most 15 words a sentence and 25 a caption, no "!", never "Wrong", numbers live where the app has them */
+const sunKm=(m,d)=>{const y=new Date(simMs).getUTCFullYear(),o=elemsAt(byId.earth,Date.UTC(y,m,d,12));return V.len(kepler(o.a,o.e,o.i,o.O,o.w,o.M))*AU_KM/1e6;};
+const andY=()=>V.len(resolve("4:Andromeda (M31)").p)*1e6;
+const G_SUN={go:"1:sun",dist:4,ask:{q:"Light is the fastest thing there is. How long does sunlight take to reach Earth?",
+  opts:()=>{const m=Math.round(lsec(V.len(byId.earth.pos))/60);return[m+" seconds",m+" minutes",m+" hours"];},ok:()=>1,
+  reveal:()=>{const t=Math.round(lsec(V.len(byId.earth.pos)));return"About "+plural(Math.floor(t/60),"minute")+" and "+plural(t%60,"second")+" right now. That's like brushing your teeth four times.";}},
+  act:{label:"Ride the sunbeam",fn:()=>startBeam()}};
+const G_AND={go:"4:Andromeda (M31)",ask:{q:"Andromeda is the closest big galaxy. When did the light we see from it set off?",
+  opts:()=>{const y=andY();return[nice(y/1e4)+" years ago",nice(y)+" years ago",nice(y*1e3)+" years ago"];},ok:()=>1,
+  reveal:()=>"About "+nice(andY())+" years ago. When it set off, our early human relatives were making simple stone tools."}};
+const TOUR=[
+  {go:"1:earth",cap:"This is Earth, right now. Everyone you have ever known lives on this ball."},
+  {go:"1:moon",cap:()=>"The Moon is our closest neighbour. Its light reaches us in about "+nf(lsec(re("moon")),1)+" seconds. Twelve people have walked on it so far."},
+  G_SUN,
+  {go:"1:voyager1",dist:350,cap:()=>"Voyager 1 is the farthest thing people have made. It has flown for "+Math.floor((simMs-Date.UTC(1977,8,5))/31557600000)+" years. Its radio messages take about "+Math.round(lsec(re("voyager1"))/3600)+" hours to reach us."},
+  {go:"2:home",dist:14,cap:"Now our whole solar system is one tiny dot. A light-year is how far light travels in a year: about 9.5 trillion km."},
+  {go:"2:Proxima Centauri",cap:()=>{const d=resolve("2:Proxima Centauri").d;return"Proxima Centauri is the closest star, about "+nf(d,1)+" light-years away. At Voyager's speed, the trip would take about "+nice(d*299792.458/vVoy())+" years.";}},
+  {go:"2:home",dist:400,cap:"Our first radio signals left Earth about 100 years ago. By now they have spread about as far as this dashed blue ring."},
+  {go:"3:home",dist:150,cap:"This is our galaxy, the Milky Way. Nobody has seen it from outside. This picture is built from measurements."},
+  {go:"3:Sagittarius A*",cap:"At the centre sits a black hole as heavy as about 4 million Suns. The Sun circles the centre about once every 230 million years."},
+  G_AND,
+  {go:"5:Coma cluster",cap:"The Coma cluster holds over 1,000 galaxies. They move so fast that something unseen must hold them together. We call it dark matter."},
+  {go:"6:home",dist:130,cap:()=>"The faint orange shell is the oldest light we can see. It set off about "+nf(L6.cm.look,1)+" billion years ago."},
+  {cap:()=>"Space kept stretching while that light travelled. So that place is now about "+nf(L6.cm.dc,0)+" billion light-years away."}];
+const G_JUP=[{go:"1:jupiter",card:true,ask:{q:"How many Earths would fit side by side across Jupiter?",
+    opts:()=>{const n=Math.round(byId.jupiter.r/byId.earth.r);return[String(Math.max(2,Math.round(n/4))),String(n),String(Math.round(n*9/10)*10)];},ok:()=>1,
+    reveal:()=>"About "+Math.round(byId.jupiter.r/byId.earth.r)+" Earths fit across. The card shows them side by side.",
+    then:()=>{cmp=byId.earth;moreOpen=true;cardOpen=true;renderCard();}}},
+  {card:true,cap:()=>"Jupiter could hold about "+nf(Math.round(Math.pow(byId.jupiter.r/byId.earth.r,3)/100)*100,0)+" Earths, if you squashed them to fill the gaps."}];
+const G_SEA=[{go:"1:earth",at:[0,4],ask:{q:"Is Earth closer to the Sun in January or in July?",opts:()=>["January","July","The same all year"],ok:()=>sunKm(0,4)<sunKm(6,4)?0:1,
+    reveal:()=>"In early January, Earth is about "+nf(sunKm(0,4),0)+" million km from the Sun. That is its closest all year."}},
+  {at:[6,4],cap:()=>"In early July, Earth is farthest away: about "+nf(sunKm(6,4),0)+" million km."},
+  {cap:"Yet January is winter in the north. So distance does not cause the seasons."},
+  {cap:()=>"Earth is tilted by about "+nf(byId.earth.tilt,0)+" degrees. The half leaning toward the Sun gets summer."}];
+const marsMin=()=>Math.max(1,Math.round(lsec(re("mars"))/60));
+const G_MARS=[{go:"1:mars",ask:{q:"How long does a radio message take to reach Mars right now?",opts:()=>["About 3 seconds","About "+plural(marsMin(),"minute"),"About 3 days"],ok:()=>1,
+    reveal:()=>"About "+plural(marsMin(),"minute")+", one way. So Mars rovers follow plans sent ahead, not a joystick."}},
+  {cap:"As Earth and Mars move, the delay changes from about 3 to 22 minutes."}];
+const farCraft=()=>B.filter(b=>b.craft).reduce((a,b)=>re(b.id)>re(a.id)?b:a);
+const nearStar=()=>deep[2].objs.filter(o=>!o.zone&&o!==L2.home).reduce((a,b)=>(b.d??V.len(b.p))<(a.d??V.len(a.p))?b:a);
+const farGal=()=>L6.objs.filter(o=>o.z!=null&&/^Galaxy/.test(o.kind)).reduce((a,b)=>b.z>a.z?b:a);
+const FIND=[
+  {k:"spin",label:"The planet that spins backwards",q:"Find the planet that spins backwards. It's in the solar system.",ok:o=>!o.deep&&o.kind==="planet"&&o.rotH<0,near:o=>!o.deep&&o.kind==="planet",show:"1:venus",
+    reveal:o=>"Found it. "+o.name+" spins the other way from most planets. One spin takes "+fmtRot(Math.abs(spinH(o)))+"."},
+  {k:"bigmoon",label:"A moon wider than Mercury",q:"Find a moon that is wider than the planet Mercury. Look near the giant planets.",ok:o=>!o.deep&&o.kind==="moon"&&o.r>byId.mercury.r,near:o=>!o.deep&&o.kind==="moon",show:"1:ganymede",
+    reveal:o=>"Found it. "+o.name+" is "+nf(2*o.r,0)+" km wide. Mercury is only "+nf(2*byId.mercury.r,0)+" km."},
+  {k:"far",label:"The farthest thing people made",q:"Find the farthest thing people have ever made. Look for spacecraft in the solar system.",ok:o=>o===farCraft(),near:o=>o.kind==="craft",show:()=>"1:"+farCraft().id,
+    reveal:o=>"Found it. "+o.name+" is about "+nf(re(o.id)*AU_KM/1e9,0)+" billion km away. Its radio messages take about "+Math.round(lsec(re(o.id))/3600)+" hours to reach us."},
+  {k:"near",label:"The closest star to the Sun",q:"Find the closest star to our Sun. Zoom out past the planets to Nearby stars.",ok:o=>o.deep===2&&o===nearStar(),near:o=>o.deep===2&&!o.zone&&o!==L2.home,show:()=>"2:"+nearStar().name,
+    reveal:o=>"Found it. "+o.name+" is about "+nf(o.d,1)+" light-years away. Its light left it over "+Math.floor(o.d)+" years ago."},
+  {k:"hole",label:"The black hole at the centre",q:"Find the giant black hole at the centre of our galaxy. Zoom out to the Milky Way.",ok:o=>o.deep===3&&/^Sagittarius A\*/.test(o.name),near:o=>o.deep===3&&!o.zone&&o!==L3.home,show:"3:Sagittarius A*",
+    reveal:o=>"Found it. It is as heavy as about 4 million Suns. Its light left about "+nice(V.len(o.p)*1e3)+" years ago."},
+  {k:"first",label:"The most distant galaxy",q:"Find the most distant galaxy ever confirmed. Zoom all the way out.",ok:o=>o===farGal(),near:o=>o.deep===6&&o.z!=null,show:()=>"6:"+farGal().name,
+    reveal:o=>"Found it. We see "+o.name+" as it was long ago. The universe was only about "+Math.round(cosmo(o.z,L6.H0).age*100)*10+" million years old then."}];
+const ACT={tour:{kind:"tour",steps:()=>TOUR},"g-sun":{kind:"guess",steps:()=>[G_SUN]},"g-jup":{kind:"guess",steps:()=>G_JUP},"g-sea":{kind:"guess",steps:()=>G_SEA},"g-mars":{kind:"guess",steps:()=>G_MARS},
+  bday:{kind:"bday",steps:()=>bdaySteps(store.age)}};
+/* the step engine: Next-driven, never on a timer. Esc or ✕ undoes everything it changed; Finish keeps the view */
+const P={on:false,kind:null,key:null,seq:null,i:0,tok:0,busy:false,saved:null,timeTouched:false,m:0,found:false,ring:null,ask:null};
+let lyDone=false;
+function resolve(ref){const n=+ref[0],k=ref.slice(2);if(n===1)return byId[k]||null;const L=deep[n];if(k==="home")return L.home;
+  const os=L.objs.filter(o=>!o.zone);return os.find(o=>o.name===k)||os.find(o=>o.name.startsWith(k))||null;}
+const flyDone=()=>new Promise(r=>{const f=()=>fly?requestAnimationFrame(f):r();requestAnimationFrame(f);});
+async function goTo(ref,o,tok){o=o||{};const n=+ref[0];
+  if(n>1&&!resolve(ref))await ready;                    // Andromeda and the named stars arrive with the catalogues
+  if(tok!==P.tok)return;
+  if(n===level+1&&!RM.matches){                         // climb: zoom out to this level's edge first
+    const L=level===1?null:deep[level];sel=L?L.home:byId.sun;cardOpen=false;$("#card").hidden=true;
+    fly={from:focus.slice(),fromDist:dist,to:sel,toDist:L?L.max*.95:2900,t:0,dur:2.4};
+    await flyDone();if(tok!==P.tok)return;}
+  driving=true;
+  try{if(n===1)select(ref.slice(2),o.dist);
+    else{if(level!==n)goLevel(n,(n===level+1&&!RM.matches)?"up":"jump");deepSelect(resolve(ref)||deep[n].home,RM.matches);if(o.dist){if(fly)fly.toDist=o.dist;else dist=o.dist;}}}
+  finally{driving=false;}
+  if(innerWidth<=760&&!o.card){cardOpen=false;$("#card").hidden=true;}}
+function setDay(md){const y=new Date(simMs).getUTCFullYear();simMs=Date.UTC(y,md[0],md[1],12);paused=true;setRate();compute(simMs);buildOrbits();P.timeTouched=true;}
+function playStart(key){if(P.on)playExit();closePops();if(beam){stopBeam(true);sel=byId.earth;}
+  const f=/^find:(\d)$/.exec(key);
+  if(f){Object.assign(P,{on:true,kind:"find",key,seq:null,i:0,m:+f[1]%FIND.length,found:false,saved:null,ask:null});setBusy(false);$("#cap").hidden=false;showFind();return;}
+  const A=ACT[key];if(!A)return;
+  Object.assign(P,{on:true,kind:A.kind,key,seq:A.steps(),i:0,timeTouched:false,ask:null,found:false,busy:false,
+    saved:{level,sel,cardOpen,moreOpen,cmp,compressed,rateIdx,paused,simMs,wall:Date.now(),focus:focus.slice(),dist,az,el}});
+  if(compressed)setCompressed(false);rateIdx=4;paused=false;setRate();$("#cap").hidden=false;return show(0);}
+function setBusy(v){P.busy=v;for(const id of["#capNext","#capBack"])v?$(id).setAttribute("aria-disabled","true"):$(id).removeAttribute("aria-disabled");}
+async function show(i){const s=P.seq&&P.seq[i];if(!s)return playExit(true);P.i=i;const tok=++P.tok;P.ask=null;setBusy(false);
+  if(s.at)setDay(s.at);
+  if(s.go){setBusy(true);try{await goTo(s.go,s,tok);}finally{if(tok===P.tok)setBusy(false);}if(tok!==P.tok)return;}
+  if(s.fx)s.fx();
+  if(s.ask)askRender(s.ask,s.act);else capRender(val(s.cap),s.act);
+  navRender();capFocus();}
+function setCap(t){if(!lyDone&&/light-year/.test(t)){lyDone=true;if(!/how far light travels/.test(t))t+="<small>"+LYDEF+"</small>";}
+  const e=$("#capT");e.innerHTML=t;speak(e.innerText||e.textContent);}
+function addAct(act){const k=$("#capAsk"),b=document.createElement("button");b.textContent=act.label;b.onclick=()=>{P.timeTouched=true;act.fn();};k.appendChild(b);k.hidden=false;}
+function capRender(t,act,small){const k=$("#capAsk");k.innerHTML="";k.hidden=true;k.removeAttribute("aria-label");setCap(t+(small?"<small>"+small+"</small>":""));if(act)addAct(act);}
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+function askRender(a,act){const opts=a.opts(),ok=a.ok(),order=shuffle([0,1,2]),q=val(a.q);P.ask={a,opts,ok,act,done:false};
+  $("#capT").textContent=q;const k=$("#capAsk");k.innerHTML="";k.hidden=false;k.setAttribute("aria-label",q);
+  for(const j of order.concat(-1)){const b=document.createElement("button");b.textContent=j<0?"Just show me":opts[j];b.dataset.i=j;b.onclick=()=>choose(j);k.appendChild(b);}
+  speak(q+" "+order.map(j=>opts[j]).join(", or ")+"?");}
+function choose(j){const A=P.ask;if(!A||A.done)return;A.done=true;
+  $("#capAsk").querySelectorAll("button").forEach(b=>{const i=+b.dataset.i;b.disabled=true;if(i===j)b.setAttribute("aria-pressed","true");if(i===A.ok){b.textContent+=" ✓";b.classList.add("ok");}});
+  setCap((j<0?"":j===A.ok?"Yes. ":"Not quite. Look. ")+A.a.reveal());if(A.a.then)A.a.then();if(A.act)addAct(A.act);navRender();$("#capNext").focus({preventScroll:true});}
+function navRender(){const f=P.kind==="find",n=P.seq?P.seq.length:0,nx=$("#capNext");
+  $("#capBack").hidden=f;$("#capBack").disabled=P.i===0;$("#capN").hidden=f;$("#capN").textContent=f?"":(P.i+1)+" of "+n;$("#capShow").hidden=!f||P.found;
+  nx.textContent=f?"Next mission":P.i>=n-1?"Finish":"Next";nx.hidden=f?!P.found:!!(P.ask&&!P.ask.done);}
+function capFocus(){const a=document.activeElement,c=$("#cap");if(a&&a!==document.body&&!c.contains(a)&&a.offsetParent!==null)return;
+  const t=P.ask&&!P.ask.done?$("#capAsk button"):!$("#capNext").hidden?$("#capNext"):!$("#capShow").hidden?$("#capShow"):$("#capX");if(t)t.focus({preventScroll:true});}
+function showFind(){P.found=false;capRender(FIND[P.m].q);navRender();capFocus();}
+function nextFind(){const fd=store.found||[];for(let k=1;k<=FIND.length;k++){const m=(P.m+k)%FIND.length;if(!fd.includes(FIND[m].k)){P.m=m;return showFind();}}
+  P.found=true;capRender("You found them all. Try the Journey out tour next.");navRender();$("#capNext").hidden=true;capFocus();}
+function found(o){if(!o)return;const M=FIND[P.m];store.found=(store.found||[]).filter(k=>k!==M.k).concat(M.k);save();say("");P.found=true;capRender(M.reveal(o));navRender();capFocus();}
+function onPick(o){if(!P.on||driving||P.kind!=="find"||P.found)return;const M=FIND[P.m];if(M.ok(o))found(o);else if(M.near(o))capRender("Not this one. Keep looking.",null,M.q);}
+async function showMe(){if(P.found)return;const ref=val(FIND[P.m].show),tok=++P.tok;await goTo(ref,{card:true},tok);if(tok===P.tok&&P.on)found(resolve(ref));}
+function playExit(keep){if(!P.on)return;const S=P.saved;P.tok++;P.on=false;setBusy(false);hush();$("#cap").hidden=true;$("#capAsk").hidden=true;$("#capAsk").innerHTML="";bdayClear();
+  if(S){driving=true;
+    try{if(!keep){if(beam)stopBeam(true);if(level!==S.level)goLevel(S.level,"jump");}
+      if(S.compressed!==compressed)setCompressed(S.compressed);
+      rateIdx=S.rateIdx;paused=S.paused;setRate();
+      if(P.timeTouched&&!(keep&&beam)){simMs=S.simMs+(Date.now()-S.wall)*(S.paused?0:RATES[S.rateIdx]);compute(simMs);buildOrbits();}
+      if(!keep){sel=S.sel;cmp=S.cmp;moreOpen=S.moreOpen;cardOpen=S.cardOpen;fly=null;focus=S.focus;dist=S.dist;az=S.az;el=S.el;if(level===1)compute(simMs);buildNav();renderCard();}}
+    finally{driving=false;}}
+  P.saved=null;P.ask=null;$("#bPlay").focus({preventScroll:true});}
+$("#capNext").onclick=()=>{if(P.busy)return;P.kind==="find"?nextFind():show(P.i+1);};
+$("#capBack").onclick=()=>{if(P.busy||P.i<1)return;show(P.i-1);};
+$("#capX").onclick=()=>playExit();
+$("#capShow").onclick=showMe;
+{const cs=$("#capSay");if(!window.speechSynthesis)cs.hidden=true;cs.setAttribute("aria-pressed",String(!!store.say));
+  cs.onclick=()=>{store.say=!store.say;save();cs.setAttribute("aria-pressed",String(store.say));if(store.say)speakNow($("#capT").innerText);else hush();};}
+/* the Play popover */
+function renderPlay(){const fd=store.found||[],w=$("#finds");w.innerHTML="";
+  FIND.forEach((M,i)=>{const b=document.createElement("button"),f=fd.includes(M.k);b.className="pl";b.innerHTML='<span aria-hidden="true">'+(f?"✓":"○")+'</span> '+M.label+(f?'<span class="vh">, found</span>':'');b.onclick=()=>playStart("find:"+i);w.appendChild(b);});
+  $("#findReset").hidden=!fd.length;$("#age").value=store.age??"";$("#bBday").disabled=store.age==null;$("#linkOut").hidden=true;}
+$("#bPlay").onclick=()=>togglePop("pPlay");
+document.querySelectorAll("#pPlay [data-play]").forEach(b=>b.onclick=()=>playStart(b.dataset.play));
+$("#age").oninput=e=>{const v=e.target.value.trim(),n=Math.round(+v);if(v===""||!isFinite(n)||n<0||n>3000)delete store.age;else store.age=n;save();
+  $("#bBday").disabled=store.age==null;if(cardOpen&&level===1)renderCard();};
+$("#bBday").onclick=async()=>{await ready;playStart("bday");};
+$("#findReset").onclick=()=>{store.found=[];save();renderPlay();};
+/* links to a view (the age, the found list and the speech setting never go in the URL) */
+function linkHere(){const q=new URLSearchParams();q.set("l",level);const o=level===1?(sel===beam||!sel.id?byId.sun:sel):sel;
+  if(level===1){q.set("o",o.id);q.set("t",new Date(simMs).toISOString().slice(0,16));if(compressed)q.set("s","e");}
+  else if(o!==deep[level].home)q.set("o",o.name);
+  return location.origin+location.pathname+"#"+q;}
+function applyHash(){const q=new URLSearchParams(location.hash.slice(1)),l=+q.get("l")||1,o=q.get("o"),pl=q.get("play"),t=Date.parse((q.get("t")||"")+"Z");
+  if(pl&&pl!=="bday"&&(ACT[pl]||/^find:\d$/.test(pl)))return playStart(pl);
+  if(l===1){if(isFinite(t)){simMs=t;compute(simMs);buildOrbits();}if(q.get("s")==="e"&&!compressed)setCompressed(true);if(o&&byId[o]&&KIND[byId[o].kind])select(o);}
+  else if(l>=2&&l<=6){goLevel(l,"jump");const x=o&&resolve(l+":"+o);if(x)deepSelect(x,true);}}
+$("#bLink").onclick=()=>{const u=linkHere();(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{toast("Link copied");say("Link copied");},()=>{const i=$("#linkOut");i.value=u;i.hidden=false;i.select();});};
+/* go to a date */
+$("#date").onclick=()=>{const i=$("#dateIn");i.value=new Date(simMs).toISOString().slice(0,10);try{i.showPicker();}catch(e){i.classList.remove("vh");i.tabIndex=0;i.focus();}};
+$("#dateIn").onchange=e=>{const v=e.target.value;if(!v)return;const[y,m,d]=v.split("-").map(Number);simMs=Date.UTC(y,m-1,d,12);compute(simMs);buildOrbits();say("Date set to "+DF.format(new Date(simMs))+" UTC");};
+$("#dateIn").onblur=e=>{e.target.classList.add("vh");e.target.tabIndex=-1;};
+
 /* ---------- catalogues ---------- */
-(function(){const e=$("#load");let pending=3;const done=()=>{if(--pending===0&&loaded>=toLoad)e.textContent="";if(level!==1){buildNav();}};
+(function(){const e=$("#load");let pending=3;const done=()=>{if(--pending===0){if(loaded>=toLoad)e.textContent="";readyRes();}if(level!==1){buildNav();}};
   const getJSON=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+" (HTTP "+r.status+")");return r.json();});
   getJSON("data/catalog.json").then(cat=>{buildGalaxy3(cat);buildGroup4(cat);buildLocal5(cat);done();
     const b64=t=>{const bin=atob(t),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u.buffer;};
     return getJSON("data/stars.json").then(j=>{buildStars(cat,b64(j.pos),b64(j.col));done();done();});})
-   .catch(err=>{e.textContent="Could not load the star and galaxy catalogues: "+err.message;});})();
+   .catch(err=>{e.textContent="Could not load the star and galaxy catalogues: "+err.message;readyRes();});})();
 buildNav();compute(simMs);buildOrbits();resize();note();
 {const e=byId.earth,sd=t3(V.mul(e.pos,-1)).normalize();focus=e.dpos.slice();dist=radAU(e)*fit()*1.7;az=Math.atan2(sd.x,sd.z)+.75;el=.22;}
-railSync();setRate();renderCard();loadMsg();toast("Drag to turn · scroll or pinch to zoom out through six scales");
-window.__cosmos={B,byId,compute,select,goLevel,deep,deepSelect,cosmo,get level(){return level;},zoom,get state(){return{simMs,dist,compressed};},set time(ms){simMs=ms;}};
+railSync();setRate();renderCard();loadMsg();toast("Drag to turn · scroll or pinch to zoom out through six scales");document.documentElement.lang="en";
+if(location.hash.length>1){const q=new URLSearchParams(location.hash.slice(1));(+q.get("l")>1)?ready.then(applyHash):applyHash();}
+window.__cosmos={B,byId,compute,select,goLevel,deep,deepSelect,cosmo,get level(){return level;},zoom,get state(){return{simMs,dist,compressed,rateIdx,paused,sel:sel&&(sel.id||sel.name),cardOpen};},set time(ms){simMs=ms;},
+  ready,birthday,resolve,play:playStart,exit:playExit,next:()=>$("#capNext").click(),answer:j=>choose(j),hash:linkHere,moonNode,
+  tour:async n=>{if(!P.on||P.key!=="tour")playStart("tour");await show(n);},
+  get playState(){return{on:P.on,kind:P.kind,i:P.i,n:P.seq?P.seq.length:0,cap:$("#capT").textContent,ask:P.ask&&{opts:P.ask.opts,ok:P.ask.ok,done:P.ask.done},found:store.found||[]};},
+  copy:()=>[...TOUR,G_SUN,...G_JUP,...G_SEA,...G_MARS].flatMap(s=>s.ask?[val(s.ask.q),s.ask.reveal()]:[val(s.cap)])
+    .concat(FIND.flatMap(M=>{const t=resolve(val(M.show));return t?[M.q,M.reveal(t)]:[M.q];}))
+    .concat([0,1,4,10,20,25,40,66,500,2500].flatMap(a=>birthday(a).caps))};
 requestAnimationFrame(frame);
 })();
 </script>
