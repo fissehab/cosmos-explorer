@@ -47,7 +47,7 @@ button[aria-pressed="true"]{background:#2a2412;border-color:var(--sun);color:var
 #nav button[aria-current="true"]{color:var(--sun);border-color:var(--line);background:var(--panel)}
 #nav details{margin:6px 0 0} #nav details>div{display:flex;flex-direction:column;gap:1px}
 /* fact card */
-#card{position:fixed;z-index:4;right:var(--sr);top:calc(var(--st) + 54px);width:300px;max-height:calc(100% - 140px);
+#card{position:fixed;z-index:4;right:var(--sr);top:calc(var(--st) + 54px);width:300px;max-height:calc(100% - var(--st) - 150px);
   overflow-y:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;backdrop-filter:blur(6px)}
 #card h2{font:600 22px var(--display);margin:0;text-wrap:balance}
 #card .kind{color:var(--dim);font-size:12px;margin-bottom:8px}
@@ -101,7 +101,7 @@ dialog{background:#0d0f1a;color:var(--ink);border:1px solid var(--line);border-r
 dialog::backdrop{background:rgba(0,0,0,.6)} dialog h2{font:600 18px var(--display);margin:0 0 8px} dialog h3{font:600 13px var(--text);margin:12px 0 2px}
 dialog p,dialog li{color:#cfcdc4} dialog ul{margin:4px 0;padding-left:18px} a{color:var(--data)}
 /* play: caption bar, Play popover, zoom buttons */
-#cap{position:fixed;z-index:6;left:var(--sl);right:calc(var(--sr) + 316px);bottom:calc(var(--sb) + 64px);margin:0 auto;max-width:520px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;backdrop-filter:blur(6px);font:500 16px/1.45 var(--display)}
+#cap{position:fixed;z-index:6;left:var(--sl);right:calc(var(--sr) + 346px);bottom:calc(var(--sb) + 64px);margin:0 auto;max-width:520px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;backdrop-filter:blur(6px);font:500 16px/1.45 var(--display)}
 #capT{margin:0;text-wrap:pretty} #capT small{display:block;margin-top:4px;font:13px/1.4 var(--text);color:var(--dim)}
 #capAsk{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px} #capAsk button{flex:1 1 auto}
 #capAsk button.ok{opacity:1;border-color:var(--photo);color:var(--photo)}
@@ -112,23 +112,59 @@ button:disabled,button[aria-disabled="true"]{opacity:.45;cursor:default}
 #cardSay{float:right;padding:2px 8px;line-height:1.2;margin-right:6px}
 #zoomer{pointer-events:auto;display:flex;gap:4px} #zoomer button{width:36px;height:34px;padding:0;font-size:18px;background:var(--panel)}
 #time #date{padding:0 2px;border:0;background:none;font:500 12px var(--mono);color:var(--sun)} #time #date.warn{color:var(--radar)}
-@media (pointer:coarse){#cap button,#zoomer button,.pl,#pPlay input{min-height:44px} #cap button,#zoomer button{min-width:44px}}
+/* touch screens: 40-44 px targets */
+@media (pointer:coarse){#cap button,#zoomer button,.pl,#pPlay input{min-height:44px} #cap button,#zoomer button{min-width:44px}
+  #tools button,#railPill{height:40px;min-width:40px} .pop{top:calc(var(--st) + 58px)} #time button{min-height:40px;min-width:40px} #time #date{min-height:24px}
+  #cardToggle,#cardSay{min-height:36px;min-width:40px} .rung{padding:7px 10px 7px 4px}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media (max-width:760px){
-  #cap{left:8px;right:8px;bottom:calc(var(--sheet) + var(--sb) + 96px);font-size:15px}
+/* compact chrome: phones, small tablets in portrait, and any short (landscape phone) screen */
+@media (max-width:760px),(max-height:500px){
   #brand{display:none}
   #rail{top:calc(var(--st) + 10px)}
-  #railPill{display:inline-block;height:34px;border-color:var(--sun);color:var(--sun);background:var(--panel)}
+  #railPill{display:inline-block;min-height:34px;border-color:var(--sun);color:var(--sun);background:var(--panel)}
   #rungs{display:none;margin-top:6px;background:#0d0f1a;border:1px solid var(--line);border-radius:10px;padding:6px}
   #rail.open #rungs{display:flex}
   .rung{font-size:14px;padding:8px 10px}
   #tools .lbl{display:none}
+}
+/* portrait phones: the card is a bottom sheet and everything at the bottom rides above it (--sheet) */
+@media (max-width:760px) and (min-height:501px){
   .pop{left:8px;right:8px;width:auto}
   #card{left:0;right:0;bottom:0;top:auto;width:auto;max-height:55dvh;border-radius:14px 14px 0 0;border-bottom:0;padding-bottom:calc(14px + var(--sb))}
-  #card:has(details.more[open]){max-height:80dvh}
+  #card:has(details.more[open]){max-height:calc(100dvh - var(--st) - 196px)}
   #foot{bottom:calc(var(--sheet) + var(--sb))}
-  #time{bottom:calc(var(--sheet) + var(--sb) + 50px)}
-  #toast{top:auto;bottom:calc(var(--sheet) + var(--sb) + 100px);font-size:13px}
+  #time{bottom:calc(var(--sheet) + var(--sb) + 60px)}
+  #toast{top:auto;bottom:calc(var(--sheet) + var(--sb) + 120px);font-size:13px}
+  #cap{left:8px;right:8px;bottom:calc(var(--sheet) + var(--sb) + 116px);font-size:15px}
+  /* during an activity the caption replaces the time pill, and the sheet stays short so the caption fits above it */
+  body.playing #time{display:none}
+  body.playing #cap{bottom:calc(var(--sheet) + var(--sb) + 64px)}
+  body.playing #card,body.playing #card:has(details.more[open]){max-height:min(42dvh,calc(100dvh - var(--st) - 330px))}
+}
+/* tablets in portrait: the bottom row is ruler, chip and zoom, so the time pill sits above it on the left, clear of the card */
+@media (min-width:761px) and (max-width:1080px) and (min-height:501px){
+  #time{left:var(--sl);transform:none;bottom:calc(var(--sb) + 58px)}
+  #toast{top:auto;left:var(--sl);transform:none;bottom:calc(var(--sb) + 120px);max-width:calc(100% - var(--sl) - 380px)}
+  body.playing #time{display:none}
+}
+/* short screens (phones on their side): the card is a side panel that stops above the bottom controls */
+@media (max-height:500px){
+  .pop{max-height:calc(100% - var(--st) - 92px)}
+  #card{top:calc(var(--st) + 54px);width:260px;max-height:calc(100% - var(--st) - 142px);padding:10px 12px}
+  #card h2{font-size:19px}
+  #time{left:var(--sl);transform:none;bottom:calc(var(--sb) + 56px)}
+  body.playing #time{display:none}
+  #cap{left:var(--sl);right:calc(var(--sr) + 296px);bottom:calc(var(--sb) + 62px);padding:8px 12px;font-size:14px}
+  #capAsk{margin-top:6px}
+  #toast{top:auto;left:var(--sl);transform:none;bottom:calc(var(--sb) + 112px);max-width:calc(100% - var(--sl) - 330px);font-size:13px}
+}
+/* narrow screens: a slimmer time pill and level pill so the top and bottom rows fit in 360 px */
+@media (max-width:420px),(max-height:500px){
+  #time{gap:0;padding:3px 4px} #time button{padding:3px 6px} #tRead{min-width:0;padding:0 2px} #time #date{font-size:11px}
+}
+@media (max-width:420px){
+  #railNum{display:none} #tools{gap:4px}
+  #railPill{max-width:calc(100vw - var(--sl) - var(--sr) - 206px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto;transition:none!important}}
 </style>
@@ -612,7 +648,9 @@ $("#tPlay").onclick=()=>{paused=!paused;setRate();};
 $("#tSlow").onclick=()=>{paused=false;rateIdx=Math.max(0,rateIdx-1);setRate();};
 $("#tFast").onclick=()=>{paused=false;rateIdx=Math.min(RATES.length-1,rateIdx+1);setRate();};
 $("#now").onclick=()=>{simMs=Date.now();buildOrbits();paused=false;rateIdx=4;setRate();};
-new ResizeObserver(()=>{const c=$("#card");document.documentElement.style.setProperty("--sheet",(innerWidth<=760&&!c.hidden?c.offsetHeight:0)+"px");}).observe($("#card"));
+const SHEET=matchMedia("(max-width:760px) and (min-height:501px)"),COMPACT=matchMedia("(max-width:760px),(max-height:500px)");
+const sheetSync=()=>{const c=$("#card");document.documentElement.style.setProperty("--sheet",(SHEET.matches&&!c.hidden?c.offsetHeight:0)+"px");};
+new ResizeObserver(sheetSync).observe($("#card"));SHEET.addEventListener("change",sheetSync);
 $("#about").onclick=()=>$("#dlg").showModal();
 $("#chip").onclick=()=>{const n=$("#note"),c=$("#chip");n.hidden=!n.hidden;c.setAttribute("aria-expanded",String(!n.hidden));};
 ["pointerdown","wheel","keydown"].forEach(t=>addEventListener(t,()=>{if(performance.now()>1500)hideToast();},{passive:true}));$("#dlgClose").onclick=()=>$("#dlg").close();
@@ -1006,15 +1044,15 @@ async function goTo(ref,o,tok){o=o||{};const n=+ref[0];
   try{if(n===1)select(ref.slice(2),o.dist);
     else{if(level!==n)goLevel(n,(n===level+1&&!RM.matches)?"up":"jump");deepSelect(resolve(ref)||deep[n].home,RM.matches);if(o.dist){if(fly)fly.toDist=o.dist;else dist=o.dist;}}}
   finally{driving=false;}
-  if(innerWidth<=760&&!o.card){cardOpen=false;$("#card").hidden=true;}}
+  if(COMPACT.matches&&!o.card){cardOpen=false;$("#card").hidden=true;}}
 function setDay(md){const y=new Date(simMs).getUTCFullYear();simMs=Date.UTC(y,md[0],md[1],12);paused=true;setRate();compute(simMs);buildOrbits();P.timeTouched=true;}
 function playStart(key){if(P.on)playExit();closePops();if(beam){stopBeam(true);sel=byId.earth;}
   const f=/^find:(\d)$/.exec(key);
-  if(f){Object.assign(P,{on:true,kind:"find",key,seq:null,i:0,m:+f[1]%FIND.length,found:false,saved:null,ask:null});setBusy(false);$("#cap").hidden=false;showFind();return;}
+  if(f){Object.assign(P,{on:true,kind:"find",key,seq:null,i:0,m:+f[1]%FIND.length,found:false,saved:null,ask:null});setBusy(false);$("#cap").hidden=false;document.body.classList.add("playing");showFind();return;}
   const A=ACT[key];if(!A)return;
   Object.assign(P,{on:true,kind:A.kind,key,seq:A.steps(),i:0,timeTouched:false,ask:null,found:false,busy:false,
     saved:{level,sel,cardOpen,moreOpen,cmp,compressed,rateIdx,paused,simMs,wall:Date.now(),focus:focus.slice(),dist,az,el}});
-  if(compressed)setCompressed(false);rateIdx=4;paused=false;setRate();$("#cap").hidden=false;return show(0);}
+  if(compressed)setCompressed(false);rateIdx=4;paused=false;setRate();$("#cap").hidden=false;document.body.classList.add("playing");return show(0);}
 function setBusy(v){P.busy=v;for(const id of["#capNext","#capBack"])v?$(id).setAttribute("aria-disabled","true"):$(id).removeAttribute("aria-disabled");}
 async function show(i){const s=P.seq&&P.seq[i];if(!s)return playExit(true);P.i=i;const tok=++P.tok;P.ask=null;setBusy(false);
   if(s.at)setDay(s.at);
@@ -1045,7 +1083,7 @@ function nextFind(){const fd=store.found||[];for(let k=1;k<=FIND.length;k++){con
 function found(o){if(!o)return;const M=FIND[P.m];store.found=(store.found||[]).filter(k=>k!==M.k).concat(M.k);save();say("");P.found=true;capRender(M.reveal(o));navRender();capFocus();}
 function onPick(o){if(!P.on||driving||P.kind!=="find"||P.found)return;const M=FIND[P.m];if(M.ok(o))found(o);else if(M.near(o))capRender("Not this one. Keep looking.",null,M.q);}
 async function showMe(){if(P.found)return;const ref=val(FIND[P.m].show),tok=++P.tok;await goTo(ref,{card:true},tok);if(tok===P.tok&&P.on)found(resolve(ref));}
-function playExit(keep){if(!P.on)return;const S=P.saved;P.tok++;P.on=false;setBusy(false);hush();$("#cap").hidden=true;$("#capAsk").hidden=true;$("#capAsk").innerHTML="";bdayClear();
+function playExit(keep){if(!P.on)return;const S=P.saved;P.tok++;P.on=false;setBusy(false);hush();$("#cap").hidden=true;document.body.classList.remove("playing");$("#capAsk").hidden=true;$("#capAsk").innerHTML="";bdayClear();
   if(S){driving=true;
     try{if(!keep){if(beam)stopBeam(true);if(level!==S.level)goLevel(S.level,"jump");}
       if(S.compressed!==compressed)setCompressed(S.compressed);

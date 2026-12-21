@@ -8,15 +8,15 @@ A static, zero-build 3D explorer of space in six levels: (1) the solar system at
 
 ## Layout
 - `index.html` — everything: CSS, DOM, and all JS in one `"use strict"` IIFE. Line ranges (approximate; grep for the `/* ---------- ... ---------- */` section markers):
-  - CSS 6-134, DOM 136-246 (`#brand`, scale rail `#rail`, tools `#tools` with the Play, Search and View popovers, time pill `#time` with the date-picker button, `#card`, caption bar `#cap`, `#foot` with ruler, caveat chip and −/+ zoom, Sources `<dialog>`), three.js `<script>` 248-249
-  - Vector helpers and orbit maths 260-282 (`kepler`, `orbitPoint`, `elemsAt`); level-1 body catalogue `B[]` 283-349
-  - State, `gst`, Moon theory `moonPos` (Meeus ch.47) and `moonNode` (tilted orbit ring), `compute` 350-387
-  - three.js scene, textures, orbits, belts 388-442; labels (`placeLabels`, Key/All/None) 443-466; formatting 467-474
-  - Card (compact rows, "You here", "More" with "Getting there") 475-530, navigation and sunbeam 531-552
-  - Controls 553-631: pointer and tap-to-pick, keyboard, rail, popovers (`POPS`), search, View menu and `setCompressed`, time pill, level headlines `HEAD` and caveat chips `CHIP`
-  - Frame loop 632-660; levels 2-6 661-864; level engine 865-883 (`deepSelect`, `goLevel`, `renderDeepCard`)
-  - Play 884-1087: `ready` promise, `store` (one localStorage key `cosmos.v1`), speech, card rows `youRows`/`travelRows`, `birthday()`, the scripts `TOUR`/`G_*`/`FIND`/`ACT`, the step engine (`goTo`, `playStart`, `show`, `playExit`, `onPick`), Play popover, deep links (`linkHere`/`applyHash`), date picker
-  - Catalogue loading and startup 1088-1109
+  - CSS 6-170 (layout blocks: touch targets, compact chrome, portrait phones, tablets in portrait, short screens, narrow screens), DOM 172-282 (`#brand`, scale rail `#rail`, tools `#tools` with the Play, Search and View popovers, time pill `#time` with the date-picker button, `#card`, caption bar `#cap`, `#foot` with ruler, caveat chip and −/+ zoom, Sources `<dialog>`), three.js `<script>` 284-285
+  - Vector helpers and orbit maths 296-318 (`kepler`, `orbitPoint`, `elemsAt`); level-1 body catalogue `B[]` 319-385
+  - State, `gst`, Moon theory `moonPos` (Meeus ch.47) and `moonNode` (tilted orbit ring), `compute` 386-423
+  - three.js scene, textures, orbits, belts 424-478; labels (`placeLabels`, Key/All/None) 479-502; formatting 503-510
+  - Card (compact rows, "You here", "More" with "Getting there") 511-566, navigation and sunbeam 567-588
+  - Controls 589-669: pointer and tap-to-pick, keyboard, rail, popovers (`POPS`), search, View menu and `setCompressed`, time pill, `--sheet` sync (`SHEET`/`COMPACT` media queries), level headlines `HEAD` and caveat chips `CHIP`
+  - Frame loop 670-698; levels 2-6 699-902; level engine 903-921 (`deepSelect`, `goLevel`, `renderDeepCard`)
+  - Play 922-1125: `ready` promise, `store` (one localStorage key `cosmos.v1`), speech, card rows `youRows`/`travelRows`, `birthday()`, the scripts `TOUR`/`G_*`/`FIND`/`ACT`, the step engine (`goTo`, `playStart`, `show`, `playExit`, `onPick`), Play popover, deep links (`linkHere`/`applyHash`), date picker
+  - Catalogue loading and startup 1126-1147
 - `vendor/three.min.js` — three.js **r128** (UMD, global `THREE`). The page loads r128 from cdnjs first and falls back to this copy.
 - `data/catalog.json` — `{stars:[129 named], galaxies:[713], globulars:[155]}`. Star fields: `n` name, `p` galactic xyz (ly), `d` distance (ly), `m` apparent mag, `M` abs mag, `sp` spectral type, `con` constellation, `lum` (visual luminosity, Sun=1), `bv` B−V.
 - `data/stars.json` — `{pos, col}` base64-packed binary: float32 x,y,z,absmag per star + uint8 RGB. Decoded in `buildStars()`. There is no generator script yet (source: HYG v4.1, stars within 1,000 pc with measured distance).
@@ -40,7 +40,12 @@ A static, zero-build 3D explorer of space in six levels: (1) the solar system at
 - Scene first, text on demand: with nothing selected, the 3D view gets at least 85% of the screen. The card opens only when the user picks something; detail sits behind "More".
 - The level and the way back are always visible (the scale rail; a level pill on phones).
 - Honesty is layered, not deleted: the provenance tag on every card, a caveat chip per level, the full sentence one tap or hover away.
-- Phones (<= 760px): the card is a bottom sheet, and `--sheet` (set by a ResizeObserver) lifts the time pill and footer above it.
+- Layouts (checked at 360-1366 px, portrait and landscape):
+  - **Portrait phones** (≤ 760 px wide, > 500 px tall): the card is a bottom sheet, and `--sheet` (set by a ResizeObserver, only when `SHEET` matches) lifts the time pill, caption and footer above it. With More open, the sheet stops below the top buttons.
+  - **Short screens** (≤ 500 px tall, i.e. phones on their side): compact top bar, the card is a 260 px side panel ending above the zoom buttons, the time pill sits above the ruler on the left.
+  - **Tablets in portrait** (761-1080 px): the time pill sits above the ruler on the left, clear of the card.
+  - During an activity (`body.playing`) the caption replaces the time pill everywhere except wide desktops.
+  - Touch screens get 40-44 px targets. Widths are content-box, so a `max-height` must also leave room for padding.
 
 ## Play rules (agreed in the 2026-12 panel; full spec in `docs/PLAY-SPEC.md`)
 - Captions: one idea, at most 15 words a sentence and 25 a caption, no "!", never "Wrong", "about" for anything approximate. Numbers come from live data wherever the app has them. `__cosmos.copy()` returns every caption so a lint can check them.
@@ -60,7 +65,7 @@ No automated tests yet. Manual checklist before pushing:
 1. Each of the six levels loads; zoom out across every level boundary and back in.
 2. Level 1: View menu (True scale, Orbits, Labels Key/All/None), time pill (slower/backwards, pause, faster, Today), Ride a sunbeam (Sun or Earth card), Compare.
 3. Select objects by tapping the scene, clicking labels, the Search list, and searching across levels (for example "andro").
-4. Phone width (<760px): the rail pill opens the levels; the card sheet doesn't cover the time pill or the ruler.
+4. Phones and tablets: check 360×780, 390×844, 667×375, 844×390, 820×1180 and 1180×820 with a card open, More open, the Play popover, and a guess. No control may overlap another or leave the screen.
 5. Play: run Journey out to the end (Finish keeps level 6) and press Esc midway (everything restored); answer a guess; find a mission; enter an age and open a planet card; Light-birthday star; Copy link and open it.
 6. Browser console has no errors.
 
