@@ -1,0 +1,712 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Cosmos explorer</title>
+<meta name="claude:search" content="A realistic 3D explorer of space in six levels: the solar system at true scale, 109,000 real nearby stars, the Milky Way, the Local Group of galaxies, the local universe and the observable universe out to the cosmic microwave background. Zoom continuously between levels, fly to labelled objects, read fact cards that say how each thing is known, compare planets and ride a sunbeam. Dark space view; also called an orrery, planetarium or atlas of the universe.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one full-screen 3D view; a thin instrument bar on top, object index on the left, fact card on the right (both become sheets on a phone). Deliberately single dark theme: this is a view of space. */
+:root{
+  color-scheme:dark;
+  --void:#05060b; --panel:rgba(14,16,26,.86); --line:#262a3d; --ink:#ece8dc; --dim:#9a9bb0;
+  --sun:#f2c66a; --photo:#7fd1a6; --radar:#e8a65a; --illus:#b79cf0; --data:#7db7e8;
+  --display:"Space Grotesk",system-ui,sans-serif; --text:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+html,body{height:100%}
+body{background:var(--void);color:var(--ink);font:14px/1.45 var(--text);overflow:hidden}
+canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button,select{font:inherit;color:var(--ink);background:#151828;border:1px solid var(--line);border-radius:6px;padding:5px 9px;cursor:pointer}
+button:hover,select:hover{border-color:#4a4f70}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+button[aria-pressed="true"]{background:#2a2412;border-color:var(--sun);color:var(--sun)}
+#bar{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:5;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;
+  padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  background:linear-gradient(var(--panel),rgba(5,6,11,0))}
+#bar h1{font:600 16px var(--display);margin:0 6px 0 0;letter-spacing:.01em}
+#date{font:500 12px var(--mono);color:var(--sun);min-width:17ch}
+.sp{flex:1}
+#nav{position:fixed;z-index:4;left:max(16px,env(safe-area-inset-left,0px));top:calc(env(safe-area-inset-top,0px) + 58px);bottom:64px;width:150px;overflow-y:auto;
+  display:flex;flex-direction:column;gap:2px;scrollbar-width:thin}
+#nav button{text-align:left;background:transparent;border-color:transparent;padding:3px 8px;color:var(--ink)}
+#nav button:hover{background:#151828}
+#nav button[aria-current="true"]{color:var(--sun);border-color:var(--line);background:var(--panel)}
+#card{position:fixed;z-index:4;right:max(16px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 58px);width:330px;max-height:calc(100% - 130px);
+  overflow-y:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;backdrop-filter:blur(6px)}
+#card h2{font:600 22px var(--display);margin:0;text-wrap:balance}
+#card .kind{color:var(--dim);font-size:12px;margin-bottom:8px}
+.tag{display:inline-block;font:500 11px var(--mono);padding:2px 7px;border-radius:4px;border:1px solid currentColor;margin:2px 0 8px}
+.tag.photo{color:var(--photo)}.tag.radar{color:var(--radar)}.tag.illus{color:var(--illus)}.tag.data{color:var(--data)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:8px 0}
+dt{color:var(--dim)} dd{margin:0;text-align:right;font:13px var(--mono);font-variant-numeric:tabular-nums}
+#card h3{font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:12px 0 3px}
+#card p{margin:0 0 6px}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.discs{display:flex;align-items:flex-end;gap:14px;margin:10px 0 4px;min-height:40px}
+.discs figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:var(--dim)}
+.discs i{display:block;border-radius:50%;background:var(--sun)} .discs figure+figure i{background:var(--data)}
+table.cmp{width:100%;border-collapse:collapse;font-size:12px} table.cmp td,table.cmp th{padding:3px 4px;border-top:1px solid var(--line);text-align:right;font-family:var(--mono)}
+table.cmp td:first-child,table.cmp th:first-child{text-align:left;font-family:var(--text);color:var(--dim)}
+#labels{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.lb{position:absolute;left:0;top:0;white-space:nowrap;font:500 11px var(--text);color:var(--ink);pointer-events:auto;cursor:pointer;padding:2px 4px 2px 0;
+  text-shadow:0 0 4px #000,0 0 2px #000;background:none;border:0;border-radius:0}
+.lb::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:currentColor;margin-right:5px;vertical-align:middle;transform:translateX(-2.5px)}
+.lb.nodot::before{visibility:hidden}
+.lb.k-star{color:var(--sun)}.lb.k-moon{color:#b9bccb}.lb.k-dwarf{color:#d8c7f5}.lb.k-craft{color:var(--data)}.lb.k-zone{color:var(--dim);cursor:default;font-style:italic}
+.lb.sel{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#foot{position:fixed;z-index:4;left:0;right:0;bottom:env(safe-area-inset-bottom,0px);display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap;
+  padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));pointer-events:none;font-size:12px;color:var(--dim)}
+#ruler{font-family:var(--mono);color:var(--ink)} #ruler b{display:block;width:96px;height:5px;border:1px solid var(--ink);border-top:0;margin-bottom:3px}
+#note{max-width:62ch}
+#note strong{color:var(--radar);font-weight:600}
+#load{font-family:var(--mono)}
+dialog{background:#0d0f1a;color:var(--ink);border:1px solid var(--line);border-radius:10px;max-width:min(640px,calc(100% - 32px));padding:18px 20px}
+dialog::backdrop{background:rgba(0,0,0,.6)} dialog h2{font:600 18px var(--display);margin:0 0 8px} dialog h3{font:600 13px var(--text);margin:12px 0 2px}
+dialog p,dialog li{color:#cfcdc4} dialog ul{margin:4px 0;padding-left:18px} a{color:var(--data)}
+#cardToggle{float:right}
+#navToggle{position:fixed;z-index:5;left:max(16px,env(safe-area-inset-left,0px));font-size:12px;padding:3px 8px}
+#nav.min{display:none}
+#card.min{max-height:46px;overflow:hidden}
+details{margin-top:8px} summary{cursor:pointer;font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);padding:3px 0;list-style-position:inside}
+summary:hover{color:var(--ink)}
+#nav details{margin:6px 0 0} #nav details>div{display:flex;flex-direction:column;gap:2px}
+#level{border-color:var(--sun);color:var(--sun)}
+@media (max-width:760px){
+  #bar h1{width:100%;font-size:14px} #bar button,#bar select{padding:4px 7px;font-size:12px} .sp{display:none}
+  #nav{left:0;right:0;width:auto;bottom:auto;top:calc(env(safe-area-inset-top,0px) + 96px);flex-direction:row;align-items:center;overflow-x:auto;overflow-y:hidden;gap:4px;
+    padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:4px}
+  #nav button{white-space:nowrap;border-color:var(--line);background:var(--panel)}
+  #card{left:max(16px,env(safe-area-inset-left,0px));width:auto;top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 74px);max-height:38%}
+  #nav details>div{flex-direction:row} #nav details{margin:0;display:flex;align-items:center;gap:4px;flex:none} #nav summary{white-space:nowrap;padding:0 4px}
+  #note{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+
+<canvas id="gl" aria-label="3D view of the solar system"></canvas>
+<div id="labels"></div>
+
+<header id="bar">
+  <h1>Cosmos explorer</h1>
+  <select id="level" aria-label="Level"><option value="1">1 · Solar system</option><option value="2">2 · Nearby stars</option><option value="3">3 · Milky Way</option><option value="4">4 · Local Group</option><option value="5">5 · Local universe</option><option value="6">6 · Observable universe</option></select>
+  <span id="date" class="l1" title="Date shown (UTC)"></span>
+  <select id="rate" class="l1" aria-label="Speed of time">
+    <option value="0">Time paused</option><option value="1" selected>Real time</option><option value="3600">1 hour per second</option>
+    <option value="86400">1 day per second</option><option value="2592000">30 days per second</option><option value="31557600">1 year per second</option>
+  </select>
+  <button id="now" class="l1">Today</button>
+  <span class="sp"></span>
+  <button id="scale" class="l1" aria-pressed="true" title="Switch between true scale and an enlarged, compressed view">True scale</button>
+  <button id="tOrb" class="l1" aria-pressed="true">Orbits</button>
+  <button id="tLab" aria-pressed="true">Labels</button>
+  <button id="beam" class="l1">Ride a sunbeam</button>
+  <button id="about">Sources</button>
+</header>
+
+<button id="navToggle" aria-expanded="true">Objects ▾</button>
+<nav id="nav" aria-label="Objects"></nav>
+<aside id="card" aria-live="polite"></aside>
+
+<footer id="foot">
+  <div id="ruler"><b></b><span id="rulerT"></span></div>
+  <div id="note"></div>
+  <span class="sp"></span>
+  <div id="load">Loading imagery…</div>
+</footer>
+
+<dialog id="dlg">
+  <h2>Sources, dates and what is real</h2>
+  <p>Everything here is drawn at true size and true distance unless the bar says otherwise. Space is drawn black on purpose: real stars arrive with level 2.</p>
+  <h3>Positions</h3>
+  <ul>
+    <li>Planets and Pluto: JPL approximate Keplerian elements (Standish), J2000 ecliptic, valid 1800 to 2050. Accuracy is a fraction of a degree, good for viewing, not navigation.</li>
+    <li>Earth's spin follows Greenwich sidereal time, so day and night fall on the right continents. The Moon uses its mean longitude (within about 6°).</li>
+    <li>Other moons: real orbit sizes and periods; where they sit along the orbit is approximate. Other bodies spin at the right rate and tilt, with an arbitrary starting angle.</li>
+    <li>Ceres, Eris, Makemake, Haumea and Sedna: orbital elements from memory of JPL's small-body database, marked approximate.</li>
+    <li>Voyager 1: 173.14 AU on 18 Nov 2026, when it reached one light-day (NASA). Voyager 2 and New Horizons: extrapolated, about ±1 AU.</li>
+  </ul>
+  <h3>Counts that change</h3>
+  <ul><li>Moons: Jupiter 101, Saturn 285, Neptune 16, as reported from Minor Planet Center circulars in March 2026. Uranus 29 includes the moon found by the Webb telescope in 2025; some tallies still say 28.</li>
+  <li>Dwarf planets: the IAU recognises five (Ceres, Pluto, Haumea, Makemake, Eris). Sedna is widely accepted but not official.</li></ul>
+  <h3>Lighting</h3>
+  <p>One light, the Sun. Brightness is "eye-adapted": Neptune really receives about 900 times less sunlight than Earth, which would render it black next to Earth.</p>
+  <h3>Belts and boundaries</h3>
+  <p>Asteroid and Kuiper belt points are a statistical illustration of where bodies orbit, not individual real objects. The heliopause ring marks about 120 AU, where the Voyagers crossed; its true shape is not known.</p>
+  <h3>Image credits</h3>
+  <ul>
+    <li>Sun, Mercury, Venus radar, Earth, Moon, Mars, Jupiter, Saturn and rings, Uranus, Neptune: Solar System Scope, based on NASA data, CC BY 4.0.</li>
+    <li>Io (CC BY 4.0), Ganymede and Triton (CC BY 3.0), Titan, Europa, Callisto, Enceladus, Ceres, Venus clouds: Celestia project contributors, from NASA/JPL-Caltech/USGS data.</li>
+    <li>Pluto and Charon: Askaniy Anpilogov via Celestia, CC BY-NC-SA 3.0. Non-commercial use only.</li>
+  </ul>
+  <h3>Levels 2 to 6</h3>
+  <ul>
+    <li>Stars: HYG database v4.1 (Hipparcos, Yale and Gliese catalogues), David Nash, CC BY-SA 4.0. Stars beyond 1,000 parsecs or without a measured distance are left out.</li>
+    <li>Galaxies and globular clusters: Local Volume Database (A. Pace), CC0, copy of 21 Dec 2026. Andromeda, Triangulum and IC 342 were added by hand.</li>
+    <li>Milky Way: a model. Sun to centre 8,275 parsecs (GRAVITY 2021); four arms with 12.5° pitch after maser distances (Reid et al. 2019); bar tilted 27°.</li>
+    <li>Clusters, superclusters and voids in level 5: positions and distances entered by hand from published values, rounded. Treat as approximate.</li>
+    <li>Level 6: flat ΛCDM, matter density 0.315, Hubble constant 67.4 or 73.5. Record objects as of December 2026: galaxy MoM-z14 (redshift 14.44), quasar EUCL J1729+6410 (redshift 7.77).</li>
+    <li>Not built yet: star motions over time, moving the Sun along its galactic orbit, and real survey galaxies beyond 36 million light-years.</li>
+  </ul>
+  <div class="row"><button id="dlgClose">Close</button></div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>window.THREE||document.write('<script src="vendor/three.min.js"><\/script>')</script>
+<script>
+(function(){
+"use strict";
+const AU_KM=149597870.7, LIGHT_S_PER_AU=499.004784, D2R=Math.PI/180, EPS=23.4392911*D2R, J2000=Date.UTC(2000,0,1,12);
+const $=s=>document.querySelector(s);
+
+/* ---------- small vector helpers (ecliptic x,y in plane, z north; doubles) ---------- */
+const V={add:(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],sub:(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],mul:(a,k)=>[a[0]*k,a[1]*k,a[2]*k],
+ len:a=>Math.hypot(a[0],a[1],a[2]),dot:(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],
+ cross:(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],norm:a=>{const l=Math.hypot(a[0],a[1],a[2])||1;return[a[0]/l,a[1]/l,a[2]/l]},
+ lerp:(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]};
+const t3=v=>new THREE.Vector3(v[0],v[2],-v[1]);          // ecliptic -> three.js (y up)
+function poleFromRaDec(ra,dec){ra*=D2R;dec*=D2R;const x=Math.cos(dec)*Math.cos(ra),y=Math.cos(dec)*Math.sin(ra),z=Math.sin(dec);
+  return V.norm([x,y*Math.cos(EPS)+z*Math.sin(EPS),-y*Math.sin(EPS)+z*Math.cos(EPS)]);}
+function basis(p){let ex=[1,0,0];if(Math.abs(V.dot(ex,p))>.95)ex=[0,1,0];ex=V.norm(V.sub(ex,V.mul(p,V.dot(ex,p))));return{p,ex,ey:V.cross(p,ex)};}
+
+/* ---------- orbits ---------- */
+function kepler(a,e,i,O,w,M){ // angles in radians; w = argument of perihelion
+  M=((M+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;let E=e<.8?M:Math.PI*Math.sign(M||1);
+  for(let k=0;k<60;k++){const d=(E-e*Math.sin(E)-M)/(1-e*Math.cos(E));E-=d;if(Math.abs(d)<1e-12)break;}
+  return orbitPoint(a,e,i,O,w,E);}
+function orbitPoint(a,e,i,O,w,E){const xp=a*(Math.cos(E)-e),yp=a*Math.sqrt(1-e*e)*Math.sin(E);
+  const cw=Math.cos(w),sw=Math.sin(w),cO=Math.cos(O),sO=Math.sin(O),ci=Math.cos(i),si=Math.sin(i);
+  return[(cw*cO-sw*sO*ci)*xp+(-sw*cO-cw*sO*ci)*yp,(cw*sO+sw*cO*ci)*xp+(-sw*sO+cw*cO*ci)*yp,sw*si*xp+cw*si*yp];}
+// JPL approximate elements: [a,e,I,L,longPeri,longNode] and rates per Julian century
+function elemsAt(b,ms){const d=(ms-J2000)/864e5;
+  if(b.el){const T=d/36525,k=n=>b.el[n]+b.el[n+6]*T;const a=k(0),e=k(1),i=k(2)*D2R,L=k(3)*D2R,lp=k(4)*D2R,O=k(5)*D2R;return{a,e,i,O,w:lp-O,M:L-lp};}
+  const o=b.orb,P=Math.pow(o.a,1.5)*365.25;return{a:o.a,e:o.e,i:o.i*D2R,O:o.O*D2R,w:o.w*D2R,M:(o.M+360*((ms-J2000)/864e5-(o.jd-2451545))/P)*D2R};}
+
+/* ---------- catalogue ---------- */
+const PH="photo",RA="radar",IL="illus",DA="data";
+const B=[
+{id:"sun",name:"Sun",kind:"star",r:695700,g:274,rotH:609.12,pole:[286.13,63.87],tex:"sun",unlit:1,tag:[PH,"Photograph, visible light"],
+ how:"Watched continuously by solar observatories. The map shows the visible surface on one day; sunspots come and go.",unk:"Why the outer atmosphere is hundreds of times hotter than the surface.",
+ extra:[["Share of the solar system's mass","99.86%"],["Surface temperature","5,772 K"],["Rotation at equator","25.4 days"]]},
+{id:"mercury",name:"Mercury",kind:"planet",r:2439.7,g:3.70,rotH:1407.6,year:"88.0 days",tilt:.03,moons:0,pole:[281.01,61.41],tex:"mercury",tag:[PH,"Photograph mosaic"],
+ el:[.38709927,.20563593,7.00497902,252.2503235,77.45779628,48.33076593,3.7e-7,1.906e-5,-.00594749,149472.67411175,.16047689,-.12534081],
+ how:"Mapped completely by the MESSENGER orbiter, 2011 to 2015.",unk:"How ice survives in craters at the poles of the planet closest to the Sun."},
+{id:"venus",name:"Venus",kind:"planet",r:6051.8,g:8.87,rotH:-5832.5,year:"224.7 days",tilt:177.4,moons:0,pole:[272.76,67.16],tex:"venus_clouds",alt:"venus_radar",
+ tag:[PH,"Cloud tops, as a camera sees them"],altTag:[RA,"Radar map, colour added"],
+ el:[.72333566,.00677672,3.39467605,181.9790995,131.60246718,76.67984255,3.9e-6,-4.107e-5,-.0007889,58517.81538729,.00268329,-.27769418],
+ how:"The surface is never visible; cloud covers the whole planet. The surface map is radar from the Magellan orbiter, 1990 to 1994, and its orange colour is an artist's choice.",unk:"Whether its volcanoes are erupting today."},
+{id:"earth",name:"Earth",kind:"planet",r:6371,g:9.81,rotH:23.9345,year:"365.26 days",tilt:23.44,moons:1,pole:[0,90],tex:"earth",tag:[PH,"Satellite composite, clouds removed"],
+ el:[1.00000261,.01671123,-1.531e-5,100.46457166,102.93768193,0,5.62e-6,-4.392e-5,-.01294668,35999.37244981,.32327364,0],
+ how:"Many cloud-free satellite passes stitched together. No single photograph looks like this, because real Earth is about two thirds cloud covered.",unk:"We have mapped the Moon's surface more sharply than our own sea floor."},
+{id:"moon",name:"Moon",kind:"moon",parent:"earth",r:1737.4,g:1.62,a:384400,P:27.321661,lock:1,eclPlane:1,tex:"moon",tag:[PH,"Photograph mosaic"],
+ how:"Mapped completely by the Lunar Reconnaissance Orbiter since 2009. The same face always points at Earth.",unk:"How much water ice lies in the permanently dark polar craters."},
+{id:"mars",name:"Mars",kind:"planet",r:3389.5,g:3.71,rotH:24.6229,year:"687.0 days",tilt:25.19,moons:2,pole:[317.68,52.89],tex:"mars",tag:[PH,"Photograph mosaic"],
+ el:[1.52371034,.0933941,1.84969142,-4.55343205,-23.94362959,49.55953891,1.847e-5,7.882e-5,-.00813131,19140.30268499,.44441088,-.29257343],
+ how:"Mapped completely by orbiters since Viking in the 1970s.",unk:"Whether it ever had life."},
+{id:"jupiter",name:"Jupiter",kind:"planet",r:69911,g:24.79,rotH:9.925,year:"11.86 years",tilt:3.13,moons:101,obl:.935,pole:[268.06,64.50],tex:"jupiter",tag:[PH,"Photograph mosaic of cloud tops, one date"],
+ el:[5.202887,.04838624,1.30439695,34.39644051,14.72847983,100.47390909,-1.1607e-4,-1.3253e-4,-.00183714,3034.74612775,.21252668,.20469106],
+ how:"There is no surface. The map is the cloud tops on one date; the bands and storms shift from year to year.",unk:"How deep the Great Red Spot goes, and why it is shrinking."},
+{id:"io",name:"Io",kind:"moon",parent:"jupiter",r:1821.6,g:1.80,a:421800,P:1.769138,lock:1,tex:"io",tag:[PH,"Photograph mosaic, mixed sharpness"],how:"Voyager, Galileo and Juno flybys. The most volcanic body known; its surface changes between visits.",unk:"Whether a magma ocean lies under the crust."},
+{id:"europa",name:"Europa",kind:"moon",parent:"jupiter",r:1560.8,g:1.31,a:671100,P:3.551181,lock:1,tex:"europa",tag:[PH,"Photograph mosaic, mixed sharpness"],how:"Voyager and Galileo images; some regions are seen only at low resolution.",unk:"Whether its ocean under the ice could support life. Europa Clipper arrives in 2030."},
+{id:"ganymede",name:"Ganymede",kind:"moon",parent:"jupiter",r:2634.1,g:1.43,a:1070400,P:7.154553,lock:1,tex:"ganymede",tag:[PH,"Photograph mosaic, mixed sharpness"],how:"Voyager, Galileo and Juno images. The largest moon in the solar system, bigger than Mercury.",unk:"The depth of its buried ocean."},
+{id:"callisto",name:"Callisto",kind:"moon",parent:"jupiter",r:2410.3,g:1.24,a:1882700,P:16.689017,lock:1,tex:"callisto",tag:[PH,"Photograph mosaic, mixed sharpness"],how:"Voyager and Galileo images.",unk:"Whether it too hides an ocean."},
+{id:"saturn",name:"Saturn",kind:"planet",r:58232,g:10.44,rotH:10.656,year:"29.46 years",tilt:26.73,moons:285,obl:.902,pole:[40.59,83.54],tex:"saturn",ring:1,tag:[PH,"Photograph mosaic of cloud tops"],
+ el:[9.53667594,.05386179,2.48599187,49.95424423,92.59887831,113.66242448,-.0012506,-5.0991e-4,.00193609,1222.49362201,-.41897216,-.28867794],
+ how:"Cassini orbited from 2004 to 2017. The rings are drawn at true width: 280,000 km across and typically about 10 metres thick.",unk:"How old the rings are. Estimates run from 100 million to billions of years."},
+{id:"enceladus",name:"Enceladus",kind:"moon",parent:"saturn",r:252.1,g:.113,a:238040,P:1.370218,lock:1,tex:"enceladus",tag:[PH,"Photograph mosaic"],how:"Mapped by Cassini, which flew through the water plumes at its south pole.",unk:"Whether its warm, salty ocean holds life."},
+{id:"titan",name:"Titan",kind:"moon",parent:"saturn",r:2574.7,g:1.35,a:1221870,P:15.945421,lock:1,tex:"titan",tag:[RA,"Infrared and radar, not visible light"],how:"Thick orange haze hides the surface from ordinary cameras. Cassini mapped it in infrared and radar, and the Huygens probe landed in 2005.",unk:"What is in its methane seas. The Dragonfly rotorcraft is due to launch in 2028."},
+{id:"uranus",name:"Uranus",kind:"planet",r:25362,g:8.87,rotH:-17.24,year:"84.0 years",tilt:97.77,moons:29,obl:.977,pole:[257.31,-15.18],tex:"uranus",thinRings:[1.64,2.0],tag:[PH,"One flyby, 1986, processed"],
+ el:[19.18916464,.04725744,.77263783,313.23810451,170.9542763,74.01692503,-.00196176,-4.397e-5,-.00242939,428.48202785,.40805281,.04240589],
+ how:"Only Voyager 2 has visited, for a few hours in January 1986. It spins on its side.",unk:"Why it is tipped over, and why it gives off almost no internal heat."},
+{id:"neptune",name:"Neptune",kind:"planet",r:24622,g:11.15,rotH:16.11,year:"164.8 years",tilt:28.32,moons:16,obl:.983,pole:[299.36,43.46],tex:"neptune",tag:[PH,"One flyby, 1989, colour enhanced"],
+ el:[30.06992276,.00859048,1.77004347,-55.12002969,44.96476227,131.78422574,2.6291e-4,5.105e-5,3.5372e-4,218.45945325,-.32241464,-.00508664],
+ how:"Only Voyager 2 has visited, in August 1989. This map is bluer than the planet: reprocessed images show it nearly the same pale greenish-blue as Uranus.",unk:"What drives the fastest winds in the solar system, 2,000 km/h, so far from the Sun."},
+{id:"triton",name:"Triton",kind:"moon",parent:"neptune",r:1353.4,g:.78,a:354760,P:-5.876854,lock:1,tex:"triton",tag:[PH,"About 40% imaged; the rest is filled in"],how:"Voyager 2 saw only the sunlit southern part in 1989. It orbits backwards, so it is probably a captured Kuiper belt object.",unk:"What the unseen 60% looks like."},
+{id:"ceres",name:"Ceres",kind:"dwarf",iau:1,r:469.7,g:.28,rotH:9.074,year:"4.60 years",tilt:4,moons:0,pole:[291.42,66.76],tex:"ceres",tag:[PH,"Photograph mosaic"],
+ orb:{a:2.7671,e:.0789,i:10.587,O:80.26,w:73.42,M:60.08,jd:2460200.5},approx:1,how:"Mapped completely by the Dawn orbiter, 2015 to 2018. The largest body in the asteroid belt.",unk:"Whether salty water still moves beneath its bright spots."},
+{id:"pluto",name:"Pluto",kind:"dwarf",iau:1,r:1188.3,g:.62,rotH:-153.29,year:"247.9 years",tilt:122.5,moons:5,pole:[132.99,-6.16],tex:"pluto",tag:[PH,"One side sharp, far side blurred"],
+ el:[39.48211675,.2488273,17.14001206,238.92903833,224.06891629,110.30393684,-3.1596e-4,5.17e-5,4.818e-5,145.20780515,-.04062942,-.01183482],
+ how:"New Horizons flew past once, in July 2015. Only the side facing the craft was seen sharply.",unk:"Its far side, and whether an ocean lies under the ice heart."},
+{id:"charon",name:"Charon",kind:"moon",parent:"pluto",r:606,g:.29,a:19596,P:6.38723,lock:1,tex:"charon",tag:[PH,"One side sharp, far side blurred"],how:"Seen by New Horizons in 2015. Half Pluto's width, so the two circle a point in the space between them (not modelled here: Pluto is held still).",unk:"Its far side."},
+{id:"haumea",name:"Haumea",kind:"dwarf",iau:1,r:780,g:.4,rotH:3.92,year:"284 years",moons:2,color:0xcfd3da,obl:.55,tag:[IL,"Illustration: never imaged"],
+ orb:{a:43.18,e:.195,i:28.21,O:122.16,w:238.78,M:218.2,jd:2459000.5},approx:1,how:"Never seen as more than a point of light. Its shape, a stretched egg about 2,100 km long, and its ring come from how its brightness flickers and how it blocks starlight.",unk:"Its surface. Nobody has seen it."},
+{id:"makemake",name:"Makemake",kind:"dwarf",iau:1,r:715,g:.4,rotH:22.83,year:"306 years",moons:1,color:0xc9a48a,tag:[IL,"Illustration: never imaged"],
+ orb:{a:45.43,e:.161,i:28.98,O:79.62,w:294.84,M:165.51,jd:2459000.5},approx:1,how:"A point of light in every telescope. Size comes from a star passing behind it; the reddish colour from its spectrum.",unk:"Its surface. Nobody has seen it."},
+{id:"eris",name:"Eris",kind:"dwarf",iau:1,r:1163,g:.82,rotH:378.9,year:"559 years",moons:1,color:0xe4e4e8,tag:[IL,"Illustration: never imaged"],
+ orb:{a:67.864,e:.43607,i:44.04,O:35.951,w:151.639,M:205.99,jd:2459000.5},approx:1,how:"A point of light. Slightly smaller than Pluto but more massive; its discovery in 2005 led to the term dwarf planet.",unk:"Its surface. Nobody has seen it."},
+{id:"sedna",name:"Sedna",kind:"dwarf",r:500,g:.2,rotH:10.3,year:"about 11,400 years",color:0xb5553c,tag:[IL,"Illustration: never imaged"],
+ orb:{a:506,e:.8496,i:11.93,O:144.25,w:311.35,M:358.12,jd:2459000.5},approx:1,how:"A point of light, one of the reddest objects known. Not officially a dwarf planet. It is near its closest approach, around 2076; at its farthest it is over 900 AU out.",unk:"What flung it onto such an orbit. A passing star and an unseen planet are both proposed."},
+{id:"voyager1",name:"Voyager 1",kind:"craft",craft:{r0:173.14,t0:Date.UTC(2026,10,18),v:3.57,lon:255.6,lat:35.0},tag:[DA,"Position from radio tracking"],
+ how:"Launched in 1977, it crossed the heliopause in 2012 and reached one light-day from Earth on 18 November 2026. It is the farthest thing people have made.",unk:"How long it can keep talking. Its power drops a little each year.",extra:[["Speed","17 km/s"]]},
+{id:"voyager2",name:"Voyager 2",kind:"craft",craft:{r0:144,t0:Date.UTC(2026,11,1),v:3.24,lon:290,lat:-37},approx:1,tag:[DA,"Position extrapolated, about ±1 AU"],
+ how:"Launched in 1977. The only craft to visit Uranus and Neptune; it crossed the heliopause in 2018.",unk:"As for Voyager 1.",extra:[["Speed","15.4 km/s"]]},
+{id:"newhorizons",name:"New Horizons",kind:"craft",craft:{r0:66,t0:Date.UTC(2026,11,1),v:2.85,lon:293,lat:2},approx:1,tag:[DA,"Position extrapolated, about ±1 AU"],
+ how:"Launched in 2006, flew past Pluto in 2015 and the small body Arrokoth in 2019, and is still crossing the Kuiper belt.",unk:"Where the Kuiper belt ends.",extra:[["Speed","13.7 km/s"]]}
+];
+const byId={};B.forEach(b=>byId[b.id]=b);
+B.forEach(b=>{b.pos=[0,0,0];b.dpos=[0,0,0];const par=b.parent&&byId[b.parent];
+  b.bs=basis(b.eclPlane?[0,0,1]:poleFromRaDec(...(b.pole||(par&&par.pole)||[270,66.56])));
+  b.orbPlane=par?(b.eclPlane?b.bs:par.bs||null):null;});
+B.forEach(b=>{if(b.parent)b.orbPlane=b.eclPlane?b.bs:byId[b.parent].bs;});
+
+/* ---------- state ---------- */
+let simMs=Date.now(), rate=1, compressed=false, showOrb=true, showLab=true, sel=byId.sun, cmp=null, venusAlt=false;
+let level=1, focus=[0,0,0], dist=80, az=.6, el=.62, fly=null, beam=null;
+const SIZE_X=1000, SUN_X=30;
+const radAU=b=>(b.r||0)/AU_KM*(compressed?(b.kind==="star"?SUN_X:SIZE_X):1);
+const mapD=v=>{if(!compressed)return v;const r=V.len(v);return r<1e-9?v:V.mul(v,4*Math.sqrt(r)/r);};
+
+function gst(ms){return(280.46061837+360.98564736629*((ms-J2000)/864e5))*D2R;}
+function moonAngle(b,ms){const d=(ms-J2000)/864e5;return b.id==="moon"?(218.316+13.176396*d)*D2R:(b.ph0||0)+2*Math.PI*d/b.P;}
+function compute(ms){
+  for(const b of B){
+    if(b.kind==="star"){b.pos=[0,0,0];}
+    else if(b.craft){const c=b.craft,r=c.r0+c.v*(ms-c.t0)/(365.25*864e5),lo=c.lon*D2R,la=c.lat*D2R;b.pos=[r*Math.cos(la)*Math.cos(lo),r*Math.cos(la)*Math.sin(lo),r*Math.sin(la)];}
+    else if(!b.parent){const o=elemsAt(b,ms);b.pos=kepler(o.a,o.e,o.i,o.O,o.w,o.M);}
+    if(!b.parent)b.dpos=mapD(b.pos);
+  }
+  for(const b of B){if(!b.parent)continue;const p=byId[b.parent],pl=b.orbPlane,th=moonAngle(b,ms);b.th=th;
+    const dir=V.add(V.mul(pl.ex,Math.cos(th)),V.mul(pl.ey,Math.sin(th)));
+    b.pos=V.add(p.pos,V.mul(dir,b.a/AU_KM));
+    b.dOrb=compressed?radAU(p)*(1.6+1.1*Math.log10(b.a/p.r)):b.a/AU_KM;
+    b.dpos=V.add(p.dpos,V.mul(dir,b.dOrb));}
+  if(beam){beam.pos=V.mul(beam.dir,beam.s/LIGHT_S_PER_AU);beam.dpos=mapD(beam.pos);}
+}
+
+/* ---------- three.js scene ---------- */
+const canvas=$("#gl");
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,logarithmicDepthBuffer:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.outputEncoding=THREE.sRGBEncoding;renderer.setClearColor(0x05060b);
+const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(45,1,1e-9,1e5);
+scene.add(new THREE.AmbientLight(0xffffff,.045));const sunLight=new THREE.PointLight(0xfff4e0,1.25,0,0);scene.add(sunLight);
+const sphereGeo=new THREE.SphereGeometry(1,64,40),loader=new THREE.TextureLoader();
+let toLoad=0,loaded=0;const texCache={};
+function tex(name){if(texCache[name])return texCache[name];toLoad++;const t=loader.load("tex/"+name+(name==="saturn_ring"?".png":".jpg"),()=>{loaded++;loadMsg();},undefined,()=>{loaded++;loadMsg(name);});
+  t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return texCache[name]=t;}
+function loadMsg(fail){const e=$("#load");if(fail){e.textContent="Could not load image: "+fail;return;}e.textContent=loaded<toLoad?"Loading imagery "+loaded+"/"+toLoad:"";}
+for(const b of B){ if(!b.r)continue;
+  const g=new THREE.Group(),m=new THREE.Mesh(sphereGeo,b.unlit?new THREE.MeshBasicMaterial({map:tex(b.tex)}):new THREE.MeshLambertMaterial(b.tex?{map:tex(b.tex)}:{color:b.color}));
+  if(b.obl)m.scale.y=b.obl; g.add(m);b.grp=g;b.mesh=m;
+  const bx=t3(b.bs.ex),by=t3(b.bs.p),bz=t3(V.cross(b.bs.ex,b.bs.p));g.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(bx,by,bz));
+  if(b.ring){const inn=74500/b.r,out=140220/b.r,rg=new THREE.RingGeometry(inn,out,160,1),p=rg.attributes.position,uv=rg.attributes.uv;
+    for(let i=0;i<p.count;i++){const rr=Math.hypot(p.getX(i),p.getY(i));uv.setXY(i,(rr-inn)/(out-inn),.5);}
+    rg.rotateX(-Math.PI/2);g.add(new THREE.Mesh(rg,new THREE.MeshBasicMaterial({map:tex("saturn_ring"),transparent:true,side:THREE.DoubleSide,depthWrite:false,opacity:.9})));}
+  if(b.thinRings)for(const rr of b.thinRings)g.add(circleLine(rr,0x8fa3b0,.5,true));
+  scene.add(g);}
+function circleLine(r,color,op,flat){const pts=[];for(let i=0;i<256;i++){const a=i/256*2*Math.PI;pts.push(new THREE.Vector3(r*Math.cos(a),0,-r*Math.sin(a)));}
+  return new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color,transparent:true,opacity:op}));}
+// orbit lines (heliocentric bodies) and moon orbit rings
+const orbGroup=new THREE.Group();scene.add(orbGroup);
+function buildOrbits(){while(orbGroup.children.length)orbGroup.remove(orbGroup.children[0]);
+  for(const b of B){if(b.parent||b.kind==="star"||b.craft)continue;const o=elemsAt(b,simMs),pts=[];
+    for(let i=0;i<512;i++)pts.push(t3(mapD(orbitPoint(o.a,o.e,o.i,o.O,o.w,i/512*2*Math.PI))));
+    orbGroup.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:b.kind==="dwarf"?0x6b5a8c:0x4a5578,transparent:true,opacity:.75})));}
+  for(const r of[120]){const pts=[];for(let i=0;i<256;i++){const a=i/256*2*Math.PI;pts.push(t3(mapD([r*Math.cos(a),r*Math.sin(a),0])));}
+    const l=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineDashedMaterial({color:0x6d7088,dashSize:compressed?.6:2,gapSize:compressed?.6:2,transparent:true,opacity:.6}));l.computeLineDistances();orbGroup.add(l);}}
+for(const b of B){if(!b.parent)continue;const pl=b.orbPlane,pts=[];for(let i=0;i<256;i++){const a=i/256*2*Math.PI;pts.push(t3(V.add(V.mul(pl.ex,Math.cos(a)),V.mul(pl.ey,Math.sin(a)))));}
+  b.orbLine=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0x3d4560,transparent:true,opacity:.7}));scene.add(b.orbLine);}
+// belts: statistical illustration
+function rnd(seed){let s=seed;return()=>{s=(s*1664525+1013904223)%4294967296;return s/4294967296;};}
+const belt=(()=>{const R=rnd(7),n=6000,a=new Float32Array(n),th=new Float32Array(n),inc=new Float32Array(n),nod=new Float32Array(n),col=new Float32Array(n*3);
+  const gauss=()=>{let u=0;for(let i=0;i<4;i++)u+=R();return(u-2)/.58;};
+  for(let i=0;i<n;i++){let A,I;
+    if(i<3200){do{A=2.1+R()*1.2;}while([2.5,2.82,2.96].some(g=>Math.abs(A-g)<.025));I=Math.abs(gauss())*7;col.set([.55,.5,.44],i*3);}
+    else if(i<4700){A=42+R()*6;I=Math.abs(gauss())*4;col.set([.42,.46,.6],i*3);}
+    else if(i<5300){A=39.4+gauss()*.15;I=Math.abs(gauss())*10;col.set([.5,.42,.62],i*3);}
+    else{A=50+R()*R()*60;I=Math.abs(gauss())*16;col.set([.36,.38,.5],i*3);}
+    a[i]=A;th[i]=R()*2*Math.PI;inc[i]=I*D2R;nod[i]=R()*2*Math.PI;}
+  const geo=new THREE.BufferGeometry(),pos=new Float32Array(n*3);geo.setAttribute("position",new THREE.BufferAttribute(pos,3));geo.setAttribute("color",new THREE.BufferAttribute(col,3));
+  const pts=new THREE.Points(geo,new THREE.PointsMaterial({size:1.6,sizeAttenuation:false,vertexColors:true,transparent:true,opacity:.8}));pts.frustumCulled=false;scene.add(pts);
+  return{n,a,th,inc,nod,pos,geo,pts};})();
+function updateBelt(){const yrs=(simMs-J2000)/(365.25*864e5),{n,a,th,inc,nod,pos}=belt;
+  for(let i=0;i<n;i++){const A=a[i],u=th[i]+2*Math.PI*yrs/Math.pow(A,1.5),ci=Math.cos(inc[i]),si=Math.sin(inc[i]),cO=Math.cos(nod[i]),sO=Math.sin(nod[i]),cu=Math.cos(u),su=Math.sin(u);
+    let x=A*(cO*cu-sO*su*ci),y=A*(sO*cu+cO*su*ci),z=A*su*si;if(compressed){const k=4/Math.sqrt(A);x*=k;y*=k;z*=k;}
+    pos[i*3]=x-focus[0];pos[i*3+1]=z-focus[2];pos[i*3+2]=-(y-focus[1]);}
+  belt.geo.attributes.position.needsUpdate=true;}
+
+/* ---------- labels ---------- */
+const labRoot=$("#labels");let labels=[];const L1labels=labels;
+function mkLabel(text,cls,obj,prio,click){const e=document.createElement(click?"button":"div");e.className="lb "+cls;e.textContent=text;labRoot.appendChild(e);
+  if(click)e.addEventListener("click",()=>obj.deep?deepSelect(obj):select(obj.id));const L={e,obj,prio,w:0};labels.push(L);return L;}
+const PR={star:0,planet:1,dwarf:3,craft:4,moon:5};
+for(const b of B)b.label=mkLabel(b.name,"k-"+b.kind,b,PR[b.kind]+(b.id==="pluto"?-1:0),true);
+const zones=[{name:"Heliopause, about 120 AU: the Sun's wind stops here (shape uncertain)",get dpos(){return mapD([120*Math.cos(200*D2R),120*Math.sin(200*D2R),0]);}},
+ {name:"Asteroid belt (illustrative points)",get dpos(){return mapD([2.7*Math.cos(120*D2R),2.7*Math.sin(120*D2R),0]);}},
+ {name:"Kuiper belt (illustrative points)",get dpos(){return mapD([45*Math.cos(20*D2R),45*Math.sin(20*D2R),0]);}}];
+zones.forEach(z=>z.label=mkLabel(z.name,"k-zone",z,6,false));
+let beamLabel=null;
+function placeLabels(){const W=innerWidth,H=innerHeight,placed=[],v=new THREE.Vector3(),pxPerAU=H/(2*Math.tan(camera.fov*D2R/2));
+  const list=labels.slice().sort((a,b)=>(a.obj===sel?-9:a.prio)-(b.obj===sel?-9:b.prio));
+  for(const L of list){const o=L.obj,e=L.e;if(!showLab&&o!==sel){e.hidden=true;continue;}
+    v.copy(t3(V.sub(o.dpos,focus)));const cz=v.clone().applyMatrix4(camera.matrixWorldInverse).z;if(cz>=0){e.hidden=true;continue;}
+    v.project(camera);const x=(v.x+1)/2*W,y=(1-v.y)/2*H;if(x<-40||x>W+40||y<-20||y>H+20){e.hidden=true;continue;}
+    if((o.showMax&&dist>o.showMax)||(o.showMin&&dist<o.showMin)){e.hidden=true;continue;}const rpx=level===1&&o.r?radAU(o)*pxPerAU/(-cz):0;if(!L.w)L.w=e.offsetWidth||60;
+    const big=rpx>5,ox=big?rpx*.74+4:0,oy=big?-rpx*.74-4:0,box=[x+ox-4,y+oy-9,x+ox+L.w,y+oy+9];
+    if(o!==sel&&placed.some(p=>box[0]<p[2]&&box[2]>p[0]&&box[1]<p[3]&&box[3]>p[1])){e.hidden=true;continue;}
+    if(level===1&&L.prio===6&&dist<(o.name[0]==="A"?1.2:8)){e.hidden=true;continue;}
+    placed.push(box);e.hidden=false;e.classList.toggle("nodot",big);e.classList.toggle("sel",o===sel);
+    e.style.transform="translate("+(x+ox).toFixed(1)+"px,"+(y+oy-9).toFixed(1)+"px)";}}
+
+/* ---------- formatting ---------- */
+const nf=(x,d)=>x.toLocaleString("en-US",{maximumFractionDigits:d,minimumFractionDigits:d});
+function fmtDist(au){const km=au*AU_KM;return km<1e6?nf(km,0)+" km":km<1e7?nf(km/1e6,2)+" million km":au<10?nf(au,3)+" AU":nf(au,2)+" AU";}
+function fmtLight(s){if(s<1)return nf(s*1000,0)+" ms";if(s<60)return nf(s,1)+" s";if(s<3600)return Math.floor(s/60)+" min "+Math.round(s%60)+" s";
+  if(s<86400*2)return Math.floor(s/3600)+" h "+Math.round(s%3600/60)+" min";return nf(s/86400,1)+" days";}
+function fmtRot(h){const a=Math.abs(h),t=a<48?nf(a,1)+" hours":nf(a/24,1)+" days";return t+(h<0?", backwards":"");}
+
+/* ---------- card ---------- */
+function rowsFor(b){const R=[];
+  if(b.r){R.push(["Radius",nf(b.r,b.r<1000?1:0)+" km"]);R.push(["Width compared with Earth",nf(b.r/6371,b.r/6371<.1?3:2)+" ×"]);}
+  if(b.g)R.push(["Surface gravity",nf(b.g/9.81,2)+" g"]);
+  if(b.rotH)R.push(["One spin",fmtRot(b.rotH)]);
+  if(b.P)R.push(["One orbit of "+byId[b.parent].name,nf(Math.abs(b.P),2)+" days"+(b.P<0?", backwards":"")]);
+  if(b.a)R.push(["Distance from "+byId[b.parent].name,nf(b.a,0)+" km"]);
+  if(b.year)R.push(["One orbit of the Sun",b.year]);
+  if(b.tilt!=null)R.push(["Axial tilt",nf(b.tilt,1)+"°"]);
+  if(b.moons!=null)R.push(["Known moons",b.moons+(b.moons>20?" (2026)":"")]);
+  (b.extra||[]).forEach(x=>R.push(x));return R;}
+function liveRows(b){const rs=V.len(b.pos),re=V.len(V.sub(b.pos,byId.earth.pos)),R=[];
+  if(b.kind!=="star"){R.push(["From the Sun now",fmtDist(rs)+(b.approx?" (approx.)":"")]);R.push(["Sunlight takes",fmtLight(rs*LIGHT_S_PER_AU)]);
+    R.push(["Sunlight strength vs Earth",rs<1?nf(1/(rs*rs),1)+" ×":"1/"+nf(rs*rs,rs<3?1:0)]);}
+  if(b.id!=="earth"){R.push(["From Earth now",fmtDist(re)]);R.push(["A signal takes",fmtLight(re*LIGHT_S_PER_AU)]);}
+  return R;}
+const sec=(t,body,open)=>'<details'+(open===false?'':' open')+'><summary>'+t+'</summary>'+body+'</details>';
+const dlHtml=R=>"<dl>"+R.map(r=>"<dt>"+r[0]+"</dt><dd>"+r[1]+"</dd>").join("")+"</dl>";
+const KIND={star:"Star",planet:"Planet",moon:"Moon",dwarf:"Dwarf planet",craft:"Spacecraft"};
+function renderCard(){const c=$("#card");if(level!==1)return renderDeepCard();
+  if(beam){c.innerHTML='<button id="cardToggle">Hide</button><h2>Riding a sunbeam</h2><div class="kind">A flash of light leaving the Sun, aimed at Earth</div><span class="tag data">Light speed: 299,792 km/s</span>'+
+    '<div id="beamLive"></div><div class="row">Speed up: <button data-bs="1">1×</button><button data-bs="60">60×</button><button data-bs="600">600×</button><button id="beamStop">Stop</button></div>'+
+    '<h3>What to notice</h3><p>At 1× this is how fast light really crosses the solar system. Nothing travels faster, and it still takes over eight minutes to reach Earth and more than four hours to reach Neptune.</p>';
+    c.querySelectorAll("[data-bs]").forEach(b=>b.onclick=()=>{beam.speed=+b.dataset.bs;});$("#beamStop").onclick=stopBeam;wireToggle();return;}
+  const b=sel,tag=(b.alt&&venusAlt)?b.altTag:b.tag;
+  let h='<button id="cardToggle">Hide</button><h2>'+b.name+'</h2><div class="kind">'+KIND[b.kind]+(b.parent?" of "+byId[b.parent].name:"")+(b.kind==="dwarf"?(b.iau?", recognised by the IAU":", candidate (not official)"):"")+
+    '</div><span class="tag '+tag[0]+'">'+tag[1]+'</span>';
+  if(b.alt)h+='<div class="row"><button id="vAlt">'+(venusAlt?"Show cloud tops":"Show radar surface")+'</button></div>';
+  h+=dlHtml(rowsFor(b))+sec("Right now",'<div id="live"></div>')+sec("How we know","<p>"+b.how+"</p>")+sec("Still unknown","<p>"+b.unk+"</p>");
+  h+='<details open><summary>Compare</summary><div class="row"><select id="cmpSel" aria-label="Compare with"><option value="">Compare with…</option>'+B.filter(x=>x.r&&x!==b).map(x=>'<option value="'+x.id+'"'+(cmp===x?" selected":"")+'>'+x.name+'</option>').join("")+'</select></div><div id="cmpOut"></div></details>';
+  c.innerHTML=h;$("#cmpSel").onchange=e=>{cmp=byId[e.target.value]||null;renderCmp();};
+  if(b.alt)$("#vAlt").onclick=()=>{venusAlt=!venusAlt;b.mesh.material.map=tex(venusAlt?b.alt:b.tex);b.mesh.material.needsUpdate=true;renderCard();};
+  renderCmp();updateLive();wireToggle();}
+function wireToggle(){const t=$("#cardToggle"),c=$("#card");t.textContent=c.classList.contains("min")?"Show":"Hide";t.onclick=()=>{c.classList.toggle("min");t.textContent=c.classList.contains("min")?"Show":"Hide";};}
+function renderCmp(){const o=$("#cmpOut");if(!o)return;if(!cmp||!sel.r){o.innerHTML="";return;}const a=sel,b=cmp,mx=Math.max(a.r,b.r),px=r=>Math.max(2,Math.round(r/mx*110));
+  const row=(l,f)=>"<tr><td>"+l+"</td><td>"+f(a)+"</td><td>"+f(b)+"</td></tr>",dash="–";
+  o.innerHTML='<div class="discs"><figure><i style="width:'+px(a.r)+'px;height:'+px(a.r)+'px"></i>'+a.name+'</figure><figure><i style="width:'+px(b.r)+'px;height:'+px(b.r)+'px"></i>'+b.name+'</figure></div>'+
+   '<p style="color:var(--dim);font-size:12px">Discs are to scale with each other'+(Math.min(a.r,b.r)/mx*110<2?", except the smaller is enlarged to stay visible":"")+". "+(a.r>b.r?a.name:b.name)+" is "+nf(mx/Math.min(a.r,b.r),1)+" times wider.</p>"+
+   '<table class="cmp"><tr><th></th><th>'+a.name+'</th><th>'+b.name+'</th></tr>'+row("Radius, km",x=>nf(x.r,0))+row("Gravity, g",x=>x.g?nf(x.g/9.81,2):dash)+row("One spin",x=>x.rotH?fmtRot(x.rotH).replace(", backwards"," ↺"):x.P?nf(Math.abs(x.P),1)+" days":dash)+
+   row("Year",x=>x.year||dash)+row("Tilt",x=>x.tilt!=null?nf(x.tilt,1)+"°":dash)+row("Moons",x=>x.moons!=null?x.moons:dash)+row("From Sun",x=>x.kind==="star"?dash:nf(V.len(x.pos),2)+" AU")+"</table>";}
+let lastLive=0;
+function updateLive(){const e=$("#live");if(e)e.innerHTML=dlHtml(liveRows(sel));
+  const bl=$("#beamLive");if(bl&&beam){const r=beam.s/LIGHT_S_PER_AU,marks=[["Mercury's orbit",.387],["Venus's orbit",.723],["Earth",beam.earthR],["Mars's orbit",1.524],["Jupiter's orbit",5.203],["Saturn's orbit",9.537],["Uranus's orbit",19.19],["Neptune's orbit",30.07],["the heliopause",120],["Voyager 1's distance",V.len(byId.voyager1.pos)]];
+    const nx=marks.find(m=>m[1]>r),pv=marks.filter(m=>m[1]<=r).pop();
+    bl.innerHTML=dlHtml([["Time since leaving the Sun",fmtLight(beam.s)],["Distance travelled",fmtDist(r)],["Last passed",pv?pv[0]:"the Sun's surface"],["Next",nx?nx[0]+" in "+fmtLight((nx[1]-r)*LIGHT_S_PER_AU):"interstellar space"]]);}}
+
+/* ---------- navigation ---------- */
+function buildNav(){const nav=$("#nav");nav.innerHTML="";const add=(par,text,fn,attr)=>{const bt=document.createElement("button");bt.textContent=text;bt.onclick=fn;if(attr)bt.dataset[attr[0]]=attr[1];par.appendChild(bt);return bt;};
+  const group=(title,open)=>{const d=document.createElement("details");d.open=open;const su=document.createElement("summary");su.textContent=title;d.appendChild(su);const w=document.createElement("div");d.appendChild(w);nav.appendChild(d);return w;};
+  if(level===1){add(nav,"Whole system",()=>select("sun",compressed?34:80));
+    for(const[title,k]of[["Star","star"],["Planets","planet"],["Moons","moon"],["Dwarf planets","dwarf"],["Spacecraft","craft"]]){const w=group(title,k!=="moon"||innerWidth>760);
+      for(const b of B.filter(x=>x.kind===k))add(w,b.name,()=>select(b.id),["id",b.id]);}
+    const cur=nav.querySelector('button[data-id="'+(sel.id||"sun")+'"]');if(cur)cur.setAttribute("aria-current","true");return;}
+  const L=deep[level],gs={};add(nav,"Whole view",()=>deepSelect(L.home));
+  L.objs.forEach((o,i)=>{if(o.zone)return;(gs[o.group||"Objects"]=gs[o.group||"Objects"]||[]).push([o,i]);});
+  Object.keys(gs).forEach(g=>{const items=gs[g],w=group(g+(items.length>8?" ("+items.length+")":""),items.length<=14&&innerWidth>760);items.sort((x,y)=>x[0].prio-y[0].prio).forEach(it=>add(w,it[0].name.replace(" (you are here)",""),()=>deepSelect(it[0]),["k",String(it[1])]));});}
+const fit=()=>4.2/Math.min(1,camera.aspect*.9);
+function select(id,over){if(level!==1)goLevel(1,"jump");if(beam)stopBeam(true);const b=byId[id];sel=b;cmp=null;
+  const R=radAU(b),target=over||(b.r?Math.max(R*fit(),1e-7):(compressed?6:3));
+  fly={from:focus.slice(),fromDist:dist,to:b,toDist:target,t:0,dur:2.2};
+  document.querySelectorAll("#nav button").forEach(x=>x.setAttribute("aria-current",x.dataset.id===id));renderCard();}
+function startBeam(){const t=499,e=byId.earth,o=elemsAt(e,simMs+t*1000),ep=kepler(o.a,o.e,o.i,o.O,o.w,o.M);
+  beam={dir:V.norm(ep),earthR:V.len(ep),s:0,speed:1,pos:[0,0,0],dpos:[0,0,0],name:"Your sunbeam"};
+  if(!beamLabel){beamLabel=mkLabel("Your sunbeam","k-star",beam,-1,false);}else beamLabel.obj=beam;
+  sel=beam;fly={from:focus.slice(),fromDist:dist,to:beam,toDist:compressed?3:.05,t:0,dur:1.5};$("#beam").setAttribute("aria-pressed","true");renderCard();}
+function stopBeam(quiet){if(!beam)return;beam=null;if(beamLabel){beamLabel.e.remove();L1labels.splice(L1labels.indexOf(beamLabel),1);beamLabel=null;}
+  $("#beam").setAttribute("aria-pressed","false");if(!quiet)select("earth");}
+
+/* ---------- controls ---------- */
+const ptrs=new Map();let pinch0=0;
+canvas.addEventListener("pointerdown",e=>{canvas.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);if(ptrs.size===2){const p=[...ptrs.values()];pinch0=Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1]);}});
+canvas.addEventListener("pointermove",e=>{const p=ptrs.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+  if(ptrs.size===1){az-=dx*.006;el=Math.max(-1.5,Math.min(1.5,el+dy*.006));}
+  else if(ptrs.size===2){const q=[...ptrs.values()],d=Math.hypot(q[0][0]-q[1][0],q[0][1]-q[1][1]);if(pinch0>0)zoom(pinch0/d);pinch0=d;}});
+["pointerup","pointercancel"].forEach(n=>canvas.addEventListener(n,e=>{ptrs.delete(e.pointerId);pinch0=0;}));
+canvas.addEventListener("wheel",e=>{e.preventDefault();zoom(Math.exp(e.deltaY*.0014));},{passive:false});
+function minDist(){const o=fly?fly.to:sel;return o&&o.r?radAU(o)*1.25:1e-6;}
+function zoom(k){
+  if(level===1){if(fly){fly.toDist=Math.max(minDist(),Math.min(3000,fly.toDist*k));return;}const nd=dist*k;if(nd>3000)return goLevel(2,"up");dist=Math.max(minDist(),nd);return;}
+  const L=deep[level];if(fly){fly.toDist=Math.max(L.min*.2,Math.min(L.max,fly.toDist*k));return;}const nd=dist*k;
+  if(nd>L.max){if(level<6)return goLevel(level+1,"up");dist=L.max;return;}
+  if(nd<L.min&&sel===L.home)return goLevel(level-1,"down");dist=Math.max(L.min*.2,nd);}
+addEventListener("keydown",e=>{if(e.target.tagName==="SELECT")return;if(e.key==="+"||e.key==="=")zoom(.8);if(e.key==="-")zoom(1.25);
+  if(e.key==="ArrowLeft")az+=.08;if(e.key==="ArrowRight")az-=.08;if(e.key==="ArrowUp")el=Math.min(1.5,el+.06);if(e.key==="ArrowDown")el=Math.max(-1.5,el-.06);});
+$("#rate").onchange=e=>rate=+e.target.value;
+$("#level").onchange=e=>goLevel(+e.target.value,"jump");
+$("#navToggle").onclick=e=>{const n=$("#nav"),m=n.classList.toggle("min");e.target.textContent=m?"Objects ▸":"Objects ▾";e.target.setAttribute("aria-expanded",String(!m));};
+$("#now").onclick=()=>{simMs=Date.now();buildOrbits();};
+$("#scale").onclick=()=>{compressed=!compressed;const b=$("#scale");b.setAttribute("aria-pressed",String(!compressed));b.textContent=compressed?"Enlarged view":"True scale";
+  compute(simMs);buildOrbits();const o=sel;focus=(fly?fly.to:o).dpos.slice();fly=null;dist=o===byId.sun?(compressed?34:80):o.r?radAU(o)*fit():(compressed?6:3);note();};
+$("#tOrb").onclick=e=>{showOrb=!showOrb;e.target.setAttribute("aria-pressed",String(showOrb));};
+$("#tLab").onclick=e=>{showLab=!showLab;e.target.setAttribute("aria-pressed",String(showLab));};
+$("#beam").onclick=()=>beam?stopBeam():startBeam();
+$("#about").onclick=()=>$("#dlg").showModal();$("#dlgClose").onclick=()=>$("#dlg").close();
+function note(){$("#note").innerHTML=level!==1?deep[level].note:compressed?"<strong>Not to scale.</strong> Planets and moons are drawn 1,000 times too large and the Sun 30 times. Distances are squeezed (shown as the square root), and moons are pulled in close. Switch back to see the real emptiness."
+  :"True sizes and true distances. Planets are specks at this scale, which is the real proportion of the solar system. Drag to turn, scroll or pinch to zoom, pick a name to fly there.";}
+
+/* ---------- frame loop ---------- */
+function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();labels.forEach(L=>L.w=0);const bb=$("#bar").getBoundingClientRect().bottom+4;$("#navToggle").style.top=bb+"px";$("#nav").style.top=(bb+28)+"px";if(w>760)$("#card").style.top=bb+"px";else $("#card").style.top="auto";}
+addEventListener("resize",resize);
+let last=performance.now(),orbBuiltMs=simMs;
+function frame(now){const dt=Math.min(.1,(now-last)/1000);last=now;
+  if(level===1){if(beam){beam.s+=dt*beam.speed;simMs+=dt*beam.speed*1000;}else simMs+=dt*rate*1000;
+    compute(simMs);if(Math.abs(simMs-orbBuiltMs)>20*365.25*864e5){buildOrbits();orbBuiltMs=simMs;}}
+  if(fly){fly.t+=dt/fly.dur;const t=Math.min(1,fly.t),s=t*t*(3-2*t),sep=V.len(V.sub(fly.to.dpos,fly.from));
+    focus=V.lerp(fly.from,fly.to.dpos,s);dist=Math.exp(Math.log(fly.fromDist)+(Math.log(fly.toDist)-Math.log(fly.fromDist))*s)+sep*.9*Math.sin(Math.PI*s);if(t>=1)fly=null;}
+  else focus=sel.dpos.slice();
+  const ce=Math.cos(el);camera.position.set(dist*ce*Math.sin(az),dist*Math.sin(el),dist*ce*Math.cos(az));camera.lookAt(0,0,0);camera.near=dist*1e-3;camera.far=dist*1e3+1e4;camera.updateProjectionMatrix();camera.updateMatrixWorld();
+  const perPx=2*dist*Math.tan(camera.fov*D2R/2)/innerHeight,len=perPx*96;
+  if(level===1){
+    sunLight.position.copy(t3(V.sub(byId.sun.dpos,focus)));const d=(simMs-J2000)/864e5;
+    for(const b of B){if(!b.grp)continue;b.grp.position.copy(t3(V.sub(b.dpos,focus)));b.grp.scale.setScalar(radAU(b));
+      b.mesh.rotation.y=b.id==="earth"?gst(simMs):b.lock?b.th+Math.PI:b.rotH?2*Math.PI*d/(b.rotH/24):0;
+      if(b.orbLine){b.orbLine.position.copy(t3(V.sub(byId[b.parent].dpos,focus)));b.orbLine.scale.setScalar(b.dOrb);b.orbLine.visible=showOrb;}}
+    orbGroup.position.copy(t3(V.mul(focus,-1)));orbGroup.visible=showOrb&&dist>(compressed?.5:.02);
+    belt.pts.material.opacity=dist<.2?.25:.8;updateBelt();renderer.render(scene,camera);
+    const ds=new Date(simMs);$("#date").textContent=isFinite(ds)?ds.toISOString().slice(0,16).replace("T"," ")+" UTC":"";
+    $("#ruler").hidden=compressed;if(!compressed)$("#rulerT").textContent=fmtDist(len)+" · light crosses it in "+fmtLight(len*LIGHT_S_PER_AU);
+    if(now-lastLive>500){lastLive=now;updateLive();}
+  }else{const L=deep[level];L.root.position.copy(t3(V.mul(focus,-1)));if(L.tick)L.tick();renderer.render(L.scene,camera);
+    $("#ruler").hidden=false;const ly=len*L.unitLy;$("#rulerT").textContent=fmtLy(ly)+" · light crosses it in "+fmtYears(ly)+(level===6?" (distances as they are today)":"");}
+  placeLabels();requestAnimationFrame(frame);}
+
+/* =====================  LEVELS 2 to 6  (galactic coordinates: x to the galactic centre, z to the north galactic pole)  ===================== */
+const LY_PER_AU=1/63241.077, PC_LY=3.26156, deep={};
+const GM=[[-0.0548755604,-0.8734370902,-0.4838350155],[0.4941094279,-0.44482963,0.7469822445],[-0.867666149,-0.1980763734,0.4559837762]];
+function galRD(ra,dec,d){ra*=D2R;dec*=D2R;const e=[Math.cos(dec)*Math.cos(ra),Math.cos(dec)*Math.sin(ra),Math.sin(dec)];return GM.map(r=>d*(r[0]*e[0]+r[1]*e[1]+r[2]*e[2]));}
+function galLB(l,b,d){l*=D2R;b*=D2R;return[d*Math.cos(b)*Math.cos(l),d*Math.cos(b)*Math.sin(l),d*Math.sin(b)];}
+function fmtLy(ly){if(ly<.02)return nf(ly/LY_PER_AU,0)+" AU";if(ly<10)return nf(ly,2)+" light-years";if(ly<1e3)return nf(ly,ly<100?1:0)+" light-years";
+  if(ly<1e6)return nf(ly/1e3,ly<1e4?2:ly<1e5?1:0)+" thousand light-years";if(ly<1e9)return nf(ly/1e6,ly<1e7?2:ly<1e8?1:0)+" million light-years";return nf(ly/1e9,2)+" billion light-years";}
+function fmtYears(y){if(y<1)return nf(y*365.25,0)+" days";if(y<1e3)return nf(y,y<10?1:0)+" years";if(y<1e6)return nf(y/1e3,y<1e4?1:0)+" thousand years";if(y<1e9)return nf(y/1e6,y<1e7?1:0)+" million years";return nf(y/1e9,2)+" billion years";}
+function mkLevel(n,cfg){cfg.n=n;cfg.scene=new THREE.Scene();cfg.root=new THREE.Group();cfg.scene.add(cfg.root);cfg.objs=[];cfg.labels=[];deep[n]=cfg;return cfg;}
+function addObj(L,o){o.deep=L.n;o.dpos=o.p;L.objs.push(o);const save=labels;labels=L.labels;o.label=mkLabel(o.name,"k-"+(o.cls||"planet"),o,o.prio==null?3:o.prio,!o.zone);labels=save;o.label.e.hidden=true;return o;}
+function addPoints(L,pos,col,size,op,parent){const n=pos.length/3,p=new Float32Array(n*3);for(let i=0;i<n;i++){p[i*3]=pos[i*3];p[i*3+1]=pos[i*3+2];p[i*3+2]=-pos[i*3+1];}
+  const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.BufferAttribute(p,3));g.setAttribute("color",new THREE.BufferAttribute(col,3));
+  const pts=new THREE.Points(g,new THREE.PointsMaterial({size,sizeAttenuation:false,vertexColors:true,transparent:true,opacity:op,depthWrite:false,blending:THREE.AdditiveBlending}));
+  pts.frustumCulled=false;(parent||L.root).add(pts);return pts;}
+function ringSet(L,c,r,color,op,dashed,parent){const g=new THREE.Group();for(let ax=0;ax<3;ax++){const pts=[];for(let i=0;i<=180;i++){const a=i/180*2*Math.PI,u=r*Math.cos(a),v=r*Math.sin(a);
+    pts.push(t3(ax===0?[u,v,0]:ax===1?[u,0,v]:[0,u,v]));}
+    const m=dashed?new THREE.LineDashedMaterial({color,transparent:true,opacity:op,dashSize:r*.03,gapSize:r*.03}):new THREE.LineBasicMaterial({color,transparent:true,opacity:op});
+    const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),m);if(dashed)l.computeLineDistances();g.add(l);}
+  g.position.copy(t3(c));(parent||L.root).add(g);return g;}
+const gauss=R=>{let u=0;for(let i=0;i<6;i++)u+=R();return(u-3)/.707;};
+const MEAS=["data","Measured position"],ILL=["illus","Illustration"];
+
+/* ---------- level 2: nearby stars ---------- */
+const L2=mkLevel(2,{name:"Nearby stars",unit:"ly",unitLy:1,min:3000*LY_PER_AU,max:6000,start:28,view:6,
+  note:"Every point is a real star at its measured distance (about 109,000 of them). Colour follows temperature, kept pale because real starlight is. Brightness is what you would see from where the camera is; exposure rises as you zoom out, or distant stars would vanish. <strong>The star cloud ends at about 3,260 light-years because the catalogue does, not the Galaxy.</strong> It also misses most faint red dwarfs, which are the commonest stars."});
+L2.home=addObj(L2,{name:"Sun",cls:"star",prio:0,p:[0,0,0],group:"Home",kind:"Our star",tag:MEAS,rows:[["Absolute magnitude","4.83"],["Type","G2V, a yellow dwarf"]],
+  how:"From here on, the whole solar system of level 1 fits inside this single point. Zoom in to return to it.",unk:"Zoom in a little and you pass the Oort cloud, a shell of comets reaching about 1.6 light-years out. It is inferred from comet orbits and has never been observed directly."});
+const HOSTS={"Proxima Centauri":"Planets b and d are confirmed; a third, c, is doubtful. The nearest star to the Sun.","Barnard's Star":"Four small planets were confirmed in 2025. It crosses our sky faster than any other star.",
+ "Alpha Centauri A":"A Saturn-mass planet candidate was imaged by the Webb telescope in 2025. It is not yet confirmed.","Epsilon Eridani":"One giant planet, confirmed, plus dust belts.",
+ "Tau Ceti":"Several planet candidates have been reported and disputed.","51 Pegasi":"The first planet found around a Sun-like star, in 1995.","Fomalhaut":"Its famous 'planet' turned out to be an expanding dust cloud.",
+ "Sirius":"The brightest star in Earth's night sky, with a white dwarf companion.","Betelgeuse":"A red supergiant near the end of its life. Its distance is uncertain by about 20%.","Polaris":"The current north pole star."};
+const RENAME={"Rigil Kentaurus":"Alpha Centauri A","Toliman":"Alpha Centauri B","Ran":"Epsilon Eridani","Helvetios":"51 Pegasi","52Tau Cet":"Tau Ceti"};
+function buildStars(cat,posBuf,colBuf){
+  const src=new Float32Array(posBuf),n=src.length/4,p=new Float32Array(n*3),am=new Float32Array(n),c8=new Uint8Array(colBuf),c=new Float32Array(n*3);
+  for(let i=0;i<n;i++){p[i*3]=src[i*4];p[i*3+1]=src[i*4+2];p[i*3+2]=-src[i*4+1];am[i]=src[i*4+3];c[i*3]=c8[i*3]/255;c[i*3+1]=c8[i*3+1]/255;c[i*3+2]=c8[i*3+2]/255;}
+  const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.BufferAttribute(p,3));g.setAttribute("absmag",new THREE.BufferAttribute(am,1));g.setAttribute("color",new THREE.BufferAttribute(c,3));
+  L2.starMat=new THREE.ShaderMaterial({uniforms:{uBoost:{value:0},uPR:{value:renderer.getPixelRatio()}},transparent:true,depthTest:false,depthWrite:false,blending:THREE.AdditiveBlending,
+    vertexShader:"attribute float absmag;attribute vec3 color;uniform float uBoost;uniform float uPR;varying vec3 vC;varying float vA;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);float d=max(length(mv.xyz),1e-4);float m=absmag+5.*log(d/32.6156)/2.302585-uBoost;float s=clamp(1.2+(6.5-m)*.8,1.2,14.);vA=clamp((8.5-m)/3.,0.,1.);gl_PointSize=s*uPR;gl_Position=projectionMatrix*mv;vC=color;}",
+    fragmentShader:"varying vec3 vC;varying float vA;void main(){float r=length(gl_PointCoord-.5);float a=smoothstep(.5,.08,r)*vA;if(a<.01)discard;gl_FragColor=vec4(vC*a,a);}"});
+  const pts=new THREE.Points(g,L2.starMat);pts.frustumCulled=false;L2.root.add(pts);L2.count=n;
+  const seen={};
+  for(const s of cat.stars){let nm=(RENAME[s.n]||s.n).replace(/\s+/g," ");if(seen[nm])continue;seen[nm]=1;const dpc=s.d/PC_LY,ms=4.83+5*Math.log10(dpc/10);
+    addObj(L2,{name:nm,cls:"moon",prio:1+Math.max(0,s.m+2)/10+(s.d<16?-.35:0),p:s.p,group:s.d<=17?"Nearest stars":"Brightest stars",kind:"Star"+(s.con?" in "+s.con:""),tag:["data","Measured: parallax distance"],
+      rows:[["Distance",nf(s.d,s.d<100?2:0)+" light-years"],["The light you see left in",s.d<1500?"about "+Math.round(2026-s.d):fmtYears(s.d)+" ago"],["Brightness from Earth","magnitude "+nf(s.m,2)],
+        ["Light output",s.lum==null?"–":(s.lum<.01?nf(s.lum*1000,2)+" thousandths of the Sun":nf(s.lum,s.lum<10?2:0)+" × the Sun")],["Spectral type",s.sp||"–"],
+        ["The Sun seen from here","magnitude "+nf(ms,1)+(ms<6?", visible to the eye":", too faint to see")]],
+      how:(HOSTS[nm]?HOSTS[nm]+" ":"")+"Distance comes from parallax: the star's tiny yearly shift against the background as Earth orbits the Sun.",
+      unk:s.d>300?"At this range the parallax distance is uncertain by 10% or more, so the star could sit noticeably nearer or farther along your line of sight.":"Whether it has planets we have not yet detected. Most stars do."});}
+  addObj(L2,{name:"TRAPPIST-1",cls:"dwarf",prio:1.5,p:galRD(346.6224,-5.0414,40.66),group:"Nearest stars",kind:"Red dwarf star, too faint for the catalogue",tag:["data","Measured: parallax distance"],
+    rows:[["Distance","40.7 light-years"],["Known planets","7, all about Earth's size"]],how:"Added by hand because the star catalogue here does not reach stars this faint. Its seven planets were found by the dips in light as they cross the star.",unk:"Whether any of the planets kept an atmosphere. Webb is checking them one by one."});
+}
+(function(){const R=rnd(5),n=5000,p=new Float32Array(n*3),c=new Float32Array(n*3);for(let i=0;i<n;i++){const r=.03+Math.pow(R(),1.6)*1.55,u=R()*2-1,a=R()*2*Math.PI,s=Math.sqrt(1-u*u);
+    p.set([r*s*Math.cos(a),r*s*Math.sin(a),r*u],i*3);c.set([.42,.4,.6],i*3);}L2.oort=addPoints(L2,p,c,1.2,.22);})();
+L2.radio=ringSet(L2,[0,0,0],100,0x7db7e8,.5,true);L2.limit=ringSet(L2,[0,0,0],3261.6,0xe8a65a,.45,true);
+addObj(L2,{name:"Oort cloud: inferred, never observed (illustrative points)",zone:1,cls:"zone",prio:6,p:[0,.7,.3],showMax:9});
+addObj(L2,{name:"About 100 light-years: as far as our radio broadcasts have reached",zone:1,cls:"zone",prio:6,p:[0,100,0],showMin:60,showMax:1500});
+addObj(L2,{name:"The catalogue ends here: a survey limit, not an edge",zone:1,cls:"zone",prio:2,p:[0,-3261.6,0],showMin:1500});
+L2.tick=()=>{L2.starMat&&(L2.starMat.uniforms.uBoost.value=4*Math.log10(Math.max(1,dist/12)));L2.oort.visible=dist<9;L2.radio.visible=dist>30;};
+
+/* ---------- level 3: the Milky Way ---------- */
+const L3=mkLevel(3,{name:"The Milky Way",unit:"kly",unitLy:1e3,min:6,max:400,start:150,view:12,
+  note:"<strong>This picture of the Galaxy is an illustration built from measurements.</strong> Nobody has seen the Milky Way from outside. The Sun's place, the centre, the bar and the globular clusters (gold points, real data) are measured. The arms are a model, and astronomers still disagree whether there are four or two main ones. The far side of the disc is largely unmapped and is drawn dim."});
+const RSUN=8.275;
+(function(){const R=rnd(11),N=80000,pos=new Float32Array(N*3),base=new Float32Array(N*3),arm=new Uint8Array(N),k=Math.tan(12.5*D2R),AR=[4.8,6.8,9.9,13.8],barA=Math.PI-27*D2R;
+  for(let i=0;i<N;i++){let x,y,z,c,a=0;const t=R();
+    if(t<.17){const s=gauss(R)*1.7,w=gauss(R)*.55;x=s*Math.cos(barA)-w*Math.sin(barA);y=s*Math.sin(barA)+w*Math.cos(barA);z=gauss(R)*.38;c=[1,.84,.6];a=9;}
+    else if(t<.74){const j=Math.floor(R()*4.35);let r,phi;
+      if(j>=4){phi=Math.PI+(R()-.55)*1.0;r=8.45*Math.exp(k*(phi-Math.PI));a=5;}
+      else{r=3.2-Math.log(1-R()*.98)*3.6;if(r>17)r=3.2+R()*13.5;phi=Math.PI+Math.log(r/AR[j])/k;a=j+1;}
+      r+=gauss(R)*.36;phi+=gauss(R)*.025;x=r*Math.cos(phi);y=r*Math.sin(phi);z=gauss(R)*.1;c=[.7,.79,1];}
+    else{const r=-Math.log(1-R()*.997)*3.1,phi=R()*2*Math.PI;x=r*Math.cos(phi);y=r*Math.sin(phi);z=gauss(R)*.32;c=[.8,.74,.66];}
+    const far=x>1.5&&Math.abs(y)<x*1.1?.28:1;arm[i]=a;base.set([c[0]*far,c[1]*far,c[2]*far],i*3);pos.set([(x+RSUN)*PC_LY,y*PC_LY,z*PC_LY-.065],i*3);}
+  const col=new Float32Array(base);L3.pts=addPoints(L3,pos,col,1.5,.55);L3.two=false;
+  L3.setArms=two=>{L3.two=two;const c=L3.pts.geometry.attributes.color;for(let i=0;i<N;i++){const f=two&&(arm[i]===2||arm[i]===4)?.22:1;c.setXYZ(i,base[i*3]*f,base[i*3+1]*f,base[i*3+2]*f);}c.needsUpdate=true;};
+  const armPt=(Rs,phi)=>{const r=Rs*Math.exp(k*(phi-Math.PI));return[(r*Math.cos(phi)+RSUN)*PC_LY,r*Math.sin(phi)*PC_LY,1.2];};
+  [["Perseus arm",9.9,Math.PI+.35],["Sagittarius–Carina arm",6.8,Math.PI-.45],["Scutum–Centaurus arm",4.8,Math.PI-.9],["Outer arm",13.8,Math.PI-.3],["Local arm (ours)",8.45,Math.PI+.22]]
+    .forEach(a=>addObj(L3,{name:a[0]+" (model)",zone:1,cls:"zone",prio:4,p:armPt(a[1],a[2]),showMax:260}));
+  addObj(L3,{name:"Far side: largely unmapped, drawn by symmetry",zone:1,cls:"zone",prio:4,p:[(11+RSUN)*PC_LY,0,2],showMax:330});
+})();
+L3.home=addObj(L3,{name:"Sun (you are here)",cls:"star",prio:0,p:[0,0,0],group:"Home",kind:"Our star, in the Local arm",tag:MEAS,
+  rows:[["Distance to the centre","26,990 ± 110 light-years"],["One orbit of the Galaxy","about 230 million years"],["Speed around the centre","about 230 km/s"],["Height above the disc's midplane","about 65 light-years"]],
+  how:"The distance to the centre was measured by tracking stars orbiting the central black hole (GRAVITY collaboration, 2021: 8,275 parsecs). Every star you saw in level 2 lies inside a small patch around this point.",
+  unk:"Exactly how the arms wrap around us. We sit inside the disc, so we map it the way you would map a forest from within it.",
+  actions:[{label:()=>L3.two?"Show the four-arm model":"Show two dominant arms",fn:()=>L3.setArms(!L3.two)}]});
+addObj(L3,{name:"Sagittarius A* (the centre)",cls:"dwarf",prio:1,p:[RSUN*PC_LY,0,-.065],group:"The Galaxy",kind:"Supermassive black hole",tag:MEAS,rows:[["Distance","26,990 light-years"],["Mass","about 4.3 million Suns"],["Light we see left","about 27,000 years ago"]],
+  how:"Its mass comes from decades of watching stars whip around an unseen point. The Event Horizon Telescope imaged its shadow in 2022. The central bar around it is about 20,000 to 30,000 light-years long, tilted roughly 27° to our line of sight.",
+  unk:"The exact length and angle of the bar, and how many arms begin at its ends.",actions:[{label:()=>L3.two?"Show the four-arm model":"Show two dominant arms",fn:()=>L3.setArms(!L3.two)}]});
+function buildGalaxy3(cat){const n=cat.globulars.length,p=new Float32Array(n*3),c=new Float32Array(n*3);cat.globulars.forEach((g,i)=>{p.set(g.p,i*3);c.set([1,.8,.35],i*3);});addPoints(L3,p,c,3.2,.95);
+  const GCN={"NGC 5139":["Omega Centauri","The largest globular cluster, about 10 million stars. Possibly the core of a galaxy the Milky Way swallowed."],"NGC 104":["47 Tucanae","A dense ball of very old stars, visible to the eye from the south."],
+    "NGC 6205":["M13, the Hercules cluster","In 1974 a radio message was beamed at it from Arecibo. It will arrive in about 25,000 years."],"NGC 6121":["M4","One of the nearest globular clusters."]};
+  for(const g of cat.globulars)if(GCN[g.n])addObj(L3,{name:GCN[g.n][0],cls:"moon",prio:2.5,p:g.p,group:"Globular clusters",kind:"Globular cluster",tag:MEAS,rows:[["Distance",nf(g.d,1)+" thousand light-years"],["Catalogue","Harris, "+n+" clusters plotted"]],how:GCN[g.n][1]+" Globular clusters swarm in a sphere around the centre, which is how the centre's direction was first found.",unk:"How these clusters formed so early, over 12 billion years ago."});
+  const SAT={lmc:["Large Magellanic Cloud","A satellite galaxy with about a hundredth of the Milky Way's stars, on its first or second pass by us."],smc:["Small Magellanic Cloud","Companion of the Large Cloud; the two are joined by a bridge of gas."],
+    sagittarius_1:["Sagittarius dwarf galaxy","Being torn apart by the Milky Way right now; its stars are strung in a stream that wraps the whole Galaxy."]};
+  for(const g of cat.galaxies)if(SAT[g.k])addObj(L3,{name:SAT[g.k][0],cls:"dwarf",prio:2,p:g.p.map(v=>v*1e3),group:"Satellite galaxies",kind:"Satellite galaxy",tag:MEAS,rows:[["Distance",nf(g.d*1e3,0)+" thousand light-years"]],how:SAT[g.k][1],unk:"How much dark matter each satellite carries."});
+  L3.objs.sort((a,b)=>0);}
+
+/* ---------- level 4: the Local Group ---------- */
+const L4=mkLevel(4,{name:"The Local Group",unit:"Mly",unitLy:1e6,min:.4,max:12,start:7,view:1.2,
+  note:"Every point is a real galaxy at its measured distance (Local Volume Database). Most are dwarf galaxies thousands of times fainter than the Milky Way. The dashed sphere marks roughly where the Local Group's gravity gives way to the expansion of space. Galaxy sizes are not to scale: at true size even Andromeda would be a small smudge here."});
+L4.home=addObj(L4,{name:"Milky Way (you are here)",cls:"star",prio:0,p:[0,0,0],group:"Large galaxies",kind:"Barred spiral galaxy",tag:MEAS,rows:[["Stars","100 to 400 billion"],["Disc width","about 100,000 light-years"]],
+  how:"Everything in level 3 is inside this point.",unk:"Our total mass, mostly dark matter, is known only to within a factor of about two."});
+function buildGroup4(cat){const big=[["Andromeda (M31)",galRD(10.6847,41.2688,2.50),"Spiral galaxy, the nearest large one",[["Distance","about 2.5 million light-years"],["Seen as it was","2.5 million years ago"],["Motion","approaching at about 110 km/s"]],
+    "The most distant thing visible to the unaided eye. Its distance comes from Cepheid variable stars, the method Hubble used in 1923 to prove other galaxies exist.","Whether it will collide with the Milky Way. Recent orbit studies put the chance near 50% within 10 billion years, not the certainty once assumed."],
+   ["Triangulum (M33)",galRD(23.4621,30.6599,2.73),"Spiral galaxy, third largest in the group",[["Distance","about 2.7 million light-years"]],"A smaller spiral, probably a satellite of Andromeda.","Whether it has already passed close to Andromeda once."],
+   ["IC 342",galRD(56.70,68.10,10.7),"Spiral galaxy beyond the Local Group",[["Distance","about 11 million light-years (uncertain)"]],"Hidden behind the Milky Way's dust, so it was overlooked for a long time despite being close and large.","Its distance; dust makes it hard to measure."]];
+  big.forEach(b=>addObj(L4,{name:b[0],cls:"star",prio:.5,p:b[1],group:"Large galaxies",kind:b[2],tag:["data","Measured position, hand-entered"],rows:b[3],how:b[4],unk:b[5]}));
+  const near=cat.galaxies.filter(g=>g.d<12),p=[],c=[];const HN={mw:"Milky Way",m_031:"Andromeda",m_033:"Triangulum",lmc:"the Large Magellanic Cloud"};
+  const bary=V.mul(big[0][1],.55);L4.count=cat.galaxies.filter(g=>V.len(V.sub(g.p,bary))<3.26).length;
+  for(const g of near){p.push(...g.p);const br=g.mv==null?.5:Math.max(.35,Math.min(1,(-g.mv)/16));c.push(.75*br,.85*br,1*br);
+    const lum=g.mv==null?null:Math.pow(10,-.4*(g.mv-4.83));
+    addObj(L4,{name:g.n,cls:"moon",prio:g.mv==null?4:2.5+(g.mv+20)/8,p:g.p,group:g.h==="mw"?"Milky Way satellites":g.h==="m_031"?"Andromeda satellites":"Other nearby galaxies",kind:"Dwarf galaxy"+(HN[g.h]?", satellite of "+HN[g.h]:""),tag:MEAS,
+      rows:[["Distance",fmtLy(g.d*1e6)],["Seen as it was",fmtYears(g.d*1e6)+" ago"],["Light output",lum==null?"–":lum<1e6?nf(lum,0)+" Suns":nf(lum/1e6,lum<1e8?1:0)+" million Suns"]],
+      how:"Distance from the brightness of known star types, such as the tip of the red giant branch. Source: Local Volume Database.",unk:lum!=null&&lum<1e5?"Galaxies this faint are only found close by. Many more like it surely exist, unseen, around other galaxies.":"How much of it is dark matter."});}
+  for(const b of big){p.push(...b[1]);c.push(1,.9,.7);}p.push(0,0,0);c.push(1,.9,.7);
+  addPoints(L4,new Float32Array(p),new Float32Array(c),3,.95);
+  const bp=[],bc=[];for(const b of[[0,0,0],...big.map(x=>x[1])]){bp.push(...b);bc.push(1,.85,.55);}addPoints(L4,new Float32Array(bp),new Float32Array(bc),9,.9);
+  ringSet(L4,bary,3.26,0x7db7e8,.4,true);
+  addObj(L4,{name:"Edge of the Local Group: inside, gravity beats cosmic expansion",zone:1,cls:"zone",prio:3,p:V.add(bary,[0,0,3.3]),showMin:3});
+  L4.home.rows.push(["Known galaxies in the Local Group",(L4.count+3)+" (catalogue of 21 Dec 2026)"]);}
+
+/* ---------- level 5: the local universe ---------- */
+const L5=mkLevel(5,{name:"The local universe",unit:"Mly",unitLy:1e6,min:12,max:1500,start:420,view:60,
+  note:"The small blue points near the middle are real dwarf galaxies (Local Volume Database, to 36 million light-years). The named clusters sit at published positions, rounded, and are marked approximate; the clouds drawn around them are illustrative. <strong>The flat band through the middle is not empty:</strong> it is the zone hidden from us by the Milky Way's own dust."});
+L5.home=addObj(L5,{name:"Local Group (you are here)",cls:"star",prio:0,p:[0,0,0],group:"Home",kind:"Our group of galaxies",tag:MEAS,rows:[["Our motion against the cosmic background","about 620 km/s, toward Hydra–Centaurus"]],
+  how:"Everything in level 4 is inside this point. Our motion is read from the cosmic microwave background, which looks slightly warmer in the direction we are heading.",unk:"How much of that motion is caused by the Great Attractor, by the Shapley supercluster behind it, and by the push of the Local Void."});
+const CL=[ // name, l, b, distance Mly, members drawn, spread Mly, kind, note
+ ["Virgo cluster",283.8,74.4,54,260,4,"Galaxy cluster, the nearest big one","About 1,300 galaxies. Its pull slows our share of the cosmic expansion. Inside it, distances from redshift fail, because galaxies fall around at over 1,000 km/s."],
+ ["Fornax cluster",236.7,-53.6,62,90,2.5,"Galaxy cluster","The second richest cluster within 100 million light-years."],
+ ["M81 group",142.1,40.9,11.8,30,1,"Galaxy group","One of the nearest groups beyond our own."],
+ ["Centaurus A group",309.5,19.4,12,30,1.2,"Galaxy group","Home of Centaurus A, the nearest giant radio galaxy."],
+ ["Sculptor group",97.4,-88,11.4,20,1.2,"Galaxy group","A loose string of galaxies near the south galactic pole."],
+ ["Leo I group",234.4,57,35,30,1.5,"Galaxy group","Contains M95, M96 and M105."],
+ ["Ursa Major cluster",145,66,60,70,4,"Galaxy cluster","A loose cluster of spirals, part of the Virgo supercluster."],
+ ["Antlia cluster",272.9,19.2,133,70,3,"Galaxy cluster","Third nearest rich cluster."],
+ ["Centaurus cluster",302.4,21.6,170,120,4,"Galaxy cluster","A massive cluster on the near side of the Great Attractor region."],
+ ["Hydra cluster",269.6,26.5,190,110,4,"Galaxy cluster","Paired with Centaurus in the Hydra–Centaurus supercluster."],
+ ["Norma cluster",325.3,-7.3,220,120,4,"Galaxy cluster, at the Great Attractor","Massive, but nearly hidden behind the Milky Way's dust. It was only recognised as a rich cluster in the 1990s."],
+ ["Pavo–Indus",332,-24,200,80,10,"Supercluster","A wall of galaxies on the far side of the Local Void."],
+ ["Perseus cluster",150.6,-13.3,240,160,5,"Galaxy cluster","One of the most massive nearby clusters, glowing in X-rays. It anchors the Perseus–Pisces chain."],
+ ["Pisces chain",128,-30,220,80,14,"Part of the Perseus–Pisces supercluster","A long filament of galaxies about 300 million light-years end to end."],
+ ["Leo cluster (Abell 1367)",235.1,73,300,90,4,"Galaxy cluster","With Coma, it forms the Coma supercluster, the heart of the 'Great Wall' found in 1989."],
+ ["Coma cluster",58.1,88,330,220,6,"Galaxy cluster","Over 1,000 bright galaxies. In 1933 Fritz Zwicky found its galaxies moving too fast for its visible mass: the first evidence of dark matter."],
+ ["Ophiuchus cluster",.6,9.3,390,90,4,"Galaxy cluster","Huge, but behind the centre of the Milky Way, so long overlooked."],
+ ["Hercules cluster",31.6,44.5,500,100,5,"Galaxy cluster","A cluster rich in spirals and colliding pairs."],
+ ["Shapley supercluster",312,30.7,650,420,28,"Supercluster, the largest concentration nearby","Thousands of galaxies in dozens of clusters. Part of our motion through space points at it."]];
+(function(){const R=rnd(21),p=[],c=[];
+  for(const a of CL){const o=galLB(a[1],a[2],a[3]);for(let i=0;i<a[4];i++){p.push(o[0]+gauss(R)*a[5],o[1]+gauss(R)*a[5],o[2]+gauss(R)*a[5]);c.push(.95,.8,.6);}
+    addObj(L5,{name:a[0],cls:a[4]>150?"star":"planet",prio:1+60/a[4],p:o,group:a[6].includes("group")?"Galaxy groups":"Clusters and superclusters",kind:a[6],tag:["radar","Published position, rounded (approximate)"],
+      rows:[["Distance","about "+fmtLy(a[3]*1e6)],["Seen as it was","about "+fmtYears(a[3]*1e6)+" ago"]],how:a[7]+" The cloud of points drawn around it is illustrative, not its real galaxies.",unk:"Distances at this range carry errors of 5 to 15%."});}
+  L5.clouds=addPoints(L5,new Float32Array(p),new Float32Array(c),1.6,.6);
+  const zp=new THREE.Mesh(new THREE.RingGeometry(14,1500,96,1),new THREE.MeshBasicMaterial({color:0x8a6a3a,transparent:true,opacity:.06,side:THREE.DoubleSide,depthWrite:false}));zp.rotation.x=-Math.PI/2;L5.root.add(zp);
+  const ga=galLB(307,9,220);ringSet(L5,V.mul(ga,.95),260,0x7db7e8,.3,true);
+  const Z=[["Great Attractor (hidden behind the Milky Way)",ga,1.2],["Laniakea: our supercluster; its boundary is a definition, not a wall",V.add(V.mul(ga,.95),[0,0,262]),2],
+    ["Zone of avoidance: hidden by our Galaxy's dust, not empty",galLB(60,0,520),2.2],["Local Void (approximate)",galLB(45,11,75),2.6],["Boötes Void, about 330 million light-years across",galRD(222.5,46,700),2.4],
+    ["Sloan Great Wall (about 1.1 billion light-years)",galRD(195,3,1100),2.4],["Real dwarf galaxies end here: the catalogue's limit",galLB(200,-30,37),3]];
+  Z.forEach(z=>addObj(L5,{name:z[0],zone:1,cls:"zone",prio:z[2],p:z[1],showMin:z[0].startsWith("Real")?0:z[0].startsWith("Local V")?40:140,showMax:z[0].startsWith("Real")?300:0}));})();
+function buildLocal5(cat){const n=cat.galaxies.length,p=new Float32Array(n*3),c=new Float32Array(n*3);cat.galaxies.forEach((g,i)=>{p.set(g.p,i*3);c.set([.55,.72,1],i*3);});addPoints(L5,p,c,1.8,.9);}
+
+/* ---------- level 6: the observable universe ---------- */
+const OM=.315,ORAD=9.2e-5;
+function cosmo(z,H0){const OL=1-OM-ORAD,E=a=>Math.sqrt(ORAD/(a*a*a*a)+OM/(a*a*a)+OL),DH=977.8/H0; // DH in Gly (and Gyr)
+  const integ=(a0,a1,f)=>{const n=4000,l0=Math.log(a0),h=(Math.log(a1)-l0)/n;let s=0;for(let i=0;i<=n;i++){const a=Math.exp(l0+i*h),w=i===0||i===n?1:i%2?4:2;s+=w*f(a)*a;}return s*h/3;};
+  const a=1/(1+z);return{dc:DH*integ(a,1,x=>1/(x*x*E(x))),look:DH*integ(a,1,x=>1/(x*E(x))),age:DH*integ(1e-9,a,x=>1/(x*E(x))),DH,eh:DH*integ(1,1e5,x=>1/(x*x*E(x)))};}
+const L6=mkLevel(6,{name:"The observable universe",unit:"Gly",unitLy:1e9,min:1.5,max:160,start:105,view:9,H0:67.4,
+  note:"Objects are placed where they are <strong>today</strong>, but each is seen as it was when its light left. The faint web of points is a statistical illustration of how galaxies cluster, not real galaxies. The outer sphere is not a wall: it is the farthest light that has had time to reach us, and every observer anywhere has one centred on themselves."});
+const DEEP6=[ // name, ra, dec, z, kind, tag, how, unk, prio
+ ["MoM-z14",150.09,2.27,14.44,"Galaxy, the most distant confirmed",["data","Confirmed by spectrum (Webb, 2025)"],"The current record holder, confirmed by its spectrum. Its sky position here is approximate.","Why galaxies this early are so bright. Models did not predict them.",1],
+ ["JADES-GS-z14-0",53.083,-27.856,14.18,"Galaxy",["data","Confirmed by spectrum (Webb and ALMA)"],"The previous record holder. Oxygen was detected in it, so stars had already lived and died.","How it built so many stars in under 300 million years.",1.6],
+ ["GN-z11",189.106,62.242,10.6,"Galaxy",["data","Confirmed by spectrum"],"Found by Hubble in 2016 and held the record until Webb. It hosts an early growing black hole.","How its black hole grew so fast.",2],
+ ["Quasar EUCL J1729+6410",262.2615,64.1717,7.77,"Quasar, the most distant known",["data","Confirmed by spectrum (Euclid, 2026)"],"Announced by ESA in July 2026. A black hole of around a billion Suns, feeding, when the universe was under 700 million years old.","How a black hole that large formed so early.",1.4],
+ ["Quasar J0313−1806",48.30,-18.10,7.642,"Quasar",["data","Confirmed by spectrum (2021)"],"The record quasar from 2021 to 2026.","As above.",2.4],
+ ["Hercules–Corona Borealis Great Wall",255,27.75,1.9,"Claimed structure, contested",["illus","Contested claim"],"A clustering of gamma-ray bursts that may trace a structure 10 billion light-years long. Many astronomers think it is a statistical fluke.","Whether it exists at all. If real, it would be larger than the standard model comfortably allows.",2.2],
+ ["Bullet Cluster",104.6,-55.9,.296,"Colliding galaxy clusters",["data","Measured"],"Two clusters that passed through each other. The hot gas stalled in the middle, but most of the mass (mapped by gravitational lensing) kept going: direct evidence for dark matter.","What dark matter is.",2],
+ ["3C 273",187.28,2.05,.158,"Quasar, the first identified",["data","Measured"],"In 1963 its spectrum showed it was billions of light-years away and therefore impossibly bright: the discovery of quasars.","–",2.6],
+ ["Sloan Great Wall",195,3,.073,"Wall of galaxies",["data","Measured"],"A sheet of galaxies about 1.4 billion light-years long, found in 2003.","Whether it is one bound structure or a chance alignment of several.",2.8]];
+L6.home=addObj(L6,{name:"Milky Way (you are here)",cls:"star",prio:0,p:[0,0,0],group:"Home",kind:"The centre of our observable universe, as every galaxy is of its own",tag:MEAS,rows:[],how:"",unk:"",
+  actions:[{label:()=>"Use Hubble constant "+(L6.H0===67.4?"73.5 (measured nearby)":"67.4 (from the early universe)"),fn:()=>{L6.H0=L6.H0===67.4?73.5:67.4;build6();}}]});
+DEEP6.forEach(d=>addObj(L6,{name:d[0],cls:d[3]>5?"dwarf":"planet",prio:d[8],ra:d[1],dec:d[2],z:d[3],p:[0,0,0],group:d[3]>5?"The most distant objects":"Landmarks",kind:d[4],tag:d[5],how6:d[6],unk:d[7],
+  actions:[{label:o=>L6.obs===o?"Return the view to the Milky Way":"See the observable universe from here",fn:o=>{L6.obs=L6.obs===o?L6.home:o;L6.hor.position.copy(t3(L6.obs.p));}}]}));
+const ZONE6=[["Edge of the observable universe: the cosmic microwave background","cmb",1.1],["Hubble radius: beyond this, galaxies recede faster than light","hub",2.3],["Event horizon: light sent today never reaches beyond this","eh",2.5]];
+ZONE6.forEach(z=>z.o=addObj(L6,{name:z[0],zone:1,cls:"zone",prio:z[2],p:[0,0,0]}));
+(function(){const R=rnd(31),NN=2600,nodes=[],N=52000,p=new Float32Array(N*3),c=new Float32Array(N*3);
+  for(let i=0;i<NN;i++){let v;do{v=[R()*2-1,R()*2-1,R()*2-1];}while(V.len(v)>1);nodes.push(v);}
+  const mate=nodes.map(a=>{let best=null,bd=9;for(let k=0;k<14;k++){const b=nodes[Math.floor(R()*NN)],d=V.len(V.sub(a,b));if(b!==a&&d<bd){bd=d;best=b;}}return best;});
+  for(let i=0;i<N;i++){const j=Math.floor(R()*NN),t=R(),a=nodes[j],b=mate[j],s=.012;const v=[a[0]+(b[0]-a[0])*t+gauss(R)*s,a[1]+(b[1]-a[1])*t+gauss(R)*s,a[2]+(b[2]-a[2])*t+gauss(R)*s];
+    const r=V.len(v);if(r>1){v[0]/=r*1.01;v[1]/=r*1.01;v[2]/=r*1.01;}p.set(v,i*3);const f=.35+.5*(1-Math.min(1,r));c.set([.62*f,.7*f,1*f],i*3);}
+  L6.web=new THREE.Group();L6.root.add(L6.web);addPoints(L6,p,c,1.3,.6,L6.web);L6.hor=new THREE.Group();L6.root.add(L6.hor);L6.obs=L6.home;})();
+function build6(){const H0=L6.H0,cm=cosmo(1089,H0),c0=cosmo(0,H0);L6.cm=cm;
+  while(L6.hor.children.length)L6.hor.remove(L6.hor.children[0]);
+  const sph=new THREE.Mesh(new THREE.SphereGeometry(cm.dc,48,32),new THREE.MeshBasicMaterial({color:0xe8a65a,wireframe:true,transparent:true,opacity:.07,depthWrite:false}));L6.hor.add(sph);
+  ringSet(L6,[0,0,0],cm.dc,0xe8a65a,.5,false,L6.hor);ringSet(L6,[0,0,0],cm.DH,0x7fd1a6,.45,true,L6.hor);ringSet(L6,[0,0,0],cm.eh,0xb79cf0,.45,true,L6.hor);
+  L6.web.scale.setScalar(cm.dc);L6.hor.position.copy(t3(L6.obs.p));
+  ZONE6[0].o.p=ZONE6[0].o.dpos=[0,0,cm.dc*1.02];ZONE6[1].o.p=ZONE6[1].o.dpos=[0,cm.DH,0];ZONE6[2].o.p=ZONE6[2].o.dpos=[0,-cm.eh,0];
+  for(const o of L6.objs){if(o.z==null)continue;const k=cosmo(o.z,H0);o.p=o.dpos=galRD(o.ra,o.dec,k.dc);
+    o.rows=[["Redshift",nf(o.z,o.z<1?3:2)],["Distance today",nf(k.dc,2)+" billion light-years"],["Its light travelled for",nf(k.look,2)+" billion years"],["Seen as it was when the universe was",k.age<1?nf(k.age*1e3,0)+" million years old":nf(k.age,1)+" billion years old"],
+      ["Moving away faster than light now",k.dc>cm.DH?"yes (space itself is stretching)":"no"],["Could light sent today ever reach it",k.dc<cm.eh?"yes":"no, never"]];
+    o.how=o.how6+" Distances use a standard model of the expanding universe with a Hubble constant of "+H0+" km/s per megaparsec.";}
+  const h=L6.home;h.rows=[["Hubble constant used",H0+" km/s per megaparsec"],["Age of the universe (this model)",nf(c0.age,2)+" billion years"],["Radius of the observable universe",nf(cm.dc,1)+" billion light-years"],
+    ["Hubble radius",nf(cm.DH,1)+" billion light-years"],["Event horizon",nf(cm.eh,1)+" billion light-years"]];
+  h.how="The edge is about "+nf(cm.dc,0)+" billion light-years away although the universe is under 14 billion years old, because space kept stretching while the light travelled. <strong>The Hubble constant is disputed:</strong> the early universe (Planck) gives 67.4, nearby measurements give about 73.5, and the gap is more than 7 standard errors. Use the button to see both. Matter density is held at 0.315 either way, a simplification.";
+  h.unk="Which Hubble constant is right, and whether dark energy is truly constant. DESI's 2025 to 2026 results hint that it may be weakening; this is not settled.";
+  if(level===6){if(fly)fly=null;renderCard();}}
+build6();
+
+/* ---------- level engine ---------- */
+function deepSelect(o,jump){sel=o;const L=deep[level],target=o===L.home?L.start:Math.max(o.view||L.view,L.min*.2);
+  if(jump){focus=o.dpos.slice();dist=target;fly=null;}else fly={from:focus.slice(),fromDist:dist,to:o,toDist:target,t:0,dur:2};
+  document.querySelectorAll("#nav button[data-k]").forEach(x=>x.setAttribute("aria-current",String(x.dataset.k===String(L.objs.indexOf(o)))));renderCard();}
+function goLevel(n,dir){if(n<1||n>6||n===level)return;if(beam)stopBeam(true);labels.forEach(L=>L.e.hidden=true);
+  const physLy=dist*(level===1?LY_PER_AU:deep[level].unitLy);level=n;fly=null;$("#level").value=String(n);
+  document.querySelectorAll(".l1").forEach(e=>e.hidden=n!==1);
+  if(n===1){labels=L1labels;sel=byId.sun;cmp=null;compute(simMs);focus=sel.dpos.slice();dist=dir==="down"?2900:compressed?34:80;}
+  else{const L=deep[n];labels=L.labels;sel=L.home;focus=[0,0,0];dist=dir==="up"?L.min*1.04:dir==="down"?L.max*.96:L.start;if(n===6){L6.obs=L6.home;L6.hor.position.set(0,0,0);}}
+  buildNav();renderCard();note();resize();}
+function renderDeepCard(){const c=$("#card"),o=sel,L=deep[level];
+  let h='<button id="cardToggle">Hide</button><h2>'+o.name+'</h2><div class="kind">'+(o.kind||"")+'</div><span class="tag '+o.tag[0]+'">'+o.tag[1]+'</span>'+dlHtml(o.rows||[]);
+  if(o.actions)h+='<div class="row">'+o.actions.map((a,i)=>'<button data-act="'+i+'">'+a.label(o)+'</button>').join("")+'</div>';
+  h+=sec("How we know","<p>"+o.how+"</p>")+sec("Still unknown","<p>"+o.unk+"</p>");
+  if(o!==L.home)h+='<div class="row"><button id="goHome">Back to '+L.home.name.replace(" (you are here)","")+'</button></div>';
+  c.innerHTML=h;c.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>{o.actions[+b.dataset.act].fn(o);renderCard();});
+  const gh=$("#goHome");if(gh)gh.onclick=()=>deepSelect(L.home);wireToggle();}
+
+/* ---------- catalogues ---------- */
+(function(){const e=$("#load");let pending=3;const done=()=>{if(--pending===0&&loaded>=toLoad)e.textContent="";if(level!==1){buildNav();}};
+  fetch("data/catalog.json").then(r=>r.json()).then(cat=>{buildGalaxy3(cat);buildGroup4(cat);buildLocal5(cat);done();
+    const b64=t=>{const bin=atob(t),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u.buffer;};
+    return fetch("data/stars.json").then(r=>r.json()).then(j=>{buildStars(cat,b64(j.pos),b64(j.col));done();done();});})
+   .catch(err=>{e.textContent="Could not load the star and galaxy catalogues: "+err.message;});})();
+buildNav();compute(simMs);buildOrbits();resize();note();
+renderCard();loadMsg();
+window.__cosmos={B,byId,compute,select,goLevel,deep,deepSelect,cosmo,get level(){return level;},zoom,get state(){return{simMs,dist,compressed};},set time(ms){simMs=ms;}};
+requestAnimationFrame(frame);
+})();
+</script>
+
+</body></html>
