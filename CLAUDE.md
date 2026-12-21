@@ -37,6 +37,7 @@ A static, zero-build 3D explorer of space in six levels: (1) the solar system at
 - Don't hard-code the current year; derive it from `simMs` / `Date`.
 
 ## UI principles (agreed in the 2026-12 design review)
+- Opening view: the whole observable universe (level 6, no card), with a hint to zoom in. Zooming in walks down the six levels to Earth. Links (`#l=…`, `#play=…`) open their own view instead.
 - Scene first, text on demand: with nothing selected, the 3D view gets at least 85% of the screen. The card opens only when the user picks something; detail sits behind "More".
 - The level and the way back are always visible (the scale rail; a level pill on phones).
 - Honesty is layered, not deleted: the provenance tag on every card, a caveat chip per level, the full sentence one tap or hover away.
@@ -45,6 +46,7 @@ A static, zero-build 3D explorer of space in six levels: (1) the solar system at
   - **Short screens** (≤ 500 px tall, i.e. phones on their side): compact top bar, the card is a 260 px side panel ending above the zoom buttons, the time pill sits above the ruler on the left.
   - **Tablets in portrait** (761-1080 px): the time pill sits above the ruler on the left, clear of the card.
   - During an activity (`body.playing`) the caption replaces the time pill everywhere except wide desktops.
+  - Touches and wheel events that start on a label still turn and zoom the scene (`ptrDown`/`onWheel` are also attached to `#labels`), because the opening view puts a label at the centre.
   - Touch screens get 40-44 px targets. Widths are content-box, so a `max-height` must also leave room for padding.
 
 ## Play rules (agreed in the 2026-12 panel; full spec in `docs/PLAY-SPEC.md`)

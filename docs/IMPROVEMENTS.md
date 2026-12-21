@@ -49,7 +49,7 @@ From a five-reviewer audit on 2026-12-21. The reviewers were graphics/performanc
 The designers were interaction, content and information architecture. They agreed on **scene first, text on demand**. With nothing selected, the 3D view gets at least 85% of the screen. Honesty stays, but as short chips and one tap deeper, not as paragraphs.
 
 **Phase 1: shipped**
-- ✅ No card at launch; the first view frames a sunlit Earth with a one-time gesture hint.
+- ✅ No card at launch, with a one-time gesture hint. The first view was a sunlit Earth; since 2026-12-21 it is the whole observable universe, and you zoom in to Earth.
 - ✅ Compact card: width, orbit, and "from Earth now · light time". Everything else (data, live numbers, How we know, Still unknown, Compare) sits behind **More**. The card closes with ✕.
 - ✅ The footer paragraph is replaced by a caveat chip per level (tap it for the full note) and a headline toast on entering each level.
 - ✅ Zone labels cut to 1-3 words, with the full sentence on hover. Moon labels only appear near their planet. The ruler shows distance only, with light time on hover.

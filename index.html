@@ -112,6 +112,7 @@ button:disabled,button[aria-disabled="true"]{opacity:.45;cursor:default}
 #cardSay{float:right;padding:2px 8px;line-height:1.2;margin-right:6px}
 #zoomer{pointer-events:auto;display:flex;gap:4px} #zoomer button{width:36px;height:34px;padding:0;font-size:18px;background:var(--panel)}
 #time #date{padding:0 2px;border:0;background:none;font:500 12px var(--mono);color:var(--sun)} #time #date.warn{color:var(--radar)}
+body.playing #toast{display:none}
 /* touch screens: 40-44 px targets */
 @media (pointer:coarse){#cap button,#zoomer button,.pl,#pPlay input{min-height:44px} #cap button,#zoomer button{min-width:44px}
   #tools button,#railPill{height:40px;min-width:40px} .pop{top:calc(var(--st) + 58px)} #time button{min-height:40px;min-width:40px} #time #date{min-height:24px}
@@ -134,7 +135,7 @@ button:disabled,button[aria-disabled="true"]{opacity:.45;cursor:default}
   #card:has(details.more[open]){max-height:calc(100dvh - var(--st) - 196px)}
   #foot{bottom:calc(var(--sheet) + var(--sb))}
   #time{bottom:calc(var(--sheet) + var(--sb) + 60px)}
-  #toast{top:auto;bottom:calc(var(--sheet) + var(--sb) + 120px);font-size:13px}
+  #toast{top:calc(var(--st) + 58px);font-size:13px}
   #cap{left:8px;right:8px;bottom:calc(var(--sheet) + var(--sb) + 116px);font-size:15px}
   /* during an activity the caption replaces the time pill, and the sheet stays short so the caption fits above it */
   body.playing #time{display:none}
@@ -164,12 +165,14 @@ button:disabled,button[aria-disabled="true"]{opacity:.45;cursor:default}
 }
 @media (max-width:420px){
   #railNum{display:none} #tools{gap:4px}
-  #railPill{max-width:calc(100vw - var(--sl) - var(--sr) - 206px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #railPill{max-width:calc(100vw - var(--sl) - var(--sr) - 206px);white-space:normal;line-height:1.1;font-size:12px;text-align:left;padding:3px 8px}
+  #foot{gap:8px;padding-left:10px;padding-right:10px} #ruler{max-width:100px;font-size:11px} #chip{font-size:10px;padding:3px 7px;white-space:nowrap}
 }
+@media (max-width:340px){#ruler{display:none}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto;transition:none!important}}
 </style>
 
-<canvas id="gl" aria-label="3D view of the solar system"></canvas>
+<canvas id="gl" aria-label="3D view of the observable universe"></canvas>
 <div id="labels"></div>
 
 <h1 id="brand">Cosmos explorer</h1>
@@ -548,7 +551,7 @@ function renderCard(){const c=$("#card");if(level!==1)return renderDeepCard();
   if(b.alt)$("#vAlt").onclick=()=>{venusAlt=!venusAlt;b.mesh.material.map=tex(venusAlt?b.alt:b.tex);b.mesh.material.needsUpdate=true;renderCard();};
   const bb=$("#bBeam");if(bb)bb.onclick=startBeam;
   renderCmp();updateLive();wireToggle();}
-function wireToggle(){const t=$("#cardToggle"),c=$("#card");c.hidden=!cardOpen;t.textContent="✕";t.setAttribute("aria-label","Close");t.onclick=()=>{cardOpen=false;c.hidden=true;hush();};
+function wireToggle(){const t=$("#cardToggle"),c=$("#card");c.hidden=!cardOpen;if(cardOpen)hideToast();t.textContent="✕";t.setAttribute("aria-label","Close");t.onclick=()=>{cardOpen=false;c.hidden=true;hush();};
   if(window.speechSynthesis){const sb=document.createElement("button");sb.id="cardSay";sb.innerHTML=SPK_SVG;sb.setAttribute("aria-label","Read this card aloud");sb.title="Read this card aloud";sb.setAttribute("aria-pressed","false");t.after(sb);
     sb.onclick=()=>{if(speechSynthesis.speaking){hush();sb.setAttribute("aria-pressed","false");return;}sb.setAttribute("aria-pressed","true");speakNow(cardText(),()=>sb.setAttribute("aria-pressed","false"));};}
   const mo=c.querySelector("details.more");if(mo)mo.ontoggle=()=>{moreOpen=mo.open;};}
@@ -589,7 +592,10 @@ function stopBeam(quiet){if(!beam)return;beam=null;if(beamLabel){beamLabel.e.rem
 /* ---------- controls ---------- */
 const ptrs=new Map();let pinch0=0;
 let tap0=null;
-canvas.addEventListener("pointerdown",e=>{closePops();tap0=ptrs.size?null:[e.clientX,e.clientY,performance.now()];canvas.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);if(ptrs.size===2){const p=[...ptrs.values()];pinch0=Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1]);}});
+function ptrDown(e){closePops();tap0=ptrs.size?null:[e.clientX,e.clientY,performance.now()];canvas.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);if(ptrs.size===2){const p=[...ptrs.values()];pinch0=Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1]);}}
+canvas.addEventListener("pointerdown",ptrDown);
+// a touch that starts on a label still turns, pinches and taps the scene (a tap picks that label via pick()); mouse clicks on labels work as before
+labRoot.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"&&e.target.closest(".lb"))ptrDown(e);});
 canvas.addEventListener("pointermove",e=>{const p=ptrs.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];ptrs.set(e.pointerId,[e.clientX,e.clientY]);
   if(ptrs.size===1){az-=dx*.006;el=Math.max(-1.5,Math.min(1.5,el+dy*.006));}
   else if(ptrs.size===2){const q=[...ptrs.values()],d=Math.hypot(q[0][0]-q[1][0],q[0][1]-q[1][1]);if(pinch0>0)zoom(pinch0/d);pinch0=d;}});
@@ -597,7 +603,7 @@ canvas.addEventListener("pointermove",e=>{const p=ptrs.get(e.pointerId);if(!p)re
   if(n==="pointerup"&&tap0&&!ptrs.size&&Math.hypot(e.clientX-tap0[0],e.clientY-tap0[1])<6&&performance.now()-tap0[2]<500)pick(e.clientX,e.clientY);tap0=null;}));
 function pick(x,y){let best=null,bd=24;for(const L of labels){if(!L.on||L.e.tagName!=="BUTTON")continue;const d=Math.max(0,Math.hypot(x-L.sx,y-L.sy)-(L.rp||0));if(d<bd){bd=d;best=L;}}
   if(best){const o=best.obj;o.deep?deepSelect(o):select(o.id);}}
-canvas.addEventListener("wheel",e=>{e.preventDefault();zoom(Math.exp(e.deltaY*.0014));},{passive:false});
+const onWheel=e=>{e.preventDefault();zoom(Math.exp(e.deltaY*.0014));};canvas.addEventListener("wheel",onWheel,{passive:false});labRoot.addEventListener("wheel",onWheel,{passive:false});
 function minDist(){const o=fly?fly.to:sel;return o&&o.r?radAU(o)*1.25:1e-6;}
 function zoom(k){
   if(level===1){if(fly){fly.toDist=Math.max(minDist(),Math.min(3000,fly.toDist*k));return;}const nd=dist*k;if(nd>3000)return goLevel(2,"up");dist=Math.max(minDist(),nd);return;}
@@ -672,7 +678,7 @@ function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);c
 addEventListener("resize",resize);
 let last=performance.now(),orbBuiltMs=simMs,frameErr=false;
 function frame(now){requestAnimationFrame(frame);try{step(now);}catch(err){if(!frameErr){frameErr=true;console.error(err);$("#load").textContent="Display error: "+err.message;}}}
-function step(now){const dt=Math.min(.1,(now-last)/1000);last=now;
+function step(now){const dt=Math.max(0,Math.min(.1,(now-last)/1000));last=now;
   if(level===1){if(beam){beam.s+=dt*beam.speed;simMs+=dt*beam.speed*1000;}else simMs+=dt*rate*1000;
     compute(simMs);if(Math.abs(simMs-orbBuiltMs)>20*365.25*864e5){buildOrbits();orbBuiltMs=simMs;}}
   if(fly){fly.t+=dt/fly.dur;const t=Math.min(1,fly.t),s=t*t*(3-2*t),sep=V.len(V.sub(fly.to.dpos,fly.from));
@@ -693,7 +699,7 @@ function step(now){const dt=Math.min(.1,(now-last)/1000);last=now;
     $("#ruler").hidden=compressed;if(!compressed){$("#rulerT").textContent=fmtDist(len);$("#ruler").title="Light crosses this bar in "+fmtLight(len*LIGHT_S_PER_AU);}
     if(now-lastLive>500){lastLive=now;updateLive();}
   }else{const L=deep[level];L.root.position.copy(t3(V.mul(focus,-1)));if(L.tick)L.tick();renderer.render(L.scene,camera);
-    $("#ruler").hidden=false;const ly=len*L.unitLy;$("#rulerT").textContent=fmtLy(ly)+(level===6?" (today)":"");$("#ruler").title="Light crosses this bar in "+fmtYears(ly);}
+    $("#ruler").hidden=false;const ly=len*L.unitLy;$("#rulerT").textContent=fmtLy(ly)+(level===6&&innerWidth>420?" (today)":"");$("#ruler").title=(level===6?"Distance today. ":"")+"Light crosses this bar in "+fmtYears(ly);}
   railProgress();placeLabels();}
 
 /* =====================  LEVELS 2 to 6  (galactic coordinates: x to the galactic centre, z to the north galactic pole)  ===================== */
@@ -1115,7 +1121,7 @@ function linkHere(){const q=new URLSearchParams();q.set("l",level);const o=level
   return location.origin+location.pathname+"#"+q;}
 function applyHash(){const q=new URLSearchParams(location.hash.slice(1)),l=+q.get("l")||1,o=q.get("o"),pl=q.get("play"),t=Date.parse((q.get("t")||"")+"Z");
   if(pl&&pl!=="bday"&&(ACT[pl]||/^find:\d$/.test(pl)))return playStart(pl);
-  if(l===1){if(isFinite(t)){simMs=t;compute(simMs);buildOrbits();}if(q.get("s")==="e"&&!compressed)setCompressed(true);if(o&&byId[o]&&KIND[byId[o].kind])select(o);}
+  if(l===1){if(level!==1)goLevel(1,"jump");if(isFinite(t)){simMs=t;compute(simMs);buildOrbits();}if(q.get("s")==="e"&&!compressed)setCompressed(true);if(o&&byId[o]&&KIND[byId[o].kind])select(o);}
   else if(l>=2&&l<=6){goLevel(l,"jump");const x=o&&resolve(l+":"+o);if(x)deepSelect(x,true);}}
 $("#bLink").onclick=()=>{const u=linkHere();(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{toast("Link copied");say("Link copied");},()=>{const i=$("#linkOut");i.value=u;i.hidden=false;i.select();});};
 /* go to a date */
@@ -1131,8 +1137,9 @@ $("#dateIn").onblur=e=>{e.target.classList.add("vh");e.target.tabIndex=-1;};
     return getJSON("data/stars.json").then(j=>{buildStars(cat,b64(j.pos),b64(j.col));done();done();});})
    .catch(err=>{e.textContent="Could not load the star and galaxy catalogues: "+err.message;readyRes();});})();
 buildNav();compute(simMs);buildOrbits();resize();note();
-{const e=byId.earth,sd=t3(V.mul(e.pos,-1)).normalize();focus=e.dpos.slice();dist=radAU(e)*fit()*1.7;az=Math.atan2(sd.x,sd.z)+.75;el=.22;}
-railSync();setRate();renderCard();loadMsg();toast("Drag to turn · scroll or pinch to zoom out through six scales");document.documentElement.lang="en";
+// opening view: the whole observable universe; zooming in walks down the six levels to Earth. Narrow (portrait) screens start farther out so the edge fits.
+goLevel(6,"jump");dist=Math.min(150,L6.start/Math.min(1,camera.aspect*1.1));
+railSync();setRate();renderCard();loadMsg();toast("Drag to turn · scroll or pinch to zoom in, all the way down to Earth");document.documentElement.lang="en";
 if(location.hash.length>1){const q=new URLSearchParams(location.hash.slice(1));(+q.get("l")>1)?ready.then(applyHash):applyHash();}
 window.__cosmos={B,byId,compute,select,goLevel,deep,deepSelect,cosmo,get level(){return level;},zoom,get state(){return{simMs,dist,compressed,rateIdx,paused,sel:sel&&(sel.id||sel.name),cardOpen};},set time(ms){simMs=ms;},
   ready,birthday,resolve,play:playStart,exit:playExit,next:()=>$("#capNext").click(),answer:j=>choose(j),hash:linkHere,moonNode,
