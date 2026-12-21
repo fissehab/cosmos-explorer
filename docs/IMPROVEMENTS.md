@@ -44,3 +44,24 @@ From a five-reviewer audit on 2026-12-21. The reviewers were graphics/performanc
 - Stand on any star and look back (first-person sky, constellations warping).
 - "Past light cone" mode: show where things were when the light now arriving left them.
 - One HDR photometric pipeline for all six levels.
+
+## UX redesign: what three designers agreed (2026-12-21)
+The designers were interaction, content and information architecture. They agreed on **scene first, text on demand**. With nothing selected, the 3D view gets at least 85% of the screen. Honesty stays, but as short chips and one tap deeper, not as paragraphs.
+
+**Phase 1: shipped**
+- ✅ No card at launch; the first view frames a sunlit Earth with a one-time gesture hint.
+- ✅ Compact card: width, orbit, and "from Earth now · light time". Everything else (data, live numbers, How we know, Still unknown, Compare) sits behind **More**. The card closes with ✕.
+- ✅ The footer paragraph is replaced by a caveat chip per level (tap it for the full note) and a headline toast on entering each level.
+- ✅ Zone labels cut to 1-3 words, with the full sentence on hover. Moon labels only appear near their planet. The ruler shows distance only, with light time on hover.
+- ✅ Object list closed by default; Moons collapsed. Title hidden on phones.
+
+**Phase 2: next**
+- ⬜ **Scale rail** replaces the level `<select>`: six named rungs, with a cursor that slides as you zoom and a toast on every level change. On phones it becomes a level pill with ‹.
+- ⬜ **Top-right tools**: Search (a popover with about 8 highlights per level plus "All (n)", and search across all levels), a View menu (True scale, Orbits, Labels Key/All/None), and an "i" icon for Sources.
+- ⬜ **Time pill**, level 1 only, at the bottom centre: ◀◀ ▶/❚❚ ▶▶, date, Today, with reverse rates. Sunbeam becomes a card action. The bar stops reflowing between levels.
+- ⬜ **Tap-to-pick** on the canvas (nearest label within 24 px), 44 px label hit areas, and a crossfade between levels.
+- ⬜ **Phone bottom sheet** with peek (88 px), half and full snap points; the time pill rises above it.
+- ⬜ **Content**: a hook sentence per object, a "Getting there" line (light · Voyager), and jargon (magnitudes, spectral types) moved behind More. Remove the boilerplate on dwarf-galaxy and cluster cards.
+
+**Later**
+- ⬜ "Journey out" tour: step the rail automatically with the six headlines.
