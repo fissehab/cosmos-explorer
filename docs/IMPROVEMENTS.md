@@ -55,13 +55,17 @@ The designers were interaction, content and information architecture. They agree
 - ✅ Zone labels cut to 1-3 words, with the full sentence on hover. Moon labels only appear near their planet. The ruler shows distance only, with light time on hover.
 - ✅ Object list closed by default; Moons collapsed. Title hidden on phones.
 
-**Phase 2: next**
-- ⬜ **Scale rail** replaces the level `<select>`: six named rungs, with a cursor that slides as you zoom and a toast on every level change. On phones it becomes a level pill with ‹.
-- ⬜ **Top-right tools**: Search (a popover with about 8 highlights per level plus "All (n)", and search across all levels), a View menu (True scale, Orbits, Labels Key/All/None), and an "i" icon for Sources.
-- ⬜ **Time pill**, level 1 only, at the bottom centre: ◀◀ ▶/❚❚ ▶▶, date, Today, with reverse rates. Sunbeam becomes a card action. The bar stops reflowing between levels.
-- ⬜ **Tap-to-pick** on the canvas (nearest label within 24 px), 44 px label hit areas, and a crossfade between levels.
-- ⬜ **Phone bottom sheet** with peek (88 px), half and full snap points; the time pill rises above it.
-- ⬜ **Content**: a hook sentence per object, a "Getting there" line (light · Voyager), and jargon (magnitudes, spectral types) moved behind More. Remove the boilerplate on dwarf-galaxy and cluster cards.
+**Phase 2: shipped**
+- ✅ Scale rail replaces the level `<select>`: six named rungs, outermost on top, with a progress bar under the current rung that fills as you zoom out. Clicking the current rung returns to its whole view. On phones the rail is a level pill. Level changes fade in, show a headline toast, and are announced to screen readers.
+- ✅ Top-right tools: Search (the level's object list, plus search across all six levels; `/` opens it), View (True scale and Orbits on level 1; Labels Key/All/None) and ⓘ (Sources).
+- ✅ Time pill (level 1 only): ◀◀ ❚❚ ▶▶ (down to −1 year/s), date, rate, Today. A toast warns when the date leaves 1800-2050. Sunbeam is now an action on the Sun and Earth cards. Removed: the bar, the `.l1` reflow and "Back to …".
+- ✅ Tap-to-pick on the canvas (nearest body within 24 px, including culled labels), larger label hit areas, Esc closes popovers and then the card.
+- ✅ Phone bottom sheet (grows to 80% when More is open); the time pill and footer rise above it.
+
+**Phase 3: next**
+- ⬜ Content: a hook sentence per object, a "Getting there" line (light · Voyager), and curated highlights (6-10 per level) at the top of the Search list.
+- ⬜ Remove the boilerplate on dwarf-galaxy and cluster cards.
+- ⬜ Swipe gestures on the phone sheet (peek, half, full).
 
 **Later**
 - ⬜ "Journey out" tour: step the rail automatically with the six headlines.

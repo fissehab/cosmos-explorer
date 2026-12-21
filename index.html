@@ -4,113 +4,153 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: one full-screen 3D view; a thin instrument bar on top, object index on the left, fact card on the right (both become sheets on a phone). Deliberately single dark theme: this is a view of space. */
+/* Layout: the 3D view fills the screen. Chrome is kept to the edges: scale rail (top left), tools (top right), time pill (bottom centre, level 1 only),
+   scale ruler and caveat chip (bottom left), fact card (right; a bottom sheet on phones) that opens only when something is picked.
+   Deliberately single dark theme: this is a view of space. */
 :root{
   color-scheme:dark;
-  --void:#05060b; --panel:rgba(14,16,26,.86); --line:#262a3d; --ink:#ece8dc; --dim:#9a9bb0;
+  --void:#05060b; --panel:rgba(14,16,26,.88); --line:#262a3d; --ink:#ece8dc; --dim:#9a9bb0;
   --sun:#f2c66a; --photo:#7fd1a6; --radar:#e8a65a; --illus:#b79cf0; --data:#7db7e8;
   --display:"Space Grotesk",system-ui,sans-serif; --text:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+  --st:env(safe-area-inset-top,0px); --sb:env(safe-area-inset-bottom,0px); --sl:max(16px,env(safe-area-inset-left,0px)); --sr:max(16px,env(safe-area-inset-right,0px)); --sheet:0px;
 }
 html,body{height:100%}
 body{background:var(--void);color:var(--ink);font:14px/1.45 var(--text);overflow:hidden}
 canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
-button,select{font:inherit;color:var(--ink);background:#151828;border:1px solid var(--line);border-radius:6px;padding:5px 9px;cursor:pointer}
+button,select,input{font:inherit;color:var(--ink);background:#151828;border:1px solid var(--line);border-radius:6px;padding:5px 9px;cursor:pointer}
 button:hover,select:hover{border-color:#4a4f70}
-button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
 button[aria-pressed="true"]{background:#2a2412;border-color:var(--sun);color:var(--sun)}
-#bar{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:5;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;
-  padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
-  background:linear-gradient(var(--panel),rgba(5,6,11,0))}
-#bar h1{font:600 16px var(--display);margin:0 6px 0 0;letter-spacing:.01em}
-#date{font:500 12px var(--mono);color:var(--sun);min-width:17ch}
-.sp{flex:1}
-#nav{position:fixed;z-index:4;left:max(16px,env(safe-area-inset-left,0px));top:calc(env(safe-area-inset-top,0px) + 58px);bottom:64px;width:150px;overflow-y:auto;
-  display:flex;flex-direction:column;gap:2px;scrollbar-width:thin}
-#nav button{text-align:left;background:transparent;border-color:transparent;padding:3px 8px;color:var(--ink)}
-#nav button:hover{background:#151828}
+[hidden]{display:none!important}
+.dim{color:var(--dim)}
+/* top left: wordmark + scale rail */
+#brand{position:fixed;z-index:5;top:calc(var(--st) + 12px);left:var(--sl);font:600 14px var(--display);letter-spacing:.01em;margin:0;pointer-events:none;text-shadow:0 0 6px #000}
+#rail{position:fixed;z-index:5;top:calc(var(--st) + 40px);left:var(--sl)}
+#railPill{display:none}
+#rungs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column-reverse;gap:1px}
+.rung{display:block;width:100%;text-align:left;background:none;border:0;border-radius:4px;padding:3px 8px 3px 4px;font-size:12px;color:var(--dim);text-shadow:0 0 6px #000}
+.rung::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;border:1px solid currentColor;margin-right:8px;vertical-align:middle}
+.rung:hover{color:var(--ink);background:rgba(21,24,40,.7)}
+.rung.cur{color:var(--sun);font-weight:600}
+.rung.cur::before{background:currentColor}
+.rung.cur::after{content:"";display:block;height:2px;margin:3px 0 0 14px;width:calc(var(--f,0)*(100% - 14px));background:var(--sun);opacity:.6;border-radius:1px}
+/* top right: tools and their popovers */
+#tools{position:fixed;z-index:6;top:calc(var(--st) + 10px);right:var(--sr);display:flex;gap:6px}
+#tools button{min-width:36px;height:34px}
+.pop{position:fixed;z-index:7;top:calc(var(--st) + 52px);right:var(--sr);width:320px;max-height:calc(100% - 140px);overflow-y:auto;background:#0d0f1a;border:1px solid var(--line);border-radius:10px;padding:10px 12px;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.pop h3{font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:10px 0 4px}
+.pop .row{margin-top:4px}
+#q{width:100%;cursor:text;padding:7px 10px;position:sticky;top:0;z-index:1;background:#151828}
+#results button,#nav button{display:block;width:100%;text-align:left;background:transparent;border-color:transparent;padding:4px 8px;color:var(--ink)}
+#results button:hover,#nav button:hover{background:#151828}
+#results small{color:var(--dim);margin-left:6px}
 #nav button[aria-current="true"]{color:var(--sun);border-color:var(--line);background:var(--panel)}
-#card{position:fixed;z-index:4;right:max(16px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 58px);width:330px;max-height:calc(100% - 130px);
+#nav details{margin:6px 0 0} #nav details>div{display:flex;flex-direction:column;gap:1px}
+/* fact card */
+#card{position:fixed;z-index:4;right:var(--sr);top:calc(var(--st) + 54px);width:300px;max-height:calc(100% - 140px);
   overflow-y:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;backdrop-filter:blur(6px)}
 #card h2{font:600 22px var(--display);margin:0;text-wrap:balance}
 #card .kind{color:var(--dim);font-size:12px;margin-bottom:8px}
+#card h3{font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:12px 0 3px}
+#card p{margin:0 0 6px}
+#card .more>summary{margin-top:4px}
+#cardToggle{float:right;padding:2px 9px;font-size:15px;line-height:1.2}
 .tag{display:inline-block;font:500 11px var(--mono);padding:2px 7px;border-radius:4px;border:1px solid currentColor;margin:2px 0 8px}
 .tag.photo{color:var(--photo)}.tag.radar{color:var(--radar)}.tag.illus{color:var(--illus)}.tag.data{color:var(--data)}
 dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:8px 0}
 dt{color:var(--dim)} dd{margin:0;text-align:right;font:13px var(--mono);font-variant-numeric:tabular-nums}
-#card h3{font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:12px 0 3px}
-#card p{margin:0 0 6px}
 .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}
 .discs{display:flex;align-items:flex-end;gap:14px;margin:10px 0 4px;min-height:40px}
 .discs figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:var(--dim)}
 .discs i{display:block;border-radius:50%;background:var(--sun)} .discs figure+figure i{background:var(--data)}
 table.cmp{width:100%;border-collapse:collapse;font-size:12px} table.cmp td,table.cmp th{padding:3px 4px;border-top:1px solid var(--line);text-align:right;font-family:var(--mono)}
 table.cmp td:first-child,table.cmp th:first-child{text-align:left;font-family:var(--text);color:var(--dim)}
+details{margin-top:8px} summary{cursor:pointer;font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);padding:3px 0;list-style-position:inside}
+summary:hover{color:var(--ink)}
+/* labels over the scene */
 #labels{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}
 .lb{position:absolute;left:0;top:0;white-space:nowrap;font:500 11px var(--text);color:var(--ink);pointer-events:auto;cursor:pointer;padding:2px 4px 2px 0;
   text-shadow:0 0 4px #000,0 0 2px #000;background:none;border:0;border-radius:0}
+button.lb::after{content:"";position:absolute;inset:-9px -4px}
 .lb::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:currentColor;margin-right:5px;vertical-align:middle;transform:translateX(-2.5px)}
 .lb.nodot::before{visibility:hidden}
 .lb.k-star{color:var(--sun)}.lb.k-moon{color:#b9bccb}.lb.k-dwarf{color:#d8c7f5}.lb.k-craft{color:var(--data)}.lb.k-zone{color:var(--dim);cursor:default;font-style:italic;opacity:.75}
 .lb.sel{font-weight:600;text-decoration:underline;text-underline-offset:3px}
-#foot{position:fixed;z-index:4;left:0;right:0;bottom:env(safe-area-inset-bottom,0px);display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap;
-  padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));pointer-events:none;font-size:12px;color:var(--dim)}
-#ruler{font-family:var(--mono);color:var(--ink)} #ruler b{display:block;width:96px;height:5px;border:1px solid var(--ink);border-top:0;margin-bottom:3px}
-#note{max-width:52ch;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;color:var(--ink);pointer-events:auto}
-#note strong{color:var(--radar);font-weight:600}
+/* bottom: time pill (level 1), ruler + caveat chip, loading */
+#time{position:fixed;z-index:5;left:50%;transform:translateX(-50%);bottom:calc(var(--sb) + 12px);display:flex;align-items:center;gap:4px;
+  background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:4px 6px;backdrop-filter:blur(6px)}
+#time button{border-radius:16px;padding:3px 9px;font-size:12px;background:transparent;border-color:transparent}
+#time button:hover{border-color:var(--line)}
+#tPlay{min-width:34px}
+#tRead{display:flex;flex-direction:column;align-items:center;line-height:1.15;padding:0 6px;min-width:15ch}
+#date{font:500 12px var(--mono);color:var(--sun);white-space:nowrap}
+#date.warn{color:var(--radar)}
+#rateL{font:10px var(--mono);color:var(--dim)}
+#foot{position:fixed;z-index:4;left:0;right:0;bottom:var(--sb);display:flex;gap:12px;align-items:flex-end;
+  padding:10px var(--sr) 10px var(--sl);pointer-events:none;font-size:12px;color:var(--dim)}
+#ruler{font-family:var(--mono);color:var(--ink);pointer-events:auto} #ruler b{display:block;width:96px;height:5px;border:1px solid var(--ink);border-top:0;margin-bottom:3px}
 #chip{pointer-events:auto;font:500 11px var(--mono);padding:3px 9px;border-radius:999px;background:var(--panel);border:1px solid currentColor;color:var(--photo)}
 #chip.warn{color:var(--radar)}
-#toast{position:fixed;z-index:6;left:50%;top:calc(env(safe-area-inset-top,0px) + 64px);transform:translateX(-50%);max-width:min(520px,calc(100% - 32px));text-align:center;font:500 15px/1.4 var(--display);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;pointer-events:none;transition:opacity .6s;text-wrap:balance}
-#toast.off{opacity:0}
-#card[hidden]{display:none}
-#card .more>summary{margin-top:4px}
+#note{position:absolute;left:var(--sl);bottom:calc(100% + 4px);max-width:min(52ch,calc(100vw - 32px));background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;color:var(--ink);pointer-events:auto}
+#note p{margin:0 0 6px} #note strong{color:var(--radar);font-weight:600}
+.sp{flex:1}
 #load{font-family:var(--mono)}
+#toast{position:fixed;z-index:6;left:50%;top:calc(var(--st) + 58px);transform:translateX(-50%);max-width:min(520px,calc(100% - 32px));text-align:center;font:500 15px/1.4 var(--display);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;pointer-events:none;transition:opacity .6s;text-wrap:balance}
+#toast.off{opacity:0}
 dialog{background:#0d0f1a;color:var(--ink);border:1px solid var(--line);border-radius:10px;max-width:min(640px,calc(100% - 32px));padding:18px 20px}
 dialog::backdrop{background:rgba(0,0,0,.6)} dialog h2{font:600 18px var(--display);margin:0 0 8px} dialog h3{font:600 13px var(--text);margin:12px 0 2px}
 dialog p,dialog li{color:#cfcdc4} dialog ul{margin:4px 0;padding-left:18px} a{color:var(--data)}
-#cardToggle{float:right;padding:2px 9px;font-size:15px;line-height:1.2}
-#navToggle{position:fixed;z-index:5;left:max(16px,env(safe-area-inset-left,0px));font-size:12px;padding:3px 8px}
-#nav.min{display:none}
-#card.min{max-height:46px;overflow:hidden}
-details{margin-top:8px} summary{cursor:pointer;font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);padding:3px 0;list-style-position:inside}
-summary:hover{color:var(--ink)}
-#nav details{margin:6px 0 0} #nav details>div{display:flex;flex-direction:column;gap:2px}
-#level{border-color:var(--sun);color:var(--sun)}
-@media (max-width:760px){
-  #bar h1{display:none} #bar button,#bar select{padding:4px 7px;font-size:12px} .sp{display:none}
-  #nav{left:0;right:0;width:auto;bottom:auto;top:calc(env(safe-area-inset-top,0px) + 96px);flex-direction:row;align-items:center;overflow-x:auto;overflow-y:hidden;gap:4px;
-    padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:4px}
-  #nav button{white-space:nowrap;border-color:var(--line);background:var(--panel)}
-  #card{left:max(16px,env(safe-area-inset-left,0px));width:auto;top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 74px);max-height:38%}
-  #nav details>div{flex-direction:row} #nav details{margin:0;display:flex;align-items:center;gap:4px;flex:none} #nav summary{white-space:nowrap;padding:0 4px}
-  #toast{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 64px);font-size:13px}
-}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-#date.warn{color:var(--radar)}
-@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+@media (max-width:760px){
+  #brand{display:none}
+  #rail{top:calc(var(--st) + 10px)}
+  #railPill{display:inline-block;height:34px;border-color:var(--sun);color:var(--sun);background:var(--panel)}
+  #rungs{display:none;margin-top:6px;background:#0d0f1a;border:1px solid var(--line);border-radius:10px;padding:6px}
+  #rail.open #rungs{display:flex}
+  .rung{font-size:14px;padding:8px 10px}
+  #tools .lbl{display:none}
+  .pop{left:8px;right:8px;width:auto}
+  #card{left:0;right:0;bottom:0;top:auto;width:auto;max-height:55dvh;border-radius:14px 14px 0 0;border-bottom:0;padding-bottom:calc(14px + var(--sb))}
+  #card:has(details.more[open]){max-height:80dvh}
+  #foot{bottom:calc(var(--sheet) + var(--sb))}
+  #time{bottom:calc(var(--sheet) + var(--sb) + 50px)}
+  #toast{top:auto;bottom:calc(var(--sheet) + var(--sb) + 100px);font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto;transition:none!important}}
 </style>
 
 <canvas id="gl" aria-label="3D view of the solar system"></canvas>
 <div id="labels"></div>
 
-<header id="bar">
-  <h1>Cosmos explorer</h1>
-  <select id="level" aria-label="Level"><option value="1">1 · Solar system</option><option value="2">2 · Nearby stars</option><option value="3">3 · Milky Way</option><option value="4">4 · Local Group</option><option value="5">5 · Local universe</option><option value="6">6 · Observable universe</option></select>
-  <span id="date" class="l1" title="Date shown (UTC)"></span>
-  <select id="rate" class="l1" aria-label="Speed of time">
-    <option value="0">Time paused</option><option value="1" selected>Real time</option><option value="3600">1 hour per second</option>
-    <option value="86400">1 day per second</option><option value="2592000">30 days per second</option><option value="31557600">1 year per second</option>
-  </select>
-  <button id="now" class="l1">Today</button>
-  <span class="sp"></span>
-  <button id="scale" class="l1" aria-pressed="true" title="Switch between true scale and an enlarged, compressed view">True scale</button>
-  <button id="tOrb" class="l1" aria-pressed="true">Orbits</button>
-  <button id="tLab" aria-pressed="true">Labels</button>
-  <button id="beam" class="l1">Ride a sunbeam</button>
-  <button id="about">Sources</button>
-</header>
-
-<button id="navToggle" aria-expanded="false">Objects ▸</button>
-<nav id="nav" class="min" aria-label="Objects"></nav>
+<h1 id="brand">Cosmos explorer</h1>
+<nav id="rail" aria-label="Scale">
+  <button id="railPill" aria-expanded="false" aria-controls="rungs"><span id="railName">Solar system</span> <span class="dim" id="railNum">1/6</span> ▾</button>
+  <ol id="rungs">
+    <li><button class="rung cur" data-l="1">Solar system</button></li><li><button class="rung" data-l="2">Nearby stars</button></li><li><button class="rung" data-l="3">Milky Way</button></li>
+    <li><button class="rung" data-l="4">Local Group</button></li><li><button class="rung" data-l="5">Local universe</button></li><li><button class="rung" data-l="6">Observable universe</button></li>
+  </ol>
+</nav>
+<div id="tools">
+  <button id="bSearch" aria-expanded="false" aria-controls="pSearch" title="Search ( / )"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="vertical-align:-2px"><circle cx="6.5" cy="6.5" r="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 10.5 15 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="lbl"> Search</span></button>
+  <button id="bView" aria-expanded="false" aria-controls="pView">View<span class="lbl"> ▾</span></button>
+  <button id="about" aria-label="Sources, dates and what is real" title="Sources, dates and what is real">ⓘ</button>
+</div>
+<div id="pSearch" class="pop" hidden>
+  <input id="q" type="search" placeholder="Search planets, stars, galaxies…" aria-label="Search every level" autocomplete="off">
+  <div id="results"></div>
+  <nav id="nav" aria-label="Objects at this scale"></nav>
+</div>
+<div id="pView" class="pop" hidden>
+  <div class="l1"><h3>Solar system</h3><div class="row"><button id="scale" aria-pressed="true" title="Switch between true scale and an enlarged, compressed view">True scale</button><button id="tOrb" aria-pressed="true">Orbits</button></div></div>
+  <h3>Labels</h3><div class="row" role="group" aria-label="Labels"><button data-lab="0" aria-pressed="true">Key</button><button data-lab="1" aria-pressed="false">All</button><button data-lab="2" aria-pressed="false">None</button></div>
+</div>
+<div id="time" class="l1" role="group" aria-label="Time">
+  <button id="tSlow" aria-label="Slower, then backwards" title="Slower / backwards">◀◀</button>
+  <button id="tPlay" aria-label="Pause time" title="Pause / play">❚❚</button>
+  <button id="tFast" aria-label="Faster" title="Faster">▶▶</button>
+  <div id="tRead"><span id="date" title="Date shown (UTC)"></span><span id="rateL">Real time</span></div>
+  <button id="now">Today</button>
+</div>
 <aside id="card" hidden></aside>
 <div id="toast" class="off" aria-hidden="true"></div>
 <div id="sr" role="status" class="vh"></div>
@@ -259,7 +299,7 @@ B.forEach(b=>{b.pos=[0,0,0];b.dpos=[0,0,0];const par=b.parent&&byId[b.parent];
 B.forEach(b=>{if(b.parent)b.orbPlane=b.eclPlane?b.bs:byId[b.parent].bs;});
 
 /* ---------- state ---------- */
-let simMs=Date.now(), rate=1, compressed=false, showOrb=true, showLab=true, sel=byId.earth, cmp=null, venusAlt=false, cardOpen=false, moreOpen=false;
+let simMs=Date.now(), rate=1, compressed=false, showOrb=true, labMode=0, sel=byId.earth, cmp=null, venusAlt=false, cardOpen=false, moreOpen=false;
 let level=1, focus=[0,0,0], dist=80, az=.6, el=.62, fly=null, beam=null;
 const SIZE_X=1000, SUN_X=30;
 const radAU=b=>(b.r||0)/AU_KM*(compressed?(b.kind==="star"?SUN_X:SIZE_X):1);
@@ -358,12 +398,13 @@ const zones=[{name:"Heliopause",full:"Heliopause, about 120 AU: the Sun's wind s
  {name:"Kuiper belt",full:"Kuiper belt (illustrative points, not real objects)",get dpos(){return mapD([45*Math.cos(20*D2R),45*Math.sin(20*D2R),0]);}}];
 zones.forEach(z=>z.label=mkLabel(z.name,"k-zone",z,6,false));
 let beamLabel=null;
+const keyPrio=()=>level===1?3:level===3?4:3;
 function placeLabels(){const W=innerWidth,H=innerHeight,placed=[],v=new THREE.Vector3(),pxPerAU=H/(2*Math.tan(camera.fov*D2R/2));
   const list=labels.slice().sort((a,b)=>(a.obj===sel?-9:a.prio)-(b.obj===sel?-9:b.prio));
-  for(const L of list){const o=L.obj,e=L.e;if(!showLab&&o!==sel){e.hidden=true;continue;}
+  for(const L of list){const o=L.obj,e=L.e;L.on=false;if(o!==sel&&(labMode===2||(labMode===0&&L.prio>keyPrio()&&!(level===1&&(o.kind==="moon"||o.kind==="craft"))))){e.hidden=true;continue;}
     v.copy(t3(V.sub(o.dpos,focus)));const cz=v.clone().applyMatrix4(camera.matrixWorldInverse).z;if(cz>=0){e.hidden=true;continue;}
     v.project(camera);const x=(v.x+1)/2*W,y=(1-v.y)/2*H;if(x<-40||x>W+40||y<-20||y>H+20){e.hidden=true;continue;}
-    if((o.showMax&&dist>o.showMax)||(o.showMin&&dist<o.showMin)||(level===1&&o.kind==="moon"&&o!==sel&&dist>o.dOrb*30)){e.hidden=true;continue;}const rpx=level===1&&o.r?radAU(o)*pxPerAU/(-cz):0;if(!L.w){e.hidden=false;L.w=e.offsetWidth||60;}
+    if((o.showMax&&dist>o.showMax)||(o.showMin&&dist<o.showMin)||(level===1&&o.kind==="moon"&&o!==sel&&dist>o.dOrb*30)){e.hidden=true;continue;}const rpx=level===1&&o.r?radAU(o)*pxPerAU/(-cz):0;L.sx=x;L.sy=y;L.rp=rpx;L.on=true;if(!L.w){e.hidden=false;L.w=e.offsetWidth||60;}
     const big=rpx>5,ox=big?rpx*.74+4:0,oy=big?-rpx*.74-4:0,box=[x+ox-4,y+oy-9,x+ox+L.w,y+oy+9];
     if(o!==sel&&placed.some(p=>box[0]<p[2]&&box[2]>p[0]&&box[1]<p[3]&&box[3]>p[1])){e.hidden=true;continue;}
     if(level===1&&L.prio===6&&dist<(o.name[0]==="A"?1.2:8)){e.hidden=true;continue;}
@@ -410,10 +451,12 @@ function renderCard(){const c=$("#card");if(level!==1)return renderDeepCard();
   if(b.alt)h+='<div class="row"><button id="vAlt">'+(venusAlt?"Show cloud tops":"Show radar surface")+'</button></div>';
   const rows=rowsFor(b),isKey=r=>/^(Width|One orbit|Speed)/.test(r[0]);
   h+=dlHtml(rows.filter(isKey))+'<div id="live"></div>';
+  if(b.id==="sun"||b.id==="earth")h+='<div class="row"><button id="bBeam">Ride a sunbeam to Earth</button></div>';
   h+='<details class="more"'+(moreOpen?' open':'')+'><summary>More</summary>'+dlHtml(rows.filter(r=>!isKey(r)))+'<h3>Right now</h3><div id="liveMore"></div><h3>How we know</h3><p>'+b.how+'</p><h3>Still unknown</h3><p>'+b.unk+'</p>'+
     '<h3>Compare</h3><div class="row"><select id="cmpSel" aria-label="Compare with"><option value="">Compare with…</option>'+B.filter(x=>x.r&&x!==b).map(x=>'<option value="'+x.id+'"'+(cmp===x?" selected":"")+'>'+x.name+'</option>').join("")+'</select></div><div id="cmpOut"></div></details>';
   c.innerHTML=h;$("#cmpSel").onchange=e=>{cmp=byId[e.target.value]||null;renderCmp();};
   if(b.alt)$("#vAlt").onclick=()=>{venusAlt=!venusAlt;b.mesh.material.map=tex(venusAlt?b.alt:b.tex);b.mesh.material.needsUpdate=true;renderCard();};
+  const bb=$("#bBeam");if(bb)bb.onclick=startBeam;
   renderCmp();updateLive();wireToggle();}
 function wireToggle(){const t=$("#cardToggle"),c=$("#card");c.hidden=!cardOpen;t.textContent="✕";t.setAttribute("aria-label","Close");t.onclick=()=>{cardOpen=false;c.hidden=true;};
   const mo=c.querySelector("details.more");if(mo)mo.ontoggle=()=>{moreOpen=mo.open;};}
@@ -430,15 +473,15 @@ function updateLive(){const e=$("#live");if(e&&sel.pos)e.innerHTML=dlHtml(liveKe
     bl.innerHTML=dlHtml([["Time since leaving the Sun",fmtLight(beam.s)],["Distance travelled",fmtDist(r)],["Last passed",pv?pv[0]:"the Sun's surface"],["Next",nx?nx[0]+" in "+fmtLight((nx[1]-r)*LIGHT_S_PER_AU):"interstellar space"]]);}}
 
 /* ---------- navigation ---------- */
-function buildNav(){const nav=$("#nav");nav.innerHTML="";const add=(par,text,fn,attr)=>{const bt=document.createElement("button");bt.textContent=text;bt.onclick=fn;if(attr)bt.dataset[attr[0]]=attr[1];par.appendChild(bt);return bt;};
+function buildNav(){const nav=$("#nav");nav.innerHTML="";const add=(par,text,fn,attr)=>{const bt=document.createElement("button");bt.textContent=text;bt.onclick=()=>{closePops();fn();};if(attr)bt.dataset[attr[0]]=attr[1];par.appendChild(bt);return bt;};
   const group=(title,open)=>{const d=document.createElement("details");d.open=open;const su=document.createElement("summary");su.textContent=title;d.appendChild(su);const w=document.createElement("div");d.appendChild(w);nav.appendChild(d);return w;};
   if(level===1){add(nav,"Whole system",()=>select("sun",compressed?34:80));
-    for(const[title,k]of[["Star","star"],["Planets","planet"],["Moons","moon"],["Dwarf planets","dwarf"],["Spacecraft","craft"]]){const w=group(title,k!=="moon");
+    for(const[title,k]of[["Star","star"],["Planets","planet"],["Moons","moon"],["Dwarf planets","dwarf"],["Spacecraft","craft"]]){const w=group(title,k==="planet");
       for(const b of B.filter(x=>x.kind===k))add(w,b.name,()=>select(b.id),["id",b.id]);}
     const cur=nav.querySelector('button[data-id="'+(sel.id||"sun")+'"]');if(cur)cur.setAttribute("aria-current","true");return;}
   const L=deep[level],gs={};add(nav,"Whole view",()=>deepSelect(L.home));
   L.objs.forEach((o,i)=>{if(o.zone)return;(gs[o.group||"Objects"]=gs[o.group||"Objects"]||[]).push([o,i]);});
-  Object.keys(gs).forEach(g=>{const items=gs[g],w=group(g+(items.length>8?" ("+items.length+")":""),items.length<=14&&innerWidth>760);items.sort((x,y)=>x[0].prio-y[0].prio).forEach(it=>add(w,it[0].name.replace(" (you are here)",""),()=>deepSelect(it[0]),["k",String(it[1])]));});}
+  Object.keys(gs).forEach(g=>{const items=gs[g],w=group(g+(items.length>8?" ("+items.length+")":""),items.length<=10);items.sort((x,y)=>x[0].prio-y[0].prio).forEach(it=>add(w,it[0].name.replace(" (you are here)",""),()=>deepSelect(it[0]),["k",String(it[1])]));});}
 const fit=()=>4.2/Math.min(1,camera.aspect*.9);
 function select(id,over){if(level!==1)goLevel(1,"jump");if(beam)stopBeam(true);const b=byId[id];sel=b;cmp=null;
   const R=radAU(b),target=over||(b.r?Math.max(R*fit(),1e-7):(compressed?6:3));
@@ -447,17 +490,21 @@ function select(id,over){if(level!==1)goLevel(1,"jump");if(beam)stopBeam(true);c
 function startBeam(){const t=499,e=byId.earth,o=elemsAt(e,simMs+t*1000),ep=kepler(o.a,o.e,o.i,o.O,o.w,o.M);
   beam={dir:V.norm(ep),earthR:V.len(ep),s:0,speed:1,pos:[0,0,0],dpos:[0,0,0],name:"Your sunbeam"};
   if(!beamLabel){beamLabel=mkLabel("Your sunbeam","k-star",beam,-1,false);}else beamLabel.obj=beam;
-  sel=beam;cardOpen=true;fly={from:focus.slice(),fromDist:dist,to:beam,toDist:compressed?3:.05,t:0,dur:1.5};$("#beam").setAttribute("aria-pressed","true");renderCard();}
+  sel=beam;cardOpen=true;fly={from:focus.slice(),fromDist:dist,to:beam,toDist:compressed?3:.05,t:0,dur:1.5};renderCard();}
 function stopBeam(quiet){if(!beam)return;beam=null;if(beamLabel){beamLabel.e.remove();L1labels.splice(L1labels.indexOf(beamLabel),1);beamLabel=null;}
-  $("#beam").setAttribute("aria-pressed","false");if(!quiet)select("earth");}
+  if(!quiet)select("earth");}
 
 /* ---------- controls ---------- */
 const ptrs=new Map();let pinch0=0;
-canvas.addEventListener("pointerdown",e=>{canvas.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);if(ptrs.size===2){const p=[...ptrs.values()];pinch0=Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1]);}});
+let tap0=null;
+canvas.addEventListener("pointerdown",e=>{closePops();tap0=ptrs.size?null:[e.clientX,e.clientY,performance.now()];canvas.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);if(ptrs.size===2){const p=[...ptrs.values()];pinch0=Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1]);}});
 canvas.addEventListener("pointermove",e=>{const p=ptrs.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];ptrs.set(e.pointerId,[e.clientX,e.clientY]);
   if(ptrs.size===1){az-=dx*.006;el=Math.max(-1.5,Math.min(1.5,el+dy*.006));}
   else if(ptrs.size===2){const q=[...ptrs.values()],d=Math.hypot(q[0][0]-q[1][0],q[0][1]-q[1][1]);if(pinch0>0)zoom(pinch0/d);pinch0=d;}});
-["pointerup","pointercancel"].forEach(n=>canvas.addEventListener(n,e=>{ptrs.delete(e.pointerId);pinch0=0;}));
+["pointerup","pointercancel"].forEach(n=>canvas.addEventListener(n,e=>{ptrs.delete(e.pointerId);pinch0=0;
+  if(n==="pointerup"&&tap0&&!ptrs.size&&Math.hypot(e.clientX-tap0[0],e.clientY-tap0[1])<6&&performance.now()-tap0[2]<500)pick(e.clientX,e.clientY);tap0=null;}));
+function pick(x,y){let best=null,bd=24;for(const L of labels){if(!L.on||L.e.tagName!=="BUTTON")continue;const d=Math.max(0,Math.hypot(x-L.sx,y-L.sy)-(L.rp||0));if(d<bd){bd=d;best=L;}}
+  if(best){const o=best.obj;o.deep?deepSelect(o):select(o.id);}}
 canvas.addEventListener("wheel",e=>{e.preventDefault();zoom(Math.exp(e.deltaY*.0014));},{passive:false});
 function minDist(){const o=fly?fly.to:sel;return o&&o.r?radAU(o)*1.25:1e-6;}
 function zoom(k){
@@ -466,17 +513,46 @@ function zoom(k){
   if(nd>L.max){if(level<6)return goLevel(level+1,"up");dist=L.max;return;}
   if(nd<L.min&&sel===L.home)return goLevel(level-1,"down");
   if(nd<L.min*.2&&sel!==L.home){deepSelect(L.home,false,true);fly.toDist=L.min*1.05;fly.dur=1.6;return;}dist=Math.max(L.min*.2,nd);}
-addEventListener("keydown",e=>{if(e.target.tagName==="SELECT")return;if(e.key==="+"||e.key==="=")zoom(.8);if(e.key==="-")zoom(1.25);
+addEventListener("keydown",e=>{if(e.key==="Escape"){if(openPop())closePops();else if(cardOpen){cardOpen=false;$("#card").hidden=true;}return;}
+  if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key==="/"){e.preventDefault();togglePop("pSearch",true);return;}if(e.key==="+"||e.key==="=")zoom(.8);if(e.key==="-")zoom(1.25);
   if(e.key==="ArrowLeft")az+=.08;if(e.key==="ArrowRight")az-=.08;if(e.key==="ArrowUp")el=Math.min(1.5,el+.06);if(e.key==="ArrowDown")el=Math.max(-1.5,el-.06);});
-$("#rate").onchange=e=>rate=+e.target.value;
-$("#level").onchange=e=>goLevel(+e.target.value,"jump");
-$("#navToggle").onclick=e=>{const n=$("#nav"),m=n.classList.toggle("min");e.target.textContent=m?"Objects ▸":"Objects ▾";e.target.setAttribute("aria-expanded",String(!m));};
-$("#now").onclick=()=>{simMs=Date.now();buildOrbits();};
+/* rail, tools, time */
+const LNAME=["","Solar system","Nearby stars","Milky Way","Local Group","Local universe","Observable universe"];
+document.querySelectorAll(".rung").forEach(r=>r.onclick=()=>{$("#rail").classList.remove("open");$("#railPill").setAttribute("aria-expanded","false");const n=+r.dataset.l;
+  if(n!==level)goLevel(n,"jump");else if(n===1)select("sun",compressed?34:80);else deepSelect(deep[n].home);});
+$("#railPill").onclick=()=>{const o=$("#rail").classList.toggle("open");$("#railPill").setAttribute("aria-expanded",String(o));};
+function railSync(){document.querySelectorAll(".rung").forEach(r=>{const c=+r.dataset.l===level;r.classList.toggle("cur",c);if(c)r.setAttribute("aria-current","step");else r.removeAttribute("aria-current");});
+  $("#railName").textContent=LNAME[level];$("#railNum").textContent=level+"/6";}
+let railF=-1;function railProgress(){const lo=level===1?1e-5:deep[level].min*.2,hi=level===1?3000:deep[level].max,f=Math.max(0,Math.min(1,Math.log(dist/lo)/Math.log(hi/lo)));
+  if(Math.abs(f-railF)>.004){railF=f;const r=$(".rung.cur");if(r)r.style.setProperty("--f",f.toFixed(3));}}
+const openPop=()=>!$("#pSearch").hidden||!$("#pView").hidden||$("#rail").classList.contains("open");
+function closePops(){for(const id of["pSearch","pView"]){$("#"+id).hidden=true;}$("#bSearch").setAttribute("aria-expanded","false");$("#bView").setAttribute("aria-expanded","false");
+  $("#rail").classList.remove("open");$("#railPill").setAttribute("aria-expanded","false");}
+function togglePop(id,force){const el=$("#"+id),show=force!=null?force:el.hidden;closePops();el.hidden=!show;$(id==="pSearch"?"#bSearch":"#bView").setAttribute("aria-expanded",String(show));
+  if(show&&id==="pSearch"){$("#q").value="";runSearch();setTimeout(()=>$("#q").focus(),0);}}
+$("#bSearch").onclick=()=>togglePop("pSearch");$("#bView").onclick=()=>togglePop("pView");
+const norm=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+function runSearch(){const q=norm($("#q").value.trim()),out=$("#results"),nav=$("#nav");nav.hidden=!!q;if(!q){out.innerHTML="";return;}
+  const all=B.filter(b=>KIND[b.kind]).map(o=>({o,n:1,name:o.name}));for(let n=2;n<=6;n++)for(const o of deep[n].objs)if(!o.zone)all.push({o,n,name:o.name.replace(" (you are here)","")});
+  const hits=all.filter(h=>norm(h.name).includes(q)).sort((a,b)=>(norm(b.name).startsWith(q)-norm(a.name).startsWith(q))||(a.n===level?-1:b.n===level?1:a.n-b.n)).slice(0,40);
+  out.innerHTML=hits.length?"":'<p class="dim">Nothing found at any scale.</p>';
+  hits.forEach(h=>{const bt=document.createElement("button");bt.innerHTML="";bt.append(h.name);const sm=document.createElement("small");sm.textContent=LNAME[h.n];bt.append(sm);
+    bt.onclick=()=>{closePops();if(h.n===1)select(h.o.id);else{if(level!==h.n)goLevel(h.n,"jump");deepSelect(h.o);}};out.appendChild(bt);});}
+$("#q").oninput=runSearch;
+$("#q").onkeydown=e=>{if(e.key==="Enter"){const f=$("#results button");if(f)f.click();}};
 $("#scale").onclick=()=>{compressed=!compressed;const b=$("#scale");b.setAttribute("aria-pressed",String(!compressed));b.textContent=compressed?"Enlarged view":"True scale";
   compute(simMs);buildOrbits();const o=sel;focus=(fly?fly.to:o).dpos.slice();fly=null;dist=o===byId.sun?(compressed?34:80):o.r?radAU(o)*fit():(compressed?6:3);note();};
 $("#tOrb").onclick=e=>{showOrb=!showOrb;e.target.setAttribute("aria-pressed",String(showOrb));};
-$("#tLab").onclick=e=>{showLab=!showLab;e.target.setAttribute("aria-pressed",String(showLab));};
-$("#beam").onclick=()=>beam?stopBeam():startBeam();
+document.querySelectorAll("[data-lab]").forEach(b=>b.onclick=()=>{labMode=+b.dataset.lab;document.querySelectorAll("[data-lab]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));});
+const RATES=[-31557600,-2592000,-86400,-3600,1,3600,86400,2592000,31557600],RNAME={1:"real time",3600:"1 hour",86400:"1 day",2592000:"30 days",31557600:"1 year"};
+let rateIdx=4,paused=false;
+function setRate(){rate=paused?0:RATES[rateIdx];const v=RATES[rateIdx],t=paused?"Paused":v===1?"Real time":(v<0?"−":"")+RNAME[Math.abs(v)]+" / s";
+  $("#rateL").textContent=t;const p=$("#tPlay");p.textContent=paused?"▶":"❚❚";p.setAttribute("aria-label",paused?"Play time":"Pause time");}
+$("#tPlay").onclick=()=>{paused=!paused;setRate();};
+$("#tSlow").onclick=()=>{paused=false;rateIdx=Math.max(0,rateIdx-1);setRate();};
+$("#tFast").onclick=()=>{paused=false;rateIdx=Math.min(RATES.length-1,rateIdx+1);setRate();};
+$("#now").onclick=()=>{simMs=Date.now();buildOrbits();paused=false;rateIdx=4;setRate();};
+new ResizeObserver(()=>{const c=$("#card");document.documentElement.style.setProperty("--sheet",(innerWidth<=760&&!c.hidden?c.offsetHeight:0)+"px");}).observe($("#card"));
 $("#about").onclick=()=>$("#dlg").showModal();
 $("#chip").onclick=()=>{const n=$("#note"),c=$("#chip");n.hidden=!n.hidden;c.setAttribute("aria-expanded",String(!n.hidden));};
 ["pointerdown","wheel","keydown"].forEach(t=>addEventListener(t,()=>{if(performance.now()>1500)hideToast();},{passive:true}));$("#dlgClose").onclick=()=>$("#dlg").close();
@@ -494,7 +570,7 @@ function noteText(){return level!==1?deep[level].note:compressed?"<strong>Not to
   :"True sizes and true distances. Planets are specks at this scale, which is the real proportion of the solar system. Drag to turn, scroll or pinch to zoom, pick a name to fly there.";}
 
 /* ---------- frame loop ---------- */
-function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();labels.forEach(L=>L.w=0);const bb=$("#bar").getBoundingClientRect().bottom+4;$("#navToggle").style.top=bb+"px";$("#nav").style.top=(bb+28)+"px";if(w>760)$("#card").style.top=bb+"px";else $("#card").style.top="auto";}
+function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();labels.forEach(L=>L.w=0);}
 addEventListener("resize",resize);
 let last=performance.now(),orbBuiltMs=simMs,frameErr=false;
 function frame(now){requestAnimationFrame(frame);try{step(now);}catch(err){if(!frameErr){frameErr=true;console.error(err);$("#load").textContent="Display error: "+err.message;}}}
@@ -513,13 +589,13 @@ function step(now){const dt=Math.min(.1,(now-last)/1000);last=now;
       if(b.orbLine){b.orbLine.position.copy(t3(V.sub(byId[b.parent].dpos,focus)));b.orbLine.scale.setScalar(b.dOrb);b.orbLine.visible=showOrb;}}
     orbGroup.position.copy(t3(V.mul(focus,-1)));orbGroup.visible=showOrb&&dist>(compressed?.5:.02);
     belt.pts.material.opacity=dist<.2?.25:.8;updateBelt();renderer.render(scene,camera);
-    const ds=new Date(simMs),yr=ds.getUTCFullYear(),out=!(yr>=1800&&yr<=2050),de=$("#date");de.textContent=isFinite(ds)?ds.toISOString().slice(0,16).replace("T"," ")+" UTC"+(out?" · positions unreliable outside 1800–2050":""):"";
-    if(de.classList.contains("warn")!==out){de.classList.toggle("warn",out);de.title=out?"Planet positions use JPL elements valid from 1800 to 2050":"Date shown (UTC)";}
+    const ds=new Date(simMs),yr=ds.getUTCFullYear(),out=!(yr>=1800&&yr<=2050),de=$("#date");de.textContent=isFinite(ds)?ds.toISOString().slice(0,16).replace("T"," ")+" UTC"+(out?" ⚠":""):"";
+    if(de.classList.contains("warn")!==out){de.classList.toggle("warn",out);if(out)toast("Outside 1800–2050 the planet positions drift: the orbit data is only valid in that range.");de.title=out?"Planet positions use JPL elements valid from 1800 to 2050":"Date shown (UTC)";}
     $("#ruler").hidden=compressed;if(!compressed){$("#rulerT").textContent=fmtDist(len);$("#ruler").title="Light crosses this bar in "+fmtLight(len*LIGHT_S_PER_AU);}
     if(now-lastLive>500){lastLive=now;updateLive();}
   }else{const L=deep[level];L.root.position.copy(t3(V.mul(focus,-1)));if(L.tick)L.tick();renderer.render(L.scene,camera);
     $("#ruler").hidden=false;const ly=len*L.unitLy;$("#rulerT").textContent=fmtLy(ly)+(level===6?" (today)":"");$("#ruler").title="Light crosses this bar in "+fmtYears(ly);}
-  placeLabels();}
+  railProgress();placeLabels();}
 
 /* =====================  LEVELS 2 to 6  (galactic coordinates: x to the galactic centre, z to the north galactic pole)  ===================== */
 const LY_PER_AU=1/63241.077, PC_LY=3.26156, deep={};
@@ -730,19 +806,19 @@ function deepSelect(o,jump,quiet){sel=o;if(!quiet)cardOpen=true;const L=deep[lev
   if(jump){focus=o.dpos.slice();dist=target;fly=null;}else fly={from:focus.slice(),fromDist:dist,to:o,toDist:target,t:0,dur:2};
   document.querySelectorAll("#nav button[data-k]").forEach(x=>x.setAttribute("aria-current",String(x.dataset.k===String(L.objs.indexOf(o)))));renderCard();say(o.name.replace(" (you are here)","")+" selected");}
 function goLevel(n,dir){if(n<1||n>6||n===level)return;if(beam)stopBeam(true);cardOpen=false;labels.forEach(L=>L.e.hidden=true);
-  const physLy=dist*(level===1?LY_PER_AU:deep[level].unitLy);level=n;fly=null;$("#level").value=String(n);
+  const physLy=dist*(level===1?LY_PER_AU:deep[level].unitLy);level=n;fly=null;railF=-1;
   document.querySelectorAll(".l1").forEach(e=>e.hidden=n!==1);
   if(n===1){labels=L1labels;sel=byId.sun;cmp=null;compute(simMs);focus=sel.dpos.slice();dist=dir==="down"?2900:compressed?34:80;}
   else{const L=deep[n];labels=L.labels;sel=L.home;focus=[0,0,0];dist=dir==="up"?L.min*1.04:dir==="down"?L.max*.96:L.start;if(n===6){L6.obs=L6.home;L6.hor.position.set(0,0,0);}}
-  buildNav();renderCard();note();resize();toast(HEAD[n]);say(HEAD[n]+" Level "+n+": "+$("#level").selectedOptions[0].textContent.replace(/^\d · /,""));
+  buildNav();renderCard();note();resize();railSync();toast(HEAD[n]);say(HEAD[n]+" Level "+n+": "+LNAME[n]);
+  if(!matchMedia("(prefers-reduced-motion: reduce)").matches){canvas.style.transition="none";canvas.style.opacity="0";requestAnimationFrame(()=>requestAnimationFrame(()=>{canvas.style.transition="opacity .45s";canvas.style.opacity="1";}));}
   canvas.setAttribute("aria-label","3D view: "+(n===1?"the solar system":deep[n].name));}
 function renderDeepCard(){const c=$("#card"),o=sel,L=deep[level];
   const rr=o.rows||[];let h='<button id="cardToggle">✕</button><h2>'+o.name.replace(" (you are here)","")+'</h2><div class="kind">'+(o.kind||"")+'</div><span class="tag '+o.tag[0]+'">'+o.tag[1]+'</span>'+dlHtml(rr.slice(0,2));
   if(o.actions)h+='<div class="row">'+o.actions.map((a,i)=>'<button data-act="'+i+'">'+a.label(o)+'</button>').join("")+'</div>';
   h+='<details class="more"'+(moreOpen?' open':'')+'><summary>More</summary>'+dlHtml(rr.slice(2))+(o.how?'<h3>How we know</h3><p>'+o.how+'</p>':'')+(o.unk?'<h3>Still unknown</h3><p>'+o.unk+'</p>':'')+'</details>';
-  if(o!==L.home)h+='<div class="row"><button id="goHome">Back to '+L.home.name.replace(" (you are here)","")+'</button></div>';
   c.innerHTML=h;c.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>{o.actions[+b.dataset.act].fn(o);renderCard();});
-  const gh=$("#goHome");if(gh)gh.onclick=()=>deepSelect(L.home);wireToggle();}
+  wireToggle();}
 
 /* ---------- catalogues ---------- */
 (function(){const e=$("#load");let pending=3;const done=()=>{if(--pending===0&&loaded>=toLoad)e.textContent="";if(level!==1){buildNav();}};
@@ -753,7 +829,7 @@ function renderDeepCard(){const c=$("#card"),o=sel,L=deep[level];
    .catch(err=>{e.textContent="Could not load the star and galaxy catalogues: "+err.message;});})();
 buildNav();compute(simMs);buildOrbits();resize();note();
 {const e=byId.earth,sd=t3(V.mul(e.pos,-1)).normalize();focus=e.dpos.slice();dist=radAU(e)*fit()*1.7;az=Math.atan2(sd.x,sd.z)+.75;el=.22;}
-renderCard();loadMsg();toast("Drag to turn · scroll or pinch to zoom out through six scales");
+railSync();setRate();renderCard();loadMsg();toast("Drag to turn · scroll or pinch to zoom out through six scales");
 window.__cosmos={B,byId,compute,select,goLevel,deep,deepSelect,cosmo,get level(){return level;},zoom,get state(){return{simMs,dist,compressed};},set time(ms){simMs=ms;}};
 requestAnimationFrame(frame);
 })();
