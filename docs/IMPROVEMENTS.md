@@ -8,19 +8,19 @@ From a five-reviewer audit on 2026-12-21. The reviewers were graphics/performanc
 
 | | Bug | Where |
 |---|---|---|
-| ⬜ | Level 2-6 labels overlap. Each label's width is measured while it is still `hidden`, so `offsetWidth` returns 0 and the fallback is 60 px, which breaks decluttering. | `:340`, `:486` |
-| ⬜ | GPU memory leak: `dispose()` is never called. `buildOrbits()` runs every 20 sim-years, and `build6()` runs on every Hubble-constant toggle. | `:297`, `:665` |
-| ⬜ | Hard-coded year 2026 in "light left in about …". It goes wrong from 1 Jan 2027. | `:520` |
-| ⬜ | Voyager 1 `r0:173.14` is its distance from Earth, but the code treats it as distance from the Sun. The Sun distance should be about 172.38 AU. | `:236` |
-| ⬜ | Pluto spins the wrong way. Its pole is the IAU positive pole, so `rotH` should be positive. It is also not tidally locked to Charon. | `:224` |
-| ⬜ | Nothing warns or stops the clock outside 1800-2050, the range where the Standish elements are valid. | rate control, `:120` |
-| ⬜ | `#card` is `aria-live`, and `updateLive()` rewrites it every 500 ms, so screen readers keep talking. | `:106`, `:469` |
-| ⬜ | Zooming in only drops a level when the selected object is the level's home object (`sel===L.home`). | `:433` |
-| ⬜ | Wrong spectral types (Capella, Dubhe, Izar, Almach). Gl 65B has a wrong B−V. "Light output" is visual luminosity, not bolometric. | `catalog.json`, `:521` |
-| ⬜ | No handling for WebGL being unavailable, WebGL context loss, an exception inside `frame()`, or a failed `fetch` (`r.ok` not checked). | `:275`, `:455`, `:701` |
-| ⬜ | The Moon uses its mean longitude only (about 6-8° error, no latitude). | `:257` |
-| ⬜ | Sun equatorial rotation is about 24.5 days; 25.4 days is the Carrington period. | `:187` |
-| ⬜ | Sedna's elements are about 2.4° off; refresh them from JPL SBDB. | `:235` |
+| ✅ | Level 2-6 labels overlap. Each label's width is measured while it is still `hidden`, so `offsetWidth` returns 0 and the fallback is 60 px, which breaks decluttering. | `:340`, `:486` |
+| ✅ | GPU memory leak: `dispose()` is never called. `buildOrbits()` runs every 20 sim-years, and `build6()` runs on every Hubble-constant toggle. | `:297`, `:665` |
+| ✅ | Hard-coded year 2026 in "light left in about …". It goes wrong from 1 Jan 2027. | `:520` |
+| ✅ | Voyager 1 `r0:173.14` is its distance from Earth, but the code treats it as distance from the Sun. The Sun distance should be about 172.38 AU. | `:236` |
+| ✅ | Pluto spins the wrong way. Its pole is the IAU positive pole, so `rotH` should be positive. It is also not tidally locked to Charon. | `:224` |
+| ✅ | Nothing warns or stops the clock outside 1800-2050, the range where the Standish elements are valid. | rate control, `:120` |
+| ✅ | `#card` is `aria-live`, and `updateLive()` rewrites it every 500 ms, so screen readers keep talking. | `:106`, `:469` |
+| ✅ | Zooming in only drops a level when the selected object is the level's home object (`sel===L.home`). | `:433` |
+| ✅ | Wrong spectral types (Capella, Dubhe, Izar, Almach). Gl 65B has a wrong B−V. "Light output" is visual luminosity, not bolometric. | `catalog.json`, `:521` |
+| ✅ | No handling for WebGL being unavailable, WebGL context loss, an exception inside `frame()`, or a failed `fetch` (`r.ok` not checked). | `:275`, `:455`, `:701` |
+| ✅ | The Moon uses its mean longitude only (about 6-8° error, no latitude). | `:257` |
+| ✅ | Sun equatorial rotation is about 24.5 days; 25.4 days is the Carrington period. | `:187` |
+| ✅ | Sedna's elements are about 2.4° off; refresh them from JPL SBDB. | `:235` |
 
 ## Tier 2: Foundations
 - ✅ git + CLAUDE.md
