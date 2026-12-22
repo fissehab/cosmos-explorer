@@ -114,4 +114,14 @@ Built from the mythology brief and its addendum:
 - View → Zodiac band: the ecliptic ring, the 13 constellations it crosses (with Ophiuchus) and a marker for the Sun's direction today. The card lists the dates the Sun passes each one, computed from Earth's orbit for the year on the clock; they match the published IAU-boundary dates to within a day. It also explains the shift of about a month since the signs were fixed, caused by precession.
 - Search finds objects by the names in their stories (Zeus → Jupiter, Seven Sisters → Pleiades). "Myths and names" lists every story, grouped by culture.
 - Play → "Stories in the sky" tour.
-- Left out: drawn figure outlines, because no openly licensed line art was found. Unchecked: a few IAU names from 2024-2026 (Stephanos, Protome, Garnet Star, Blaze Star) rest on one source (Ridpath).
+- Drawn figures were first left out. They were added later from Stellarium (see the next section). Unchecked: a few IAU names from 2024-2026 (Stephanos, Protome, Garnet Star, Blaze Star) rest on one source (Ridpath).
+
+## Constellation art (2026-12-22)
+
+- View → Constellation art, and "Show the figure" on each constellation card. It uses Johan Meuris's illustrations from Stellarium's western sky culture (Free Art License), 48 pictures for the app's 49 figures. Serpens uses the Ophiuchus picture, which includes the serpent. No figure was skipped.
+- Placement follows Stellarium's method. A linear map takes each picture's three anchor pixels to the three anchor stars' directions from the Sun, and a 10×10 grid over the picture is pushed out onto a sphere. Checked: Regulus at the lion's heart, Betelgeuse at Orion's shoulder, Antares at the scorpion's heart, and Aldebaran at the bull's eye.
+- The art fades out once the camera moves away from the Sun by more than 1% to 5% of the distance to the figure's nearest anchor star. The 3D stick figure stays. Only pictures in view are loaded and drawn, and all of them are freed when the art is switched off.
+- Available but not added:
+  - The 37 pictures for modern constellations (they need the modern stick figures first). Camelopardalis could not be placed: its anchor α Cam has no measured distance in HYG.
+  - The repository's 38 other sky cultures (as of 3 November 2026), each with its own figures and lines, and some with art. Among them: Egyptian, Arabic (al-Sufi, ancient, lunar stations), Chinese, Korean, Indian, Norse, Sami, Maori, Hawaiian, Tongan, Aztec, Navajo, Blackfoot, Inuit, Boorong, Kamilaroi, Tupi and Tukano, plus H.A. Rey's and other variants of the western figures. Check each one's licence in its description.md before use.
+- The observable universe: the WMAP background map is dimmer, and View → "Background light map" switches it off. It is on by default until the owner picks a default.

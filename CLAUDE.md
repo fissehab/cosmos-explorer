@@ -13,9 +13,9 @@ A static, zero-build 3D explorer of space in six levels: (1) the solar system at
   - State, `gst`, Moon theory `moonPos` (Meeus ch.47) and `moonNode`, `compute`, `craftPos` (Horizons table and orbital elements) 468-527
   - three.js scene, textures, night lights 528-561; models (`loadModel`/`attachModel`/`craftPose`) 562-600; orbits, heliosphere, spacecraft trails, belts to 650; labels 651-675; formatting 676-685
   - Card 686-741, navigation and sunbeam 742-768; controls 769-868 (pointer, keyboard, rail, popovers, search with aliases and the Myths list, View menu, time pill, `HEAD`, `CHIP`); frame loop 869-927
-  - Levels 2-4 928-1028; imagery, nebula photos and 3D models for levels 1-4 (Gaia sky, `attachDeep` with `cutBase`, `attachPhoto`, Milky Way map, galaxy discs, Radcliffe Wave) 1029-1123; level 5 with 2MRS galaxies 1124-1176; level 6 with the CMB map and quasars 1177-1238
-  - Figures and stories 1239-1359 (`buildFigures`, zodiac `sunLon`/`zodAt`/`zodDates`, `mythHtml`, `loadMyths`, `buildExo`/`loadExo`, `buildArms`); level engine 1360-1383
-  - Play 1384-1598 (`TOUR`, `STORIES`, `ACT`); catalogue loading and startup 1599-end
+  - Levels 2-4 928-1028; imagery, nebula photos and 3D models for levels 1-4 (Gaia sky, `attachDeep` with `cutBase`, `attachPhoto`, Milky Way map, galaxy discs, Radcliffe Wave) 1029-1123; level 5 with 2MRS galaxies 1128-1180; level 6 with the CMB map (`showCmb`) and quasars 1181-1242
+  - Figures and stories 1243-1365 (`buildFigures`, zodiac `sunLon`/`zodAt`/`zodDates`, `mythHtml`, `loadMyths`, `buildExo`/`loadExo`, `buildArms`); constellation art 1366-1411 (`artBuild`, `artTick`, `setArt`, `artShow`, `FIGS_HOW`); level engine 1412-1436
+  - Play 1437-1651 (`TOUR`, `STORIES`, `ACT`); catalogue loading and startup 1652-end
 - `vendor/three.min.js` — three.js **r128** (UMD, global `THREE`). The page loads r128 from cdnjs first and falls back to this copy.
 - `data/catalog.json` — `{stars:[129 named], galaxies:[713], globulars:[155]}`. Star fields: `n` name, `p` galactic xyz (ly), `d` distance (ly), `m` apparent mag, `M` abs mag, `sp` spectral type, `con` constellation, `lum` (visual luminosity, Sun=1), `bv` B−V.
 - `data/stars.json` — `{pos, col}` base64-packed binary: float32 x,y,z,absmag per star + uint8 RGB. Decoded in `buildStars()`. Built by `tools/build_catalog.py` from HYG v4.1 (stars within 1,000 pc with measured distance, HYG order; colour = blackbody colour from B−V via `tools/star_color_lut.json`, Sun white).
@@ -25,6 +25,7 @@ A static, zero-build 3D explorer of space in six levels: (1) the solar system at
 - `data/craft_orbits.json` — Horizons osculating elements, thinned, per craft (`craft.orb`); `orbRow`/`orbRel` propagate the nearest earlier row. Built by `tools/build_craft_orbits.py`. Craft patterns in `B[]`: `craft.orb` (elements; `cen` for Juno around Jupiter), `craft.leo` (Earth orbit: height, tilt, node, period), `craft.moon` (fixed site on the Moon, model mounted on the Moon's mesh with `model.on`).
 - `data/figures.json` — constellation (`con`, Ptolemy's 48 with Argo whole, plus Crux) and asterism (`ast`) stick figures as index pairs into `stars` (`[name,x,y,z,d,m]`, galactic ly), clusters (`clu`), and the ecliptic's constellation crossings (`zod`, J2000 longitudes). Each figure's `rel` sentence says whether its stars move together, computed in `tools/build_figures.py` (plus a short list of published memberships in `KNOWN`).
 - `data/myths.json` — name origins and stories: `b` (level-1 bodies by id), `s` (stars by name), `c` (constellations, asterisms, clusters by key). Each entry has `culture`, `story`/`nameOrigin`, `sources` and `confidence`; loaded on first need (`loadMyths`). Objects find theirs through `mk` ("s:Name"/"c:Key") or the body id.
+- `data/constellations.json` — from Stellarium's western `index.json`, built by `tools/build_catalog.py`: `art` (figure → illustration file, size, three anchors `[px, py, star index in stars.json]`), `hip` (Hipparcos number → star index, for every star the lines and anchors use), `skipped` (figures with no picture: Serpens, which shows Ophiuchus's). `tex/constellations/` holds the 48 illustrations (Johan Meuris, Free Art License), copied unchanged, with a README giving the credit and licence.
 - `data/exo_notable.json` (systems with planet tables, merged into level-2 stars) and `data/exo_hosts.json` (3,922 host points, loaded when "Planet hosts" is first switched on): NASA Exoplanet Archive, 21 Dec 2026.
 - `tools/` — the builders above. Their inputs (HYG CSV, Stellarium index.json, d3-celestial bounds, Horizons element files) are downloaded by hand; each script's docstring says from where.
 
@@ -33,16 +34,16 @@ A static, zero-build 3D explorer of space in six levels: (1) the solar system at
 - `t3(v)` is the only conversion to three.js's y-up frame: `(x, z, -y)`.
 - Level 1 renders relative to `focus` (floating origin) in doubles before handing float32 to the GPU. Keep it that way, or true-scale views jitter.
 - `pos` is the true position; `dpos` is the display position (differs when the "True scale" toggle is off).
-- `window.__cosmos` is a debug/test seam (`compute`, `select`, `goLevel`, `cosmo`, `time` setter, and for Play: `ready`, `play`, `tour(n)`, `answer(j)`, `next`, `exit`, `playState`, `birthday(age)`, `hash`, `moonNode`, `copy()`; for the figures: `figures()`, `myths()`, `loadMyths`, `setFig(con,zod)`, `flySide`, `sunCon`, `sunLon`, `zodDates(year)`, `figSel`). Don't remove it.
+- `window.__cosmos` is a debug/test seam (`compute`, `select`, `goLevel`, `cosmo`, `time` setter, and for Play: `ready`, `play`, `tour(n)`, `answer(j)`, `next`, `exit`, `playState`, `birthday(age)`, `hash`, `moonNode`, `copy()`; for the figures: `figures()`, `myths()`, `loadMyths`, `setFig(con,zod)`, `flySide`, `sunCon`, `sunLon`, `zodDates(year)`, `figSel`; art: `setArt(on)`, `artShow(key)`, `art` (per-figure opacity, shown, loaded), `artData()`; `showCmb` getter/setter). Don't remove it.
 - Line 1 (light `color-scheme` preamble) and the `claude:*` meta tags come from the original artifact host. Leave them alone.
 
 ## Content rules (the point of the project is honesty)
 - Every object carries an imagery/data `tag` (photo `PH`, radar `RA`, illustration `IL`, data `DA`), plus `how` ("How we know") and `unk` ("Still unknown") text where it has a card.
 - Mark anything approximate as approximate. Dated facts (moon counts, records, spacecraft distances) carry their date.
-- When data or sources change, update the **Sources** dialog in the same change.
+- When data or sources change, update the **Sources** dialog in the same change, and `CREDITS.md` when a licence requires credit.
 - Don't hard-code the current year; derive it from `simMs` / `Date`.
 - Stories are culture, not science. Myths sit under More in "The name and the story" with the `story` tag, never in the science rows. No myth from memory: each entry in `data/myths.json` carries its sources; say "in one version" where versions differ, and give dates for modern names. Constellation and asterism cards say plainly which stars are related (computed) and which only line up.
-- Figure outlines (drawn pictures of the hunter, the bull…) are left out: no openly licensed line art was found. Only the lines between real stars are drawn, and they are off by default (View → Constellations / Zodiac band).
+- Constellation art (View → Constellation art, or "Show the figure" on a card) is an illustration: tag it `illus`, call it a modern drawing in the classical tradition, and keep it off by default. It is pinned by three anchor stars as seen from the Sun (Stellarium's linear map, pushed onto a sphere of radius `ART_R`) and fades out as the camera leaves the Sun (offset over the nearest anchor's distance: full under 1%, gone by 5%), while the 3D lines stay. Pictures load only when in view and are all disposed when the art is switched off. Never invent artwork (the Pleiades get a ring on the Taurus picture, not a picture). Any new art or sky culture: check its licence and add it to the Sources dialog and `CREDITS.md`.
 
 ## UI principles (agreed in the 2026-12 design review)
 - Opening view: the whole observable universe (level 6, no card), with a hint to zoom in. Zooming in walks down the six levels to Earth. Links (`#l=…`, `#play=…`) open their own view instead.
@@ -78,7 +79,8 @@ No automated tests yet. Manual checklist before pushing:
 3. Select objects by tapping the scene, clicking labels, the Search list, and searching across levels (for example "andro").
 4. Phones and tablets: check 360×780, 390×844, 667×375, 844×390, 820×1180 and 1180×820 with a card open, More open, the Play popover, and a guess. No control may overlap another or leave the screen.
 5. Play: run Journey out to the end (Finish keeps level 6) and press Esc midway (everything restored); answer a guess; find a mission; enter an age and open a planet card; Light-birthday star; Copy link and open it.
-6. Browser console has no errors.
+6. Level 2: Constellations, Zodiac band, Constellation art and Planet hosts toggles; pick Orion (view from the Sun, the art fits), Fly sideways (the art fades, the lines distort), Show the figure; the Pleiades' Taurus button; Stories in the sky tour with Esc. Level 6: Background light map toggle.
+7. Browser console has no errors.
 
 ## Backlog
 `docs/IMPROVEMENTS.md` holds the ranked findings from a five-reviewer audit (bugs, foundations, features).

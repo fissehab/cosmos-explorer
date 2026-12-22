@@ -198,7 +198,8 @@ body.playing #toast{display:none}
 </div>
 <div id="pView" class="pop" hidden>
   <div class="l1"><h3>Solar system</h3><div class="row"><button id="scale" aria-pressed="true" title="Switch between true scale and an enlarged, compressed view">True scale</button><button id="tOrb" aria-pressed="true">Orbits</button></div></div>
-  <div class="l2"><h3>Nearby stars</h3><div class="row"><button id="tCon" aria-pressed="false">Constellations</button><button id="tZod" aria-pressed="false">Zodiac band</button><button id="tExo" aria-pressed="false">Planet hosts</button></div></div>
+  <div class="l2"><h3>Nearby stars</h3><div class="row"><button id="tCon" aria-pressed="false">Constellations</button><button id="tZod" aria-pressed="false">Zodiac band</button><button id="tExo" aria-pressed="false">Planet hosts</button><button id="tArt" aria-pressed="false" title="Classical figures drawn by Johan Meuris (Stellarium), fitted to the stars as seen from the Sun">Constellation art</button></div></div>
+  <div class="l6"><h3>Observable universe</h3><div class="row"><button id="tCmb" aria-pressed="true" title="WMAP's map of the oldest light, drawn on the edge in false colour">Background light map</button></div></div>
   <div class="l3"><h3>Milky Way</h3><div class="row"><button id="tArms" aria-pressed="true" title="Spiral arms where masers have measured them (Reid et al. 2019)">Measured arms</button></div></div>
   <h3>Labels</h3><div class="row" role="group" aria-label="Labels"><button data-lab="0" aria-pressed="true">Key</button><button data-lab="1" aria-pressed="false">All</button><button data-lab="2" aria-pressed="false">None</button></div>
 </div>
@@ -303,8 +304,9 @@ body.playing #toast{display:none}
     <li>Radcliffe Wave: best-fit model of Konietzka et al. 2024 (Nature), Harvard Dataverse doi:10.7910/DVN/F98QHY, CC0, every 50th point, smoothed. Discovered by Alves et al. 2020.</li>
     <li>Measured spiral arms (level 3): Reid et al. 2019 (ApJ 885, 131), arm fits to maser parallaxes, solid where measured and dashed where extended, scaled to the app's Sun-centre distance.</li>
     <li>Exoplanets: NASA Exoplanet Archive, Planetary Systems Composite Parameters table, queried 21 December 2026 (6,488 planets around 4,877 stars at that date; 3,922 hosts within 1,000 parsecs are drawn). This research has made use of the NASA Exoplanet Archive, which is operated by the California Institute of Technology under contract with NASA.</li>
-    <li>Constellations: stick figures from Stellarium's western sky culture (CC BY-SA), for Ptolemy's 48 with Argo drawn whole, plus Crux; nine asterisms from the same source. Stars and distances from HYG v4.1 (CC BY-SA). Where the ecliptic crosses each constellation: IAU boundaries as published by d3-celestial (O. Frohn, BSD licence). Sun dates are computed from the app's orbit of Earth. Whether a figure's stars move together is computed from HYG positions and motions; known star families from de Zeeuw et al. 1999 and Brown et al. 1994. No figure outlines are drawn: no openly licensed line art was found that can be shown cleanly, so only the lines between stars appear.</li>
+    <li>Constellations: stick figures from Stellarium's western sky culture (CC BY-SA), for Ptolemy's 48 with Argo drawn whole, plus Crux; nine asterisms from the same source. Stars and distances from HYG v4.1 (CC BY-SA). Where the ecliptic crosses each constellation: IAU boundaries as published by d3-celestial (O. Frohn, BSD licence). Sun dates are computed from the app's orbit of Earth. Whether a figure's stars move together is computed from HYG positions and motions; known star families from de Zeeuw et al. 1999 and Brown et al. 1994. The drawn figures come from the illustrations credited below.</li>
     <li>Star colours (level 2): temperature from each star's HYG B−V colour index (Ballesteros 2012), converted to a blackbody colour (Planck's law with the CIE 1931 colour-matching functions, Wyman, Sloan and Shirley 2013), with a 5,800 K white point so the Sun looks white.</li>
+    <li>Constellation illustrations by Johan Meuris, from the Stellarium western sky culture, Free Art License 1.3 (artlibre.org/licence/lal/en); constellation lines and data CC BY-SA. Source: github.com/Stellarium/stellarium-skycultures, folder western/ (commit 2d80ce7, 3 November 2026), copied 22 December 2026; the 48 pictures used are unchanged and sit in tex/constellations/. Each is pinned to the sky by three anchor stars, as Stellarium does. Serpens has no picture of its own; the serpent is drawn in Ophiuchus's.</li>
     <li>Names and stories (data/myths.json): researched in December 2026 and checked against the sources listed on each card, mainly Theoi.com, Ian Ridpath's Star Tales, the IAU Working Group on Star Names tables (citing Kunitzsch and Smart, A Dictionary of Modern Star Names, 2006), R.H. Allen's Star Names (1899), the USGS Gazetteer of Planetary Nomenclature, and NASA, ESA and IAU pages. Where versions differ, cards say so. Stories are culture, not science.</li>
     <li>Not built yet: star motions over time and moving the Sun along its galactic orbit.</li>
   </ul>
@@ -829,6 +831,8 @@ function runSearch(){const q=norm($("#q").value.trim()),out=$("#results"),nav=$(
 $("#qMyth").onclick=e=>{const on=e.target.getAttribute("aria-pressed")!=="true";e.target.setAttribute("aria-pressed",String(on));runSearch();};
 $("#tCon").onclick=()=>setFig(!showCon,null);$("#tZod").onclick=()=>setFig(null,!showZod);
 $("#tExo").onclick=e=>{showExo=!showExo;e.target.setAttribute("aria-pressed",String(showExo));if(showExo)loadExo().then(()=>{if(L2.exoN)toast(nf(L2.exoN,0)+" stars within 3,260 light-years have known planets (NASA Exoplanet Archive, 21 December 2026).");});};
+$("#tArt").onclick=()=>setArt(!showArt);
+$("#tCmb").onclick=e=>{showCmb=!showCmb;e.target.setAttribute("aria-pressed",String(showCmb));say(showCmb?"Background light map on":"Background light map off");};
 $("#tArms").onclick=e=>{showArms=!showArms;e.target.setAttribute("aria-pressed",String(showArms));};
 $("#q").oninput=runSearch;
 $("#q").onkeydown=e=>{if(e.key==="Enter"){const f=$("#results button");if(f)f.click();}};
@@ -942,7 +946,7 @@ function buildStars(cat,posBuf,colBuf){
   L2.starMat=new THREE.ShaderMaterial({uniforms:{uBoost:{value:0},uPR:{value:renderer.getPixelRatio()}},transparent:true,depthTest:false,depthWrite:false,blending:THREE.AdditiveBlending,
     vertexShader:"attribute float absmag;attribute vec3 color;uniform float uBoost;uniform float uPR;varying vec3 vC;varying float vA;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);float d=max(length(mv.xyz),1e-4);float m=absmag+5.*log(d/32.6156)/2.302585-uBoost;float s=clamp(1.2+(6.5-m)*.8,1.2,14.);vA=clamp((8.5-m)/3.,0.,1.);gl_PointSize=s*uPR;gl_Position=projectionMatrix*mv;vC=color;}",
     fragmentShader:"varying vec3 vC;varying float vA;void main(){float r=length(gl_PointCoord-.5);float a=smoothstep(.5,.08,r)*vA;if(a<.01)discard;gl_FragColor=vec4(vC*a,a);}"});
-  const pts=new THREE.Points(g,L2.starMat);pts.frustumCulled=false;L2.root.add(pts);L2.count=n;
+  const pts=new THREE.Points(g,L2.starMat);pts.frustumCulled=false;L2.root.add(pts);L2.count=n;L2.starSrc=src;   // kept: the constellation art takes its anchor stars from here
   const seen={};
   for(const s of cat.stars){let nm=(RENAME[s.n]||s.n).replace(/\s+/g," ");if(seen[nm])continue;seen[nm]=1;const dpc=s.d/PC_LY,ms=4.83+5*Math.log10(dpc/10);
     addObj(L2,{bd:1,name:nm,mk:"s:"+s.n.replace(/\s+/g," "),d:s.d,m:s.m,cls:"moon",prio:1+Math.max(0,s.m+2)/10+(s.d<16?-.35:0),p:s.p,group:s.d<=17?"Nearest stars":"Brightest stars",kind:"Star"+(s.con?" in "+s.con:""),tag:["data","Measured: parallax distance"],
@@ -960,7 +964,7 @@ L2.radio=ringSet(L2,[0,0,0],100,0x7db7e8,.5,true);L2.limit=ringSet(L2,[0,0,0],32
 addObj(L2,{name:"Oort cloud (inferred)",full:"Oort cloud: inferred, never observed (illustrative points)",zone:1,cls:"zone",prio:6,p:[0,.7,.3],showMax:9});
 addObj(L2,{name:"Our radio reach",full:"About 100 light-years: as far as our radio broadcasts have reached",zone:1,cls:"zone",prio:6,p:[0,100,0],showMin:60,showMax:1500});
 addObj(L2,{name:"Catalogue limit",full:"The catalogue ends here: a survey limit, not an edge",zone:1,cls:"zone",prio:2,p:[0,-3261.6,0],showMin:1500});
-L2.tick=()=>{figTick();const rc=camera.position.distanceTo(L2.root.position);   // exposure follows where the camera is: at the Sun the sky looks as it does from Earth
+L2.tick=()=>{figTick();artTick();const rc=camera.position.distanceTo(L2.root.position);   // exposure follows where the camera is: at the Sun the sky looks as it does from Earth
   L2.starMat&&(L2.starMat.uniforms.uBoost.value=Math.min(figSel?1.5:99,4*Math.log10(Math.max(1,Math.min(dist,rc)/12))));L2.oort.visible=dist<9;L2.radio.visible=dist>30;};
 
 /* ---------- level 3: the Milky Way ---------- */
@@ -1233,12 +1237,12 @@ function loadQSO(){if(qsoReq)return;qsoReq=true;fetch("data/quasars.json").then(
   for(let i=0;i<n;i++){p[i*3]=q[i*3]*j.q;p[i*3+1]=q[i*3+1]*j.q;p[i*3+2]=q[i*3+2]*j.q;const t=Math.min(1,z[i]/36/4);c.set([.55+.45*t,.75-.2*t,1-.6*t],i*3);}
   L6.qso=new THREE.Group();L6.root.add(L6.qso);addPoints(L6,p,c,1.1,.16,L6.qso);L6.qso.scale.setScalar(67.4/L6.H0);L6.qso.visible=L6.showQ;}).catch(err=>{failed.push("quasars");loadMsg();console.warn(err);});}
 L6.showQ=true;
-L6.tick=()=>{loadQSO();lazyMap(L6.cmbMat,"cmb_wmap");const home=L6.obs===L6.home;L6.cmb.visible=home;L6.wire.visible=!home;
-  const r=camera.position.distanceTo(L6.root.position),dc=L6.cm.dc;L6.cmbMat.opacity=.32*Math.max(0,Math.min(1,Math.abs(dc-r)/(.35*dc)));};   // fades as the camera nears the edge, where the map would only blur
+L6.tick=()=>{loadQSO();if(showCmb)lazyMap(L6.cmbMat,"cmb_wmap");const home=L6.obs===L6.home;L6.cmb.visible=home&&showCmb;L6.wire.visible=!home;
+  const r=camera.position.distanceTo(L6.root.position),dc=L6.cm.dc;L6.cmbMat.opacity=.17*Math.max(0,Math.min(1,Math.abs(dc-r)/(.35*dc)));};   // fades as the camera nears the edge, where the map would only blur
 
 /* ---------- the sky's figures and their stories (data/figures.json, data/myths.json; stories are culture, not science) ---------- */
 // Constellations are patterns seen from Earth, not groups in space. The lines join real stars at their measured distances, so flying sideways pulls a figure apart.
-let FIG=null,MYTH=null,mythP=null,showCon=false,showZod=false,showExo=false,showArms=true,figSel=null;
+let showCmb=true,FIG=null,MYTH=null,mythP=null,showCon=false,showZod=false,showExo=false,showArms=true,figSel=null;
 const esc=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 const fetchJ=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+" (HTTP "+r.status+")");return r.json();});
 function loadMyths(){return mythP||(mythP=fetchJ("data/myths.json").then(j=>{MYTH=j;if(cardOpen)renderCard();if(!$("#pSearch").hidden)runSearch();return j;}).catch(e=>{console.warn("myths",e);}));}
@@ -1288,6 +1292,7 @@ function buildFigures(F){FIG=F;const S=F.stars,P=i=>[S[i][1],S[i][2],S[i][3]],by
   const fig=(key,f,o)=>{const ids=new Set(f.seg),p=o.p||unitMean(ids);let sp=0;for(const i of ids)sp=Math.max(sp,V.len(V.sub(P(i),p)));
     const ob=addObj(L2,Object.assign({mk:"c:"+key,prio:2.6,p,ids,f,spread:sp,rel:f.rel,tag:["data","Real stars at measured distances"],
       actions:f.seg.length?[{label:x=>x.side?"Back to the view from the Sun":"Fly sideways",fn:flySide}]:null},o));
+    if(ob.cls==="con"){ob.artK=key;ob.actions=(ob.actions||[]).concat([{label:()=>"Show the figure",pressed:x=>artOn(x.artK),fn:x=>{if(x.side)flySide(x);artShow(x.artK);}}]);}
     if(o.kindF)Object.defineProperty(ob,"kind",{get:o.kindF});return ob;};
   const starRows=o=>[...o.ids].filter(i=>S[i][0]).sort((a,b)=>S[a][4]-S[b][4]).map(i=>[RENAME[S[i][0]]||S[i][0],nf(S[i][4],S[i][4]<100?1:0)+" light-years"]);
   for(const k of Object.keys(F.con)){const f=F.con[k];
@@ -1308,6 +1313,7 @@ function buildFigures(F){FIG=F;const S=F.stars,P=i=>[S[i][1],S[i][2],S[i][3]],by
       kind:"Star cluster: stars born together",tag:["data","Real stars; cluster distance from Gaia"],
       how:"Its stars move through space together, so they were born together from one cloud. Gaia measures the cluster at about "+nf(dly,0)+" light-years"+(k==="Pleiades"?". The stars are drawn at older Hipparcos distances, about 10% too near.":"."),
       unk:k==="Pleiades"?"How long it will hold together before its stars drift apart.":"Aldebaran looks like part of the V shape but is a foreground star, about 67 light-years away."});
+    if(k==="Pleiades")o.actions=[{label:()=>"Show it on the Taurus figure",fn:()=>{const t=resolve("2:Taurus");artOne="Tau";artNeed().then(()=>{if(level===2)renderCard();});if(t)deepSelect(t);}}];
     o.ids=new Set(c.m);o.rows=[["Distance (Gaia)","about "+nf(dly,0)+" light-years"],["Age",age],["Named stars",String(c.m.length)]];o.more=()=>starRows(o);}
   // the zodiac band: a ring in the plane of the ecliptic, the 12 zodiac figures (and Ophiuchus) highlighted, and the Sun's direction today
   const ring=[];for(let i=0;i<=360;i+=2)ring.push(V.mul(eclDir(i),ZR));const rp=[];for(let i=0;i<ring.length-1;i++)rp.push(ring[i],ring[i+1]);
@@ -1357,6 +1363,52 @@ function buildArms(){const g=new THREE.Group(),s=RSUN/8.15;
     run(a[0]-40,a[0],1);run(a[0],a[1],0);run(a[1],a[1]+40,1);}
   L3.root.add(g);L3.arms=g;}
 buildArms();
+/* ---------- constellation art: Johan Meuris's illustrations from Stellarium's western sky culture (Free Art License), placed on the sky as seen from the Sun ---------- */
+// Each picture is pinned by three anchor stars (data/constellations.json, star indices into stars.json). As Stellarium does, the linear map M with
+// M·(px,py,1) = direction of each anchor star is solved, and a grid over the picture is pushed out along M·(x,y,1) onto a sphere round the Sun.
+// That is exact at the anchors. The picture only fits the stars from near the Sun, so it fades as the camera leaves.
+const FIGS_HOW='<h3>How the figures were made</h3><p>Ptolemy\'s star catalogue in the Almagest (about 150 CE) lists about 1,022 stars in 48 constellations. It names each star by its place on the figure: in Leo, the star on the heart is Regulus. Later atlases drew figures to fit those words. Bayer\'s Uranometria (1603) drew many human figures from behind. Hevelius\'s atlas (published 1690, after his death) drew them as seen from outside the sky\'s globe, mirror-reversed. Only the stars are fixed, so the pictures differ from atlas to atlas. The drawing here is modern, by Johan Meuris for Stellarium.</p>';
+let ART=null,showArt=false,artOne=null;const ART_R=50,ART_N=10,ART_K=.8;   // sphere radius (ly), grid size, brightness: with opacity .35 the brightest strokes show at about 35% of their grey in the picture
+const artKey=k=>k==="Ser"?"Oph":k;   // Serpens has no picture of its own: the serpent is drawn in Ophiuchus's
+const artOn=k=>!!(ART&&ART.data.art[artKey(k)])&&(showArt||artOne===artKey(k));
+function artStar(i){const s=L2.starSrc;return[s[i*4],s[i*4+1],s[i*4+2]];}
+function solve3(A,b){   // 3×3 linear solve (Cramer), A rows
+  const d=m=>m[0][0]*(m[1][1]*m[2][2]-m[1][2]*m[2][1])-m[0][1]*(m[1][0]*m[2][2]-m[1][2]*m[2][0])+m[0][2]*(m[1][0]*m[2][1]-m[1][1]*m[2][0]),D=d(A);
+  return[0,1,2].map(c=>d(A.map((r,i)=>r.map((x,j)=>j===c?b[i]:x)))/D);}
+function artBuild(){if(ART&&ART.group)return;const D=ART.data,g=new THREE.Group();g.renderOrder=-1;ART.group=g;ART.figs={};L2.root.add(g);
+  for(const k of Object.keys(D.art)){const a=D.art[k],[W,H]=a.s,P=a.a.map(q=>[q[0],q[1],1]),S=a.a.map(q=>V.norm(artStar(q[2])));
+    // rows of M: for each output axis c, solve P·m_c = S[.][c]
+    const M=[0,1,2].map(c=>solve3(P,S.map(s=>s[c]))),map=(x,y)=>V.norm([0,1,2].map(c=>M[c][0]*x+M[c][1]*y+M[c][2]));
+    const pos=[],uv=[],idx=[];
+    for(let j=0;j<=ART_N;j++)for(let i=0;i<=ART_N;i++){const x=i/ART_N*W,y=j/ART_N*H,v=t3(V.mul(map(x,y),ART_R));pos.push(v.x,v.y,v.z);uv.push(i/ART_N,1-j/ART_N);}
+    for(let j=0;j<ART_N;j++)for(let i=0;i<ART_N;i++){const q=j*(ART_N+1)+i;idx.push(q,q+1,q+ART_N+1,q+1,q+ART_N+2,q+ART_N+1);}
+    const geo=new THREE.BufferGeometry();geo.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));geo.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));geo.setIndex(idx);geo.computeBoundingSphere();
+    const mat=new THREE.MeshBasicMaterial({transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthTest:false,depthWrite:false,side:THREE.DoubleSide,visible:false});mat.color.setScalar(ART_K);
+    const mesh=new THREE.Mesh(geo,mat);mesh.visible=false;mesh.renderOrder=-1;g.add(mesh);
+    ART.figs[k]={mesh,mat,f:a.f,dmin:Math.min(...a.a.map(q=>V.len(artStar(q[2])))),tex:null,ld:false,op:0};}
+  // where the Pleiades sit on the bull: a small ring on the art sphere, shown with Taurus
+  const pl=FIG.clu.Pleiades.m.reduce((s,i)=>V.add(s,[FIG.stars[i][1],FIG.stars[i][2],FIG.stars[i][3]]),[0,0,0]),u=V.norm(pl),e1=V.norm(V.cross(u,[0,0,1])),e2=V.cross(u,e1),rp=[];
+  for(let i=0;i<=48;i++){const t=i/48*2*Math.PI,r=.018;rp.push(t3(V.mul(V.norm(V.add(u,V.add(V.mul(e1,r*Math.cos(t)),V.mul(e2,r*Math.sin(t))))),ART_R)));}
+  ART.pleiades=new THREE.Line(new THREE.BufferGeometry().setFromPoints(rp),new THREE.LineBasicMaterial({color:0xe2c48e,transparent:true,opacity:0,depthTest:false,depthWrite:false}));ART.pleiades.renderOrder=3;g.add(ART.pleiades);}
+function artFree(){if(!ART||!ART.group)return;for(const k in ART.figs){const f=ART.figs[k];f.mesh.geometry.dispose();f.mat.dispose();if(f.tex)f.tex.dispose();}
+  ART.pleiades.geometry.dispose();ART.pleiades.material.dispose();L2.root.remove(ART.group);ART.group=null;ART.figs=null;}
+function artNeed(){if(!showArt&&!artOne){artFree();return Promise.resolve();}
+  const go=()=>{artBuild();};if(ART){go();return Promise.resolve();}
+  return fetchJ("data/constellations.json").then(d=>{ART={data:d,group:null};go();}).catch(e=>{console.warn("art",e);toast("The constellation art could not be loaded.");});}
+const artFr=new THREE.Frustum(),artPM=new THREE.Matrix4();
+function artTick(){if(!ART||!ART.group)return;const rc=camera.position.distanceTo(L2.root.position);
+  artPM.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);artFr.setFromProjectionMatrix(artPM);ART.group.updateMatrixWorld();
+  let tauOp=0;
+  for(const k in ART.figs){const f=ART.figs[k],want=showArt||artOne===k;
+    // fit from here: camera offset from the Sun compared with the nearest anchor star; full under 1% (about 0.6°), gone by 5% (about 3°)
+    const fit=Math.max(0,Math.min(1,(.05-rc/f.dmin)/.04)),target=want?fit*.35:0;f.op+=(target-f.op)*.12;if(Math.abs(f.op-target)<.003)f.op=target;
+    const vis=f.op>.002&&artFr.intersectsObject(f.mesh);
+    if(vis&&!f.ld){f.ld=true;new THREE.TextureLoader().load("tex/constellations/"+f.f,t=>{if(!ART.figs||ART.figs[k]!==f){t.dispose();return;}t.format=THREE.LuminanceFormat;t.encoding=THREE.sRGBEncoding;t.needsUpdate=true;f.tex=t;f.mat.map=t;f.mat.visible=true;f.mat.needsUpdate=true;});}
+    f.mesh.visible=vis&&!!f.tex;f.mat.opacity=f.op;if(k==="Tau")tauOp=f.op;}
+  ART.pleiades.visible=tauOp>.01;ART.pleiades.material.opacity=Math.min(1,tauOp*2.4);}
+function setArt(on){showArt=!!on;if(!showArt)artOne=null;$("#tArt").setAttribute("aria-pressed",String(showArt));
+  return artNeed().then(()=>{if(showArt&&ART&&level===2){const rc=camera.position.distanceTo(L2.root.position);if(rc>.02*30)toast("The figures fit the stars only from the Sun. Pick a constellation, or zoom in to the Sun.");}if(level===2)renderCard();});}
+function artShow(k){k=artKey(k);if(artOn(k)){if(showArt)setArt(false);else{artOne=null;artNeed();}}else{artOne=k;artNeed().then(()=>{if(level===2)renderCard();});}}
 /* ---------- level engine ---------- */
 function deepSelect(o,jump,quiet){hush();sel=o;if(!quiet)cardOpen=true;const L=deep[level],target=o===L.home?L.start:o.fromSun?V.len(o.p):Math.max(o.view||L.view,o.near||L.min*.2);if(o.model)attachDeep(o);if(o.photo)attachPhoto(o);
   figSel=o.ids?o:null;o.side=false;if(FIG&&level===2)figHighlight();
@@ -1366,8 +1418,8 @@ function deepSelect(o,jump,quiet){hush();sel=o;if(!quiet)cardOpen=true;const L=d
   document.querySelectorAll("#nav button[data-k]").forEach(x=>x.setAttribute("aria-current",String(x.dataset.k===String(L.objs.indexOf(o)))));renderCard();say(o.name.replace(" (you are here)","")+" selected");if(!quiet)onPick(o);}
 function goLevel(n,dir){if(n<1||n>6||n===level)return;hush();if(beam)stopBeam(true);cardOpen=false;labels.forEach(L=>L.e.hidden=true);
   const physLy=dist*(level===1?LY_PER_AU:deep[level].unitLy);level=n;fly=null;railF=-1;
-  document.querySelectorAll(".l1").forEach(e=>e.hidden=n!==1);document.querySelectorAll(".l2").forEach(e=>e.hidden=n!==2);document.querySelectorAll(".l3").forEach(e=>e.hidden=n!==3);
-  figSel=null;if(FIG)figHighlight();
+  document.querySelectorAll(".l1").forEach(e=>e.hidden=n!==1);document.querySelectorAll(".l2").forEach(e=>e.hidden=n!==2);document.querySelectorAll(".l3").forEach(e=>e.hidden=n!==3);document.querySelectorAll(".l6").forEach(e=>e.hidden=n!==6);
+  figSel=null;if(FIG)figHighlight();if(artOne&&n!==2){artOne=null;artNeed();}
   if(n===1){labels=L1labels;sel=byId.sun;cmp=null;compute(simMs);focus=sel.dpos.slice();dist=dir==="down"?2900:compressed?34:80;}
   else{const L=deep[n];labels=L.labels;sel=L.home;focus=[0,0,0];dist=dir==="up"?L.min*1.04:dir==="down"?L.max*.96:L.start;if(n===6){L6.obs=L6.home;L6.hor.position.set(0,0,0);}}
   buildNav();renderCard();note();resize();railSync();if(!driving)toast(HEAD[n]);say(HEAD[n]+" Level "+n+": "+LNAME[n]);
@@ -1375,9 +1427,10 @@ function goLevel(n,dir){if(n<1||n>6||n===level)return;hush();if(beam)stopBeam(tr
   canvas.setAttribute("aria-label","3D view: "+(n===1?"the solar system":deep[n].name));}
 function renderDeepCard(){const c=$("#card"),o=sel,L=deep[level];
   const rr=(o.rows||[]).concat(o.ids||o===L2.zodObj?[]:deepTravel(o));let h='<button id="cardToggle">✕</button><h2>'+o.name.replace(" (you are here)","")+'</h2><div class="kind">'+(o.kind||"")+'</div><span class="tag '+o.tag[0]+'">'+o.tag[1]+'</span>'+dlHtml(rr.slice(0,2))+(o.rel?'<p>'+o.rel+'</p>':'');
-  if(o.actions)h+='<div class="row">'+o.actions.map((a,i)=>'<button data-act="'+i+'">'+a.label(o)+'</button>').join("")+'</div>';
+  if(o.actions)h+='<div class="row">'+o.actions.map((a,i)=>'<button data-act="'+i+'"'+(a.pressed?' aria-pressed="'+!!a.pressed(o)+'"':'')+'>'+a.label(o)+'</button>').join("")+'</div>';
+  if(o.artK&&artOn(o.artK))h+='<span class="tag illus">Figure: a modern drawing in the classical tradition by Johan Meuris, not an ancient image</span><p>'+(o.side?'From this side the drawing no longer fits the stars, so it fades out. The lines show where the stars really are.':'The figure is an artist\'s drawing. It fits the stars only from here.')+(o.artK==="Tau"&&!o.side?' The small ring marks the Pleiades, on the bull\'s shoulder.':'')+'</p>';
   h+='<details class="more"'+(moreOpen?' open':'')+'><summary>More</summary>'+dlHtml(rr.slice(2))+(o.more?'<h3>'+(o===L2.zodObj?"When the Sun is in front of each":"Named stars, nearest first")+'</h3>'+dlHtml(o.more()):'')+
-    (o.planets?'<h3>Known planets</h3>'+dlHtml(o.planets)+(o.planetNote?'<p>'+o.planetNote+'</p>':''):'')+(o.how?'<h3>How we know</h3><p>'+o.how+'</p>':'')+(o.unk?'<h3>Still unknown</h3><p>'+o.unk+'</p>':'')+mythHtml(o)+'</details>';
+    (o.planets?'<h3>Known planets</h3>'+dlHtml(o.planets)+(o.planetNote?'<p>'+o.planetNote+'</p>':''):'')+(o.how?'<h3>How we know</h3><p>'+o.how+'</p>':'')+(o.unk?'<h3>Still unknown</h3><p>'+o.unk+'</p>':'')+(o.artK?FIGS_HOW:'')+mythHtml(o)+'</details>';
   c.innerHTML=h;c.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>{o.actions[+b.dataset.act].fn(o);renderCard();});
   wireToggle();}
 
@@ -1523,7 +1576,7 @@ function playStart(key){if(P.on)playExit();closePops();if(beam){stopBeam(true);s
   if(f){Object.assign(P,{on:true,kind:"find",key,seq:null,i:0,m:+f[1]%FIND.length,found:false,saved:null,ask:null});setBusy(false);$("#cap").hidden=false;document.body.classList.add("playing");showFind();return;}
   const A=ACT[key];if(!A)return;
   Object.assign(P,{on:true,kind:A.kind,key,seq:A.steps(),i:0,timeTouched:false,ask:null,found:false,busy:false,
-    saved:{showCon,showZod,level,sel,cardOpen,moreOpen,cmp,compressed,rateIdx,paused,simMs,wall:Date.now(),focus:focus.slice(),dist,az,el}});
+    saved:{showArt,artOne,showCon,showZod,level,sel,cardOpen,moreOpen,cmp,compressed,rateIdx,paused,simMs,wall:Date.now(),focus:focus.slice(),dist,az,el}});
   if(compressed)setCompressed(false);rateIdx=4;paused=false;setRate();$("#cap").hidden=false;document.body.classList.add("playing");return show(0);}
 function setBusy(v){P.busy=v;for(const id of["#capNext","#capBack"])v?$(id).setAttribute("aria-disabled","true"):$(id).removeAttribute("aria-disabled");}
 async function show(i){const s=P.seq&&P.seq[i];if(!s)return playExit(true);P.i=i;const tok=++P.tok;P.ask=null;setBusy(false);
@@ -1559,7 +1612,7 @@ function playExit(keep){if(!P.on)return;const S=P.saved;P.tok++;P.on=false;setBu
   if(S){driving=true;
     try{if(!keep){if(beam)stopBeam(true);if(level!==S.level)goLevel(S.level,"jump");}
       if(S.compressed!==compressed)setCompressed(S.compressed);
-      if(!keep)setFig(S.showCon,S.showZod);
+      if(!keep){setFig(S.showCon,S.showZod);if(S.showArt!==showArt||S.artOne!==artOne){artOne=S.artOne;setArt(S.showArt);artOne=S.artOne;artNeed();}}
       rateIdx=S.rateIdx;paused=S.paused;setRate();
       if(P.timeTouched&&!(keep&&beam)){simMs=S.simMs+(Date.now()-S.wall)*(S.paused?0:RATES[S.rateIdx]);compute(simMs);buildOrbits();}
       if(!keep){sel=S.sel;cmp=S.cmp;moreOpen=S.moreOpen;cardOpen=S.cardOpen;fly=null;focus=S.focus;dist=S.dist;az=S.az;el=S.el;if(level===1)compute(simMs);buildNav();renderCard();}}
@@ -1615,7 +1668,7 @@ window.__cosmos={B,byId,compute,select,goLevel,deep,deepSelect,cosmo,get level()
   ready,birthday,resolve,play:playStart,exit:playExit,next:()=>$("#capNext").click(),answer:j=>choose(j),hash:linkHere,moonNode,
   tour:async n=>{if(!P.on||P.key!=="tour")playStart("tour");await show(n);},
   get playState(){return{on:P.on,kind:P.kind,i:P.i,n:P.seq?P.seq.length:0,cap:$("#capT").textContent,ask:P.ask&&{opts:P.ask.opts,ok:P.ask.ok,done:P.ask.done},found:store.found||[]};},
-  figures:()=>FIG,myths:()=>MYTH,sunLon,loadMyths,setFig,flySide,sunCon,zodDates,get figSel(){return figSel&&figSel.name;},
+  setArt,artShow,get showCmb(){return showCmb;},set showCmb(v){if(!!v!==showCmb)$("#tCmb").click();},get art(){return ART&&ART.figs?Object.fromEntries(Object.entries(ART.figs).map(([k,f])=>[k,{op:+f.op.toFixed(3),shown:f.mesh.visible,loaded:!!f.tex}])):null;},artData:()=>ART&&ART.data,figures:()=>FIG,myths:()=>MYTH,sunLon,loadMyths,setFig,flySide,sunCon,zodDates,get figSel(){return figSel&&figSel.name;},
   copy:()=>[...TOUR,...STORIES,G_SUN,...G_JUP,...G_SEA,...G_MARS].flatMap(s=>s.ask?[val(s.ask.q),s.ask.reveal()]:[val(s.cap)])
     .concat(FIND.flatMap(M=>{const t=resolve(val(M.show));return t?[M.q,M.reveal(t)]:[M.q];}))
     .concat([0,1,4,10,20,25,40,66,500,2500].flatMap(a=>birthday(a).caps))};

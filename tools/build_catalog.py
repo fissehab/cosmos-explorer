@@ -1,11 +1,18 @@
 """Build data/stars.json from the HYG database v4.1 (CC BY-SA 4.0, https://codeberg.org/astronexus/hyg).
 
-usage: python3 tools/build_catalog.py hyg_v41.csv data/stars.json
+usage: python3 tools/build_catalog.py hyg_v41.csv data/stars.json [western/index.json data/constellations.json]
 
 Keeps every star with a measured distance below 1,000 parsecs (HYG order), converts HYG's equatorial
 x,y,z (parsecs) to galactic coordinates in light-years (IAU J2000 rotation, x 3.26156), and packs
 float32 x,y,z,absmag plus uint8 RGB as base64. Colour: temperature from B-V (Ballesteros 2012),
 then the blackbody colour from tools/star_color_lut.json with the Sun as white.
+
+With the two optional arguments it also writes data/constellations.json from Stellarium's western sky
+culture (github.com/Stellarium/stellarium-skycultures, western/index.json; data CC BY-SA): the
+Hipparcos number of every star the stick figures and the illustration anchors use, mapped to its
+index in stars.json, and for each figure drawn in the app its illustration file and three anchors
+[pixel x, pixel y, star index]. The illustrations themselves (Johan Meuris, Free Art License) are
+copied unchanged to tex/constellations/.
 """
 import base64, csv, json, math, os, sys
 
@@ -29,15 +36,42 @@ def gal(x, y, z):
     return [LY * (M[i][0] * x + M[i][1] * y + M[i][2] * z) for i in range(3)]
 
 import struct
-pos, col, named = bytearray(), bytearray(), {}
+pos, col, named, hipIdx = bytearray(), bytearray(), {}, {}
 for r in csv.DictReader(open(sys.argv[1])):
     d = float(r["dist"])
     if not 0 < d < 1000:
         continue
     p = gal(float(r["x"]), float(r["y"]), float(r["z"]))
+    if r["hip"]:
+        hipIdx[int(r["hip"])] = len(col) // 3
     pos += struct.pack("<4f", *p, float(r["absmag"]))
     col += bytes(colour(r["ci"]))
     if r["proper"] in ("Sirius", "Alcyone"):
         named[r["proper"]] = [round(v, 2) for v in p]
 json.dump({"pos": base64.b64encode(pos).decode(), "col": base64.b64encode(col).decode()}, open(sys.argv[2], "w"), separators=(",", ":"))
 print(len(col) // 3, "stars;", named)
+
+if len(sys.argv) > 4:
+    W = json.load(open(sys.argv[3]))
+    # the figures the app draws: Ptolemy's 48 (Argo whole, its picture is Stellarium's Argo Navis on Carina) and Crux
+    FIGS = "And Aqr Aql Ara Ari Aur Boo Cnc CMa CMi Cap Cas Cen Cep Cet CrA CrB Crv Crt Cyg Del Dra Equ Eri Gem Her Hya Leo Lep Lib Lup Lyr Oph Ori Peg Per PsA Psc Sge Sgr Sco Ser Tau Tri UMa UMi Vir Cru".split()
+    con = {c["iau"]: c for c in W["constellations"]}
+    art, skipped, need = {}, [], set()
+    for c in W["constellations"]:
+        need |= {h for l in c["lines"] for h in l if isinstance(h, int)}
+    for k in FIGS + ["Argo"]:
+        c = con["Car" if k == "Argo" else k]
+        im = c.get("image")
+        if not im:
+            skipped.append((k, "no illustration in the set"))
+            continue
+        miss = [a["hip"] for a in im["anchors"] if a["hip"] not in hipIdx]
+        if miss:
+            skipped.append((k, "anchor star HIP %s not in stars.json" % miss))
+            continue
+        need |= {a["hip"] for a in im["anchors"]}
+        art[k] = {"f": im["file"].split("/")[-1], "s": im["size"], "a": [[a["pos"][0], a["pos"][1], hipIdx[a["hip"]]] for a in im["anchors"]]}
+    out = {"_about": "Constellation illustrations by Johan Meuris, from the Stellarium western sky culture (github.com/Stellarium/stellarium-skycultures, western/, commit 2d80ce7 of 3 Nov 2026, copied 22 Dec 2026), Free Art License 1.3; lines and data CC BY-SA. art: figure -> illustration file, size, three anchors [pixel x, pixel y, index in stars.json]. hip: Hipparcos number -> index in stars.json for the stars the figures use.",
+           "art": art, "hip": {str(h): hipIdx[h] for h in sorted(need) if h in hipIdx}, "skipped": skipped}
+    json.dump(out, open(sys.argv[4], "w"), separators=(",", ":"))
+    print(len(art), "figures with art; skipped:", skipped, "; HIP stars:", len(out["hip"]))

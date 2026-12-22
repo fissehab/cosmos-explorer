@@ -27,5 +27,6 @@ Full sources are listed in the app's **Sources** dialog. In short:
 - The Gaia sky, face-on Milky Way and Magellanic Cloud maps are ESA/Gaia/DPAC, CC BY-SA 3.0 IGO. The Andromeda and Triangulum photos are NOIRLab, CC BY 4.0.
 - Level 5 galaxies come from the 2MASS Redshift Survey and Cosmicflows-4; level 6 quasars from SDSS DR16Q. Spacecraft paths come from JPL Horizons.
 - Nebula photos: Orion (NASA/ESA/Hubble Orion Treasury), Ring (ESA/Webb) and Helix (ESO/VISTA), all CC BY 4.0. Exoplanets come from the NASA Exoplanet Archive.
+- Constellation illustrations are by Johan Meuris, from the Stellarium western sky culture (Free Art License); the constellation lines and data are CC BY-SA. See `CREDITS.md`.
 - Constellation lines come from Stellarium's western sky culture (CC BY-SA). The zodiac crossings use IAU boundaries via d3-celestial (BSD). Name stories come from the sources listed on each card. The Radcliffe Wave is from Konietzka et al. 2024 (CC0) and the measured arms from Reid et al. 2019.
 - `tools/` rebuilds `data/stars.json`, `data/figures.json` and `data/craft_orbits.json` from their public sources.
