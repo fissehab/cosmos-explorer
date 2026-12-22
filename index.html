@@ -829,9 +829,13 @@ function runSearch(){const q=norm($("#q").value.trim()),out=$("#results"),nav=$(
   if(!hits.length){out.innerHTML='<p class="dim">Nothing found at any scale.</p>';return;}
   hits.slice(0,40).forEach(x=>out.appendChild(btn(x.h,x.k&&(x.k.length>28?"in its story":"also called "+x.k))));}
 $("#qMyth").onclick=e=>{const on=e.target.getAttribute("aria-pressed")!=="true";e.target.setAttribute("aria-pressed",String(on));runSearch();};
-$("#tCon").onclick=()=>setFig(!showCon,null);$("#tZod").onclick=()=>setFig(null,!showZod);
+// the figures only exist as seen from Earth: switching one on from far away takes the camera to the Sun, looking out the way it already faces
+function skyHere(){if(level!==2)return;const rc=camera.position.distanceTo(L2.root.position);if(rc<.08&&!(sel&&sel.side))return;
+  hush();sel=L2.home;cardOpen=false;figSel=null;if(FIG)figHighlight();fly={from:focus.slice(),fromDist:dist,to:L2.home,toDist:.05,t:0,dur:RM.matches?.6:2.2};renderCard();
+  toast("Looking out from the Sun, as from Earth. Drag to look around. Zoom out to see how far apart the stars really are.");}
+$("#tCon").onclick=()=>{setFig(!showCon,null);if(showCon){closePops();skyHere();}};$("#tZod").onclick=()=>{setFig(null,!showZod);if(showZod){closePops();skyHere();}};
 $("#tExo").onclick=e=>{showExo=!showExo;e.target.setAttribute("aria-pressed",String(showExo));if(showExo)loadExo().then(()=>{if(L2.exoN)toast(nf(L2.exoN,0)+" stars within 3,260 light-years have known planets (NASA Exoplanet Archive, 21 December 2026).");});};
-$("#tArt").onclick=()=>setArt(!showArt);
+$("#tArt").onclick=()=>{const on=!showArt;if(on){setFig(true,null);closePops();skyHere();}setArt(on);};
 $("#tCmb").onclick=e=>{showCmb=!showCmb;e.target.setAttribute("aria-pressed",String(showCmb));say(showCmb?"Background light map on":"Background light map off");};
 $("#tArms").onclick=e=>{showArms=!showArms;e.target.setAttribute("aria-pressed",String(showArms));};
 $("#q").oninput=runSearch;
@@ -1407,7 +1411,7 @@ function artTick(){if(!ART||!ART.group)return;const rc=camera.position.distanceT
     f.mesh.visible=vis&&!!f.tex;f.mat.opacity=f.op;if(k==="Tau")tauOp=f.op;}
   ART.pleiades.visible=tauOp>.01;ART.pleiades.material.opacity=Math.min(1,tauOp*2.4);}
 function setArt(on){showArt=!!on;if(!showArt)artOne=null;$("#tArt").setAttribute("aria-pressed",String(showArt));
-  return artNeed().then(()=>{if(showArt&&ART&&level===2){const rc=camera.position.distanceTo(L2.root.position);if(rc>.02*30)toast("The figures fit the stars only from the Sun. Pick a constellation, or zoom in to the Sun.");}if(level===2)renderCard();});}
+  return artNeed().then(()=>{if(showArt&&ART&&level===2){const rc=camera.position.distanceTo(L2.root.position);if(rc>.6&&!fly)toast("The figures fit the stars only from the Sun. Pick a constellation, or zoom in to the Sun.");}if(level===2)renderCard();});}
 function artShow(k){k=artKey(k);if(artOn(k)){if(showArt)setArt(false);else{artOne=null;artNeed();}}else{artOne=k;artNeed().then(()=>{if(level===2)renderCard();});}}
 /* ---------- level engine ---------- */
 function deepSelect(o,jump,quiet){hush();sel=o;if(!quiet)cardOpen=true;const L=deep[level],target=o===L.home?L.start:o.fromSun?V.len(o.p):Math.max(o.view||L.view,o.near||L.min*.2);if(o.model)attachDeep(o);if(o.photo)attachPhoto(o);
