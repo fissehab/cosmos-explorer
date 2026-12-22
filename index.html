@@ -10,7 +10,7 @@
 :root{
   color-scheme:dark;
   --void:#05060b; --panel:rgba(14,16,26,.88); --line:#262a3d; --ink:#ece8dc; --dim:#9a9bb0;
-  --sun:#f2c66a; --photo:#7fd1a6; --radar:#e8a65a; --illus:#b79cf0; --data:#7db7e8; --model:#e7b4d4;
+  --sun:#f2c66a; --photo:#7fd1a6; --radar:#e8a65a; --illus:#b79cf0; --data:#7db7e8; --model:#e7b4d4; --ir:#f0a08c;
   --display:"Space Grotesk",system-ui,sans-serif; --text:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
   --st:env(safe-area-inset-top,0px); --sb:env(safe-area-inset-bottom,0px); --sl:max(16px,env(safe-area-inset-left,0px)); --sr:max(16px,env(safe-area-inset-right,0px)); --sheet:0px;
 }
@@ -66,7 +66,7 @@ body:has(.pop:not([hidden])) #retPill{display:none}
 .tag{display:inline-block;font:500 11px var(--mono);padding:2px 7px;border-radius:4px;border:1px solid currentColor;margin:2px 0 8px}
 .tag.story{color:#e2c48e}.lb.k-con{color:#d9c48c;font-style:italic}.lb.k-ast{color:#c9b6e8;font-style:italic}.src a{color:inherit}#qMyth{margin:6px 0 2px}#results h3{margin:8px 8px 2px}
 .tag.photo{color:var(--photo)}.tag.radar{color:var(--radar)}.tag.illus{color:var(--illus)}.tag.data{color:var(--data)}
-.tag.model{color:var(--model)}
+.tag.model{color:var(--model)}.tag.ir{color:var(--ir)}
 dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:8px 0}
 dt{color:var(--dim)} dd{margin:0;text-align:right;font:13px var(--mono);font-variant-numeric:tabular-nums}
 .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}
@@ -342,6 +342,7 @@ body.playing #toast{display:none}
     <li>More spacecraft: Parker Solar Probe, Juno (positions relative to Jupiter), Europa Clipper, JUICE, Lucy and the Psyche craft follow JPL Horizons osculating orbital elements (queried 22 December 2026), replayed as orbits between samples to within about 15,000 km of Horizons. Juno, Parker, Hubble, ISS and Apollo Lunar Module 3D models: NASA 3D Resources, public domain. Hubble and the ISS are drawn at their real heights and tilts, at illustrative places along their orbits. Apollo 11's landing site: 0.674° N, 23.473° E (LRO).</li>
     <li>Vesta, Eros, Itokawa, Mimas and Hyperion 3D shapes: NASA Visualization Technology Applications and Development (from Dawn, NEAR, Hayabusa and Cassini data), public domain; Hyperion's shape is approximate. Orbits from JPL's Small-Body Database.</li>
     <li>Nebula photographs (level 2), each laid flat at its real width and sky orientation: Orion Nebula, NASA, ESA, M. Robberto (STScI/ESA) and the Hubble Space Telescope Orion Treasury Project Team; Ring Nebula, ESA/Webb, NASA, CSA, M. Barlow, N. Cox, R. Wesson; Helix Nebula, ESO/VISTA/J. Emerson, acknowledgement Cambridge Astronomical Survey Unit. All CC BY 4.0, resized. Pillars of Creation and G292.0+1.8 3D models: NASA/CXC/SAO (G292 after a simulation by S. Orlando, INAF); the pillars are a sculpture guided by VLT and Hubble data, with the 3D-print base removed.</li>
+    <li>Every picture carries one of six tags: <span class="tag photo">Photo</span> (visible light, or visible with other light), <span class="tag ir">Infrared</span> (infrared only; colours stand for wavelengths), <span class="tag radar">Radar</span>, <span class="tag data">Data</span> (measurements; also radio pictures rebuilt from data, such as the black holes), <span class="tag model">Model</span> (built from measurements, with the filled-in parts named on the card) and <span class="tag illus">Illustration</span>. Flat photographs are true only from Earth's side: they fade out when seen more than 30° to 55° away from that line, and when the camera is so close that their pixels hold no more detail.</li>
     <li>Imagery added in the visual-richness pass (copied 22 December 2026): Carina Nebula, ESO, acknowledgement VPHAS+ Consortium/CASU (eso1250a), CC BY 4.0, placed from the image's sky metadata. NGC 300, ESO (eso1037a), CC BY 4.0, turned face-on onto the disc's measured tilt of 39.8° and position angle of 114.3° (Westmeier et al. 2011). Lutetia 3D shape: Rosetta OSIRIS plate shape model by T. L. Farnham (NASA PDS Small Bodies Node, 2013), public domain. Altair's shape, tilt and temperatures: Monnier et al. 2007 (Science 317, 342); its colour, limb darkening and the blend from pole to equator are computed from those numbers.</li>
     <li>Radcliffe Wave: best-fit model of Konietzka et al. 2024 (Nature), Harvard Dataverse doi:10.7910/DVN/F98QHY, CC0, every 50th point, smoothed. Discovered by Alves et al. 2020.</li>
     <li>Measured spiral arms (level 3): Reid et al. 2019 (ApJ 885, 131), arm fits to maser parallaxes, solid where measured and dashed where extended, scaled to the app's Sun-centre distance.</li>
@@ -1252,7 +1253,7 @@ function starBodies(){STARBODY=VIS.stars||{};const SYS={};for(const S of VIS.orb
     o.binHow=" Its companion is drawn where its measured orbit puts it at the date shown, and the gold line is that orbit around this star ("+S.src+")."+(S.node?"":" The orbit's tilt is measured, but not which side is nearer to us.");}
   for(const o of L2.objs){if(o.zone||o.body)continue;const b=STARBODY[o.name]||(o.mk&&STARBODY[o.mk.slice(2)])||(o.aka||[]).map(a=>STARBODY[a]).find(Boolean);if(!b)continue;o.body=b;const R=b.R[0]*R_SUN_LY;o.near=R*1.7;o.view=R*7;o.fromHome=1;
   const spin=b.R[0]!==b.R[1];
-  o.tag=b.surf?["photo",(b.surf.lab||"Photograph of the surface")+" ("+b.surf.fac+(b.surf.fc?", false colour":"")+"), true as seen from Earth; from other angles a model from measurements"]:["model","Model from measurements: "+(spin?"size, shape and temperature":"size and temperature")+" measured; shading from theory"];
+  o.tag=b.surf?(t=>(t[1]+=", true as seen from Earth; from other angles a model from measurements",t))(provOf(b.surf.fac,b.surf.fc,b.surf.lab)):["model","Model from measurements: "+(spin?"size, shape and temperature":"size and temperature")+" measured; shading from theory"];
   const rows=b.rows||(spin?[["Radius",solR(b.R[0])+" at the equator, "+solR(b.R[1]).replace(" × the Sun"," ×")+" at the poles"],["Surface temperature","about "+nf(Math.round(b.T[1]/10)*10,0)+" K at the poles, "+nf(Math.round(b.T[0]/10)*10,0)+" K at the equator"]]:
     [["Radius",(b.Rb?"about "+nf(Math.round(b.R[0]/10)*10,0)+" to "+solR(Math.round(b.Rb[0]/10)*10)+" (the distance is uncertain)":(b.unc?"about ":"")+solR(b.R[0])+(b.unc?" (uncertain by more than a fifth)":""))+", "+fmtLy(2*R)+" across"],["Surface temperature","about "+nf(Math.round(b.T[0]/10)*10,0)+" K"]]);
   o.rows=rows.concat(o.rows||[]);
@@ -1528,6 +1529,8 @@ function build6(){const H0=L6.H0,cm=cosmo(1089,H0),c0=cosmo(0,H0);L6.cm=cm;
   for(const o of L6.objs){if(o.z==null)continue;const k=cosmo(o.z,H0);o.p=o.dpos=galRD(o.ra,o.dec,k.dc);
     o.rows=[["Distance today",nf(k.dc,2)+" billion light-years"],["Its light travelled for",nf(k.look,2)+" billion years"],["Redshift",nf(o.z,o.z<1?3:2)],["Seen as it was when the universe was",k.age<1?nf(k.age*1e3,0)+" million years old":nf(k.age,1)+" billion years old"],
       ["Moving away faster than light now",k.dc>cm.DH?"yes (space itself is stretching)":"no"],["Could light sent today ever reach it",k.dc<cm.eh?"yes":"no, never"]];
+    if(o.xrows){o.rows=o.rows.filter(r=>r[0]!=="Redshift"||o.z!==10).concat(o.xrows.filter(r=>!/^Distance/.test(r[0])));if(o.z===10)o.rows=o.xrows.slice();}
+    if(o.photo&&o.angw){o.photo.c=o.p;o.photo.ly=o.angw/60*D2R*k.dc*1e9;dropPhoto(o);}
     o.how=o.how6+" Distances use a standard model of the expanding universe with a Hubble constant of "+H0+" km/s per megaparsec.";}
   const h=L6.home;h.rows=[["Hubble constant used",H0+" km/s per megaparsec"],["Age of the universe (this model)",nf(c0.age,2)+" billion years"],["Radius of the observable universe",nf(cm.dc,1)+" billion light-years"],
     ["Hubble radius",nf(cm.DH,1)+" billion light-years"],["Event horizon",nf(cm.eh,1)+" billion light-years"]];
@@ -1542,7 +1545,7 @@ function loadQSO(){if(qsoReq)return;qsoReq=true;fetch("data/quasars.json").then(
   for(let i=0;i<n;i++){p[i*3]=q[i*3]*j.q;p[i*3+1]=q[i*3+1]*j.q;p[i*3+2]=q[i*3+2]*j.q;const t=Math.min(1,z[i]/36/4);c.set([.55+.45*t,.75-.2*t,1-.6*t],i*3);}
   L6.qso=new THREE.Group();L6.root.add(L6.qso);addPoints(L6,p,c,1.1,.16,L6.qso);L6.qso.scale.setScalar(67.4/L6.H0);L6.qso.visible=L6.showQ;}).catch(err=>{failed.push("quasars");loadMsg();console.warn(err);});}
 L6.showQ=true;
-L6.tick=()=>{loadQSO();if(showCmb)lazyMap(L6.cmbMat,"cmb_wmap");const home=L6.obs===L6.home;L6.cmb.visible=home&&showCmb;L6.wire.visible=!home||!showCmb;
+L6.tick=()=>{loadQSO();photoTick(L6);if(showCmb)lazyMap(L6.cmbMat,"cmb_wmap");const home=L6.obs===L6.home;L6.cmb.visible=home&&showCmb;L6.wire.visible=!home||!showCmb;
   const r=camera.position.distanceTo(L6.root.position),dc=L6.cm.dc;L6.cmbMat.opacity=.17*Math.max(0,Math.min(1,Math.abs(dc-r)/(.35*dc)));};   // fades as the camera nears the edge, where the map would only blur
 
 /* ---------- the sky's figures and their stories (data/figures.json, data/myths.json; stories are culture, not science) ---------- */
@@ -1676,7 +1679,7 @@ function photoTick(L){if(!L.photos)L.photos=L.objs.filter(o=>o.photo);if(!L.phot
   for(const o of L.photos){const w=o.photo.ly/L.unitLy,d=Math.max(1e-30,V.len(V.sub(o.p,cam))),px=w/d*pxPer,los=V.norm(o.p),to=V.norm(V.sub(o.p,cam)),c=V.dot(los,to);
     const ang=Math.max(0,Math.min(1,(c-Math.cos(55*D2R))/(Math.cos(30*D2R)-Math.cos(55*D2R)))),grow=o===sel&&!fly?1:Math.max(0,Math.min(1,(px-12)/60));
     o.photoA=ang;o.photoPx=px;if((px>24||o===sel)&&!o.mobj)live.push(o);else if(o.mobj&&px<8&&o!==sel)dropPhoto(o);
-    if(o.mobj){const k=ang*grow;o.mobj.material.opacity=k;o.mobj.visible=k>.005;}}
+    if(o.mobj){const k=ang*grow*Math.max(0,Math.min(1,(40*innerHeight-px)/(30*innerHeight)));o.mobj.material.opacity=k;o.mobj.visible=k>.005;}}   // gone once the picture is 40 screens wide: its pixels hold no more detail
   live.sort((a,b)=>b.photoPx-a.photoPx);for(const o of live){if(!o.photo.glow&&L.photos.filter(x=>x.mobj&&!x.photo.glow).length>=PHOTO_CAP)break;attachPhoto(o);}}
 /* ---------- depictions read from data/visuals.json (built by tools/build_visuals.py from tools/visuals/*.json; every file credited there) ---------- */
 let VIS={stars:{},photos:[],discs:[],dwarfs:{},orbits:[],lineup:[],credits:[]};
@@ -1684,16 +1687,26 @@ function visCredits(){const ul=$("#visCredits");if(!ul)return;ul.innerHTML="";co
   for(const r of c){const li=document.createElement("li"),a=document.createElement("a");a.href=r.page||r.url;a.target="_blank";a.rel="noopener";a.textContent=r.title;
     li.append(r.what+": ",a,". "+r.credit+". "+r.licence+(r.note?". "+r.note:"")+". Copied "+r.copied+".");ul.append(li);}}
 const nameKey=n=>n.toLowerCase().replace(/\(.*?\)/g,"").replace(/^the /,"").replace(/[^a-z0-9]+/g," ").trim();
-function visFind(L,s){const want=new Set([s.name,...(s.aka||[])].map(nameKey));return L.objs.find(o=>!o.zone&&[o.name,...(o.aka||[])].some(n=>want.has(nameKey(n))));}
-const photoTag=s=>["photo","Photograph ("+s.fac+")"+(s.fc?", false colour":"")+", a flat picture: true as seen from Earth"];
+function visFind(L,s){const want=new Set([s.name,...(s.aka||[])].map(nameKey));return L.objs.find(o=>!o.zone&&!o.own&&[o.name,...(o.aka||[])].some(n=>want.has(nameKey(n))));}
+// the provenance of a picture from its facility text: radio pictures are rebuilt from data, infrared-only pictures are Infrared, the rest Photo
+const provOf=(fac,fc,lab)=>{lab=lab||"Photograph";return /radio|ALMA/i.test(fac)?["data",lab.replace(/^Photograph/,"Radio image")+", rebuilt from data ("+fac+"), false colour"]:/infrared/i.test(fac)&&!/visible/i.test(fac)?["ir",lab.replace(/^Photograph/,"Infrared photograph")+" ("+fac+"), false colour"]:["photo",lab+" ("+fac+")"+(fc?", false colour":"")];};
+const photoTag=s=>{const t=provOf(s.fac,s.fc);t[1]+=", a flat picture: true as seen from Earth";return t;};
 // one flat photograph: attached to the object of that name if the level has one (unless it already has a 3D model), else a new object
-function visPhoto(s){const L=deep[s.lv];if(!L)return;const u=L.unitLy,d=s.dist_ly/u,w=s.ly/u;let o=visFind(L,s);
+function visPhoto(s){const L=deep[s.lv];if(!L)return;const u=L.unitLy;
+  if(s.zph!=null){const dc=cosmo(s.zph,L6.H0).dc;s=Object.assign({},s,{dist_ly:dc*1e9,ly:s.angw/60*D2R*dc*1e9});}   // level 6: where it is today, sized by its angle on our sky, like everything at this level
+  const d=s.dist_ly/u,w=s.ly/u;let o=s.own?null:visFind(L,s);
   const ph={f:s.f,ra:s.ra,dec:s.dec,ly:s.ly,h:s.h||1,rot:s.rot||0,c:galRD(s.ra,s.dec,d)};
   if(o&&(o.model||o.photo||o.disc))o=null,s=Object.assign({},s,{name:s.name.replace(/ \(.*\)$/,"")+" (photo)"});
-  if(!o)o=addObj(L,{name:s.name,cls:"dwarf",prio:s.prio==null?3.2:s.prio,p:galRD(s.obj_ra==null?s.ra:s.obj_ra,s.obj_dec==null?s.dec:s.obj_dec,d),group:s.group||"Nebula photos",kind:s.kind,rows:[]});
+  if(!o)o=addObj(L,{name:s.name,own:s.own,cls:"dwarf",prio:s.prio==null?3.2:s.prio,p:galRD(s.obj_ra==null?s.ra:s.obj_ra,s.obj_dec==null?s.dec:s.obj_dec,d),group:s.group||"Nebula photos",kind:s.kind,rows:[]});
+  if(V.len(V.sub(ph.c,o.p))>w)ph.c=o.p;   // a picture smaller than the gap between two catalogue positions (the black holes) is centred on its object
   else if(o.rows)s.rows=s.rows.filter(r=>!o.rows.some(q=>q[0]===r[0]));
   o.aka=(o.aka||[]).concat(s.aka||[]);o.photo=ph;o.tag=photoTag(s);o.fromHome=1;o.view=Math.max(o.view||0,w*1.6);o.near=Math.min(o.near||1e30,w*.06);
-  o.rows=(o.rows||[]).concat(s.rows||[]);o.how=s.how;o.unk=s.unk||o.unk;if(!o.kind)o.kind=s.kind;delete L.photos;return o;}
+  o.rows=(o.rows||[]).concat(s.rows||[]);o.how=s.how;o.unk=s.unk||o.unk;if(!o.kind)o.kind=s.kind;delete L.photos;
+  if(s.zph!=null){o.z=s.zph;o.ra=s.ra;o.dec=s.dec;o.angw=s.angw;o.xrows=s.rows||[];o.p=o.dpos=ph.c;o.rows=o.xrows.slice();}
+  if(s.alt){const A=s.alt,main={f:ph.f,ly:ph.ly,h:ph.h,rot:ph.rot,ra:ph.ra,dec:ph.dec,how:o.how};let on=false;
+    o.actions=(o.actions||[]).concat([{label:()=>on?"Show the first picture":"Show the other picture: "+A.lab.replace(/^A view of /,""),fn:()=>{on=!on;const q=on?A:main;
+      const qc=galRD(q.ra,q.dec,d);Object.assign(o.photo,{f:q.f,ly:q.ly,h:q.h,rot:q.rot,ra:q.ra,dec:q.dec,c:V.len(V.sub(qc,o.p))>q.ly/u?o.p:qc});o.how=on?A.how+" "+main.how:main.how;dropPhoto(o);}}]);}
+  return o;}
 // galaxies with a photograph on their measured disc ("disc"), or a flat photograph facing Earth for ellipticals and mergers ("facing"); adds the ones the catalogue lacks
 function visDiscs(L){const pts=[],cols=[];
   for(const g of VIS.discs||[]){if(g.lv!==L.n)continue;let o=visFind(L,g);const known=!!o;
@@ -1702,7 +1715,7 @@ function visDiscs(L){const pts=[],cols=[];
     o.rows=o.rows.slice(0,known?3:2).concat((g.rows||[]).filter(r=>r[0]!=="Distance"));
     if(g.mode==="facing"){o.photo={f:g.f,ra:g.ra_img,dec:g.dec_img,ly:g.w_mly*1e6,h:g.h||1,rot:g.rot||0,c:galRD(g.ra_img,g.dec_img,g.mly)};o.tag=photoTag(g);o.view=g.w_mly*1.6;o.near=g.w_mly*.05;}
     else{const m=galaxyPlane(L,g.f,o.p,discBasis(g.ra,g.dec,g.pa,g.inc,1),g.plane);m.userData.lod=1;m.userData.o=o;o.disc=m;o.discW=g.plane;o.view=g.plane*1.7;o.near=g.plane*.06;
-      o.tag=["photo","Photograph ("+g.fac+")"+(g.fc?", false colour":"")+" laid on the galaxy's measured disc: exact from Earth, approximate from other angles"];}}
+      o.tag=provOf(g.fac,g.fc);o.tag[1]+=" laid on the galaxy's measured disc: exact from Earth, approximate from other angles";}}
   if(pts.length)addPoints(L,new Float32Array(pts),new Float32Array(cols),3,.95);delete L.photos;}
 // dwarf galaxies: a smooth glow with the measured half-light size, flattening and turn on the sky (Local Volume Database), seen as from Earth; no structure is drawn
 let glowT=null;function glowTex(){if(glowT)return glowT;const c=document.createElement("canvas");c.width=c.height=128;const x=c.getContext("2d"),im=x.createImageData(128,128);

@@ -1,0 +1,1603 @@
+{
+ "note": "Black holes (EHT), galaxy clusters, deep fields and lenses, and photographed planets (task 'deep'). Level 6 photos sit at the comoving distance of zph and are sized by their angle (angw, arcmin).",
+ "notes": [
+  "ly is the picture's physical width. For z > 0.1 it uses the angular-diameter distance (true size when the light left); dist_ly is light-travel. ang_w_arcmin gives the angular width.",
+  "Deep fields with no single distance (HUDF, XDF, JADES) have dist_ly = null and ly = null; see dist_note.",
+  "EHT ly comes from the ring: ly = ring_uas (in radians) x dist_ly / ring_frac. ring_frac is the ring's diameter (bright ridge) as a fraction of image width.",
+  "Exoplanet ly = au_w / 63241. Positions are the host star's catalogue position (epoch 2016/2000) at the image's star pixel.",
+  "rot = image up direction, degrees east of north, as in the common photo spec."
+ ],
+ "photos": [
+  {
+   "group": "Black holes photographed",
+   "name": "M87* black hole (EHT)",
+   "aliases": [
+    "M87*",
+    "M87 black hole",
+    "Messier 87",
+    "Event Horizon Telescope",
+    "Powehi"
+   ],
+   "file": "deep_m87_eht.webp",
+   "ra": 187.70593,
+   "dec": 12.39112,
+   "obj_ra": 187.70593077,
+   "obj_dec": 12.39112325,
+   "dist_ly": 54794208,
+   "dist_text": "about 55 million light-years",
+   "dist_src": "EHT Collaboration 2019, ApJL 875, L6 (16.8 ± 0.8 Mpc)",
+   "ring_uas": 42,
+   "ring_uas_src": "EHT Collaboration 2019, ApJL 875, L1 (42 ± 3 µas)",
+   "ring_frac": 0.223,
+   "ly": 0.05003,
+   "h": 1.0,
+   "rot": 0.0,
+   "mass_suns": 6500000000.0,
+   "mass_text": "about 6.5 billion Suns",
+   "mass_src": "EHT Collaboration 2019, ApJL 875, L6 (6.5 ± 0.7 billion solar masses)",
+   "obs_year": 2017,
+   "year": 2019,
+   "radio": true,
+   "method": "Very long baseline interferometry at 1.3 mm: telescopes recorded radio waves with atomic-clock timing, and supercomputers combined the recordings later. The sparse data were turned into images with CLEAN and regularised maximum-likelihood methods, checked against synthetic data, then averaged.",
+   "kind": "Supermassive black hole, radio image",
+   "facility": "Event Horizon Telescope, radio 1.3 mm",
+   "false_colour": true,
+   "colours": "False colour. This is a radio image at 1.3 mm; orange to yellow only shows how bright the radio glow is.",
+   "title": "First Image of a Black Hole",
+   "credit": "EHT Collaboration",
+   "licence": "CC BY 4.0",
+   "page": "https://www.eso.org/public/images/eso1907a/",
+   "url": "https://cdn.eso.org/images/large/eso1907a.jpg",
+   "copied": "2026-12-22",
+   "processing": "Cropped the centre 4320 x 4320 px of 7416 x 4320 (black margins removed), resized to 2048 px. Ring centre sits at 46% from the top.",
+   "placement_note": "AVM: north up, east left, centred on M87*. ly is set from the measured ring (ring_frac) and 42 µas; the AVM pixel scale would imply a ring of about 36 µas.",
+   "rows": [
+    [
+     "Distance",
+     "about 55 million light-years"
+    ],
+    [
+     "Mass",
+     "about 6.5 billion Suns"
+    ],
+    [
+     "Ring size on the sky",
+     "42 micro-arcseconds, like a doughnut on the Moon seen from Earth"
+    ],
+    [
+     "Ring size in space",
+     "about 0.011 light-years (about 700 times the Earth–Sun distance)"
+    ],
+    [
+     "Width of this picture",
+     "about 0.05 light-years"
+    ],
+    [
+     "Observed",
+     "April 2017 (released April 2019)"
+    ]
+   ],
+   "how": "This is a radio picture; the orange colours are false and only show brightness. Eight radio telescopes around the world watched M87 together in April 2017, acting like one Earth-sized dish. Their data had big gaps, so computer methods rebuilt the most likely picture. Several teams worked separately, and this image blends their results.",
+   "unk": "Nobody knows exactly how the black hole launches M87's huge jet. Its spin, and how that spin powers the jet, are still being measured.",
+   "alt": "deep_m87_eht_pol.webp",
+   "alt_info": {
+    "file": "deep_m87_eht_pol.webp",
+    "title": "A view of the M87 supermassive black hole in polarised light",
+    "credit": "EHT Collaboration",
+    "licence": "CC BY 4.0",
+    "page": "https://www.eso.org/public/images/eso2105a/",
+    "url": "https://cdn.eso.org/images/large/eso2105a.jpg",
+    "copied": "2026-12-22",
+    "year": 2021,
+    "obs_year": 2017,
+    "ring_frac": 0.314,
+    "ly": 0.03553,
+    "h": 1.01,
+    "rot": 0.0,
+    "ra": 187.70593,
+    "dec": 12.39112,
+    "processing": "Resized from 3414 x 3447 to 2028 x 2048 px; no crop.",
+    "colours": "False colour radio image. Orange shows brightness; the fine lines show the direction of polarised light, which traces magnetic fields.",
+    "how": "The fine lines show how the radio waves are polarised near the black hole. They trace magnetic fields wrapped around the ring. The data are from April 2017, released in March 2021.",
+    "kb": 56
+   },
+   "kb": 26,
+   "level": 5,
+   "own": 1,
+   "angw": null
+  },
+  {
+   "group": "Black holes photographed",
+   "name": "Sagittarius A* black hole (EHT)",
+   "aliases": [
+    "Sgr A*",
+    "Sagittarius A*",
+    "Milky Way black hole",
+    "Event Horizon Telescope"
+   ],
+   "file": "deep_sgra_eht.webp",
+   "ra": 266.41682,
+   "dec": -29.00784,
+   "obj_ra": 266.41681662,
+   "obj_dec": -29.00782497,
+   "dist_ly": 27000,
+   "dist_text": "about 27,000 light-years",
+   "dist_src": "GRAVITY Collaboration 2022, A&A 657, L12 (8.277 kpc)",
+   "ring_uas": 51.8,
+   "ring_uas_src": "EHT Collaboration 2022, ApJL 930, L12 (51.8 ± 2.3 µas)",
+   "ring_frac": 0.363,
+   "ly": 1.868e-05,
+   "h": 1.0,
+   "rot": 0.0,
+   "mass_suns": 4000000.0,
+   "mass_text": "about 4 million Suns",
+   "mass_src": "EHT Collaboration 2022, ApJL 930, L12 (4.0 million solar masses)",
+   "obs_year": 2017,
+   "year": 2022,
+   "radio": true,
+   "method": "Very long baseline interferometry at 1.3 mm: telescopes recorded radio waves with atomic-clock timing, and supercomputers combined the recordings later. The sparse data were turned into images with CLEAN and regularised maximum-likelihood methods, checked against synthetic data, then averaged. Sgr A* changed within minutes during each night, so thousands of images were made and grouped; this is their average.",
+   "kind": "Our galaxy's central black hole, radio image",
+   "facility": "Event Horizon Telescope, radio 1.3 mm",
+   "false_colour": true,
+   "colours": "False colour. This is a radio image at 1.3 mm; orange to yellow only shows how bright the radio glow is.",
+   "title": "First image of our black hole",
+   "credit": "EHT Collaboration",
+   "licence": "CC BY 4.0",
+   "page": "https://www.eso.org/public/images/eso2208-eht-mwa/",
+   "url": "https://cdn.eso.org/images/large/eso2208-eht-mwa.jpg",
+   "copied": "2026-12-22",
+   "processing": "Resized from 4076 x 4076 to 2048 x 2048 px; no crop.",
+   "placement_note": "AVM: north up, east left, centred on Sgr A*. ly from the measured ring (ring_frac) and 51.8 µas; agrees with the AVM scale within 3%.",
+   "rows": [
+    [
+     "Distance",
+     "about 27,000 light-years"
+    ],
+    [
+     "Mass",
+     "about 4 million Suns"
+    ],
+    [
+     "Ring size on the sky",
+     "51.8 micro-arcseconds"
+    ],
+    [
+     "Ring size in space",
+     "about 0.43 times the Earth–Sun distance, smaller than Mercury's orbit"
+    ],
+    [
+     "Width of this picture",
+     "about 0.00002 light-years (about 1.2 times the Earth–Sun distance)"
+    ],
+    [
+     "Observed",
+     "April 2017 (released May 2022)"
+    ]
+   ],
+   "how": "This is a radio picture; the orange colours are false and only show brightness. The same Earth-sized network of radio telescopes observed it in April 2017. Gas here circles the black hole in minutes, so the view changed while it was taken. Teams made thousands of images and averaged them into this one.",
+   "unk": "The three bright knots may partly come from gaps in the telescope network. Whether Sgr A* has a jet is still an open question.",
+   "alt": "deep_sgra_eht_pol.webp",
+   "alt_info": {
+    "file": "deep_sgra_eht_pol.webp",
+    "title": "A view of the Milky Way supermassive black hole Sagittarius A* in polarised light",
+    "credit": "EHT Collaboration",
+    "licence": "CC BY 4.0",
+    "page": "https://www.eso.org/public/images/eso2406a/",
+    "url": "https://cdn.eso.org/images/large/eso2406a.jpg",
+    "copied": "2026-12-22",
+    "year": 2024,
+    "obs_year": 2017,
+    "ring_frac": 0.4,
+    "ly": 1.695e-05,
+    "h": 1.0,
+    "rot": 0.0,
+    "ra": 266.41682,
+    "dec": -29.00784,
+    "processing": "Resized from 3600 x 3600 to 2048 x 2048 px; no crop. Ring measured less precisely here (streaks), about ±4%.",
+    "colours": "False colour radio image. Orange shows brightness; the fine lines show the direction of polarised light, which traces magnetic fields.",
+    "how": "The lines show a neat spiral of magnetic field around our galaxy's black hole. It looks very like M87's, though that black hole is over 1,000 times heavier. The data are from 2017, released in March 2024.",
+    "kb": 144
+   },
+   "kb": 36,
+   "level": 3,
+   "own": 1,
+   "angw": null
+  },
+  {
+   "group": "Galaxy clusters photographed",
+   "name": "Virgo Cluster core",
+   "aliases": [
+    "Virgo Cluster"
+   ],
+   "file": "deep_virgo_ls.webp",
+   "ra": 187.0005,
+   "dec": 12.6495,
+   "obj_ra": 187.6991,
+   "obj_dec": 12.3852,
+   "z": 0.0038,
+   "z_src": "SIMBAD (Virgo Cluster)",
+   "dist_ly": 53800000.0,
+   "dist_kind": "measured distance (surface-brightness fluctuations); light-travel and present-day distance differ by under 1% here",
+   "dist_text": "about 54 million light-years",
+   "dist_src": "Mei et al. 2007, ApJ 655, 144 (16.5 Mpc)",
+   "ly": 2820000.0,
+   "h": 1.0,
+   "rot": 0.0,
+   "kind": "The nearest big galaxy cluster",
+   "facility": "DESI Legacy Imaging Surveys DR10 (Dark Energy Camera), visible light",
+   "false_colour": false,
+   "colours": "Close to natural colour, made from green, red and near-infrared filters. Old galaxies look yellow-white.",
+   "title": "Virgo Cluster core (Legacy Surveys DR10 cutout)",
+   "credit": "Legacy Surveys / D. Lang (Perimeter Institute)",
+   "licence": "CC BY 4.0",
+   "page": "https://www.legacysurvey.org/viewer?ra=187.0&dec=12.65&layer=ls-dr10&zoom=8",
+   "url": "https://www.legacysurvey.org/viewer/cutout.jpg?ra=187.0&dec=12.65&layer=ls-dr10&pixscale=3.6&size=3000",
+   "copied": "2026-12-22",
+   "processing": "Survey cutout 3000 x 3000 px at 3.6 arcsec/px (3.0 degrees), north up, resized to 2048 px. A few survey artefacts remain: thin streaks and a dark patch beside M86.",
+   "placement_note": "Cutout centre is chosen by us (187.0, +12.65) to frame M87, M86 and M84; M87 (the cluster centre) is at lower left. Checked M87, M86 and M84 positions in the image.",
+   "rows": [
+    [
+     "Distance",
+     "about 54 million light-years"
+    ],
+    [
+     "Redshift",
+     "0.0038"
+    ],
+    [
+     "Width of this picture",
+     "about 2.8 million light-years (3 degrees of sky)"
+    ],
+    [
+     "Galaxies in the cluster",
+     "more than 1,000"
+    ]
+   ],
+   "how": "This is a wide survey picture, stitched from many shots by the Dark Energy Camera in Chile. It covers about 3 degrees, six times the Moon's width. The big fuzzy ball at lower left is M87; the curved chain at right includes M86 and M84.",
+   "unk": "How the cluster's hot gas and dark matter are spread between the galaxies is still being mapped. Nobody knows how many tiny, faint galaxies hide here.",
+   "kb": 669,
+   "level": 5,
+   "angw": null
+  },
+  {
+   "group": "Galaxy clusters photographed",
+   "name": "Coma Cluster (Abell 1656)",
+   "aliases": [
+    "Coma Cluster"
+   ],
+   "file": "deep_coma.webp",
+   "ra": 195.0357,
+   "dec": 28.002,
+   "obj_ra": 194.93502,
+   "obj_dec": 27.91246,
+   "z": 0.0231,
+   "z_src": "SIMBAD (ACO 1656)",
+   "dist_ly": 320000000.0,
+   "dist_kind": "light-travel (agency figure; matches the light-travel distance for z = 0.0231 within 3%)",
+   "dist_text": "about 320 million light-years",
+   "dist_src": "NOIRLab release noirlab2420 (2024); z from SIMBAD",
+   "ly": 4930000.0,
+   "h": 0.635,
+   "rot": 0.0,
+   "kind": "Giant galaxy cluster",
+   "facility": "Dark Energy Camera on the Blanco 4-metre telescope, visible light",
+   "false_colour": false,
+   "colours": "Close to natural colour, from g, r, i and z filters. Yellow galaxies are old ellipticals; bluish ones still make stars.",
+   "title": "Coma Cluster",
+   "credit": "CTIO/NOIRLab/DOE/NSF/AURA. Image Processing: D. de Martin & M. Zamani (NSF NOIRLab)",
+   "licence": "CC BY 4.0",
+   "page": "https://noirlab.edu/public/images/noirlab2420a/",
+   "url": "https://storage.noirlab.edu/media/archives/images/publicationjpg/noirlab2420a.jpg",
+   "copied": "2026-12-22",
+   "processing": "Publication JPEG 4000 x 2538 px resized to 2048 x 1299 px; no crop.",
+   "placement_note": "AVM: north up, east left. NGC 4889 and NGC 4874 fall exactly on the two giant galaxies. Image is centred between them, 7.6 arcmin from the catalogue cluster centre.",
+   "rows": [
+    [
+     "Distance",
+     "about 320 million light-years (light-travel)"
+    ],
+    [
+     "Redshift",
+     "0.023"
+    ],
+    [
+     "Width of this picture",
+     "about 4.9 million light-years"
+    ],
+    [
+     "Galaxies in the cluster",
+     "more than 1,000"
+    ]
+   ],
+   "how": "The Dark Energy Camera on a 4-metre telescope in Chile took this picture. Almost every fuzzy blob is a galaxy, not a star. The two giants near the middle are NGC 4889 (left) and NGC 4874 (right). NOIRLab released it in 2024.",
+   "unk": "In 1933 Fritz Zwicky found Coma's galaxies move too fast for their visible mass. What the missing dark matter actually is remains unknown.",
+   "kb": 316,
+   "level": 5,
+   "angw": null
+  },
+  {
+   "group": "Galaxy clusters photographed",
+   "name": "Perseus Cluster (Abell 426)",
+   "aliases": [
+    "Perseus Cluster"
+   ],
+   "file": "deep_perseus_euclid.webp",
+   "ra": 49.681,
+   "dec": 41.6144,
+   "obj_ra": 49.9482,
+   "obj_dec": 41.515,
+   "z": 0.0179,
+   "z_src": "SIMBAD (ACO 426)",
+   "dist_ly": 240000000.0,
+   "dist_kind": "light-travel (agency figure; within 6% of the light-travel distance for z = 0.0179)",
+   "dist_text": "about 240 million light-years",
+   "dist_src": "ESA Euclid release, 7 November 2023; z from SIMBAD",
+   "ly": 3070000.0,
+   "h": 1.0,
+   "rot": -31.0,
+   "kind": "Galaxy cluster",
+   "facility": "ESA Euclid, visible and near-infrared",
+   "false_colour": true,
+   "colours": "False colour: blue is visible light near 0.7 microns; green and red are infrared at 1.1 and 1.7 microns. Distant background galaxies look red.",
+   "title": "Euclid's view of the Perseus cluster of galaxies",
+   "credit": "ESA/Euclid/Euclid Consortium/NASA, image processing by J.-C. Cuillandre (CEA Paris-Saclay), G. Anselmi",
+   "licence": "CC BY-SA 3.0 IGO",
+   "page": "https://www.esa.int/ESA_Multimedia/Images/2023/11/Euclid_s_view_of_the_Perseus_cluster_of_galaxies",
+   "url": "https://media.esa.int/legacy/web/images/esa_multimedia/images/2023/11/euclid_s_view_of_the_perseus_cluster_of_galaxies/25170524-1-eng-GB/Euclid_s_view_of_the_Perseus_cluster_of_galaxies.jpg",
+   "copied": "2026-12-22",
+   "processing": "8800 x 8800 px JPEG resized to 2048 px (WebP quality 76 to fit 800 KB); no crop.",
+   "placement_note": "No AVM in the file. Placement from ESASky's Euclid outreach table (centre 49.68093, +41.61437; width 0.7333 deg; AVM-style rotation 30.97 deg, so up is 31 deg west of north). Confirmed: 98 of 216 Gaia DR3 stars land within 2 arcsec of a detected source; other rotations give under 16. NGC 1275 falls on the bright galaxy at lower left.",
+   "rows": [
+    [
+     "Distance",
+     "about 240 million light-years (light-travel)"
+    ],
+    [
+     "Redshift",
+     "0.018"
+    ],
+    [
+     "Width of this picture",
+     "about 3.1 million light-years"
+    ],
+    [
+     "Galaxies in view",
+     "about 1,000 in the cluster, over 100,000 behind it"
+    ]
+   ],
+   "how": "ESA's Euclid space telescope took this in 2023, in about five hours. It shows about 1,000 cluster galaxies and over 100,000 more distant ones behind. The bright clump at lower left is the cluster's heart, around the giant galaxy NGC 1275.",
+   "unk": "Most of the Perseus Cluster's mass is invisible dark matter. Nobody knows what dark matter is made of.",
+   "kb": 721,
+   "level": 5,
+   "angw": null
+  },
+  {
+   "group": "Galaxy clusters photographed",
+   "name": "Bullet Cluster (1E 0657-56)",
+   "aliases": [
+    "Bullet Cluster",
+    "1E 0657-56",
+    "1E 0657-558",
+    "ClG 0657-56"
+   ],
+   "file": "deep_bullet.webp",
+   "ra": 104.6165,
+   "dec": -55.944,
+   "obj_ra": 104.6579,
+   "obj_dec": -55.95,
+   "obj_note": "obj = Chandra page position (main cluster). SIMBAD ClG 0657-56 (104.612, -55.9725) lies 1.7 arcmin south of the image centre.",
+   "z": 0.296,
+   "z_src": "SIMBAD (ClG 0657-56, z = 0.2956)",
+   "dist_ly": 3490000000.0,
+   "dist_kind": "light-travel",
+   "dist_comoving_ly": 3970000000.0,
+   "dist_angular_ly": 3070000000.0,
+   "dist_text": "about 3.5 billion light-years (light-travel); about 4.0 billion light-years today (comoving)",
+   "dist_src": "Computed from z = 0.296 with Planck 2018 cosmology (H0 = 67.7, Omega_m = 0.31)",
+   "ly": 6600000.0,
+   "ly_note": "width uses the angular-diameter distance (3.07 billion light-years), the true size when the light left",
+   "h": 0.723,
+   "rot": -0.2,
+   "kind": "Two colliding galaxy clusters",
+   "facility": "Chandra X-ray, plus Hubble and Magellan visible light and a lensing map",
+   "false_colour": true,
+   "colours": "False colour composite. Pink is hot gas seen in X-rays by NASA's Chandra. Blue shows where most of the mass is, mapped by gravitational lensing. Orange and white are galaxies in visible light.",
+   "title": "1E 0657-56: NASA Finds Direct Proof of Dark Matter (Chandra photo album)",
+   "credit": "X-ray: NASA/CXC/CfA/M.Markevitch et al.; Optical: NASA/STScI; Magellan/U.Arizona/D.Clowe et al.; Lensing Map: NASA/STScI; ESO WFI; Magellan/U.Arizona/D.Clowe et al.",
+   "licence": "NASA/CXC: free to use with this credit (Chandra image use policy)",
+   "page": "https://chandra.harvard.edu/photo/2006/1e0657/",
+   "url": "https://chandra.harvard.edu/photo/2006/1e0657/1e0657.tif",
+   "copied": "2026-12-22",
+   "processing": "TIFF 3000 x 2168 px resized to 2048 x 1480 px; no crop.",
+   "placement_note": "The AVM in the TIFF puts the field about 88 arcsec too far north. Re-solved with 5 Gaia DR3 stars (rms 0.6 arcsec): north up, east left, scale 0.148 arcsec/px. Both cluster cores then fall on their galaxy groups.",
+   "rows": [
+    [
+     "Redshift",
+     "0.296"
+    ],
+    [
+     "Distance (light-travel)",
+     "about 3.5 billion light-years"
+    ],
+    [
+     "Distance today (comoving)",
+     "about 4.0 billion light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 6.6 million light-years"
+    ],
+    [
+     "X-ray data",
+     "Chandra, 2004 (about 140 hours)"
+    ]
+   ],
+   "how": "Two galaxy clusters smashed right through each other, one of the most violent events known. Their hot gas (pink) slowed down, but most of the mass (blue) passed straight through. That invisible mass is dark matter. The picture joins 2004 Chandra X-rays with optical images and a lensing map.",
+   "unk": "The Bullet Cluster shows dark matter barely interacts, even with itself. Whether dark matter particles feel any force besides gravity is unknown.",
+   "kb": 240,
+   "level": 6,
+   "zph": 0.296,
+   "angw": null
+  },
+  {
+   "name": "SMACS 0723 (Webb's First Deep Field)",
+   "aliases": [
+    "SMACS 0723",
+    "SMACS J0723.3-7327",
+    "Webb's First Deep Field"
+   ],
+   "file": "deep_smacs0723.webp",
+   "ra": 110.8278,
+   "dec": -73.4539,
+   "obj_ra": 110.805417,
+   "obj_dec": -73.456944,
+   "lens_z": 0.39,
+   "lens_z_src": "Mahler et al. 2023, ApJ 945, 49 (z = 0.388)",
+   "dist_ly": 4330000000.0,
+   "dist_kind": "light-travel",
+   "dist_comoving_ly": 5100000000.0,
+   "dist_text": "about 4.3 billion light-years (light-travel, to the cluster)",
+   "dist_src": "Computed from z = 0.39 with Planck 2018 cosmology; NASA quotes 4.6 billion years",
+   "lensing": "The cluster's mass bends and magnifies light from galaxies far behind it, stretching them into arcs.",
+   "bg_z": "about 1 to 8.5",
+   "bg_z_src": "Carnall et al. 2023, MNRAS 518, L45 (NIRSpec redshifts up to z = 8.5)",
+   "ly": 2420000.0,
+   "ly_note": "width at the cluster, using the angular-diameter distance (3.67 billion light-years)",
+   "ang_w_arcmin": 2.27,
+   "h": 1.02,
+   "rot": -35.0,
+   "kind": "Galaxy cluster and gravitational lens",
+   "facility": "JWST NIRCam, near-infrared",
+   "false_colour": true,
+   "colours": "False colour: infrared light from 0.9 to 4.4 microns is mapped from blue (shortest) to red (longest).",
+   "title": "Webb's First Deep Field (NIRCam Image)",
+   "credit": "NASA, ESA, CSA, and STScI",
+   "page": "https://esawebb.org/images/weic2209a/",
+   "url": "https://cdn.esawebb.org/archives/images/large/weic2209a.jpg",
+   "processing": "Resized from 4537 x 4630 to 2007 x 2048 px; no crop.",
+   "placement_note": "AVM (ESA/Webb). Image centre 25 arcsec from the SIMBAD cluster position; the cluster core is in the middle.",
+   "year": 2022,
+   "rows": [
+    [
+     "Cluster redshift",
+     "0.39"
+    ],
+    [
+     "Cluster distance",
+     "about 4.3 billion light-years (light-travel)"
+    ],
+    [
+     "Background galaxies",
+     "redshift about 1 to 8.5"
+    ],
+    [
+     "Width of this picture",
+     "about 2.4 million light-years at the cluster"
+    ]
+   ],
+   "how": "Webb took this in about 12.5 hours; it was its first full-colour picture, released in July 2022. The bright galaxies belong to the cluster SMACS 0723. The thin orange arcs are far more distant galaxies, stretched by the cluster's gravity.",
+   "unk": "Some lensed galaxies here are seen as they were about 13 billion years ago. How such young galaxies grew so fast is still debated.",
+   "group": "Deep fields and lenses",
+   "copied": "2026-12-22",
+   "licence": "CC BY 4.0",
+   "kb": 219,
+   "level": 6,
+   "zph": 0.39,
+   "angw": 2.27
+  },
+  {
+   "name": "Abell 2744 (Pandora's Cluster)",
+   "aliases": [
+    "Abell 2744",
+    "Pandora's Cluster",
+    "UNCOVER"
+   ],
+   "file": "deep_abell2744.webp",
+   "ra": 3.5762,
+   "dec": -30.379,
+   "obj_ra": 3.58345833,
+   "obj_dec": -30.38827778,
+   "lens_z": 0.308,
+   "lens_z_src": "SIMBAD (ACO 2744, z = 0.306); Bergamini et al. 2023",
+   "dist_ly": 3600000000.0,
+   "dist_kind": "light-travel",
+   "dist_comoving_ly": 4120000000.0,
+   "dist_text": "about 3.6 billion light-years (light-travel, to the cluster)",
+   "dist_src": "Computed from z = 0.308 with Planck 2018 cosmology",
+   "lensing": "Three merging clusters add up their gravity, which magnifies and distorts tens of thousands of galaxies behind them.",
+   "bg_z": "about 1 to 13",
+   "bg_z_src": "Wang et al. 2023, ApJL 957, L34 (UNCOVER galaxies confirmed up to z = 13.08)",
+   "ly": 5390000.0,
+   "ly_note": "width at the cluster, using the angular-diameter distance (3.15 billion light-years)",
+   "ang_w_arcmin": 5.88,
+   "h": 0.761,
+   "rot": 42.4,
+   "kind": "Merging galaxy clusters and gravitational lens",
+   "facility": "JWST NIRCam, near-infrared",
+   "false_colour": true,
+   "colours": "False colour: infrared light from 1.15 to 4.44 microns is mapped from blue (shortest) to red (longest).",
+   "title": "Pandora's Cluster (Abell 2744)",
+   "credit": "NASA, ESA, CSA, I. Labbe (Swinburne University of Technology), R. Bezanson (University of Pittsburgh), A. Pagan (STScI)",
+   "page": "https://esawebb.org/images/weic2305a/",
+   "url": "https://cdn.esawebb.org/archives/images/large/weic2305a.jpg",
+   "processing": "Resized from 17644 x 13422 to 2048 x 1558 px; no crop.",
+   "placement_note": "AVM (ESA/Webb). Cluster position lies 0.7 arcmin from the image centre, inside the frame.",
+   "year": 2023,
+   "rows": [
+    [
+     "Cluster redshift",
+     "0.31"
+    ],
+    [
+     "Cluster distance",
+     "about 3.6 billion light-years (light-travel)"
+    ],
+    [
+     "Background galaxies",
+     "redshift about 1 to 13"
+    ],
+    [
+     "Width of this picture",
+     "about 5.4 million light-years at the cluster"
+    ]
+   ],
+   "how": "Webb took this mosaic for the UNCOVER programme; it was released in February 2023. Three clusters are merging here, which is why it is nicknamed Pandora's Cluster. Their combined gravity magnifies about 50,000 more distant light sources behind them.",
+   "unk": "Some of the faintest dots may be among the first galaxies ever formed. Exactly when the first galaxies lit up is still unknown.",
+   "group": "Deep fields and lenses",
+   "copied": "2026-12-22",
+   "licence": "CC BY 4.0",
+   "kb": 198,
+   "level": 6,
+   "zph": 0.308,
+   "angw": 5.88
+  },
+  {
+   "name": "Hubble Ultra Deep Field",
+   "aliases": [
+    "HUDF",
+    "Hubble Ultra Deep Field",
+    "Ultra Deep Field"
+   ],
+   "file": "deep_hudf.webp",
+   "ra": 53.1621,
+   "dec": -27.7914,
+   "obj_ra": 53.1625,
+   "obj_dec": -27.7914,
+   "lens_z": null,
+   "lensing": "No foreground cluster: this is an ordinary-looking dark patch of sky, chosen because it is nearly empty of nearby stars.",
+   "bg_z": "about 0.1 to 12",
+   "dist_ly": 0,
+   "ly": 0,
+   "ang_w_arcmin": 3.1,
+   "dist_text": "galaxies at many distances",
+   "dist_note": "No single distance. Galaxies in this patch span redshifts of about 0.1 to 12, so their light set out between about 1 and 13.4 billion years ago. In this visible-light picture the farthest seen are at about z = 6; later infrared images of the same patch reached about z = 12.",
+   "dist_src": "Beckwith et al. 2006, AJ 132, 1729; Ellis et al. 2013, ApJL 763, L7 (HUDF12, z up to about 12)",
+   "h": 1.0,
+   "rot": -46.5,
+   "kind": "Deep field: about 10,000 galaxies",
+   "facility": "Hubble ACS, visible light",
+   "false_colour": false,
+   "colours": "Nearly natural colour: blue, visible and near-infrared filters (435 to 775 nm) are shown as blue, green and red.",
+   "title": "Hubble sees galaxies galore",
+   "credit": "NASA, ESA, and S. Beckwith (STScI) and the HUDF Team",
+   "page": "https://esahubble.org/images/heic0406a/",
+   "url": "https://cdn.esahubble.org/archives/images/large/heic0406a.jpg",
+   "processing": "Resized from 6200 x 6200 to 2048 x 2048 px; no crop.",
+   "placement_note": "AVM (ESA/Hubble). Centre agrees with the HUDF position within 1 arcsec.",
+   "year": 2004,
+   "rows": [
+    [
+     "Distance",
+     "many: galaxies from about 1 to 13 billion light-years (light-travel)"
+    ],
+    [
+     "Galaxies",
+     "about 10,000"
+    ],
+    [
+     "Width of this picture",
+     "about 3 arcminutes, a tenth of the Moon's width"
+    ],
+    [
+     "Exposure",
+     "about 11 days in total, 2003 to 2004"
+    ]
+   ],
+   "how": "Hubble stared at one tiny, dark patch of sky for about 11 days in total, in 2003 and 2004. The patch is about a tenth of the Moon's width. Almost every speck in it is a galaxy, about 10,000 in all. It has no single distance: it is shown at the distance of its farthest galaxies, and the others lie nearer along the same line of sight.",
+   "unk": "Most galaxies here are too faint for their distances to be measured directly. How the smallest early galaxies made their first stars is still unclear.",
+   "group": "Deep fields and lenses",
+   "copied": "2026-12-22",
+   "licence": "CC BY 4.0",
+   "kb": 394,
+   "level": 6,
+   "zph": 10,
+   "own": 1,
+   "angw": 3.1
+  },
+  {
+   "name": "Hubble eXtreme Deep Field (XDF)",
+   "aliases": [
+    "XDF",
+    "eXtreme Deep Field",
+    "Hubble Extreme Deep Field"
+   ],
+   "file": "deep_xdf.webp",
+   "ra": 53.1606,
+   "dec": -27.7836,
+   "obj_ra": 53.1625,
+   "obj_dec": -27.7914,
+   "lens_z": null,
+   "lensing": "No foreground cluster: this is the deepest part of the Hubble Ultra Deep Field, seen without a lens.",
+   "bg_z": "about 0.1 to 12",
+   "dist_ly": 0,
+   "ly": 0,
+   "ang_w_arcmin": 2.38,
+   "dist_text": "galaxies at many distances",
+   "dist_note": "No single distance. Its roughly 5,500 galaxies span redshifts of about 0.1 to 12, so their light set out between about 1 and 13.4 billion years ago.",
+   "dist_src": "Illingworth et al. 2013, ApJS 209, 6 (XDF); Ellis et al. 2013, ApJL 763, L7",
+   "h": 0.872,
+   "rot": -51.2,
+   "kind": "Deep field: about 5,500 galaxies",
+   "facility": "Hubble ACS and WFC3, visible and near-infrared",
+   "false_colour": true,
+   "colours": "False colour: visible light is shown in blue and green; near-infrared light up to 1.6 microns is shown in red.",
+   "title": "The Hubble eXtreme Deep Field",
+   "credit": "NASA, ESA, G. Illingworth, D. Magee, and P. Oesch (University of California, Santa Cruz), R. Bouwens (Leiden University), and the HUDF09 Team",
+   "page": "https://esahubble.org/images/heic1214a/",
+   "url": "https://cdn.esahubble.org/archives/images/large/heic1214a.jpg",
+   "processing": "Resized from 2382 x 2078 to 2048 x 1787 px; no crop.",
+   "placement_note": "AVM (ESA/Hubble). Lies inside the HUDF, 0.5 arcmin from its centre.",
+   "year": 2012,
+   "rows": [
+    [
+     "Distance",
+     "many: galaxies from about 1 to 13 billion light-years (light-travel)"
+    ],
+    [
+     "Galaxies",
+     "about 5,500"
+    ],
+    [
+     "Width of this picture",
+     "about 2.4 arcminutes"
+    ],
+    [
+     "Exposure",
+     "about 2 million seconds (23 days), 2002 to 2012"
+    ]
+   ],
+   "how": "The XDF stacks ten years of Hubble pictures of the centre of the Ultra Deep Field. It adds infrared light, so it reaches fainter and redder galaxies. It was released in September 2012. It has no single distance: it is shown at the distance of its farthest galaxies, and the others lie nearer along the same line of sight.",
+   "unk": "Some of the reddest dots may be galaxies from the first 500 million years. Confirming them needs spectra, which are very hard to get.",
+   "group": "Deep fields and lenses",
+   "copied": "2026-12-22",
+   "licence": "CC BY 4.0",
+   "kb": 714,
+   "level": 6,
+   "zph": 10,
+   "own": 1,
+   "angw": 2.38
+  },
+  {
+   "name": "JADES deep field (GOODS-South)",
+   "aliases": [
+    "JADES",
+    "GOODS-South",
+    "JADES-GS-z14-0",
+    "GOODS-S"
+   ],
+   "file": "deep_jades.webp",
+   "ra": 53.0899,
+   "dec": -27.8646,
+   "obj_ra": 53.08294,
+   "obj_dec": -27.85563,
+   "obj_note": "obj = JADES-GS-z14-0, the record galaxy in this field (Carniani et al. 2024).",
+   "lens_z": null,
+   "lensing": "No foreground cluster: this is an unlensed deep field beside the Hubble Ultra Deep Field.",
+   "bg_z": "about 0.1 to 14",
+   "dist_ly": 0,
+   "ly": 0,
+   "ang_w_arcmin": 6.19,
+   "dist_text": "galaxies at many distances",
+   "dist_note": "No single distance. Galaxies here span redshifts of about 0.1 to 12 and beyond; this field holds JADES-GS-z14-0 at z = 14.2, seen about 290 million years after the Big Bang.",
+   "dist_src": "Carniani et al. 2024, Nature 633, 318 (z = 14.32); Schouws et al. 2025 (ALMA, z = 14.18)",
+   "h": 0.977,
+   "rot": 38.0,
+   "kind": "Deep field",
+   "facility": "JWST NIRCam, near-infrared",
+   "false_colour": true,
+   "colours": "False colour: infrared light from 0.9 to 4.4 microns is mapped from blue (shortest) to red (longest).",
+   "title": "Webb finds most distant known galaxy (JADES-GS-z14-0 environment NIRCam image)",
+   "credit": "NASA, ESA, CSA, J. Olmsted (STScI), S. Carniani (Scuola Normale Superiore), JADES Collaboration",
+   "page": "https://esawebb.org/images/jades5/",
+   "url": "https://cdn.esawebb.org/archives/images/large/jades5.jpg",
+   "processing": "Resized from 12407 x 12121 to 2048 x 2001 px; no crop.",
+   "placement_note": "AVM (ESA/Webb). JADES-GS-z14-0 falls at 60% across, 47% down.",
+   "year": 2024,
+   "rows": [
+    [
+     "Distance",
+     "many: galaxies from about 1 to 13.5 billion light-years (light-travel)"
+    ],
+    [
+     "Farthest galaxy here",
+     "JADES-GS-z14-0, redshift 14.2"
+    ],
+    [
+     "Width of this picture",
+     "about 6 arcminutes, a fifth of the Moon's width"
+    ]
+   ],
+   "how": "Webb's JADES survey took this picture of a patch beside the Hubble Ultra Deep Field. Released in May 2024, it surrounds one of the most distant galaxies known, JADES-GS-z14-0. That galaxy is a faint red dot; its light left about 13.5 billion years ago. It has no single distance: it is shown at the distance of its farthest galaxies, and the others lie nearer along the same line of sight.",
+   "unk": "JADES-GS-z14-0 is surprisingly big and bright for its young age. How galaxies grew so quickly after the Big Bang is an open question.",
+   "group": "Deep fields and lenses",
+   "copied": "2026-12-22",
+   "licence": "CC BY 4.0",
+   "kb": 314,
+   "level": 6,
+   "zph": 10,
+   "own": 1,
+   "angw": 6.19
+  },
+  {
+   "name": "MACS 0416 galaxy cluster",
+   "aliases": [
+    "MACS 0416",
+    "MACS J0416.1-2403",
+    "Mothra"
+   ],
+   "file": "deep_macs0416.webp",
+   "ra": 64.0376,
+   "dec": -24.0744,
+   "obj_ra": 64.03491667,
+   "obj_dec": -24.07244444,
+   "lens_z": 0.396,
+   "lens_z_src": "SIMBAD (MCS J0416.1-2403); Bergamini et al. 2023, A&A 674, A79",
+   "dist_ly": 4390000000.0,
+   "dist_kind": "light-travel",
+   "dist_comoving_ly": 5170000000.0,
+   "dist_text": "about 4.4 billion light-years (light-travel, to the cluster)",
+   "dist_src": "Computed from z = 0.396 with Planck 2018 cosmology; ESA quotes about 4.3 billion",
+   "lensing": "The cluster works like a giant magnifying glass, making distant galaxies look bigger and brighter, sometimes several times over.",
+   "bg_z": "about 0.9 to 6.6",
+   "bg_z_src": "Bergamini et al. 2023, A&A 674, A79 (237 lensed images with spectra, z = 0.94 to 6.63)",
+   "ly": 2400000.0,
+   "ly_note": "width at the cluster, using the angular-diameter distance (3.71 billion light-years)",
+   "ang_w_arcmin": 2.23,
+   "h": 0.927,
+   "rot": -67.6,
+   "kind": "Galaxy cluster and gravitational lens",
+   "facility": "Hubble (visible) and JWST NIRCam (infrared)",
+   "false_colour": true,
+   "colours": "False colour: Hubble's visible light is shown in blue; Webb's infrared up to 4.4 microns runs from green to red.",
+   "title": "Galaxy cluster MACS0416 (Hubble and Webb composite image)",
+   "credit": "NASA, ESA, CSA, STScI, J. Diego (Instituto de Física de Cantabria, Spain), J. D’Silva (U. Western Australia), A. Koekemoer (STScI), J. Summers & R. Windhorst (ASU), and H. Yan (U. Missouri)",
+   "page": "https://esawebb.org/images/weic2327a/",
+   "url": "https://cdn.esawebb.org/archives/images/large/weic2327a.jpg",
+   "processing": "Resized from 4457 x 4133 to 2048 x 1899 px; no crop.",
+   "placement_note": "AVM (ESA/Webb). Cluster position 0.2 arcmin from the image centre.",
+   "year": 2023,
+   "rows": [
+    [
+     "Cluster redshift",
+     "0.40"
+    ],
+    [
+     "Cluster distance",
+     "about 4.4 billion light-years (light-travel)"
+    ],
+    [
+     "Background galaxies",
+     "redshift about 0.9 to 6.6 (measured)"
+    ],
+    [
+     "Width of this picture",
+     "about 2.4 million light-years at the cluster"
+    ]
+   ],
+   "how": "This joins Hubble's visible light with Webb's infrared; it was released in November 2023. The cluster acts as a giant magnifying glass. Astronomers found 14 flickering objects in it, including a hugely magnified star nicknamed Mothra.",
+   "unk": "Magnified stars like Mothra could reveal how dark matter is clumped. How small its smallest clumps are is still unknown.",
+   "group": "Deep fields and lenses",
+   "copied": "2026-12-22",
+   "licence": "CC BY 4.0",
+   "kb": 384,
+   "level": 6,
+   "zph": 0.396,
+   "angw": 2.23
+  },
+  {
+   "name": "Cosmic Horseshoe (LRG 3-757)",
+   "aliases": [
+    "Cosmic Horseshoe",
+    "LRG 3-757",
+    "CSWA 1",
+    "SDSS J1148+1930"
+   ],
+   "file": "deep_horseshoe.webp",
+   "ra": 177.1395,
+   "dec": 19.4945,
+   "obj_ra": 177.13791667,
+   "obj_dec": 19.50088889,
+   "lens_z": 0.444,
+   "lens_z_src": "Belokurov et al. 2007, ApJL 671, L9",
+   "dist_ly": 4770000000.0,
+   "dist_kind": "light-travel",
+   "dist_comoving_ly": 5730000000.0,
+   "dist_text": "about 4.8 billion light-years (light-travel, to the lens galaxy)",
+   "dist_src": "Computed from z = 0.444 with Planck 2018 cosmology",
+   "lensing": "A massive red galaxy bends the light of a blue star-forming galaxy far behind it into an almost complete ring.",
+   "bg_z": "2.381 (one source galaxy, light-travel about 11 billion years)",
+   "bg_z_src": "Belokurov et al. 2007, ApJL 671, L9",
+   "ly": 2470000.0,
+   "ly_note": "width at the lens, using the angular-diameter distance (3.97 billion light-years)",
+   "ang_w_arcmin": 2.14,
+   "h": 0.795,
+   "rot": 92.1,
+   "kind": "Gravitational lens (Einstein ring)",
+   "facility": "Hubble WFC3, visible light",
+   "false_colour": false,
+   "colours": "Close to natural colour, from blue, visible and near-infrared filters.",
+   "title": "Hubble captures a ‘lucky’ galaxy alignment",
+   "credit": "ESA/Hubble & NASA",
+   "page": "https://esahubble.org/images/potw1151a/",
+   "url": "https://cdn.esahubble.org/archives/images/large/potw1151a.jpg",
+   "processing": "Resized from 3235 x 2572 to 2048 x 1628 px; no crop.",
+   "placement_note": "AVM (ESA/Hubble): up is 92 deg east of north (east is up), not mirrored. The lens lies 0.4 arcmin from the image centre.",
+   "year": 2011,
+   "rows": [
+    [
+     "Lens galaxy redshift",
+     "0.444"
+    ],
+    [
+     "Lens distance",
+     "about 4.8 billion light-years (light-travel)"
+    ],
+    [
+     "Lensed galaxy redshift",
+     "2.38 (light set out about 11 billion years ago)"
+    ],
+    [
+     "Width of this picture",
+     "about 2.5 million light-years at the lens"
+    ]
+   ],
+   "how": "Hubble's Wide Field Camera 3 took this; it was published in December 2011. The orange galaxy in the middle is the lens. The blue horseshoe is one galaxy far behind it, stretched almost into a ring.",
+   "unk": "The lens galaxy is unusually massive. How much of its mass is dark matter, and how it is spread, is still studied.",
+   "group": "Deep fields and lenses",
+   "copied": "2026-12-22",
+   "licence": "CC BY 4.0",
+   "kb": 311,
+   "level": 6,
+   "zph": 0.444,
+   "angw": 2.14
+  },
+  {
+   "name": "Abell 1689",
+   "aliases": [
+    "Abell 1689",
+    "ACO 1689"
+   ],
+   "file": "deep_abell1689.webp",
+   "ra": 197.8753,
+   "dec": -1.3386,
+   "obj_ra": 197.87291667,
+   "obj_dec": -1.34111111,
+   "lens_z": 0.183,
+   "lens_z_src": "SIMBAD (ACO 1689, z = 0.1842)",
+   "dist_ly": 2330000000.0,
+   "dist_kind": "light-travel",
+   "dist_comoving_ly": 2530000000.0,
+   "dist_text": "about 2.3 billion light-years (light-travel)",
+   "dist_src": "Computed from z = 0.183 with Planck 2018 cosmology; ESA quotes 2.2 billion",
+   "lensing": "The cluster's huge mass, mostly dark matter, bends light from background galaxies into thin bright arcs.",
+   "bg_z": "about 1 to 7",
+   "bg_z_src": "Watson et al. 2015, Nature 519, 327; Bakx et al. 2021 (A1689-zD1 at z = 7.13)",
+   "ly": 2070000.0,
+   "ly_note": "width at the cluster, using the angular-diameter distance (2.14 billion light-years)",
+   "ang_w_arcmin": 3.33,
+   "h": 0.965,
+   "rot": 25.0,
+   "kind": "Galaxy cluster and gravitational lens",
+   "facility": "Hubble ACS, visible and near-infrared",
+   "false_colour": false,
+   "colours": "Close to natural colour, from blue, red and near-infrared filters.",
+   "title": "New Hubble view of galaxy cluster Abell 1689",
+   "credit": "NASA, ESA, the Hubble Heritage Team (STScI/AURA), J. Blakeslee (NRC Herzberg Astrophysics Program, Dominion Astrophysical Observatory), and H. Ford (JHU)",
+   "page": "https://esahubble.org/images/heic1317a/",
+   "url": "https://cdn.esahubble.org/archives/images/large/heic1317a.jpg",
+   "processing": "Resized from 4002 x 3863 to 2048 x 1977 px; no crop.",
+   "placement_note": "AVM (ESA/Hubble). Cluster position 0.2 arcmin from the image centre.",
+   "year": 2013,
+   "rows": [
+    [
+     "Cluster redshift",
+     "0.18"
+    ],
+    [
+     "Cluster distance",
+     "about 2.3 billion light-years (light-travel)"
+    ],
+    [
+     "Background galaxies",
+     "redshift about 1 to 7"
+    ],
+    [
+     "Width of this picture",
+     "about 2.1 million light-years at the cluster"
+    ]
+   ],
+   "how": "Hubble's Advanced Camera for Surveys took this view, released in 2013. The yellow galaxies belong to the cluster. Thin bright arcs are distant galaxies whose light is bent by the cluster's mass, which is mostly dark matter.",
+   "unk": "Abell 1689 bends light more strongly than simple models predict. Why its core is so concentrated is still debated.",
+   "group": "Deep fields and lenses",
+   "copied": "2026-12-22",
+   "licence": "CC BY 4.0",
+   "kb": 392,
+   "level": 6,
+   "zph": 0.183,
+   "angw": 3.33
+  },
+  {
+   "name": "Einstein ring in NGC 6505",
+   "aliases": [
+    "NGC 6505",
+    "Einstein ring",
+    "Altieri's ring"
+   ],
+   "file": "deep_ngc6505.webp",
+   "ra": 267.7812,
+   "dec": 65.5309,
+   "obj_ra": 267.78085417,
+   "obj_dec": 65.53077778,
+   "lens_z": 0.042,
+   "lens_z_src": "O'Riordan et al. 2025, A&A 694, A145",
+   "dist_ly": 590000000.0,
+   "dist_kind": "light-travel (ESA figure; matches z = 0.042)",
+   "dist_text": "about 590 million light-years",
+   "dist_src": "ESA Euclid release, 10 February 2025; O'Riordan et al. 2025",
+   "lensing": "The galaxy NGC 6505 bends light from a galaxy far behind it into an almost perfect ring, called an Einstein ring.",
+   "bg_z": "0.406 (one source galaxy, light-travel about 4.5 billion years)",
+   "bg_z_src": "O'Riordan et al. 2025, A&A 694, A145",
+   "ly": 693000.0,
+   "ang_w_arcmin": 4.04,
+   "h": 1.0,
+   "rot": 0.2,
+   "kind": "Gravitational lens (Einstein ring)",
+   "facility": "ESA Euclid, visible and near-infrared",
+   "false_colour": true,
+   "colours": "False colour: blue is visible light near 0.7 microns; green and red are infrared at 1.1 and 1.7 microns.",
+   "title": "Euclid image of a bright Einstein ring around galaxy NGC 6505",
+   "credit": "ESA/Euclid/Euclid Consortium/NASA, image processing by J.-C. Cuillandre, G. Anselmi, T. Li",
+   "licence": "CC BY-SA 3.0 IGO",
+   "page": "https://www.esa.int/ESA_Multimedia/Images/2025/02/Euclid_image_of_a_bright_Einstein_ring_around_galaxy_NGC_6505",
+   "url": "https://media.esa.int/legacy/web/images/esa_multimedia/images/2025/02/euclid_image_of_a_bright_einstein_ring_around_galaxy_ngc_6505/26571510-1-eng-GB/Euclid_image_of_a_bright_Einstein_ring_around_galaxy_NGC_6505.tif",
+   "processing": "TIFF 4848 x 4848 px resized to 2048 px; no crop. The ring is small: about 2.5 arcsec in radius, roughly 21 px in this file.",
+   "placement_note": "No AVM. Plate-solved against a Legacy Surveys DR9 cutout: 45 matched sources, rms 0.26 arcsec. North up, east left, 0.050 arcsec/px.",
+   "year": 2025,
+   "rows": [
+    [
+     "Lens galaxy redshift",
+     "0.042"
+    ],
+    [
+     "Distance",
+     "about 590 million light-years"
+    ],
+    [
+     "Ring galaxy redshift",
+     "0.406 (light set out about 4.5 billion years ago)"
+    ],
+    [
+     "Width of this picture",
+     "about 690,000 light-years"
+    ],
+    [
+     "Ring radius",
+     "about 2.5 arcseconds"
+    ]
+   ],
+   "how": "Euclid spotted this ring during early tests in 2023; ESA released the picture in February 2025. The ring hugs the bright core of NGC 6505, in the middle. It is light from a much more distant galaxy, bent by NGC 6505's gravity.",
+   "unk": "How much dark matter sits in NGC 6505's centre is still being worked out. The ring's exact shape is the main clue.",
+   "group": "Deep fields and lenses",
+   "copied": "2026-12-22",
+   "kb": 388,
+   "level": 5,
+   "angw": 4.04
+  },
+  {
+   "name": "Stephan's Quintet",
+   "aliases": [
+    "Stephan's Quintet",
+    "HCG 92",
+    "Hickson Compact Group 92",
+    "NGC 7317",
+    "NGC 7318",
+    "NGC 7319",
+    "NGC 7320"
+   ],
+   "file": "deep_stephan.webp",
+   "ra": 338.9976,
+   "dec": 33.9605,
+   "obj_ra": 338.98958333,
+   "obj_dec": 33.96,
+   "lens_z": 0.0215,
+   "lens_z_note": "group redshift, not a lens",
+   "lens_z_src": "SIMBAD (Stephan's Quintet)",
+   "dist_ly": 290000000.0,
+   "dist_kind": "light-travel (ESA/Webb figure; z = 0.0215 gives about 306 million)",
+   "dist_text": "about 290 million light-years (NGC 7320 is much nearer, about 40 million)",
+   "dist_src": "ESA/Webb release weic2208 (2022)",
+   "lensing": "No strong lensing here: it is a group of galaxies, not a lens. NGC 7320 at left is a foreground galaxy, far nearer than the rest.",
+   "bg_z": "not measured here; the many faint background galaxies are at all sorts of distances",
+   "ly": 535000.0,
+   "ang_w_arcmin": 6.34,
+   "h": 0.959,
+   "rot": 62.0,
+   "kind": "Compact galaxy group",
+   "facility": "JWST NIRCam and MIRI, near- and mid-infrared",
+   "false_colour": true,
+   "colours": "False colour: infrared from 0.9 to 10 microns runs from blue to red. Red and orange show warm dust and star-forming regions.",
+   "title": "Stephan’s Quintet (NIRCam + MIRI Imaging)",
+   "credit": "NASA, ESA, CSA, and STScI",
+   "page": "https://esawebb.org/images/weic2208a/",
+   "url": "https://cdn.esawebb.org/archives/images/large/weic2208a.jpg",
+   "processing": "Resized from 12654 x 12132 to 2048 x 1964 px; no crop.",
+   "placement_note": "AVM (ESA/Webb). Checked: NGC 7319, NGC 7320 and NGC 7318B land on their galaxies.",
+   "year": 2022,
+   "rows": [
+    [
+     "Distance",
+     "about 290 million light-years (NGC 7320 about 40 million)"
+    ],
+    [
+     "Group redshift",
+     "0.022"
+    ],
+    [
+     "Width of this picture",
+     "about 530,000 light-years at the group"
+    ]
+   ],
+   "how": "Webb combined its NIRCam and MIRI cameras for this mosaic, released in July 2022. It is made from almost 1,000 separate image files. A shock wave, from NGC 7318B crashing through the group, lights up gas between the galaxies.",
+   "unk": "The colliding gas holds a lot of energy. How it cools, and whether it will make new stars, is still unclear.",
+   "group": "Deep fields and lenses",
+   "copied": "2026-12-22",
+   "licence": "CC BY 4.0",
+   "kb": 297,
+   "level": 5,
+   "angw": 6.34
+  },
+  {
+   "name": "HR 8799 planets (Webb)",
+   "aliases": [
+    "HR 8799",
+    "HD 218396",
+    "HR 8799 b",
+    "HR 8799 c",
+    "HR 8799 d",
+    "HR 8799 e"
+   ],
+   "file": "deep_hr8799.webp",
+   "ra": 346.86964,
+   "dec": 21.13426,
+   "obj_ra": 346.86964884,
+   "obj_dec": 21.13425299,
+   "host_simbad": "HR 8799",
+   "simbad_main": "HD 218396",
+   "dist_ly": 133.3,
+   "dist_text": "about 133 light-years",
+   "dist_src": "Gaia DR3 parallax 24.46 mas (via SIMBAD)",
+   "planets": [
+    {
+     "name": "b",
+     "sep_arcsec": 1.7,
+     "sep_au": 69.5
+    },
+    {
+     "name": "c",
+     "sep_arcsec": 0.956,
+     "sep_au": 39.1
+    },
+    {
+     "name": "d",
+     "sep_arcsec": 0.702,
+     "sep_au": 28.7
+    },
+    {
+     "name": "e",
+     "sep_arcsec": 0.402,
+     "sep_au": 16.4
+    }
+   ],
+   "planets_epoch": "2023-11-05",
+   "planets_src": "Balmer et al. 2025, AJ 169, 209 (Table 2); AU from Gaia DR3 distance",
+   "planets_note": "projected separations",
+   "au_w": 181,
+   "wavelength": "4.1, 4.3 and 4.6 microns (NIRCam F410M, F430M, F460M)",
+   "coronagraph": true,
+   "coronagraph_note": "NIRCam bar coronagraph; the star symbol is a drawn marker.",
+   "year": 2023,
+   "release_year": 2025,
+   "h": 1.0,
+   "rot": -0.5,
+   "kind": "Four giant planets around a young star",
+   "facility": "JWST NIRCam with coronagraph, infrared",
+   "false_colour": true,
+   "colours": "False colour: infrared at 4.1 microns is blue, 4.3 microns green and 4.6 microns red. The star symbol and letters are labels added to the picture.",
+   "title": "HR 8799 System (NIRCam image)",
+   "credit": "NASA, ESA, CSA, STScI, W. Balmer (JHU), L. Pueyo (STScI), M. Perrin (STScI)",
+   "licence": "CC BY 4.0",
+   "page": "https://esawebb.org/images/weic2504a/",
+   "url": "https://esawebb.org/media/archives/images/original/weic2504a.tif",
+   "processing": "Original TIFF 718 x 718 px converted to WebP; no resize or crop. Labels are part of the published image.",
+   "placement_note": "No AVM. Solved from the four planets against Balmer et al. 2025 offsets: north up, east left (rot -0.5 deg), 6.17 mas/px, rms 35 mas. Star at pixel (353, 362).",
+   "rows": [
+    [
+     "Distance",
+     "about 133 light-years"
+    ],
+    [
+     "Planets' distances from the star",
+     "b about 70 AU, c 39, d 29, e 16 (as seen in 2023)"
+    ],
+    [
+     "Width of this picture",
+     "about 180 AU (about 0.003 light-years)"
+    ],
+    [
+     "Light",
+     "infrared, 4.1 to 4.6 microns"
+    ],
+    [
+     "Taken",
+     "November 2023 (released March 2025)"
+    ]
+   ],
+   "how": "Webb blocked the star's glare with a coronagraph, a mask inside its camera, in November 2023. The four dots are giant planets, each several times heavier than Jupiter. The colours are false: they stand for different infrared wavelengths.",
+   "unk": "How giant planets formed so far from their star is still debated. Webb's carbon dioxide results suggest they grew from solid cores, like Jupiter.",
+   "group": "Planets photographed",
+   "copied": "2026-12-22",
+   "ly": 0.00286,
+   "kb": 4,
+   "level": 2,
+   "own": 1,
+   "angw": null
+  },
+  {
+   "name": "51 Eridani b (Webb)",
+   "aliases": [
+    "51 Eri",
+    "51 Eridani",
+    "51 Eri b"
+   ],
+   "file": "deep_51eri.webp",
+   "ra": 69.40056,
+   "dec": -2.47355,
+   "obj_ra": 69.40055254,
+   "obj_dec": -2.47354881,
+   "host_simbad": "51 Eri",
+   "simbad_main": "* 51 Eri",
+   "dist_ly": 97.5,
+   "dist_text": "about 97 light-years",
+   "dist_src": "Gaia DR3 parallax 33.44 mas (via SIMBAD)",
+   "planets": [
+    {
+     "name": "b",
+     "sep_arcsec": 0.303,
+     "sep_au": 9.1
+    }
+   ],
+   "planets_epoch": "2023-10-18",
+   "planets_src": "Balmer et al. 2025, AJ 169, 209 (F410M astrometry)",
+   "planets_note": "projected separation",
+   "au_w": 96.5,
+   "wavelength": "4.1 microns (NIRCam F410M), shown in red",
+   "coronagraph": true,
+   "coronagraph_note": "NIRCam bar coronagraph; the star symbol is a drawn marker.",
+   "year": 2023,
+   "release_year": 2025,
+   "h": 1.0,
+   "rot": 0.0,
+   "kind": "Young giant planet",
+   "facility": "JWST NIRCam with coronagraph, infrared",
+   "false_colour": true,
+   "colours": "False colour: infrared light at 4.1 microns is shown as red and orange. The star symbol and label are added to the picture.",
+   "title": "51 Eri b (NIRcam image)",
+   "credit": "NASA, ESA, CSA, STScI, W. Balmer (JHU), L. Pueyo (STScI), M. Perrin (STScI)",
+   "licence": "CC BY 4.0",
+   "page": "https://esawebb.org/images/weic2504b/",
+   "url": "https://esawebb.org/media/archives/images/original/weic2504b.tif",
+   "processing": "Original TIFF 700 x 700 px converted to WebP; no resize or crop.",
+   "placement_note": "No AVM. Star at the star symbol (354, 353); planet direction matches the published position angle within 4 deg, so north-up is assumed (same team and processing as HR 8799). Scale 4.61 mas/px from the 0.303 arcsec separation.",
+   "rows": [
+    [
+     "Distance",
+     "about 97 light-years"
+    ],
+    [
+     "Planet's distance from the star",
+     "about 9 AU (as seen in 2023)"
+    ],
+    [
+     "Width of this picture",
+     "about 97 AU"
+    ],
+    [
+     "Light",
+     "infrared, 4.1 microns"
+    ],
+    [
+     "Taken",
+     "October 2023 (released March 2025)"
+    ]
+   ],
+   "how": "Webb's coronagraph blocked the star's light in October 2023. The glowing dot is the young planet 51 Eridani b, a few times heavier than Jupiter. The dim blotches around it are leftover starlight, not planets.",
+   "unk": "Its orbit seems quite stretched, and nobody is sure why. Another unseen planet might have pushed it.",
+   "group": "Planets photographed",
+   "copied": "2026-12-22",
+   "ly": 0.00153,
+   "kb": 4,
+   "level": 2,
+   "own": 1,
+   "angw": null
+  },
+  {
+   "name": "Beta Pictoris b and disc",
+   "aliases": [
+    "beta Pictoris",
+    "β Pic",
+    "bet Pic",
+    "Beta Pic b"
+   ],
+   "file": "deep_betapic.webp",
+   "ra": 86.8212,
+   "dec": -51.0665,
+   "obj_ra": 86.82119871,
+   "obj_dec": -51.06651143,
+   "host_simbad": "bet Pic",
+   "simbad_main": "* bet Pic",
+   "dist_ly": 64.0,
+   "dist_text": "about 64 light-years",
+   "dist_src": "Gaia DR3 parallax 50.93 mas (via SIMBAD)",
+   "planets": [
+    {
+     "name": "b",
+     "sep_arcsec": 0.3,
+     "sep_au": 6.0
+    }
+   ],
+   "planets_epoch": "2009 (autumn)",
+   "planets_src": "Lagrange et al. 2010, Science 329, 57; measured on this image (0.305 arcsec)",
+   "planets_note": "projected separation; the orbit itself is about 10 AU across in radius",
+   "au_w": 202,
+   "wavelength": "Disc: near-infrared, 1996 (ADONIS, ESO 3.6-metre). Inner part: 3.6 microns, 2009 (NACO, VLT).",
+   "coronagraph": true,
+   "coronagraph_note": "The 1996 disc image used a coronagraph; the 2009 inner image relied on careful subtraction of the starlight. The small star symbol is a drawn marker.",
+   "year": 2009,
+   "release_year": 2010,
+   "h": 0.643,
+   "rot": -61.0,
+   "kind": "Planet inside a dusty disc",
+   "facility": "ESO 3.6-metre and VLT, infrared",
+   "false_colour": true,
+   "colours": "False colour: infrared light is shown in blue and white.",
+   "title": "Planet around Beta Pictoris",
+   "credit": "ESO/A.-M. Lagrange",
+   "licence": "CC BY 4.0",
+   "page": "https://www.eso.org/public/images/eso1024e/",
+   "url": "https://cdn.eso.org/images/original/eso1024e.tif",
+   "processing": "TIFF 3000 x 1929 px resized to 2048 x 1317 px; no crop.",
+   "placement_note": "No AVM. Scale 3.42 mas/px from the 0.5 arcsec scale bar on the annotated twin image eso1024c. The disc is horizontal; its north-east wing (PA about 29 deg) is on the left, as the 2003 planet position on eso1024c confirms, giving rot about -61 deg. Mirror parity cannot be checked from the image; normal (unmirrored) parity assumed.",
+   "rows": [
+    [
+     "Distance",
+     "about 64 light-years"
+    ],
+    [
+     "Planet's distance from the star",
+     "about 6 AU on the sky in 2009 (orbit about 10 AU)"
+    ],
+    [
+     "Width of this picture",
+     "about 200 AU"
+    ],
+    [
+     "Light",
+     "infrared"
+    ],
+    [
+     "Taken",
+     "1996 (disc) and 2009 (planet), released 2010"
+    ]
+   ],
+   "how": "This picture joins two ESO images: the dusty disc from 1996 and the planet from late 2009. The bright dot just right of the star is the planet Beta Pictoris b. In 2003 it was on the other side, so astronomers saw it move along its orbit.",
+   "unk": "The inner disc is slightly tilted from the outer one. Planet b may cause that warp, but the details are still being tested.",
+   "group": "Planets photographed",
+   "copied": "2026-12-22",
+   "ly": 0.00319,
+   "kb": 44,
+   "level": 2,
+   "own": 1,
+   "angw": null
+  },
+  {
+   "name": "PDS 70 b, a forming planet",
+   "aliases": [
+    "PDS 70",
+    "PDS 70 b",
+    "PDS 70 c",
+    "CD-40 8434"
+   ],
+   "file": "deep_pds70.webp",
+   "ra": 212.04232,
+   "dec": -41.39794,
+   "obj_ra": 212.04231063,
+   "obj_dec": -41.39793703,
+   "host_simbad": "PDS 70",
+   "simbad_main": "CD-40 8434",
+   "dist_ly": 366.6,
+   "dist_text": "about 370 light-years",
+   "dist_src": "Gaia DR3 parallax 8.90 mas (via SIMBAD)",
+   "planets": [
+    {
+     "name": "b",
+     "sep_arcsec": 0.192,
+     "sep_au": 21.6
+    },
+    {
+     "name": "c",
+     "sep_arcsec": 0.218,
+     "sep_au": 24.5,
+     "note": "not clearly visible in this image; seen in the ALMA alternate"
+    }
+   ],
+   "planets_epoch": "2018-02-24 (b); 2019 (c)",
+   "planets_src": "Müller et al. 2018, A&A 617, L2 (b: 192 mas, PA 147 deg); Benisty et al. 2021, ApJL 916, L2 (c)",
+   "planets_note": "projected separations; c orbits at about 34 AU",
+   "au_w": 220,
+   "wavelength": "2.11 and 2.25 microns (SPHERE IRDIS K1 and K2)",
+   "coronagraph": true,
+   "coronagraph_note": "SPHERE coronagraph; the black disc marks the masked star.",
+   "year": 2018,
+   "release_year": 2018,
+   "h": 0.846,
+   "rot": -90.3,
+   "kind": "A planet still forming",
+   "facility": "ESO VLT SPHERE, near-infrared",
+   "false_colour": true,
+   "colours": "False colour: near-infrared light at about 2.2 microns is shown in orange.",
+   "title": "SPHERE image of the newborn planet PDS 70b",
+   "credit": "ESO/A. Müller et al.",
+   "licence": "CC BY 4.0",
+   "page": "https://www.eso.org/public/images/eso1821a/",
+   "url": "https://cdn.eso.org/images/large/eso1821a.jpg",
+   "processing": "2000 x 1692 px converted to WebP; no resize or crop.",
+   "placement_note": "AVM rotation used (north is 90.3 deg left of up), confirmed: planet b measures PA 146 deg here vs 147 deg in Müller et al. 2018. The AVM pixel scale is about 1.5 times too small; scale set to 0.979 mas/px from b's 192 mas separation.",
+   "rows": [
+    [
+     "Distance",
+     "about 370 light-years"
+    ],
+    [
+     "Planet b's distance from the star",
+     "about 22 AU (as seen in 2018)"
+    ],
+    [
+     "Width of this picture",
+     "about 220 AU"
+    ],
+    [
+     "Light",
+     "near-infrared, about 2.2 microns"
+    ],
+    [
+     "Taken",
+     "February 2018 (released July 2018)"
+    ]
+   ],
+   "how": "ESO's SPHERE instrument on the Very Large Telescope took this in 2018. A mask blocks the star, shown as the black circle. The bright dot at lower right is PDS 70 b, a young planet still growing inside the disc's gap.",
+   "unk": "PDS 70 b is still gathering gas. How fast it grows, and how big it will get, is still uncertain.",
+   "alt": "deep_pds70_alma.webp",
+   "alt_info": {
+    "file": "deep_pds70_alma.webp",
+    "title": "Wide and close-up views of a moon-forming disc as seen with ALMA",
+    "credit": "ALMA (ESO/NAOJ/NRAO)/Benisty et al.",
+    "licence": "CC BY 4.0",
+    "page": "https://www.eso.org/public/images/eso2111a/",
+    "url": "https://cdn.eso.org/images/original/eso2111a.tif",
+    "copied": "2026-12-22",
+    "year": 2019,
+    "release_year": 2021,
+    "ra": 212.04231,
+    "dec": -41.39794,
+    "au_w": 264.5,
+    "ly": 0.00418,
+    "h": 1.0,
+    "rot": 0.0,
+    "wavelength": "0.855 mm (ALMA Band 7)",
+    "coronagraph": false,
+    "processing": "Cropped the left (wide) panel only, pixels 54-988 x 50-984 of 2517 x 1034; the zoom panel and frame lines removed. No resize.",
+    "placement_note": "North up, east left (ALMA convention): planet c sits at PA 280 deg here, matching Benisty et al. 2021 (-215, +38 mas). Scale 2.52 mas/px from that offset, star at the inner-disc centre.",
+    "colours": "False colour: radio (sub-millimetre) light at 0.86 mm from cold dust, shown in orange.",
+    "how": "ALMA's radio dishes in Chile made this view of cold dust; it was released in 2021. The ring is the outer disc. The small dot right of centre is planet c with its own dusty disc, where moons may form.",
+    "kb": 21
+   },
+   "group": "Planets photographed",
+   "copied": "2026-12-22",
+   "ly": 0.00348,
+   "kb": 49,
+   "level": 2,
+   "own": 1,
+   "angw": null
+  },
+  {
+   "name": "AF Leporis b",
+   "aliases": [
+    "AF Lep",
+    "AF Leporis",
+    "AF Lep b",
+    "HD 35850"
+   ],
+   "file": "deep_aflep.webp",
+   "ra": 81.76985,
+   "dec": -11.90096,
+   "obj_ra": 81.7698472,
+   "obj_dec": -11.90096278,
+   "host_simbad": "AF Lep",
+   "simbad_main": "V* AF Lep",
+   "dist_ly": 87.6,
+   "dist_text": "about 88 light-years",
+   "dist_src": "Gaia DR3 parallax 37.25 mas (via SIMBAD)",
+   "planets": [
+    {
+     "name": "b",
+     "sep_arcsec": 0.339,
+     "sep_au": 9.1
+    }
+   ],
+   "planets_epoch": "2022-10 to 2022-12",
+   "planets_src": "De Rosa et al. 2023, A&A 672, A94 (339 mas); Mesa et al. 2023, A&A 672, A93 (PA about 70.5 deg)",
+   "planets_note": "projected separation",
+   "au_w": 28.8,
+   "wavelength": "near-infrared, about 1 to 2.3 microns (SPHERE)",
+   "coronagraph": true,
+   "coronagraph_note": "SPHERE coronagraph; the black disc and star symbol are drawn markers.",
+   "year": 2022,
+   "release_year": 2023,
+   "h": 1.0,
+   "rot": 0.0,
+   "kind": "Young giant planet",
+   "facility": "ESO VLT SPHERE, near-infrared",
+   "false_colour": true,
+   "colours": "False colour: near-infrared light is shown in orange and red. The black disc hides the star; the star symbol is a label.",
+   "title": "Spotting a hidden exoplanet",
+   "credit": "ESO/Mesa, De Rosa et al.",
+   "licence": "CC BY 4.0",
+   "page": "https://www.eso.org/public/images/potw2308a/",
+   "url": "https://cdn.eso.org/images/original/potw2308a.tif",
+   "processing": "Cropped the right-hand panel of the two-panel picture (pixels 2097-4096 x 80-2080 of 4192 x 2160); no resize. ESO does not say which team made which panel.",
+   "placement_note": "No AVM. North up, east left assumed (published maps are north-up); the planet measures PA 74.6 deg here vs about 70 deg published, so rotation is uncertain by about 4 deg. Scale 0.536 mas/px from the 339 mas separation; star at the mask centre.",
+   "rows": [
+    [
+     "Distance",
+     "about 88 light-years"
+    ],
+    [
+     "Planet's distance from the star",
+     "about 9 AU (as seen in 2022)"
+    ],
+    [
+     "Width of this picture",
+     "about 29 AU"
+    ],
+    [
+     "Light",
+     "near-infrared"
+    ],
+    [
+     "Taken",
+     "late 2022 (released February 2023)"
+    ]
+   ],
+   "how": "Two teams found this planet with ESO's SPHERE instrument in 2022; this is one of their two images. A mask covers the bright star. The bright dot at upper left is AF Leporis b, a few times heavier than Jupiter.",
+   "unk": "Estimates of AF Lep b's mass still differ, from about 3 to 5 Jupiter masses. Its exact orbit is also still being pinned down.",
+   "group": "Planets photographed",
+   "copied": "2026-12-22",
+   "ly": 0.000455,
+   "kb": 198,
+   "level": 2,
+   "own": 1,
+   "angw": null
+  },
+  {
+   "name": "Fomalhaut dust belts (Webb)",
+   "aliases": [
+    "Fomalhaut",
+    "alf PsA",
+    "Alpha Piscis Austrini"
+   ],
+   "file": "deep_fomalhaut.webp",
+   "ra": 344.41259,
+   "dec": -29.62229,
+   "obj_ra": 344.41269272,
+   "obj_dec": -29.62223703,
+   "host_simbad": "Fomalhaut",
+   "simbad_main": "* alf PsA",
+   "dist_ly": 25.1,
+   "dist_text": "about 25 light-years",
+   "dist_src": "Hipparcos parallax 129.81 mas (via SIMBAD)",
+   "planets": [],
+   "planets_note": "No planet is visible. This image shows dust belts: an outer belt about 136 to 150 AU from the star, a middle belt beyond a gap at about 78 AU, and an inner disc.",
+   "planets_src": "Gáspár et al. 2023, Nature Astronomy 7, 790; MacGregor et al. 2017, ApJ 842, 8",
+   "au_w": 439,
+   "wavelength": "25.5 microns (MIRI F2550W)",
+   "coronagraph": false,
+   "coronagraph_note": "No coronagraph: the over-exposed star is masked in black.",
+   "year": 2022,
+   "release_year": 2023,
+   "h": 0.895,
+   "rot": 0.0,
+   "kind": "Dust belts around a star (no planets visible)",
+   "facility": "JWST MIRI, mid-infrared",
+   "false_colour": true,
+   "colours": "False colour: mid-infrared light at 25.5 microns, from warm dust, is shown in orange.",
+   "title": "Webb inspects dusty debris disc around Fomalhaut",
+   "credit": "NASA, ESA, CSA, A. Pagan (STScI), A. Gáspár (University of Arizona)",
+   "licence": "CC BY 4.0",
+   "page": "https://esawebb.org/images/weic2312a/",
+   "url": "https://esawebb.org/media/archives/images/original/weic2312a.tif",
+   "processing": "Original TIFF 1092 x 977 px converted to WebP; no resize or crop.",
+   "placement_note": "No AVM. North up assumed; check: the outer belt's long axis lies at PA 156 deg here, matching ALMA (MacGregor et al. 2017). Scale 52 mas/px from the outer belt's semi-major axis (341 px = 136.3 AU). Star at the black mask.",
+   "rows": [
+    [
+     "Distance",
+     "about 25 light-years"
+    ],
+    [
+     "Outer dust belt",
+     "about 140 AU from the star"
+    ],
+    [
+     "Width of this picture",
+     "about 440 AU"
+    ],
+    [
+     "Light",
+     "mid-infrared, 25.5 microns"
+    ],
+    [
+     "Released",
+     "May 2023"
+    ]
+   ],
+   "how": "Webb's MIRI camera saw warm dust around the bright star Fomalhaut; the picture was released in May 2023. This shows dust belts, not planets. Webb found two inner belts inside the known outer ring for the first time.",
+   "unk": "The gaps between the belts may be carved by unseen planets. Nobody has yet seen those planets directly.",
+   "group": "Planets photographed",
+   "copied": "2026-12-22",
+   "ly": 0.00694,
+   "kb": 45,
+   "level": 2,
+   "own": 1,
+   "angw": null
+  }
+ ]
+}

@@ -49,8 +49,17 @@ def main():
                  "rows": s.get("rows", []), "how": colours_into(s.get("how"), s.get("colours")), "unk": s.get("unk", "")}
             if s.get("group"):
                 p["group"] = s["group"]
+            for k in ("own", "zph", "angw"):         # own: never attach to an existing object; zph, angw: level-6 placement by redshift and angle
+                if s.get(k) is not None:
+                    p[k] = s[k]
+            a = s.get("alt_info")
+            if a:                                    # a second picture of the same object, offered on the card
+                p["alt"] = {"f": a["file"], "ly": r(a["ly"]), "h": r(a.get("h", 1), 4), "rot": r(a.get("rot", 0), 4), "ra": r(a.get("ra", s["ra"]), 7), "dec": r(a.get("dec", s["dec"]), 7),
+                            "lab": a.get("title", ""), "how": colours_into(a.get("how"), a.get("colours"))}
             out["photos"].append({k: v for k, v in p.items() if v is not None})
             out["credits"].append(credit(s["name"] + " photograph", s))
+            if a:
+                out["credits"].append(credit(s["name"] + ", second photograph", a))
         for g in F.get("galaxies", []):
             if g.get("skip"):
                 continue
