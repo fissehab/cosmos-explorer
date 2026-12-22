@@ -179,4 +179,10 @@ if(SS&&mainEl&&here&&here!=="scripture"){
   addEventListener("pagehide",()=>SS.cancel());
   window.COURSE.reader={items:()=>items().map(x=>x.t),ear,chunks,state:()=>({on,paused,i,n:L.length,rate,voice:voice&&voice.name}),start,stop};
 }
+/* Links that leave these pages, into the explorer or to another site, open in a new tab, so the reader keeps their place
+   (the user's rule, 2026-12-22). Moving between lessons or meditations stays in the same tab. The explorer's gold Back button
+   closes its tab again. */
+const away=h=>/^\.\.\/(index\.html)?(#.*)?$/.test(h)||/^https?:\/\//i.test(h);
+document.querySelectorAll("a[href]").forEach(a=>{if(!away(a.getAttribute("href")))return;a.target="_blank";a.rel="noopener";
+  if(!a.querySelector(".newtab"))a.insertAdjacentHTML("beforeend",'<span class="vh newtab"> (opens in a new tab)</span>');});
 })();
