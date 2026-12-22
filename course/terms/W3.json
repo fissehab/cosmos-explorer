@@ -1,0 +1,158 @@
+[
+ {
+  "id": "parallax",
+  "term": "Parallax",
+  "def": "The small yearly shift of a nearby star against far more distant stars, caused by Earth moving around the Sun. Half the shift is the parallax angle, which gives the distance.",
+  "lesson": "m5-l1-parallax-brightness"
+ },
+ {
+  "id": "arcsecond",
+  "term": "Arcsecond",
+  "def": "A tiny angle: 1/3,600 of a degree, written ″. Star parallaxes are all smaller than one arcsecond.",
+  "lesson": "m5-l1-parallax-brightness"
+ },
+ {
+  "id": "parsec",
+  "term": "Parsec (pc)",
+  "def": "The distance at which a star shows a parallax of one arcsecond: about 3.26 light-years, or 206,265 AU.",
+  "lesson": "m5-l1-parallax-brightness"
+ },
+ {
+  "id": "apparent-magnitude",
+  "term": "Apparent magnitude",
+  "def": "How bright a star looks from Earth, on a scale where smaller numbers are brighter and five magnitudes are a factor of 100.",
+  "lesson": "m5-l1-parallax-brightness"
+ },
+ {
+  "id": "absolute-magnitude",
+  "term": "Absolute magnitude",
+  "def": "How bright a star would look from a standard distance of 10 parsecs. It measures the star's true light output; the Sun's is +4.83.",
+  "lesson": "m5-l1-parallax-brightness"
+ },
+ {
+  "id": "blackbody",
+  "term": "Blackbody",
+  "def": "An ideal object that absorbs all light and glows with a spectrum set only by its temperature. Stars are close to blackbodies.",
+  "lesson": "m5-l2-colour-hr"
+ },
+ {
+  "id": "wiens-law",
+  "term": "Wien's law",
+  "def": "The rule that a glowing body's light peaks at a wavelength inversely proportional to its temperature: about 2.898 million nanometres divided by the temperature in kelvin.",
+  "lesson": "m5-l2-colour-hr"
+ },
+ {
+  "id": "spectral-type",
+  "term": "Spectral type",
+  "def": "A star's class from the lines in its spectrum: O, B, A, F, G, K, M from hottest to coolest, plus a digit and a luminosity class, as in the Sun's G2V.",
+  "lesson": "m5-l2-colour-hr"
+ },
+ {
+  "id": "hr-diagram",
+  "term": "Hertzsprung–Russell (HR) diagram",
+  "def": "A plot of stars' true brightness against their colour or temperature. Stars fall into families: the main sequence, giants, supergiants and white dwarfs.",
+  "lesson": "m5-l2-colour-hr"
+ },
+ {
+  "id": "main-sequence",
+  "term": "Main sequence",
+  "def": "The diagonal band on the HR diagram where stars spend most of their lives, fusing hydrogen into helium in their cores. The Sun is a main-sequence star.",
+  "lesson": "m5-l2-colour-hr"
+ },
+ {
+  "id": "planetary-nebula",
+  "term": "Planetary nebula",
+  "def": "A glowing shell of gas shed by a dying Sun-like star and lit by its hot core. The name is historical; it has nothing to do with planets.",
+  "lesson": "m5-l3-star-lives"
+ },
+ {
+  "id": "white-dwarf",
+  "term": "White dwarf",
+  "def": "The hot, dense core left when a star like the Sun dies: about the size of Earth, no heavier than about 1.4 solar masses, slowly cooling.",
+  "lesson": "m5-l3-star-lives"
+ },
+ {
+  "id": "supernova",
+  "term": "Supernova",
+  "def": "The explosion of a star. Stars above about 8 solar masses explode when their iron core collapses; white dwarfs can also explode.",
+  "lesson": "m5-l3-star-lives"
+ },
+ {
+  "id": "neutron-star",
+  "term": "Neutron star",
+  "def": "The collapsed core left by a supernova: more massive than the Sun but only about 20 km across. A spinning one that beams radio waves is a pulsar.",
+  "lesson": "m5-l3-star-lives"
+ },
+ {
+  "id": "turn-off-point",
+  "term": "Turn-off point",
+  "def": "The place on a star cluster's HR diagram where its main sequence ends, because its heavier stars have already aged. The lower it sits, the older the cluster.",
+  "lesson": "m5-l3-star-lives"
+ },
+ {
+  "id": "globular-cluster",
+  "term": "Globular cluster",
+  "def": "A dense, roughly spherical cluster of up to millions of very old stars. About 150 orbit the Milky Way in a halo centred on the galaxy's core.",
+  "lesson": "m6-l1-milky-way"
+ },
+ {
+  "id": "kiloparsec",
+  "term": "Kiloparsec (kpc)",
+  "def": "A thousand parsecs, about 3,260 light-years. The Sun is about 8.3 kpc from the centre of the Milky Way.",
+  "lesson": "m6-l1-milky-way"
+ },
+ {
+  "id": "supermassive-black-hole",
+  "term": "Supermassive black hole",
+  "def": "A black hole of millions to billions of solar masses at the centre of a galaxy. The Milky Way's, Sagittarius A*, has about 4.3 million.",
+  "lesson": "m6-l1-milky-way"
+ },
+ {
+  "id": "rotation-curve",
+  "term": "Rotation curve",
+  "def": "A plot of how fast stars and gas orbit a galaxy's centre against their distance from it, measured from Doppler shifts.",
+  "lesson": "m6-l2-dark-matter"
+ },
+ {
+  "id": "dark-matter",
+  "term": "Dark matter",
+  "def": "Unseen mass, detected only through its gravity, that outweighs normal matter about five to one. What it is made of is unknown.",
+  "lesson": "m6-l2-dark-matter"
+ },
+ {
+  "id": "gravitational-lensing",
+  "term": "Gravitational lensing",
+  "def": "The bending of light by mass, which distorts and magnifies the images of more distant objects. It maps all the mass along the way, seen or unseen.",
+  "lesson": "m6-l2-dark-matter"
+ },
+ {
+  "id": "galaxy-group",
+  "term": "Galaxy group",
+  "def": "A small family of galaxies bound by gravity, with up to a few dozen bright members. Ours, the Local Group, is about 2 Mpc across.",
+  "lesson": "m6-l3-cosmic-web"
+ },
+ {
+  "id": "galaxy-cluster",
+  "term": "Galaxy cluster",
+  "def": "A large system of hundreds to thousands of galaxies bound by gravity, filled with hot X-ray-emitting gas and dominated by dark matter.",
+  "lesson": "m6-l3-cosmic-web"
+ },
+ {
+  "id": "supercluster",
+  "term": "Supercluster",
+  "def": "A loose gathering of galaxy groups and clusters, tens to hundreds of Mpc across, not held together by gravity. Ours is Laniakea.",
+  "lesson": "m6-l3-cosmic-web"
+ },
+ {
+  "id": "cosmic-web",
+  "term": "Cosmic web",
+  "def": "The large-scale pattern of the universe: clusters at the knots, joined by filaments and walls of galaxies, around vast voids.",
+  "lesson": "m6-l3-cosmic-web"
+ },
+ {
+  "id": "void",
+  "term": "Void",
+  "def": "A huge region, typically tens of Mpc across, with far fewer galaxies than average. Voids are underdense, not empty.",
+  "lesson": "m6-l3-cosmic-web"
+ }
+]

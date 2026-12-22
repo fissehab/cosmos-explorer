@@ -1,0 +1,125 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Parallax and brightness · How We Know the Cosmos</title><meta name="description" content="How a tiny yearly shift gives the distance to a star, and how distance turns apparent brightness into true light output.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="course.css"><script src="course.js" defer></script></head>
+<body data-lesson="m5-l1-parallax-brightness">
+<a class="skip" href="#main">Skip to lesson</a>
+<header class="c-top"><a class="c-home" href="./">How We Know the Cosmos</a><button class="c-toc-btn" type="button" aria-controls="toc" aria-expanded="false">Contents</button><a class="c-app" href="../"><span aria-hidden="true">✦</span><span class="lbl">Open the 3D explorer</span></a></header>
+<nav id="toc" aria-label="Contents"></nav>
+<main id="main" class="lesson">
+ <p class="kicker">Intermediate · Module 5 · Lesson 1 · 30 min</p>
+ <h1>Parallax and brightness</h1>
+ <section class="goals" aria-label="Goals"><h2 class="vh">Goals</h2><p>You will be able to:</p><ul>
+  <li>turn a parallax angle into a distance with <var>d</var> = 1/<var>p</var>;</li>
+  <li>explain the difference between apparent and absolute magnitude;</li>
+  <li>work out a star's absolute magnitude from its brightness and distance;</li>
+  <li>explain why the brightest stars in the sky are not the nearest.</li></ul></section>
+ <aside class="co predict"><p class="co-k">◇ Predict</p><p>Sirius is the brightest star in the night sky. Deneb, in Cygnus, looks about 12 times fainter. Which one is closer to us? Which one gives out more light?</p></aside>
+
+ <section><h2>A shift you can measure</h2>
+  <p>Hold up a thumb at arm's length. Close one eye, then the other. Your thumb jumps against the wall behind it. Bring it closer and it jumps further. That apparent jump is called <dfn><a href="glossary.html#parallax">parallax</a></dfn>.</p>
+  <p>Astronomers do the same thing with Earth's orbit. In January and July, Earth sits on opposite sides of the Sun, 2&nbsp;AU apart. A nearby star seems to shift a little against much more distant stars. Half of that yearly shift is the parallax angle, <var>p</var>.</p>
+  <p>The angles are tiny, so we measure them in arcseconds. An <dfn><a href="glossary.html#arcsecond">arcsecond</a></dfn> (″) is 1/3,600 of a degree. That is about the width of a coin seen from 4&nbsp;km away. No star shows a parallax as large as one arcsecond.</p>
+  <figure class="fig" id="f1">
+   <svg class="dg" viewBox="0 0 400 310" role="img" aria-labelledby="f1-t f1-d">
+    <title id="f1-t">Parallax geometry</title>
+    <desc id="f1-d">Earth on opposite sides of its orbit in January and July. Sightlines from each position to a nearby star point at different background stars. The parallax angle p is the angle at the star between the Sun and Earth, opposite a baseline of 1 AU. The angle is drawn hugely exaggerated.</desc>
+    <path class="dg-scaf" d="M40 34H360"/>
+    <g class="dg-dim"><circle cx="70" cy="34" r="2"/><circle cx="118" cy="34" r="2"/><circle cx="156" cy="34" r="2.5"/><circle cx="244" cy="34" r="2.5"/><circle cx="280" cy="34" r="2"/><circle cx="330" cy="34" r="2"/></g>
+    <text class="dg-lbl dg-dim" x="200" y="22">very distant background stars</text>
+    <path class="dg-light" d="M80 250L244 34"/>
+    <path class="dg-light" d="M320 250L156 34"/>
+    <path class="dg-scaf dg-dash" d="M200 92V250"/>
+    <ellipse class="dg-scaf dg-dash" cx="200" cy="250" rx="120" ry="22"/>
+    <path class="dg-line" d="M80 274H200"/><text class="dg-lbl" x="140" y="295">1 AU</text>
+    <path class="dg-scaf" d="M80 268v12M200 268v12"/>
+    <circle class="dg-node" cx="200" cy="250" r="9"/><text class="dg-lbl-s" x="214" y="244">Sun</text>
+    <circle class="dg-node" cx="80" cy="250" r="6"/><text class="dg-lbl-e" x="68" y="236">Earth,</text><text class="dg-lbl-e" x="68" y="254">January</text>
+    <circle class="dg-node" cx="320" cy="250" r="6"/><text class="dg-lbl-s" x="332" y="236">Earth,</text><text class="dg-lbl-s" x="332" y="254">July</text>
+    <path class="dg-focus" d="M184.3 112.7A26 26 0 0 0 200 118"/>
+    <text class="dg-lbl t-focus" x="187" y="146">p</text>
+    <g class="dg-focus"><circle cx="200" cy="92" r="6"/><text class="dg-lbl-s" x="212" y="88">nearby star</text></g>
+    <text class="dg-lbl-s dg-dim" x="232" y="160">angle drawn</text><text class="dg-lbl-s dg-dim" x="232" y="178">hugely exaggerated</text>
+   </svg>
+   <figcaption>Seen from January, the star lines up with one background star; from July, with another. The parallax <var>p</var> is the angle at the star opposite 1&nbsp;AU. For Proxima Centauri it is 0.77″, under a hundred-thousandth of the angle drawn here. <span class="tag illus">Diagram, not to scale</span></figcaption>
+   <details class="dg-text"><summary>Text version</summary><p>The Sun sits in the middle of Earth's orbit. Earth is shown at its January and July positions, 2&nbsp;AU apart. A nearby star sits above the Sun. A line from each Earth position through the star points to a different background star. So the nearby star appears to shift. The angle at the star between the Sun and Earth is the parallax <var>p</var>, opposite a baseline of 1&nbsp;AU. The real angle is far too small to draw.</p></details>
+  </figure>
+  <p>Distance follows from simple geometry. Astronomers define a unit to make it neat. One <dfn><a href="glossary.html#parsec">parsec</a></dfn> (pc) is the distance at which a star shows a parallax of exactly 1″. It is about 3.26 light-years, or 206,265&nbsp;AU.</p>
+  <div class="eq" role="math" aria-label="d equals 1 over p"><var>d</var> = <span class="frac"><span>1</span><span><var>p</var></span></span></div>
+  <dl class="where"><dt>d</dt><dd>distance, in parsecs</dd><dt>p</dt><dd>parallax angle, in arcseconds</dd></dl>
+  <div class="worked"><p><strong>Worked example: Proxima Centauri.</strong> Hipparcos measured a parallax of <span class="num">0.772″</span> [2]. So <var>d</var> = 1 / 0.772 = <span class="num">1.30&nbsp;pc</span>. Multiply by 3.26 to get <span class="num">4.23&nbsp;light-years</span>, the value on the app's card [1]. Gaia's newer value, <span class="num">0.768″</span>, gives 4.25&nbsp;light-years [3].</p></div>
+  <p>Friedrich Bessel made the first convincing measurement in 1838. He found about 0.31″ for the star 61 Cygni [4]. People had tried for two centuries. The shift was simply smaller than anyone had hoped.</p>
+ </section>
+
+ <section><h2>How far can parallax reach?</h2>
+  <p>The farther the star, the smaller the angle, and the larger the error. The European Space Agency's Hipparcos satellite measured angles to about 0.001″ in the 1990s. Its successor Gaia reaches about 0.00002″ for bright stars [3]. Gaia's third data release gave parallaxes for about 1.5 billion stars.</p>
+  <div class="tbl"><table>
+   <caption>Parallax shrinks as distance grows. Values from the app's cards and the sources listed; Betelgeuse and Deneb are the hard cases.</caption>
+   <thead><tr><th>Object</th><th class="num">Parallax</th><th class="num">Distance</th><th>Measured well by</th></tr></thead>
+   <tbody>
+    <tr><td><a href="../#l=2&amp;o=Proxima%20Centauri&amp;ret=m5-l1-parallax-brightness">Proxima Centauri</a></td><td class="num">0.772″</td><td class="num">1.30&nbsp;pc</td><td>Hipparcos, Gaia</td></tr>
+    <tr><td><a href="../#l=2&amp;o=Sirius&amp;ret=m5-l1-parallax-brightness">Sirius</a></td><td class="num">0.379″</td><td class="num">2.64&nbsp;pc</td><td>Hipparcos</td></tr>
+    <tr><td><a href="../#l=2&amp;o=Hyades&amp;ret=m5-l1-parallax-brightness">Hyades cluster</a></td><td class="num">≈&nbsp;0.021″</td><td class="num">≈&nbsp;47&nbsp;pc</td><td>Gaia</td></tr>
+    <tr><td><a href="../#l=2&amp;o=Betelgeuse&amp;ret=m5-l1-parallax-brightness">Betelgeuse</a></td><td class="num">≈&nbsp;0.0045–0.0065″</td><td class="num">≈&nbsp;150–220&nbsp;pc</td><td>disputed (its disc is large and blotchy) [9]</td></tr>
+    <tr><td><a href="../#l=2&amp;o=Deneb&amp;ret=m5-l1-parallax-brightness">Deneb</a></td><td class="num">≈&nbsp;0.0012–0.0023″</td><td class="num">≈&nbsp;430–800&nbsp;pc</td><td>disputed</td></tr>
+   </tbody></table></div>
+ </section>
+
+ <section><h2>How bright it looks, and how bright it is</h2>
+  <p>Astronomers rank brightness in magnitudes, a scale that began with Greek star catalogues. <dfn><a href="glossary.html#apparent-magnitude">Apparent magnitude</a></dfn>, <var>m</var>, is how bright a star looks from Earth. Smaller numbers mean brighter. The brightest stars have negative magnitudes.</p>
+  <p>The scale is a ratio scale. Five magnitudes are a factor of exactly 100 in brightness [5]. So one magnitude is a factor of about 2.512.</p>
+  <p>How bright a star looks depends on two things: its true output and its distance. To compare stars fairly, imagine moving each one to the same distance, 10&nbsp;pc. Its magnitude there is its <dfn><a href="glossary.html#absolute-magnitude">absolute magnitude</a></dfn>, <var>M</var>. The Sun's is +4.83.</p>
+  <div class="eq" role="math" aria-label="m minus M equals 5 times log base 10 of d over 10 parsecs"><var>m</var> − <var>M</var> = 5&nbsp;log<sub>10</sub>&thinsp;<span class="frac"><span><var>d</var></span><span>10&nbsp;pc</span></span></div>
+  <dl class="where"><dt>m</dt><dd>apparent magnitude, as seen from Earth</dd><dt>M</dt><dd>absolute magnitude, as seen from 10&nbsp;pc</dd><dt>d</dt><dd>distance, in parsecs</dd></dl>
+  <figure class="fig" id="f2">
+   <a class="shot" href="../#l=2&amp;o=Sirius&amp;more=1&amp;ret=m5-l1-parallax-brightness.f2"><img src="img/m5-l1-sirius-1280.webp" srcset="img/m5-l1-sirius-720.webp 720w, img/m5-l1-sirius-1280.webp 1280w" sizes="(min-width:1081px) 680px, 100vw" width="1280" height="720" alt="Sirius's card: 8.60 light-years away, magnitude −1.44 from Earth, 22 times the Sun's visible light." loading="lazy" decoding="async"></a>
+   <figcaption>Sirius's card gives everything the worked example needs: the distance (8.60 light-years, from parallax) and the brightness from Earth (magnitude −1.44). Its light output row, 22 × the Sun, is the answer. <span class="tag data">Measured: parallax distance</span> <a class="open3d" href="../#l=2&amp;o=Sirius&amp;more=1&amp;ret=m5-l1-parallax-brightness.f2">Open this view →</a></figcaption>
+  </figure>
+  <div class="worked"><p><strong>Worked example: Sirius.</strong> Its parallax is <span class="num">0.379″</span> [2], so <var>d</var> = 1 / 0.379 = <span class="num">2.64&nbsp;pc</span>. The card gives <var>m</var> = <span class="num">−1.44</span>. Then <var>M</var> = <var>m</var> − 5&nbsp;log<sub>10</sub>(2.64 / 10) = −1.44 − 5 × (−0.578) = −1.44 + 2.89 = <span class="num">+1.45</span>. Catalogues that use <var>m</var> = −1.46 get +1.43. Sirius is 4.83 − 1.45 = 3.38 magnitudes brighter than the Sun. That is a factor of 2.512<sup>3.38</sup> ≈ <span class="num">22</span>, as the card says.</p></div>
+  <p>Now try Deneb. The card gives <var>m</var> = 1.25 at 1,412 light-years, or 433&nbsp;pc. Then <var>M</var> = 1.25 − 5&nbsp;log<sub>10</sub>(43.3) ≈ <span class="num">−6.9</span>. Deneb gives out about 50,000 times the Sun's visible light. It looks fainter than Sirius only because it is about 160 times farther away.</p>
+ </section>
+
+ <aside class="co myth"><p class="co-k">✕ A common mix-up</p><dl><dt>Common idea</dt><dd>The brightest stars in the sky are the nearest ones.</dd><dt>What we see</dt><dd>Not quite: here's what we see. Deneb and Rigel are among the brightest stars, yet hundreds of parsecs away. Meanwhile the nearest star, Proxima Centauri, is magnitude 11. It is far too faint to see without a telescope. Most of our neighbours are dim red dwarfs like it.</dd></dl></aside>
+
+ <aside class="co key"><p class="co-k">◆ Key idea</p><p>Parallax gives the distance. Distance plus apparent brightness gives the true light output. Every later rung of the distance ladder is calibrated on stars measured this way.</p></aside>
+
+ <aside class="co maths"><details><summary><span class="co-k">∑ Deeper</span>&nbsp;Where the two equations come from</summary>
+  <p><strong>The parsec.</strong> In the right triangle Sun–Earth–star, the side opposite <var>p</var> is 1&nbsp;AU. For tiny angles, tan&nbsp;<var>p</var> ≈ <var>p</var> in radians, so <var>d</var> = 1&nbsp;AU / <var>p</var>. One radian is 206,265″. So a star with <var>p</var> = 1″ is 206,265&nbsp;AU away: that is one parsec, about 3.26 light-years. In parsecs and arcseconds, the formula becomes <var>d</var> = 1/<var>p</var>.</p>
+  <p><strong>The distance modulus.</strong> Light spreads over a sphere, so the flux we receive is <var>F</var> = <var>L</var> / 4π<var>d</var><sup>2</sup>. Magnitudes are defined by <var>m</var><sub>1</sub> − <var>m</var><sub>2</sub> = −2.5&nbsp;log<sub>10</sub>(<var>F</var><sub>1</sub>/<var>F</var><sub>2</sub>). Compare the same star at distance <var>d</var> and at 10&nbsp;pc. The flux ratio is (10&nbsp;pc / <var>d</var>)<sup>2</sup>. So <var>m</var> − <var>M</var> = −2.5&nbsp;log<sub>10</sub>(10/<var>d</var>)<sup>2</sup> = 5&nbsp;log<sub>10</sub>(<var>d</var>/10).</p>
+  <p>This ignores dust. Dust between the stars dims and reddens light, so real work adds an extinction term, <var>A</var>, to the right-hand side.</p>
+ </details></aside>
+
+ <aside class="co try"><p class="co-k">▶ Try it in 3D</p><ol>
+  <li>Open Sirius. Under More, read "Brightness from Earth" and "Distance". Convert light-years to parsecs by dividing by 3.26.</li>
+  <li>Work out <var>M</var> with the equation above. Check it against "Visible light output".</li>
+  <li>Now open <a href="../#l=2&amp;o=Deneb&amp;more=1&amp;ret=m5-l1-parallax-brightness">Deneb</a> and <a href="../#l=2&amp;o=Proxima%20Centauri&amp;more=1&amp;ret=m5-l1-parallax-brightness">Proxima Centauri</a>. Which one looks brighter, and which one really is?</li>
+  <li>On each card, read "The Sun seen from here". From Deneb, could you see the Sun at all?</li></ol>
+  <a class="btn-3d" href="../#l=2&amp;o=Sirius&amp;more=1&amp;ret=m5-l1-parallax-brightness">Open Sirius in 3D </a></aside>
+
+ <section class="co check" aria-labelledby="chk"><h2 id="chk"><span class="co-k">? Check</span></h2>
+  <details><summary>Sirius (magnitude −1.44, 2.6&nbsp;pc) looks brighter than Rigel (magnitude 0.18, about 265&nbsp;pc). Which gives out more light? (a) Sirius (b) Rigel (c) You can't tell without their colours.</summary><!-- targets BRI --><p><strong>(b) Rigel.</strong> Rigel's absolute magnitude is about −6.9, against Sirius's +1.45. That is about 8.4 magnitudes, a factor of over 2,000. Not quite (a): here's what we see. Sirius only looks brighter because it is about 100 times nearer. Not (c): distance and apparent magnitude are enough, as the equation shows.</p></details>
+  <details><summary>Two stars look equally bright. One has a parallax of 0.1″, the other 0.01″. What follows? (a) They give out the same light. (b) The second gives out 10 times more. (c) The second gives out 100 times more.</summary><!-- targets BRI --><p><strong>(c).</strong> The second star is 10 times farther: 100&nbsp;pc against 10&nbsp;pc. Light spreads out as distance squared, so it must give out 100 times more light to look the same. That is 5 magnitudes. Not (a): equal brightness in the sky says nothing about true output on its own. Not (b): brightness falls with the square of distance, not in step with it.</p></details>
+  <details><summary>Figure 1 draws the parallax angle at almost 40°. How big is the parallax of the nearest star? (a) About 20°. (b) About 1°. (c) Under one arcsecond.</summary><!-- targets SCALE --><p><strong>(c).</strong> Proxima's parallax is 0.77″, under a hundred-thousandth of the angle in the figure. Not quite (a) or (b): here's what we see. The diagram is not to scale, because the true angle would be far too thin to draw. Even our nearest neighbour is about 270,000&nbsp;AU away.</p></details>
+ </section>
+
+ <section class="know"><h2>How we know</h2>
+  <p>Parallax is pure geometry: it needs only the size of Earth's orbit and careful angles. Satellites do it best, above the blurring air. Hipparcos measured about 118,000 stars, and Gaia about 1.5 billion [3]. The app's nearby stars come from the HYG catalogue, built mainly on Hipparcos [1].</p>
+  <h2>What we don't know</h2>
+  <p>Distant stars are hard. Deneb's distance is disputed: Hipparcos suggests about 430&nbsp;pc, while a study of its spectrum gives about 800&nbsp;pc [6]. Betelgeuse is so large that its blotchy surface spoils the measurement. Even the Pleiades cluster was once placed about 10% too near by Hipparcos [7]. Gaia's own angles carry a tiny offset that teams still correct for [8].</p>
+ </section>
+ <section class="sources"><h2>Sources</h2><ol>
+  <li>Cosmos Explorer star cards (HYG database v4.1, astronexus; CC BY-SA), read 22 Dec 2026.</li>
+  <li>van Leeuwen, F. (2007), "Validation of the new Hipparcos reduction", <i>Astronomy &amp; Astrophysics</i> 474, 653: parallaxes of Sirius (379.21 mas) and Proxima Centauri (771.64 mas).</li>
+  <li>Gaia Collaboration, Vallenari, A. et al. (2023), "Gaia Data Release 3: Summary of the content and survey properties", <i>A&amp;A</i> 674, A1; Proxima Centauri parallax 768.07 mas, via the SIMBAD database.</li>
+  <li>Bessel, F. W. (1838), "On the parallax of 61 Cygni", <i>Monthly Notices of the Royal Astronomical Society</i> 4, 152.</li>
+  <li>Pogson, N. (1856), "Magnitudes of thirty-six of the minor planets", <i>MNRAS</i> 17, 12: the factor of 100 for five magnitudes.</li>
+  <li>Schiller, F. &amp; Przybilla, N. (2008), "Quantitative spectroscopy of Deneb", <i>A&amp;A</i> 479, 849.</li>
+  <li>Melis, C. et al. (2014), "A VLBI resolution of the Pleiades distance controversy", <i>Science</i> 345, 1029.</li>
+  <li>Lindegren, L. et al. (2021), "Gaia Early Data Release 3: Parallax bias versus magnitude, colour, and position", <i>A&amp;A</i> 649, A4.</li>
+  <li>Joyce, M. et al. (2020), "Standing on the shoulders of giants: new mass and distance estimates for Betelgeuse", <i>The Astrophysical Journal</i> 902, 63 (168&nbsp;pc); Harper, G. M. et al. (2017), <i>The Astronomical Journal</i> 154, 11 (222&nbsp;pc).</li>
+ </ol></section>
+ <button class="done-btn" type="button">Mark as read</button>
+ <nav class="pn" aria-label="Lesson"><a rel="prev" href="m4-l3-exoplanets.html">← Other suns' planets</a><a rel="next" href="m5-l2-colour-hr.html">Colour, temperature and the HR diagram →</a></nav>
+</main>
+<footer class="c-foot">Part of <a href="../">Cosmos Explorer</a>. Pictures are taken from the explorer; credits on the <a href="./#cred">course home</a>.</footer>
+</body></html>

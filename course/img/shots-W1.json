@@ -1,0 +1,380 @@
+[
+ {
+  "id": "m1-l1-phone-ui",
+  "lesson": "m1-l1-six-zooms",
+  "owner": "W1",
+  "link": "#l=1&o=venus&t=2026-12-22T12:00",
+  "steps": [],
+  "viewport": [
+   390,
+   844
+  ],
+  "dpr": 2,
+  "chrome": "ui",
+  "settle": 3500,
+  "widths": [
+   780
+  ],
+  "alt": "On a phone: the book-shaped Course button sits in the top row, and Venus's card shows its tag, Cloud tops, as a camera sees them.",
+  "mustShow": "top bar with Course button; card tag chip",
+  "taken": "2026-12-22",
+  "bytes": {
+   "780": 45340
+  }
+ },
+ {
+  "id": "m1-l1-mw-model",
+  "lesson": "m1-l1-six-zooms",
+  "owner": "W1",
+  "link": "#l=3",
+  "steps": [],
+  "viewport": [
+   1280,
+   720
+  ],
+  "dpr": 1,
+  "chrome": "scene+foot",
+  "settle": 4000,
+  "widths": [
+   1280,
+   720
+  ],
+  "alt": "The Milky Way's disc seen from far above, with the chip in the corner saying Model.",
+  "mustShow": "disc and the Model caveat chip",
+  "taken": "2026-12-22",
+  "bytes": {
+   "1280": 60770,
+   "720": 19174
+  }
+ },
+ {
+  "id": "m1-l2-moon-true",
+  "lesson": "m1-l2-true-scale",
+  "owner": "W1",
+  "link": "#l=1&o=moon&d=0.006&t=2026-12-22T12:00",
+  "steps": [],
+  "viewport": [
+   1280,
+   720
+  ],
+  "dpr": 1,
+  "chrome": "scene",
+  "settle": 3500,
+  "widths": [
+   1280,
+   720
+  ],
+  "alt": "True scale: Earth and the Moon are two tiny dots, with a wide gap of empty space between them.",
+  "mustShow": "Earth and Moon small, far apart",
+  "taken": "2026-12-22",
+  "bytes": {
+   "1280": 137340,
+   "720": 41544
+  }
+ },
+ {
+  "id": "m1-l2-moon-enlarged",
+  "lesson": "m1-l2-true-scale",
+  "owner": "W1",
+  "link": "#l=1&o=moon&s=e&d=0.5&t=2026-12-22T12:00",
+  "steps": [],
+  "viewport": [
+   1280,
+   720
+  ],
+  "dpr": 1,
+  "chrome": "scene",
+  "settle": 3500,
+  "widths": [
+   1280,
+   720
+  ],
+  "alt": "Enlarged sizes: Earth and the Moon look big and close together, the way most books draw them.",
+  "mustShow": "Earth and Moon enlarged and close",
+  "taken": "2026-12-22",
+  "bytes": {
+   "1280": 136726,
+   "720": 42638
+  }
+ },
+ {
+  "id": "m1-l3-voyager-card",
+  "lesson": "m1-l3-light-takes-time",
+  "owner": "W1",
+  "link": "#l=1&o=voyager1&t=2026-12-22T12:00",
+  "steps": [],
+  "viewport": [
+   1280,
+   720
+  ],
+  "dpr": 1,
+  "chrome": "card",
+  "settle": 4000,
+  "widths": [
+   1280,
+   720
+  ],
+  "alt": "Voyager 1's card on 22 Dec 2026: a signal takes 24 h 3 min to reach it from Earth.",
+  "mustShow": "the A signal takes row",
+  "taken": "2026-12-22",
+  "bytes": {
+   "1280": 134464,
+   "720": 41388
+  }
+ },
+ {
+  "id": "m1-l3-sunbeam",
+  "lesson": "m1-l3-light-takes-time",
+  "owner": "W1",
+  "link": "#l=1&o=sun&t=2026-12-22T12:00",
+  "steps": [
+   [
+    "click",
+    "#bBeam"
+   ],
+   [
+    "wait",
+    4000
+   ]
+  ],
+  "viewport": [
+   1280,
+   720
+  ],
+  "dpr": 1,
+  "chrome": "card",
+  "settle": 300,
+  "widths": [
+   1280,
+   720
+  ],
+  "alt": "A flash of sunlight seconds after leaving the Sun. The card counts its time and distance; Mercury's orbit is minutes away.",
+  "mustShow": "the beam in flight",
+  "taken": "2026-12-22",
+  "bytes": {
+   "1280": 143740,
+   "720": 46076
+  }
+ },
+ {
+  "id": "m1-l4-jan",
+  "lesson": "m1-l4-seasons",
+  "owner": "W1",
+  "link": "#l=1&o=earth&t=2027-01-03T02:32",
+  "steps": [],
+  "viewport": [
+   1280,
+   720
+  ],
+  "dpr": 1,
+  "chrome": "card",
+  "settle": 3500,
+  "widths": [
+   1280,
+   720
+  ],
+  "alt": "Earth's card on 3 January 2027: From the Sun now, 0.983 AU. This is the closest Earth gets.",
+  "mustShow": "From the Sun now row, Jan",
+  "taken": "2026-12-22",
+  "bytes": {
+   "1280": 114674,
+   "720": 38258
+  }
+ },
+ {
+  "id": "m1-l4-jul",
+  "lesson": "m1-l4-seasons",
+  "owner": "W1",
+  "link": "#l=1&o=earth&t=2027-07-05T05:05",
+  "steps": [],
+  "viewport": [
+   1280,
+   720
+  ],
+  "dpr": 1,
+  "chrome": "card",
+  "settle": 3500,
+  "widths": [
+   1280,
+   720
+  ],
+  "alt": "Earth's card on 5 July 2027: From the Sun now, 1.017 AU. This is the farthest Earth gets.",
+  "mustShow": "From the Sun now row, Jul",
+  "taken": "2026-12-22",
+  "bytes": {
+   "1280": 114944,
+   "720": 37676
+  }
+ },
+ {
+  "id": "m1-l5-moon-lit",
+  "lesson": "m1-l5-moon-phases",
+  "owner": "W1",
+  "link": "#l=1&o=moon&s=e&d=0.25&v=-orb&t=2027-01-15T20:34",
+  "steps": [
+   [
+    "click",
+    "#zPad"
+   ],
+   [
+    "click",
+    "#pad [data-d=\"l\"]"
+   ],
+   [
+    "click",
+    "#pad [data-d=\"l\"]"
+   ],
+   [
+    "click",
+    "#pad [data-d=\"l\"]"
+   ],
+   [
+    "click",
+    "#pad [data-d=\"l\"]"
+   ],
+   [
+    "click",
+    "#pad [data-d=\"l\"]"
+   ],
+   [
+    "click",
+    "#pad [data-d=\"l\"]"
+   ],
+   [
+    "click",
+    "#zPad"
+   ],
+   [
+    "wait",
+    800
+   ]
+  ],
+  "viewport": [
+   1280,
+   720
+  ],
+  "dpr": 1,
+  "chrome": "scene",
+  "settle": 3500,
+  "widths": [
+   1280,
+   720
+  ],
+  "alt": "Enlarged view at first quarter, 15 Jan 2027: the Sun lights the left half of Earth and the left half of the Moon.",
+  "mustShow": "Earth and Moon each half lit, lit halves facing the same way",
+  "taken": "2026-12-22",
+  "bytes": {
+   "1280": 119614,
+   "720": 37222
+  }
+ },
+ {
+  "id": "m2-l1-venus-radar",
+  "lesson": "m2-l1-rocky-worlds",
+  "owner": "W1",
+  "link": "#l=1&o=venus&alt=1&t=2026-12-22T12:00",
+  "steps": [],
+  "viewport": [
+   1280,
+   720
+  ],
+  "dpr": 1,
+  "chrome": "card",
+  "settle": 4000,
+  "widths": [
+   1280,
+   720
+  ],
+  "alt": "Venus with its clouds peeled away by radar. The card's tag says Radar map, colour added.",
+  "mustShow": "radar surface and RA tag",
+  "taken": "2026-12-22",
+  "bytes": {
+   "1280": 123562,
+   "720": 41632
+  }
+ },
+ {
+  "id": "m2-l2-jupiter-earth",
+  "lesson": "m2-l2-giants-ocean-moons",
+  "owner": "W1",
+  "link": "#l=1&o=jupiter&cmp=earth&more=1&t=2026-12-22T12:00",
+  "steps": [
+   [
+    "eval",
+    "document.querySelector('#cmpOut').scrollIntoView({block:'end'})"
+   ],
+   [
+    "wait",
+    500
+   ]
+  ],
+  "viewport": [
+   1280,
+   720
+  ],
+  "dpr": 1,
+  "chrome": "card",
+  "settle": 4000,
+  "widths": [
+   1280,
+   720
+  ],
+  "alt": "Jupiter's card compares it with Earth: two discs to scale, and the words Jupiter is 11.0 times wider.",
+  "mustShow": "Earth beside Jupiter in Compare",
+  "taken": "2026-12-22",
+  "bytes": {
+   "1280": 119976,
+   "720": 41626
+  }
+ },
+ {
+  "id": "m2-l3-ceres-alone",
+  "lesson": "m2-l3-small-worlds-robots",
+  "owner": "W1",
+  "link": "#l=1&o=ceres&d=0.3&t=2026-12-22T12:00",
+  "steps": [],
+  "viewport": [
+   1280,
+   720
+  ],
+  "dpr": 1,
+  "chrome": "scene",
+  "settle": 3500,
+  "widths": [
+   1280,
+   720
+  ],
+  "alt": "Ceres, the biggest body in the asteroid belt, shown as one dot. No other asteroid is anywhere in sight.",
+  "mustShow": "Ceres with no neighbour",
+  "taken": "2026-12-22",
+  "bytes": {
+   "1280": 139158,
+   "720": 42994
+  }
+ },
+ {
+  "id": "m2-l3-voyager-jupiter",
+  "lesson": "m2-l3-small-worlds-robots",
+  "owner": "W1",
+  "link": "#l=1&o=voyager1&d=0.5&t=1979-03-05T12:00",
+  "steps": [],
+  "viewport": [
+   1280,
+   720
+  ],
+  "dpr": 1,
+  "chrome": "scene",
+  "settle": 4000,
+  "widths": [
+   1280,
+   720
+  ],
+  "alt": "Voyager 1 beside Jupiter on 5 March 1979. Its trail bends where Jupiter's pull swung it onward.",
+  "mustShow": "Voyager trail at Jupiter",
+  "taken": "2026-12-22",
+  "bytes": {
+   "1280": 135752,
+   "720": 41420
+  }
+ }
+]

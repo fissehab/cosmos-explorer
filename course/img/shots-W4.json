@@ -1,0 +1,127 @@
+[
+ {
+  "id": "m7-l1-h0-674",
+  "lesson": "m7-l1-hubble-law",
+  "owner": "W4",
+  "link": "#l=6&o=Milky%20Way&h0=67.4&more=1",
+  "steps": [],
+  "viewport": [
+   1280,
+   720
+  ],
+  "dpr": 1,
+  "chrome": "card",
+  "settle": 3000,
+  "widths": [
+   1280,
+   720
+  ],
+  "alt": "The level-6 home card at H0 = 67.4: age 13.79 billion years, edge 45.2, Hubble radius 14.5, event horizon 16.7 billion light-years.",
+  "mustShow": "home card rows at 67.4",
+  "taken": "2026-12-22",
+  "bytes": {
+   "1280": 188916,
+   "720": 54978
+  }
+ },
+ {
+  "id": "m7-l1-h0-735",
+  "lesson": "m7-l1-hubble-law",
+  "owner": "W4",
+  "link": "#l=6&o=Milky%20Way&h0=73.5&more=1",
+  "steps": [],
+  "viewport": [
+   1280,
+   720
+  ],
+  "dpr": 1,
+  "chrome": "card",
+  "settle": 3000,
+  "widths": [
+   1280,
+   720
+  ],
+  "alt": "The same card at H0 = 73.5: age 12.65 billion years, edge 41.5, Hubble radius 13.3, event horizon 15.3 billion light-years.",
+  "mustShow": "home card rows at 73.5",
+  "taken": "2026-12-22",
+  "bytes": {
+   "1280": 175960,
+   "720": 50728
+  }
+ },
+ {
+  "id": "m7-l2-jades",
+  "lesson": "m7-l2-three-distances",
+  "owner": "W4",
+  "link": "#l=6&o=JADES-GS-z14-0&more=1",
+  "steps": [],
+  "viewport": [
+   1280,
+   720
+  ],
+  "dpr": 1,
+  "chrome": "card",
+  "settle": 3000,
+  "widths": [
+   1280,
+   720
+  ],
+  "alt": "JADES-GS-z14-0's card: distance today 33.72 billion light-years, light travelled 13.50 billion years, seen at 290 million years.",
+  "mustShow": "Distance today, Its light travelled for, Seen as it was rows",
+  "taken": "2026-12-22",
+  "bytes": {
+   "1280": 56678,
+   "720": 21576
+  }
+ },
+ {
+  "id": "m7-l3-cmb-on",
+  "lesson": "m7-l3-cmb-horizons",
+  "owner": "W4",
+  "link": "#l=6&v=cmb",
+  "steps": [],
+  "viewport": [
+   1280,
+   720
+  ],
+  "dpr": 1,
+  "chrome": "scene",
+  "settle": 6000,
+  "widths": [
+   1280,
+   720
+  ],
+  "alt": "The WMAP map of the cosmic microwave background painted on the edge of the observable universe, seen from outside.",
+  "mustShow": "the CMB map on the sphere",
+  "taken": "2026-12-22",
+  "bytes": {
+   "1280": 163144,
+   "720": 46326
+  }
+ },
+ {
+  "id": "m7-l3-horizons",
+  "lesson": "m7-l3-cmb-horizons",
+  "owner": "W4",
+  "link": "#l=6&z=Hubble%20radius",
+  "steps": [],
+  "viewport": [
+   1280,
+   720
+  ],
+  "dpr": 1,
+  "chrome": "scene",
+  "settle": 4000,
+  "widths": [
+   1280,
+   720
+  ],
+  "alt": "The wireframe edge of the observable universe. The Hubble radius and Event horizon labels sit about a third of the way out.",
+  "mustShow": "wireframe edge, Hubble radius and Event horizon labels inside",
+  "taken": "2026-12-22",
+  "bytes": {
+   "1280": 179918,
+   "720": 49496
+  }
+ }
+]

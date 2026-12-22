@@ -1,0 +1,186 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Redshift, Hubble's law and the ladder · How We Know the Cosmos</title><meta name="description" content="How redshift, a ladder of distance methods and Hubble's law reveal an expanding universe, and why two measurements of its expansion rate disagree.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="course.css"><script src="course.js" defer></script></head>
+<body data-lesson="m7-l1-hubble-law">
+<a class="skip" href="#main">Skip to lesson</a>
+<header class="c-top"><a class="c-home" href="./">How We Know the Cosmos</a><button class="c-toc-btn" type="button" aria-controls="toc" aria-expanded="false">Contents</button><a class="c-app" href="../"><span aria-hidden="true">✦</span><span class="lbl">Open the 3D explorer</span></a></header>
+<nav id="toc" aria-label="Contents"></nav>
+<main id="main" class="lesson">
+ <p class="kicker">Advanced · Module 7 · Lesson 1 · 40 min</p>
+ <h1>Redshift, Hubble's law and the ladder</h1>
+ <section class="goals" aria-label="Goals"><h2 class="vh">Goals</h2><p>You will be able to:</p><ul>
+  <li>explain cosmological redshift as light stretched by expanding space, not as a plain Doppler shift;</li>
+  <li>use the Hubble–Lemaître law to turn a redshift into a distance, and say when that fails;</li>
+  <li>name the rungs of the distance ladder and what each one calibrates;</li>
+  <li>describe the Hubble tension, and read it in the app.</li></ul></section>
+ <aside class="co predict"><p class="co-k">◇ Predict</p><p>Almost every galaxy we measure is moving away from us. The farther it is, the faster it recedes. Does that put the Milky Way at the centre of the universe?</p></aside>
+
+ <section><h2>What a telescope actually measures</h2>
+  <p>Atoms absorb and emit light at fixed wavelengths, like a barcode. In the light of a distant galaxy, the whole barcode is still there, but shifted toward longer, redder wavelengths. That shift is the <dfn><a href="glossary.html#redshift">redshift</a></dfn>, written <var>z</var>.</p>
+  <div class="eq" role="math" aria-label="1 plus z equals lambda observed over lambda emitted">1 + <var>z</var> = <span class="frac"><span><var>λ</var><sub>obs</sub></span><span><var>λ</var><sub>emit</sub></span></span></div>
+  <dl class="where"><dt>z</dt><dd>redshift (no unit)</dd><dt>λ<sub>obs</sub></dt><dd>wavelength we observe, in nanometres</dd><dt>λ<sub>emit</sub></dt><dd>wavelength the atom emitted, in nanometres</dd></dl>
+  <div class="worked"><p><strong>Worked example.</strong> In 1963 Maarten Schmidt found hydrogen lines in the quasar 3C 273, all shifted by the same factor. Hydrogen's blue-green line, emitted at <span class="num">486.1&nbsp;nm</span>, arrives at about <span class="num">563&nbsp;nm</span>. So 1 + <var>z</var> = 563 / 486.1 ≈ <span class="num">1.158</span>, and <var>z</var> ≈ <span class="num">0.158</span>, the value on the app's <a href="../#l=6&amp;o=3C%20273&amp;ret=m7-l1-hubble-law">3C 273 card</a> [1].</p></div>
+  <p>Redshift is the cleanest number in cosmology. It needs only a spectrum and a lab value, and modern spectrographs measure it to about 0.0001. Distance is the hard part.</p>
+ </section>
+
+ <aside class="co myth"><p class="co-k">✕ A common mix-up</p><dl><dt>Common idea</dt><dd>Cosmological redshift is a Doppler shift: galaxies race away through space, like a receding ambulance siren.</dd><dt>What we see</dt><dd>The best model says the light was stretched in transit, because space itself grew while it travelled. The stretch factor is exactly how much the universe has expanded since the light left. For nearby galaxies the two pictures give the same numbers. For distant ones they part ways, as the Deeper box shows.</dd></dl></aside>
+
+ <aside class="co key"><p class="co-k">◆ Key idea</p><p>1 + <var>z</var> is the factor by which the universe has grown since the light left. Light from MoM-z14, at <var>z</var> = 14.44, left when every intergalactic distance was 15.44 times smaller than today.</p></aside>
+
+ <aside class="co maths"><details><summary><span class="co-k">∑ Deeper</span>&nbsp;Why 1 + z is a stretch factor, not a speed</summary>
+  <p>Write the distance between two galaxies that ride with the expansion as <var>D</var>(<var>t</var>) = <var>a</var>(<var>t</var>)&nbsp;<var>χ</var>. Here <var>χ</var> is a fixed comoving separation and <var>a</var> is the <dfn><a href="glossary.html#scale-factor">scale factor</a></dfn>, equal to 1 today. A light wave's crests are carried apart in the same way, so wavelength grows in proportion to <var>a</var>. Hence 1 + <var>z</var> = <var>a</var><sub>now</sub>/<var>a</var><sub>then</sub>, with no velocity anywhere in the formula.</p>
+  <p>Differentiate <var>D</var> = <var>aχ</var> and you get <var>v</var> = d<var>D</var>/d<var>t</var> = (ȧ/<var>a</var>)&nbsp;<var>D</var> = <var>H</var><var>D</var>. That is Hubble's law, exact at every distance, for the recession speed <em>today</em> and the distance <em>today</em>.</p>
+  <p>Now try the Doppler reading on MoM-z14. Special relativity's formula, 1 + <var>z</var> = √((1 + <var>β</var>)/(1 − <var>β</var>)), gives <var>β</var> = 0.992, just under light speed. The expanding-space model gives a recession speed today of <var>H</var><sub>0</sub><var>D</var> = (33.83 / 14.51)&nbsp;<var>c</var> ≈ 2.3&nbsp;<var>c</var>. The two disagree because the Doppler formula ignores what happened to space during the 13.5 billion years of the trip [6].</p>
+  <p>The faster-than-light speed breaks no law. Relativity forbids outrunning a light beam where you are. It does not limit how fast the distance between two far-apart places can grow.</p>
+ </details></aside>
+
+ <section><h2>Hubble's law: speed in step with distance</h2>
+  <p>Georges Lemaître in 1927 and Edwin Hubble in 1929 found that redshift grows in proportion to distance [2]. We now call this the <dfn><a href="glossary.html#hubble-lemaitre-law">Hubble–Lemaître law</a></dfn>:</p>
+  <div class="eq" role="math" aria-label="v equals H nought times d"><var>v</var> = <var>H</var><sub>0</sub>&nbsp;<var>d</var></div>
+  <dl class="where"><dt>v</dt><dd>recession speed, in km/s (for small <var>z</var>, about <var>c</var>&thinsp;<var>z</var>)</dd><dt>H<sub>0</sub></dt><dd>the <dfn><a href="glossary.html#hubble-constant">Hubble constant</a></dfn>, in km/s per megaparsec</dd><dt>d</dt><dd>distance, in megaparsecs</dd></dl>
+  <p>A <dfn><a href="glossary.html#megaparsec">megaparsec</a></dfn> (Mpc) is a million parsecs, about 3.26 million light-years. With <var>H</var><sub>0</sub> = 67.4, a galaxy 100 Mpc away recedes at about 6,740 km/s.</p>
+  <div class="worked"><p><strong>Worked example: the Coma cluster.</strong> Coma's redshift is <span class="num">0.0231</span>, so <var>c</var>&thinsp;<var>z</var> ≈ 299,792 × 0.0231 ≈ <span class="num">6,925&nbsp;km/s</span> [3]. At <var>H</var><sub>0</sub> = 67.4 that gives <var>d</var> ≈ 6,925 / 67.4 ≈ <span class="num">103&nbsp;Mpc</span> (about 335 million light-years). At 73.5 it gives about <span class="num">94&nbsp;Mpc</span> (about 307 million light-years). The app's Coma card gives about 303 million light-years, a measured Cosmicflows-4 distance [4]. That ladder-based value sits close to the 73.5 answer, a first hint of the tension below.</p></div>
+  <p>The law has a limit close to home. Galaxies also move through space, pulled by their neighbours. These <dfn><a href="glossary.html#peculiar-velocity">peculiar velocities</a></dfn> reach hundreds of km/s; our own Local Group moves at about 620 km/s against the cosmic background (the app's level-5 home card). Near Virgo, some galaxies fall around at over 1,000 km/s. So redshift distances only become reliable beyond about 30 to 100 Mpc.</p>
+  <figure class="fig" id="f1">
+   <svg class="dg" viewBox="0 0 400 330" role="img" aria-labelledby="f1-t f1-d">
+   <title id="f1-t">Hubble diagram of nearby supernovae</title>
+   <desc id="f1-d">238 Type Ia supernovae from the Pantheon+ survey. Recession speed rises in step with distance. The points follow the steeper line for a Hubble constant of 73.5 rather than the line for 67.4.</desc>
+   <line class="dg-grid" x1="62" y1="34" x2="62" y2="262"/>
+   <text class="dg-lbl dg-dim" x="62" y="282">0</text>
+   <line class="dg-grid" x1="108" y1="34" x2="108" y2="262"/>
+   <line class="dg-grid" x1="154" y1="34" x2="154" y2="262"/>
+   <text class="dg-lbl dg-dim" x="154" y="282">200</text>
+   <line class="dg-grid" x1="200" y1="34" x2="200" y2="262"/>
+   <line class="dg-grid" x1="246" y1="34" x2="246" y2="262"/>
+   <text class="dg-lbl dg-dim" x="246" y="282">400</text>
+   <line class="dg-grid" x1="292" y1="34" x2="292" y2="262"/>
+   <line class="dg-grid" x1="338" y1="34" x2="338" y2="262"/>
+   <text class="dg-lbl dg-dim" x="338" y="282">600</text>
+   <line class="dg-grid" x1="384" y1="34" x2="384" y2="262"/>
+   <line class="dg-grid" x1="62" y1="262" x2="384" y2="262"/>
+   <text class="dg-lbl-e dg-dim" x="56" y="267.0">0</text>
+   <line class="dg-grid" x1="62" y1="211" x2="384" y2="211"/>
+   <text class="dg-lbl-e dg-dim" x="56" y="216.3">10k</text>
+   <line class="dg-grid" x1="62" y1="161" x2="384" y2="161"/>
+   <text class="dg-lbl-e dg-dim" x="56" y="165.7">20k</text>
+   <line class="dg-grid" x1="62" y1="110" x2="384" y2="110"/>
+   <text class="dg-lbl-e dg-dim" x="56" y="115.0">30k</text>
+   <line class="dg-grid" x1="62" y1="59" x2="384" y2="59"/>
+   <text class="dg-lbl-e dg-dim" x="56" y="64.3">40k</text>
+   <path class="dg-scaf" d="M62 34V262H384"/>
+   <text class="dg-lbl" x="223" y="306">Luminosity distance (megaparsecs)</text>
+   <text class="dg-lbl-s" x="4" y="18">Recession speed cz (km/s)</text>
+   <g class="dg-obs"><circle cx="98" cy="224" r="2.2"/><circle cx="100" cy="226" r="2.2"/><circle cx="104" cy="225" r="2.2"/><circle cx="105" cy="226" r="2.2"/><circle cx="105" cy="226" r="2.2"/><circle cx="105" cy="226" r="2.2"/><circle cx="105" cy="225" r="2.2"/><circle cx="106" cy="224" r="2.2"/><circle cx="106" cy="226" r="2.2"/><circle cx="106" cy="224" r="2.2"/><circle cx="106" cy="224" r="2.2"/><circle cx="107" cy="226" r="2.2"/><circle cx="107" cy="218" r="2.2"/><circle cx="107" cy="226" r="2.2"/><circle cx="107" cy="225" r="2.2"/><circle cx="108" cy="226" r="2.2"/><circle cx="108" cy="226" r="2.2"/><circle cx="108" cy="225" r="2.2"/><circle cx="108" cy="225" r="2.2"/><circle cx="108" cy="225" r="2.2"/><circle cx="109" cy="218" r="2.2"/><circle cx="109" cy="223" r="2.2"/><circle cx="110" cy="223" r="2.2"/><circle cx="110" cy="224" r="2.2"/><circle cx="110" cy="224" r="2.2"/><circle cx="110" cy="217" r="2.2"/><circle cx="110" cy="225" r="2.2"/><circle cx="111" cy="223" r="2.2"/><circle cx="111" cy="220" r="2.2"/><circle cx="111" cy="219" r="2.2"/><circle cx="112" cy="225" r="2.2"/><circle cx="112" cy="223" r="2.2"/><circle cx="112" cy="224" r="2.2"/><circle cx="112" cy="224" r="2.2"/><circle cx="112" cy="224" r="2.2"/><circle cx="113" cy="224" r="2.2"/><circle cx="113" cy="221" r="2.2"/><circle cx="113" cy="225" r="2.2"/><circle cx="113" cy="218" r="2.2"/><circle cx="114" cy="221" r="2.2"/><circle cx="114" cy="221" r="2.2"/><circle cx="114" cy="221" r="2.2"/><circle cx="115" cy="219" r="2.2"/><circle cx="115" cy="221" r="2.2"/><circle cx="115" cy="221" r="2.2"/><circle cx="115" cy="223" r="2.2"/><circle cx="115" cy="220" r="2.2"/><circle cx="115" cy="219" r="2.2"/><circle cx="116" cy="218" r="2.2"/><circle cx="116" cy="219" r="2.2"/><circle cx="116" cy="219" r="2.2"/><circle cx="116" cy="219" r="2.2"/><circle cx="116" cy="217" r="2.2"/><circle cx="118" cy="217" r="2.2"/><circle cx="119" cy="214" r="2.2"/><circle cx="119" cy="215" r="2.2"/><circle cx="119" cy="217" r="2.2"/><circle cx="120" cy="213" r="2.2"/><circle cx="120" cy="215" r="2.2"/><circle cx="120" cy="216" r="2.2"/><circle cx="120" cy="217" r="2.2"/><circle cx="120" cy="218" r="2.2"/><circle cx="120" cy="215" r="2.2"/><circle cx="121" cy="219" r="2.2"/><circle cx="121" cy="208" r="2.2"/><circle cx="121" cy="216" r="2.2"/><circle cx="122" cy="214" r="2.2"/><circle cx="122" cy="213" r="2.2"/><circle cx="122" cy="215" r="2.2"/><circle cx="123" cy="215" r="2.2"/><circle cx="123" cy="217" r="2.2"/><circle cx="124" cy="212" r="2.2"/><circle cx="124" cy="214" r="2.2"/><circle cx="125" cy="214" r="2.2"/><circle cx="125" cy="213" r="2.2"/><circle cx="125" cy="218" r="2.2"/><circle cx="126" cy="214" r="2.2"/><circle cx="126" cy="214" r="2.2"/><circle cx="126" cy="212" r="2.2"/><circle cx="126" cy="211" r="2.2"/><circle cx="126" cy="214" r="2.2"/><circle cx="127" cy="209" r="2.2"/><circle cx="128" cy="211" r="2.2"/><circle cx="128" cy="210" r="2.2"/><circle cx="129" cy="212" r="2.2"/><circle cx="129" cy="211" r="2.2"/><circle cx="129" cy="211" r="2.2"/><circle cx="129" cy="211" r="2.2"/><circle cx="130" cy="212" r="2.2"/><circle cx="130" cy="209" r="2.2"/><circle cx="130" cy="211" r="2.2"/><circle cx="130" cy="207" r="2.2"/><circle cx="130" cy="208" r="2.2"/><circle cx="131" cy="205" r="2.2"/><circle cx="131" cy="204" r="2.2"/><circle cx="131" cy="212" r="2.2"/><circle cx="131" cy="209" r="2.2"/><circle cx="131" cy="209" r="2.2"/><circle cx="132" cy="206" r="2.2"/><circle cx="132" cy="212" r="2.2"/><circle cx="132" cy="210" r="2.2"/><circle cx="133" cy="210" r="2.2"/><circle cx="133" cy="208" r="2.2"/><circle cx="133" cy="205" r="2.2"/><circle cx="134" cy="208" r="2.2"/><circle cx="134" cy="206" r="2.2"/><circle cx="134" cy="205" r="2.2"/><circle cx="135" cy="207" r="2.2"/><circle cx="135" cy="205" r="2.2"/><circle cx="135" cy="203" r="2.2"/><circle cx="136" cy="211" r="2.2"/><circle cx="136" cy="203" r="2.2"/><circle cx="136" cy="200" r="2.2"/><circle cx="137" cy="206" r="2.2"/><circle cx="137" cy="200" r="2.2"/><circle cx="138" cy="204" r="2.2"/><circle cx="139" cy="204" r="2.2"/><circle cx="139" cy="200" r="2.2"/><circle cx="141" cy="207" r="2.2"/><circle cx="142" cy="197" r="2.2"/><circle cx="142" cy="198" r="2.2"/><circle cx="143" cy="197" r="2.2"/><circle cx="143" cy="208" r="2.2"/><circle cx="144" cy="204" r="2.2"/><circle cx="144" cy="196" r="2.2"/><circle cx="144" cy="192" r="2.2"/><circle cx="145" cy="205" r="2.2"/><circle cx="145" cy="201" r="2.2"/><circle cx="145" cy="195" r="2.2"/><circle cx="145" cy="197" r="2.2"/><circle cx="146" cy="200" r="2.2"/><circle cx="147" cy="191" r="2.2"/><circle cx="147" cy="195" r="2.2"/><circle cx="147" cy="188" r="2.2"/><circle cx="149" cy="189" r="2.2"/><circle cx="152" cy="193" r="2.2"/><circle cx="152" cy="187" r="2.2"/><circle cx="153" cy="186" r="2.2"/><circle cx="153" cy="191" r="2.2"/><circle cx="153" cy="193" r="2.2"/><circle cx="154" cy="191" r="2.2"/><circle cx="154" cy="197" r="2.2"/><circle cx="156" cy="186" r="2.2"/><circle cx="156" cy="195" r="2.2"/><circle cx="156" cy="201" r="2.2"/><circle cx="156" cy="195" r="2.2"/><circle cx="156" cy="189" r="2.2"/><circle cx="157" cy="187" r="2.2"/><circle cx="157" cy="184" r="2.2"/><circle cx="158" cy="189" r="2.2"/><circle cx="158" cy="190" r="2.2"/><circle cx="165" cy="191" r="2.2"/><circle cx="169" cy="183" r="2.2"/><circle cx="170" cy="181" r="2.2"/><circle cx="170" cy="179" r="2.2"/><circle cx="170" cy="186" r="2.2"/><circle cx="170" cy="181" r="2.2"/><circle cx="171" cy="178" r="2.2"/><circle cx="171" cy="183" r="2.2"/><circle cx="171" cy="184" r="2.2"/><circle cx="173" cy="182" r="2.2"/><circle cx="175" cy="173" r="2.2"/><circle cx="176" cy="173" r="2.2"/><circle cx="177" cy="175" r="2.2"/><circle cx="180" cy="176" r="2.2"/><circle cx="181" cy="175" r="2.2"/><circle cx="182" cy="169" r="2.2"/><circle cx="182" cy="163" r="2.2"/><circle cx="187" cy="161" r="2.2"/><circle cx="187" cy="169" r="2.2"/><circle cx="192" cy="153" r="2.2"/><circle cx="194" cy="155" r="2.2"/><circle cx="194" cy="155" r="2.2"/><circle cx="198" cy="165" r="2.2"/><circle cx="198" cy="161" r="2.2"/><circle cx="202" cy="160" r="2.2"/><circle cx="204" cy="149" r="2.2"/><circle cx="209" cy="142" r="2.2"/><circle cx="211" cy="150" r="2.2"/><circle cx="212" cy="148" r="2.2"/><circle cx="214" cy="142" r="2.2"/><circle cx="214" cy="141" r="2.2"/><circle cx="217" cy="147" r="2.2"/><circle cx="219" cy="140" r="2.2"/><circle cx="223" cy="138" r="2.2"/><circle cx="227" cy="127" r="2.2"/><circle cx="228" cy="142" r="2.2"/><circle cx="232" cy="132" r="2.2"/><circle cx="233" cy="130" r="2.2"/><circle cx="239" cy="125" r="2.2"/><circle cx="243" cy="134" r="2.2"/><circle cx="247" cy="124" r="2.2"/><circle cx="253" cy="142" r="2.2"/><circle cx="259" cy="122" r="2.2"/><circle cx="265" cy="121" r="2.2"/><circle cx="268" cy="106" r="2.2"/><circle cx="269" cy="100" r="2.2"/><circle cx="272" cy="108" r="2.2"/><circle cx="281" cy="89" r="2.2"/><circle cx="282" cy="98" r="2.2"/><circle cx="283" cy="107" r="2.2"/><circle cx="289" cy="99" r="2.2"/><circle cx="292" cy="70" r="2.2"/><circle cx="292" cy="98" r="2.2"/><circle cx="297" cy="85" r="2.2"/><circle cx="300" cy="95" r="2.2"/><circle cx="300" cy="83" r="2.2"/><circle cx="303" cy="77" r="2.2"/><circle cx="305" cy="74" r="2.2"/><circle cx="306" cy="91" r="2.2"/><circle cx="307" cy="85" r="2.2"/><circle cx="307" cy="78" r="2.2"/><circle cx="309" cy="74" r="2.2"/><circle cx="313" cy="69" r="2.2"/><circle cx="320" cy="69" r="2.2"/><circle cx="322" cy="73" r="2.2"/><circle cx="325" cy="69" r="2.2"/><circle cx="331" cy="74" r="2.2"/><circle cx="332" cy="59" r="2.2"/><circle cx="333" cy="55" r="2.2"/><circle cx="337" cy="52" r="2.2"/><circle cx="346" cy="52" r="2.2"/><circle cx="347" cy="54" r="2.2"/><circle cx="348" cy="38" r="2.2"/><circle cx="349" cy="55" r="2.2"/><circle cx="354" cy="54" r="2.2"/><circle cx="354" cy="43" r="2.2"/><circle cx="355" cy="50" r="2.2"/><circle cx="355" cy="52" r="2.2"/><circle cx="358" cy="52" r="2.2"/><circle cx="358" cy="47" r="2.2"/><circle cx="359" cy="44" r="2.2"/><circle cx="363" cy="43" r="2.2"/><circle cx="363" cy="56" r="2.2"/><circle cx="371" cy="38" r="2.2"/><circle cx="375" cy="36" r="2.2"/><circle cx="375" cy="38" r="2.2"/><circle cx="377" cy="48" r="2.2"/></g>
+   <path class="dg-model" d="M62.0 262.0L67.5 257.9L73.0 253.9L78.5 249.8L84.0 245.8L89.6 241.7L95.1 237.7L100.7 233.6L106.4 229.6L112.0 225.5L117.7 221.5L123.3 217.4L129.1 213.4L134.8 209.3L140.5 205.3L146.3 201.2L152.1 197.2L157.9 193.1L163.7 189.1L169.6 185.0L175.5 181.0L181.4 176.9L187.3 172.9L193.2 168.8L199.2 164.8L205.2 160.7L211.2 156.7L217.2 152.6L223.2 148.6L229.3 144.5L235.4 140.5L241.5 136.4L247.6 132.4L253.8 128.3L259.9 124.3L266.1 120.2L272.3 116.2L278.5 112.1L284.8 108.1L291.0 104.0L297.3 100.0L303.6 95.9L310.0 91.9L316.3 87.8L322.7 83.8L329.0 79.7L335.4 75.7L341.9 71.6L348.3 67.6L354.8 63.5L361.2 59.5L367.7 55.4L374.2 51.4L380.8 47.3"/>
+   <path class="dg-focus" d="M62.0 262.0L67.0 257.9L72.0 253.9L77.1 249.8L82.2 245.8L87.3 241.7L92.4 237.7L97.5 233.6L102.7 229.6L107.8 225.5L113.0 221.5L118.3 217.4L123.5 213.4L128.7 209.3L134.0 205.3L139.3 201.2L144.6 197.2L150.0 193.1L155.3 189.1L160.7 185.0L166.1 181.0L171.5 176.9L176.9 172.9L182.3 168.8L187.8 164.8L193.3 160.7L198.8 156.7L204.3 152.6L209.9 148.6L215.4 144.5L221.0 140.5L226.6 136.4L232.2 132.4L237.8 128.3L243.5 124.3L249.2 120.2L254.9 116.2L260.6 112.1L266.3 108.1L272.0 104.0L277.8 100.0L283.6 95.9L289.4 91.9L295.2 87.8L301.0 83.8L306.9 79.7L312.7 75.7L318.6 71.6L324.5 67.6L330.5 63.5L336.4 59.5L342.4 55.4L348.3 51.4L354.3 47.3L360.3 43.3L366.4 39.2L372.4 35.2"/>
+   <text class="dg-lbl-e t-focus" x="301" y="52">H₀ = 73.5</text>
+   <text class="dg-lbl-s t-model" x="338" y="95">67.4</text>
+   </svg>
+   <figcaption>Recession speed against distance for 238 Type Ia supernovae in the Hubble flow, 0.023 &lt; <var>z</var> &lt; 0.15 (Pantheon+ with SH0ES calibration). The two curves are the app's own model with <var>H</var><sub>0</sub> = 67.4 and 73.5. <span class="tag data">Measured data, computed plot</span> <a class="open3d" href="../#l=5&amp;o=Coma%20cluster&amp;ret=m7-l1-hubble-law.f1">Open the Coma cluster →</a></figcaption>
+   <details class="dg-text"><summary>Text version</summary><p>Points rise in a nearly straight line from about 7,000 km/s at 80 Mpc to about 44,000 km/s at 680 Mpc. They follow the gold curve for 73.5 km/s per Mpc. The violet curve for 67.4 runs below most of them. Distances are luminosity distances from SH0ES-calibrated supernova brightness; speed is <var>c</var> times redshift. Data: Pantheon+SH0ES table [5]; plot computed by tools/course_fig_cosmo.py.</p></details>
+  </figure>
+ </section>
+
+ <section><h2>Expansion has no centre</h2>
+  <p>Picture raisin bread rising in an oven. Every raisin moves away from every other one. A raisin twice as far away moves away twice as fast, because there is twice as much dough between them to grow. And every raisin, not just one, sees exactly this.</p>
+  <figure class="fig" id="f2">
+   <svg class="dg" viewBox="0 0 400 290" role="img" aria-labelledby="f2-t f2-d">
+    <title id="f2-t">Raisin-bread picture of expansion</title>
+    <desc id="f2-d">Three raisins A, B and C sit one unit apart. After the dough doubles, they sit two units apart. Seen from A, B moved one unit and C moved two units in the same time.</desc>
+    <defs><marker id="f2-ah" viewBox="0 0 10 7" refX="9" refY="3.5" markerWidth="10" markerHeight="7" orient="auto-start-reverse"><path class="dg-ah-light" d="M0 0L10 3.5 0 7z"/></marker></defs>
+    <text class="dg-lbl-s dg-dim" x="10" y="22">Earlier</text>
+    <rect class="dg-box" x="10" y="32" width="200" height="56" rx="20"/>
+    <circle class="dg-focus" cx="45" cy="60" r="7"/><circle class="dg-node" cx="105" cy="60" r="7"/><circle class="dg-node" cx="165" cy="60" r="7"/>
+    <text class="dg-lbl" x="45" y="110">A</text><text class="dg-lbl" x="105" y="110">B</text><text class="dg-lbl" x="165" y="110">C</text>
+    <text class="dg-lbl-s dg-dim" x="10" y="150">Later: every distance doubled</text>
+    <rect class="dg-box" x="10" y="160" width="380" height="56" rx="20"/>
+    <circle class="dg-focus" cx="45" cy="188" r="7"/><circle class="dg-node" cx="165" cy="188" r="7"/><circle class="dg-node" cx="285" cy="188" r="7"/>
+    <text class="dg-lbl" x="45" y="238">A</text><text class="dg-lbl" x="165" y="238">B</text><text class="dg-lbl" x="285" y="238">C</text>
+    <path class="dg-light" d="M105 256H157" marker-end="url(#f2-ah)"/><text class="dg-lbl-e t-light" x="98" y="261">B +1</text>
+    <path class="dg-light" d="M165 278H277" marker-end="url(#f2-ah)"/><text class="dg-lbl-e t-light" x="158" y="283">C +2</text>
+   </svg>
+   <figcaption>Seen from A, the raisin twice as far moved twice as far in the same time. From B or C, the picture is the same. <span class="tag illus">Diagram, not to scale</span></figcaption>
+   <details class="dg-text"><summary>Text version</summary><p>Earlier, raisins A, B and C sit one unit apart in a small loaf. Later, the loaf has doubled and they sit two units apart. Measured from A, B has moved one unit and C two units in the same time, so speed is proportional to distance. Any raisin can play the part of A. The analogy has one flaw: a real loaf has an edge and a centre, and the universe, as far as we can tell, has neither.</p></details>
+  </figure>
+ </section>
+
+ <aside class="co myth"><p class="co-k">✕ A common mix-up</p><dl><dt>Common idea</dt><dd>The Big Bang was an explosion at one point, and galaxies are debris flying out from that centre.</dd><dt>What we see</dt><dd>Every galaxy sees the same Hubble law in every direction, which is what uniform expansion predicts and an explosion does not. The Big Bang happened everywhere at once: every place was once much denser and hotter. The app's home card says it plainly: we are the centre of our observable universe, "as every galaxy is of its own".</dd></dl></aside>
+
+ <p>Bound systems do not expand. Atoms, people, the Solar System and the Milky Way are held together by their own forces. The Local Group, and the core of a cluster like Coma, have also pulled out of the expansion. Only the space between unbound groups keeps growing.</p>
+
+ <section><h2>The distance ladder</h2>
+  <p>To find <var>H</var><sub>0</sub> you need true distances, not redshifts. No single method reaches from the Solar System to the Hubble flow. So astronomers build a <dfn><a href="glossary.html#distance-ladder">distance ladder</a></dfn>, where each rung calibrates the next one up.</p>
+  <figure class="fig" id="f3">
+   <svg class="dg" viewBox="0 0 400 410" role="img" aria-labelledby="f3-t f3-d">
+    <title id="f3-t">The cosmic distance ladder, and the second route to the Hubble constant</title>
+    <desc id="f3-d">Left: radar, parallax, Cepheids and red giants, and Type Ia supernovae, each calibrating the next, lead to a Hubble constant of about 73.5. Right: the cosmic background plus a model leads to 67.4. The two do not agree.</desc>
+    <defs><marker id="f3-ah" viewBox="0 0 10 7" refX="9" refY="3.5" markerWidth="10" markerHeight="7" orient="auto-start-reverse"><path class="dg-ah" d="M0 0L10 3.5 0 7z"/></marker>
+     <marker id="f3-am" viewBox="0 0 10 7" refX="9" refY="3.5" markerWidth="10" markerHeight="7" orient="auto-start-reverse"><path class="dg-ah-model" d="M0 0L10 3.5 0 7z"/></marker></defs>
+    <text class="dg-title dg-lbl-s" x="10" y="18">Nearby route (ladder)</text>
+    <rect class="dg-box" x="10" y="30" width="240" height="50"/><text class="dg-lbl-s" x="22" y="51">Radar</text><text class="dg-lbl-s dg-dim" x="22" y="71">Solar System, the AU</text>
+    <path class="dg-line" d="M130 80V98" marker-end="url(#f3-ah)"/>
+    <rect class="dg-box" x="10" y="102" width="240" height="50"/><text class="dg-lbl-s" x="22" y="123">Parallax (Gaia)</text><text class="dg-lbl-s dg-dim" x="22" y="143">stars to thousands of ly</text>
+    <path class="dg-line" d="M130 152V170" marker-end="url(#f3-ah)"/>
+    <rect class="dg-box" x="10" y="174" width="240" height="50"/><text class="dg-lbl-s" x="22" y="195">Cepheids, red giants</text><text class="dg-lbl-s dg-dim" x="22" y="215">galaxies to about 40 Mpc</text>
+    <path class="dg-line" d="M130 224V242" marker-end="url(#f3-ah)"/>
+    <rect class="dg-box" x="10" y="246" width="240" height="50"/><text class="dg-lbl-s" x="22" y="267">Type Ia supernovae</text><text class="dg-lbl-s dg-dim" x="22" y="287">to billions of ly</text>
+    <path class="dg-line" d="M130 296V314" marker-end="url(#f3-ah)"/>
+    <g class="dg-focus"><rect class="dg-fill-focus" x="10" y="318" width="240" height="44" rx="8"/><text class="dg-lbl" x="130" y="346">H₀ ≈ 73.5</text></g>
+    <text class="dg-title dg-lbl-s" x="266" y="150">Early route</text>
+    <rect class="dg-box" x="262" y="162" width="128" height="44"/><text class="dg-lbl" x="326" y="190">CMB maps</text>
+    <path class="dg-model" d="M326 206V236" marker-end="url(#f3-am)"/>
+    <rect class="dg-box" x="262" y="240" width="128" height="44"/><text class="dg-lbl" x="326" y="268">+ ΛCDM model</text>
+    <path class="dg-model" d="M326 284V314" marker-end="url(#f3-am)"/>
+    <rect class="dg-fill-model" x="262" y="318" width="128" height="44" rx="8"/><text class="dg-lbl t-model" x="326" y="346">H₀ ≈ 67.4</text>
+    <text class="dg-lbl" x="256" y="392">Gap: about 5 to 7 standard errors</text>
+   </svg>
+   <figcaption>Each rung of the ladder calibrates the next. The early route needs no ladder, only the CMB and a model. <span class="tag illus">Diagram, not to scale</span></figcaption>
+   <details class="dg-text"><summary>Text version</summary><ol><li>Radar timing measures the astronomical unit inside the Solar System.</li><li>With the AU as a baseline, parallax (now from Gaia) gives distances to stars out to thousands of light-years.</li><li>Parallaxes calibrate Cepheid variables and the brightest red giants, which reach galaxies about 40 Mpc away.</li><li>Those galaxies host Type Ia supernovae, which calibrate supernovae seen billions of light-years away.</li><li>Distant supernovae plus redshifts give H₀ ≈ 73.5 km/s per Mpc.</li></ol><p>The separate early route fits the ΛCDM model to maps of the cosmic microwave background and gives H₀ ≈ 67.4. The two results differ by about 5 to 7 standard errors, depending on the data compared.</p></details>
+  </figure>
+  <p>The two upper rungs depend on a <dfn><a href="glossary.html#standard-candle">standard candle</a></dfn>: an object whose true brightness we know. Compare true brightness with how bright it looks, and the inverse-square law gives the distance. Cepheids pulse with a period that tells their true brightness. Type Ia supernovae peak at nearly the same brightness, after corrections for how fast they fade.</p>
+  <p>The weak point of any ladder is that errors climb with it. A 2% mistake in Cepheid distances becomes a 2% mistake in <var>H</var><sub>0</sub>. That is why the <a href="glossary.html#parallax">parallax</a> rung, and Gaia, matter so much.</p>
+ </section>
+
+ <section><h2>Two numbers that will not agree</h2>
+  <p>The ladder gives about 73.5 km/s per Mpc. A 2025 combination of many local methods, the Local Distance Network, found 73.50 ± 0.81 [7]. The Planck satellite's map of the early universe, read through the standard model, gives 67.4 ± 0.5 [8]. Depending on which measurements are compared, the gap is about 5 to 7 times the combined error bars [7]. This is the <dfn><a href="glossary.html#hubble-tension">Hubble tension</a></dfn>.</p>
+  <figure class="fig pair" id="f4">
+   <a class="shot" href="../#l=6&amp;o=Milky%20Way&amp;h0=67.4&amp;more=1&amp;ret=m7-l1-hubble-law.f4"><img src="img/m7-l1-h0-674-1280.webp" srcset="img/m7-l1-h0-674-720.webp 720w, img/m7-l1-h0-674-1280.webp 1280w" sizes="(min-width:1081px) 340px, (min-width:521px) 50vw, 100vw" width="1280" height="720" alt="The level-6 home card at H0 = 67.4: age 13.79 billion years, edge 45.2, Hubble radius 14.5, event horizon 16.7 billion light-years." loading="lazy" decoding="async"></a>
+   <a class="shot" href="../#l=6&amp;o=Milky%20Way&amp;h0=73.5&amp;more=1&amp;ret=m7-l1-hubble-law.f4"><img src="img/m7-l1-h0-735-1280.webp" srcset="img/m7-l1-h0-735-720.webp 720w, img/m7-l1-h0-735-1280.webp 1280w" sizes="(min-width:1081px) 340px, (min-width:521px) 50vw, 100vw" width="1280" height="720" alt="The same card at H0 = 73.5: age 12.65 billion years, edge 41.5, Hubble radius 13.3, event horizon 15.3 billion light-years." loading="lazy" decoding="async"></a>
+   <figcaption>The app's level-6 home card, read on 22 Dec 2026. At 67.4: age 13.79 billion years, edge 45.2 Gly, Hubble radius 14.5 Gly, event horizon 16.7 Gly. At 73.5: 12.65, 41.5, 13.3 and 15.3. <span class="tag data">Model values, check the card</span> <a class="open3d" href="../#l=6&amp;h0=73.5&amp;ret=m7-l1-hubble-law.f4">Open this view →</a></figcaption>
+  </figure>
+  <p>Read the card with care. The app keeps the matter density at 0.315 for both values, which its card calls a simplification. A real fit with 73.5 would also shift other parameters, so the age of 12.65 billion years is a what-if, not a measurement. That age would be hard to square with the oldest stars, which is part of the puzzle.</p>
+  <aside class="co key"><p class="co-k">◆ Key idea</p><p>Every distance beyond the nearest galaxies is a model distance. Change <var>H</var><sub>0</sub> and they all scale by the same factor, 67.4/73.5, or about 8%.</p></aside>
+ </section>
+
+ <aside class="co try"><p class="co-k">▶ Try it in 3D</p><ol>
+  <li>Open the observable universe with the Milky Way's card. Open More, and note the five rows.</li>
+  <li>Press "Use Hubble constant 73.5". Which rows change, and by what factor?</li>
+  <li>Search for 3C 273 and read its redshift and distance. Then do the same for the Bullet Cluster.</li>
+  <li>Zoom in to level 5 and pick the Coma cluster. Compare its card distance with the worked example.</li></ol>
+  <a class="btn-3d" href="../#l=6&amp;o=Milky%20Way&amp;more=1&amp;ret=m7-l1-hubble-law">Open in 3D </a></aside>
+
+ <section class="co check" aria-labelledby="chk"><h2 id="chk"><span class="co-k">? Check</span></h2>
+  <details><summary>A galaxy has z = 3. What does that number tell you most directly? (a) It recedes at 3 times light speed. (b) The universe has grown 4 times larger since its light left. (c) It is 3 billion light-years away.</summary><!-- targets DOP --><p><strong>(b).</strong> 1 + <var>z</var> is the stretch factor of the universe between emission and now. Not quite (a): redshift is not a speed, and the recession speed depends on the model as well as on <var>z</var>. Not quite (c): turning <var>z</var> into a distance needs <var>H</var><sub>0</sub> and a model, and gives about 21 Gly today for <var>z</var> = 3, not 3.</p></details>
+  <details><summary>Astronomers in a galaxy 1 billion light-years away measure redshifts. What do they find? (a) Everything rushes toward the Milky Way, the centre. (b) The same Hubble law, with galaxies receding in every direction. (c) No redshifts at all.</summary><!-- targets BB --><p><strong>(b).</strong> Uniform expansion has no centre, so every observer sees the same law. Not quite (a): the Milky Way is only the centre of our own observable universe. Not quite (c): that would only be true if expansion were local to us, and it is not.</p></details>
+  <details><summary>Why can't we settle the Hubble tension by measuring Coma's redshift more precisely? (a) Its redshift is already precise; the trouble is the distances and the model. (b) Coma is too far to measure. (c) Coma is moving toward us.</summary><!-- targets DOP --><p><strong>(a).</strong> Coma's mean redshift is already known to within about 1%. The disagreement is between ladder distances and the early-universe model. Not quite (b): Coma is one of the best-studied clusters. Not quite (c): its redshift shows it receding, at about 6,900 km/s.</p></details>
+ </section>
+
+ <section class="know"><h2>How we know</h2><p>Redshifts come from spectra: the pattern of atomic lines is unmistakable, so <var>z</var> is the most secure number here. Distances climb the ladder, from radar in the Solar System through Gaia parallaxes, Cepheids and red giants, to Type Ia supernovae. Plot the two against each other and the straight line of the Hubble–Lemaître law appears, as in the supernova plot above. The early-universe value comes from the pattern of hot and cold spots in the cosmic background, read with the standard ΛCDM model.</p>
+  <h2>What we don't know</h2><p>Nobody knows yet why the two values of <var>H</var><sub>0</sub> disagree. It may be an unknown error in one of the methods. The Local Distance Network argues that no single error in the local ladder can explain it. Or the standard model may be missing something, such as a new ingredient in the early universe or dark energy that changes with time. DESI's 2025 results hint at the latter, but this is not settled [9].</p></section>
+ <section class="sources"><h2>Sources</h2><ol>
+  <li>Schmidt, M. (1963). 3C 273: a star-like object with large red-shift. <i>Nature</i> 197, 1040. Redshift <var>z</var> = 0.158 also on the app's card.</li>
+  <li>Lemaître, G. (1927). <i>Annales de la Société Scientifique de Bruxelles</i> A47, 49; Hubble, E. (1929). <i>PNAS</i> 15, 168. The name Hubble–Lemaître law: IAU Resolution B4 (2018).</li>
+  <li>NASA/IPAC Extragalactic Database (NED), entry for Abell 1656 (Coma cluster): <var>z</var> = 0.0231, 6,925 km/s.</li>
+  <li>Tully, R. B. et al. (2023). Cosmicflows-4. <i>ApJ</i> 944, 94. The app's level-5 Coma card: about 303 million light-years (read 22 Dec 2026).</li>
+  <li>Scolnic, D. et al. (2022). <i>ApJ</i> 938, 113; Brout, D. et al. (2022). <i>ApJ</i> 938, 110; Riess, A. G. et al. (2022). <i>ApJL</i> 934, L7. Data: github.com/PantheonPlusSH0ES/DataRelease, table Pantheon+SH0ES.dat, rows flagged USED_IN_SH0ES_HF.</li>
+  <li>Davis, T. M. &amp; Lineweaver, C. H. (2004). Expanding confusion: common misconceptions of cosmological horizons and the superluminal expansion of the universe. <i>PASA</i> 21, 97.</li>
+  <li>H0DN Collaboration (2026). The Local Distance Network: a community consensus report on the measurement of the Hubble constant at 1% precision. <i>A&amp;A</i> 708, A166; arXiv:2510.23823. <var>H</var><sub>0</sub> = 73.50 ± 0.81 km/s/Mpc; 7.1σ from the ΛCDM fit to Planck, SPT and ACT, and 5.0σ from BBN plus DESI BAO.</li>
+  <li>Planck Collaboration (2020). Planck 2018 results VI: cosmological parameters. <i>A&amp;A</i> 641, A6. <var>H</var><sub>0</sub> = 67.4 ± 0.5 km/s/Mpc, Ω<sub>m</sub> = 0.315.</li>
+  <li>DESI Collaboration (2025). DESI DR2 results II: measurements of baryon acoustic oscillations and cosmological constraints. arXiv:2503.14738.</li>
+ </ol></section>
+ <button class="done-btn" type="button">Mark as read</button>
+ <nav class="pn" aria-label="Lesson"><a rel="prev" href="m6-l3-cosmic-web.html">← Groups, clusters, voids, walls</a><a rel="next" href="m7-l2-three-distances.html">Lookback time and three distances →</a></nav>
+</main>
+<footer class="c-foot">Part of <a href="../">Cosmos Explorer</a>. Pictures are taken from the explorer; credits on the <a href="./#cred">course home</a>.</footer>
+</body></html>

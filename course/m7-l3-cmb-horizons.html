@@ -1,0 +1,123 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The oldest light and the horizons · How We Know the Cosmos</title><meta name="description" content="Where the cosmic microwave background comes from, and what the Hubble radius, the event horizon and the edge of the observable universe really mean.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="course.css"><script src="course.js" defer></script></head>
+<body data-lesson="m7-l3-cmb-horizons">
+<a class="skip" href="#main">Skip to lesson</a>
+<header class="c-top"><a class="c-home" href="./">How We Know the Cosmos</a><button class="c-toc-btn" type="button" aria-controls="toc" aria-expanded="false">Contents</button><a class="c-app" href="../"><span aria-hidden="true">✦</span><span class="lbl">Open the 3D explorer</span></a></header>
+<nav id="toc" aria-label="Contents"></nav>
+<main id="main" class="lesson">
+ <p class="kicker">Advanced · Module 7 · Lesson 3 · 40 min</p>
+ <h1>The oldest light and the horizons</h1>
+ <section class="goals" aria-label="Goals"><h2 class="vh">Goals</h2><p>You will be able to:</p><ul>
+  <li>explain where the cosmic microwave background comes from, and why it is now a 2.725&nbsp;K glow peaking near 1&nbsp;mm;</li>
+  <li>tell apart the Hubble radius, the event horizon and the edge of the observable universe;</li>
+  <li>explain why galaxies receding faster than light break no law of physics;</li>
+  <li>say why the cosmic background is a horizon in time, not a wall in space.</li></ul></section>
+ <aside class="co predict"><p class="co-k">◇ Predict</p><p>MoM-z14 is moving away from us faster than light, according to its card. Can we still see it? Could a signal we send today ever reach it?</p></aside>
+
+ <section><h2>A glow from every direction</h2>
+  <p>For its first few hundred thousand years, the universe was a hot plasma of nuclei, electrons and light. Light could not travel far before it bounced off a free electron, as in thick fog. As space expanded, the plasma cooled. At about 3,000&nbsp;K, electrons settled onto nuclei to make neutral atoms, an event called <dfn><a href="glossary.html#recombination">recombination</a></dfn>. The fog cleared, and the light flew free.</p>
+  <p>That light still fills the universe. It is the <dfn><a href="glossary.html#cosmic-microwave-background">cosmic microwave background</a></dfn> (CMB), found by Arno Penzias and Robert Wilson in 1965 [1]. It comes from every direction with the same temperature, to about one part in 100,000 once our own motion is removed.</p>
+  <div class="eq" role="math" aria-label="T then equals T now times 1 plus z"><var>T</var><sub>then</sub> = <var>T</var><sub>now</sub>&nbsp;(1 + <var>z</var>)</div>
+  <dl class="where"><dt>T<sub>now</sub></dt><dd>temperature measured today, 2.7255&nbsp;K</dd><dt>T<sub>then</sub></dt><dd>temperature of the light when it was released, in kelvin</dd><dt>z</dt><dd>redshift of the release, about 1,090</dd></dl>
+  <div class="worked"><p><strong>Worked example.</strong> COBE's FIRAS instrument measured the CMB as a near-perfect <a href="glossary.html#blackbody">blackbody</a> at <span class="num">2.7255&nbsp;K</span> [2]. Multiply by 1 + <var>z</var> = 1,090 and the light left at about <span class="num">2,970&nbsp;K</span>, the temperature at which hydrogen becomes neutral. <a href="glossary.html#wiens-law">Wien's law</a>, <var>λ</var><sub>peak</sub> = 2.898&nbsp;mm·K / <var>T</var>, puts today's peak at 2.898 / 2.7255 ≈ <span class="num">1.06&nbsp;mm</span>: microwaves.</p></div>
+  <figure class="fig" id="f1">
+   <a class="shot" href="../#l=6&amp;v=cmb&amp;ret=m7-l3-cmb-horizons.f1"><img src="img/m7-l3-cmb-on-1280.webp" srcset="img/m7-l3-cmb-on-720.webp 720w, img/m7-l3-cmb-on-1280.webp 1280w" sizes="(min-width:1081px) 680px, 100vw" width="1280" height="720" alt="The WMAP map of the cosmic microwave background painted on the edge of the observable universe, seen from outside." loading="eager" decoding="async"></a>
+   <figcaption>View → Background light map paints the real WMAP nine-year map on the app's edge. Warm and cool patches differ by only about 0.0003&nbsp;degrees; the colours exaggerate them hugely. <span class="tag data">Measured map, shown on a model sphere</span> <a class="open3d" href="../#l=6&amp;v=cmb&amp;ret=m7-l3-cmb-horizons.f1">Open this view →</a></figcaption>
+  </figure>
+  <p>The patches are the seeds of everything that came later. Slightly denser regions pulled in more matter, and became the clusters and filaments of the cosmic web. The pattern of patch sizes is how Planck, through the standard model, inferred the 67.4 from Lesson 1 [3].</p>
+ </section>
+
+ <aside class="co key"><p class="co-k">◆ Key idea</p><p>The CMB is not a wall at the edge of space. It is a moment in time: the earliest light that can reach us. Observers in every galaxy see their own CMB sphere, centred on themselves.</p></aside>
+
+ <section><h2>Three horizons, three questions</h2>
+  <p>Cosmologists use the word "horizon" for several different surfaces. The app draws three of them around the Milky Way. Its home card gave these values on 22 Dec 2026, at <var>H</var><sub>0</sub> = 67.4. The Hubble radius is 14.5&nbsp;Gly, the event horizon 16.7&nbsp;Gly, and the edge 45.2&nbsp;Gly.</p>
+  <figure class="fig" id="f2">
+   <svg class="dg" viewBox="0 0 400 380" role="img" aria-labelledby="f2-t f2-d">
+    <title id="f2-t">The nested horizons, to scale</title>
+    <desc id="f2-d">Around the Milky Way: the Hubble radius at 14.5 billion light-years, the event horizon at 16.7, and the edge of the observable universe at 45.2. MoM-z14 sits at 33.8, beyond both inner horizons.</desc>
+    <circle class="dg-scaf" cx="200" cy="180" r="150"/>
+    <circle class="dg-model dg-dash" cx="200" cy="180" r="55"/>
+    <circle class="dg-obs dg-dash" cx="200" cy="180" r="48"/>
+    <circle class="dg-focus" cx="200" cy="180" r="5"/>
+    <text class="dg-lbl t-focus" x="200" y="210">us</text>
+    <line class="dg-scaf" x1="234" y1="146" x2="270" y2="100"/><text class="dg-lbl-s t-obs" x="246" y="92">Hubble radius 14.5</text>
+    <line class="dg-scaf" x1="161" y1="219" x2="130" y2="262"/><text class="dg-lbl t-model" x="130" y="282">Event horizon 16.7</text>
+    <circle class="dg-node" cx="121" cy="101" r="5"/><text class="dg-lbl-s" x="74" y="84">MoM-z14 33.8</text>
+    <text class="dg-lbl" x="200" y="358">Edge, the CMB: 45.2</text>
+    <text class="dg-lbl-e dg-dim" x="392" y="376">billion ly, to scale</text>
+   </svg>
+   <figcaption>The three horizons around the Milky Way, drawn to scale from the app's home card (22 Dec 2026, <var>H</var><sub>0</sub> = 67.4). <span class="tag data">Model values</span> <a class="open3d" href="../#l=6&amp;z=Event%20horizon&amp;ret=m7-l3-cmb-horizons.f2">Open the event horizon →</a></figcaption>
+   <details class="dg-text"><summary>Text version</summary><p>Three circles around the Milky Way, to scale. The innermost, the Hubble radius, is at 14.5 billion light-years; galaxies beyond it recede faster than light today. Just outside it, the event horizon, at 16.7, bounds the galaxies that light sent today can still reach. The outer circle, at 45.2, is the edge of the observable universe, where the CMB was emitted. MoM-z14, at 33.8, lies between the event horizon and the edge: we see it, but can never signal it.</p></details>
+  </figure>
+  <ul>
+   <li><strong>The <dfn><a href="glossary.html#hubble-radius">Hubble radius</a></dfn></strong> (14.5&nbsp;Gly) answers: where does the recession speed today equal the speed of light? It is just <var>c</var>/<var>H</var><sub>0</sub>. In the app's model, galaxies beyond <var>z</var> ≈ 1.5 lie outside it.</li>
+   <li><strong>The <dfn><a href="glossary.html#event-horizon-cosmic">event horizon</a></dfn></strong> (16.7&nbsp;Gly) answers: which galaxies can a light signal sent today still reach? Because expansion is speeding up, light sent now will never catch galaxies beyond it. Events happening there today will never be seen by us.</li>
+   <li><strong>The edge of the <dfn><a href="glossary.html#observable-universe">observable universe</a></dfn></strong> answers: from how far has light had time to reach us? The app draws it at the CMB, 45.2&nbsp;Gly away, the farthest we can see with light. The true limit, the <dfn><a href="glossary.html#particle-horizon">particle horizon</a></dfn>, lies just beyond, at about 46&nbsp;Gly; the app's model gives 46.1.</li>
+  </ul>
+  <p>Read MoM-z14's card. "Moving away faster than light now: yes". "Could light sent today ever reach it: no, never". Yet we see it, because the light we receive left long ago, when the galaxy was only about 2.2&nbsp;Gly away.</p>
+ </section>
+
+ <aside class="co myth"><p class="co-k">✕ A common mix-up</p><dl><dt>Common idea</dt><dd>Galaxies receding faster than light would break Einstein's speed limit, so they cannot exist, or we could not see them.</dd><dt>What we see</dt><dd>Relativity forbids anything overtaking a light beam where it is. It sets no limit on how fast the distance between far-apart places grows. Galaxies beyond the Hubble radius sit nearly still in their own neighbourhoods. We see many of them: every galaxy above <var>z</var> ≈ 1.5 in the app, including MoM-z14, recedes faster than light today [4].</dd></dl></aside>
+
+ <aside class="co maths"><details><summary><span class="co-k">∑ Deeper</span>&nbsp;Horizon formulas, and seeing beyond the Hubble radius</summary>
+  <p><strong>Hubble radius.</strong> <var>D</var><sub>H</sub> = <var>c</var>/<var>H</var><sub>0</sub>. Since 1&nbsp;km/s per Mpc equals 1/(977.8&nbsp;billion years), <var>D</var><sub>H</sub> = 977.8/67.4 ≈ 14.51&nbsp;Gly, exactly the app's code.</p>
+  <p><strong>Event horizon.</strong> The farthest comoving distance that light emitted today can ever cover is <var>c</var>&nbsp;∫<sub>1</sub><sup>∞</sup>&nbsp;d<var>a</var>/(<var>a</var><sup>2</sup><var>H</var>(<var>a</var>)). With a cosmological constant, <var>H</var>(<var>a</var>) tends to a constant, so the integral is finite: 16.7&nbsp;Gly in the app's model. Without dark energy it would diverge and there would be no event horizon.</p>
+  <p><strong>Particle horizon.</strong> The same integral from <var>a</var> = 0 to 1 gives the farthest distance that light emitted at the Big Bang has covered: about 46&nbsp;Gly. The CMB, emitted at <var>a</var> ≈ 1/1090, comes from 45.2&nbsp;Gly, just inside it.</p>
+  <p><strong>Why we see galaxies beyond the Hubble radius.</strong> Light emitted toward us from beyond the Hubble radius at first loses ground. But the Hubble radius grows with time, and it eventually overtakes the photon. From then on, the photon gains on us and arrives. Davis and Lineweaver show this in a simple space-time diagram [4].</p>
+  <p><strong>Two peaks.</strong> A blackbody's peak depends on how you plot it. Per unit wavelength, 2.7255&nbsp;K peaks at 1.06&nbsp;mm. Per unit frequency it peaks at 160&nbsp;GHz, which is 1.87&nbsp;mm. Both describe the same light.</p>
+ </details></aside>
+
+ <section><h2>From the Big Bang to now</h2>
+  <figure class="fig" id="f3">
+   <svg class="dg" viewBox="0 0 400 360" role="img" aria-labelledby="f3-t f3-d">
+    <title id="f3-t">A timeline from the Big Bang to today</title>
+    <desc id="f3-d">The hot dense early universe; recombination at about 380,000 years, about 3,000 K, redshift 1,090; MoM-z14 seen at 282 million years; today at 13.8 billion years, with the background at 2.725 K peaking near 1.06 mm.</desc>
+    <defs><marker id="f3-ah" viewBox="0 0 10 7" refX="9" refY="3.5" markerWidth="10" markerHeight="7" orient="auto-start-reverse"><path class="dg-ah" d="M0 0L10 3.5 0 7z"/></marker></defs>
+    <rect class="dg-box" x="20" y="10" width="360" height="54"/><text class="dg-lbl" x="200" y="33">Hot, dense, everywhere at once</text><text class="dg-lbl dg-dim" x="200" y="54">plasma: light trapped as in fog</text>
+    <path class="dg-line" d="M200 64V88" marker-end="url(#f3-ah)"/>
+    <g class="dg-focus"><rect class="dg-fill-focus" x="20" y="92" width="360" height="54" rx="8"/><text class="dg-lbl" x="200" y="115">Recombination: about 380,000 yr</text><text class="dg-lbl" x="200" y="136">about 3,000 K · z ≈ 1,090 · CMB released</text></g>
+    <path class="dg-line" d="M200 146V170" marker-end="url(#f3-ah)"/>
+    <rect class="dg-box" x="20" y="174" width="360" height="54"/><text class="dg-lbl" x="200" y="197">First galaxies: MoM-z14</text><text class="dg-lbl dg-dim" x="200" y="218">seen at 282 million yr · z = 14.44</text>
+    <path class="dg-line" d="M200 228V252" marker-end="url(#f3-ah)"/>
+    <rect class="dg-box" x="20" y="256" width="360" height="54"/><text class="dg-lbl" x="200" y="279">Today: 13.8 billion yr</text><text class="dg-lbl dg-dim" x="200" y="300">CMB at 2.725 K, peak near 1.06 mm</text>
+    <text class="dg-lbl dg-dim" x="200" y="342">Steps not to scale in time</text>
+   </svg>
+   <figcaption>Four moments, from the hot dense start to today. Times come from the app's model and the published Planck fit. <span class="tag illus">Diagram, not to scale</span> <a class="open3d" href="../#l=6&amp;z=Edge&amp;ret=m7-l3-cmb-horizons.f3">Open the edge →</a></figcaption>
+   <details class="dg-text"><summary>Text version</summary><ol><li>The early universe: hot, dense, everywhere at once; light trapped in a plasma.</li><li>Recombination, about 380,000 years after the Big Bang; the app's model gives about 372,000. At about 3,000 K, atoms form, and the CMB is released at redshift about 1,090.</li><li>The first galaxies: MoM-z14 is seen 282 million years after the Big Bang, at redshift 14.44.</li><li>Today, 13.8 billion years after the Big Bang: the CMB has cooled to 2.725 K and peaks near 1.06 mm.</li></ol></details>
+  </figure>
+  <p>The first box says "everywhere at once" on purpose. The CMB arrives equally from every direction because the hot, dense state filled all of space. There is no spot in the sky where the Big Bang happened, and no direction to look for it.</p>
+  <figure class="fig" id="f4">
+   <a class="shot" href="../#l=6&amp;z=Hubble%20radius&amp;ret=m7-l3-cmb-horizons.f4"><img src="img/m7-l3-horizons-1280.webp" srcset="img/m7-l3-horizons-720.webp 720w, img/m7-l3-horizons-1280.webp 1280w" sizes="(min-width:1081px) 680px, 100vw" width="1280" height="720" alt="The wireframe edge of the observable universe. The Hubble radius and Event horizon labels sit about a third of the way out." loading="lazy" decoding="async"></a>
+   <figcaption>With the map off, the edge is a faint wireframe sphere. The Hubble radius and Event horizon labels sit about a third of the way out; their dashed rings are faint, so the diagram above shows them clearly. <span class="tag data">Model</span> <a class="open3d" href="../#l=6&amp;z=Hubble%20radius&amp;ret=m7-l3-cmb-horizons.f4">Open this view →</a></figcaption>
+  </figure>
+ </section>
+
+ <aside class="co try"><p class="co-k">▶ Try it in 3D</p><ol>
+  <li>Open the observable universe. Under View, switch Background light map on and off.</li>
+  <li>Pick MoM-z14, open More, and read the last two rows. Then pick 3C 273 and compare.</li>
+  <li>On MoM-z14's card, press "See the observable universe from here". The edge moves: that galaxy has its own CMB sphere.</li>
+  <li>Return the view to the Milky Way. Find the faint Hubble radius and Event horizon labels, about a third of the way to the edge.</li></ol>
+  <a class="btn-3d" href="../#l=6&amp;v=cmb&amp;ret=m7-l3-cmb-horizons">Open in 3D </a></aside>
+
+ <section class="co check" aria-labelledby="chk"><h2 id="chk"><span class="co-k">? Check</span></h2>
+  <details><summary>A galaxy lies beyond our Hubble radius. Which is true? (a) It breaks relativity. (b) It recedes faster than light today, and relativity allows this. (c) We can never see it.</summary><!-- targets FTL --><p><strong>(b).</strong> Recession faster than light is the stretching of space between distant places, which relativity does not limit. Not quite (a): nothing overtakes a light beam locally. Not quite (c): we see many such galaxies, MoM-z14 included, because the light we receive left long ago.</p></details>
+  <details><summary>An astronomer lives in a galaxy that formed from the gas we see as the CMB. What does she see? (a) A wall of fire right next to her. (b) Her own CMB, coming from gas about 45 Gly from her, including the gas that became our Milky Way. (c) The edge of the universe.</summary><!-- targets "the CMB is a wall"; also R13 --><p><strong>(b).</strong> The CMB is a moment in time, not a place. Today her neighbourhood is full of ordinary galaxies, and she sees a CMB sphere centred on herself. Our patch of space is on it, seen as hot gas before any galaxy formed. Not quite (a): the hot gas we see cooled long ago, from her point of view as from ours. Not quite (c): as far as we know, space goes on beyond every observer's horizon.</p></details>
+  <details><summary>Where in the sky should you point a radio telescope to see where the Big Bang happened? (a) Toward the Great Attractor. (b) Away from the Milky Way's centre. (c) Anywhere: it happened everywhere.</summary><!-- targets BB --><p><strong>(c).</strong> The CMB arrives from all directions with the same temperature, to about one part in 100,000. That is what a hot, dense state filling all of space would leave. Not quite (a) or (b): those directions matter for our motion and our galaxy, not for the Big Bang.</p></details>
+ </section>
+
+ <section class="know"><h2>How we know</h2><p>The CMB's spectrum was measured by COBE's FIRAS as the most perfect blackbody known in nature [2]. Its pattern of patches was mapped by WMAP and then Planck [3]; WMAP's map is the one the app shows [5]. Fitting that pattern with the ΛCDM model gives the expansion history, and from it the horizons. Each horizon is a computed surface, not something we observe directly.</p>
+  <h2>What we don't know</h2><p>The event horizon depends on dark energy staying constant. If dark energy weakens, as DESI's 2025 results hint, the event horizon could grow or even vanish. Nobody knows yet what set up the CMB's seeds; inflation is the leading idea, but not proven. And no one knows how big the whole universe is, or whether it is infinite. The observable universe is only the part light has had time to reach us from.</p></section>
+ <section class="sources"><h2>Sources</h2><ol>
+  <li>Penzias, A. A. &amp; Wilson, R. W. (1965). A measurement of excess antenna temperature at 4080 Mc/s. <i>ApJ</i> 142, 419.</li>
+  <li>Mather, J. C. et al. (1994). <i>ApJ</i> 420, 439 (COBE FIRAS); Fixsen, D. J. (2009). The temperature of the cosmic microwave background. <i>ApJ</i> 707, 916: 2.72548 ± 0.00057&nbsp;K. Wien's constant 2.897771955&nbsp;mm·K: NIST CODATA 2018.</li>
+  <li>Planck Collaboration (2020). Planck 2018 results VI: cosmological parameters. <i>A&amp;A</i> 641, A6 (<var>z</var>* ≈ 1090, <var>H</var><sub>0</sub> = 67.4 ± 0.5).</li>
+  <li>Davis, T. M. &amp; Lineweaver, C. H. (2004). Expanding confusion: common misconceptions of cosmological horizons and the superluminal expansion of the universe. <i>PASA</i> 21, 97.</li>
+  <li>Bennett, C. L. et al. (2013). Nine-year WMAP observations: final maps and results. <i>ApJS</i> 208, 20. Horizon values: the app's level-6 home card, read 22 Dec 2026; check the card.</li>
+ </ol></section>
+ <button class="done-btn" type="button">Mark as read</button>
+ <nav class="pn" aria-label="Lesson"><a rel="prev" href="m7-l2-three-distances.html">← Lookback time and three distances</a><a rel="next" href="capstone-journey-out.html">The Journey out, explained →</a></nav>
+</main>
+<footer class="c-foot">Part of <a href="../">Cosmos Explorer</a>. Pictures are taken from the explorer; credits on the <a href="./#cred">course home</a>.</footer>
+</body></html>

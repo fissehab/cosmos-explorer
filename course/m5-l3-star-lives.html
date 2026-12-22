@@ -1,0 +1,143 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lives of stars · How We Know the Cosmos</title><meta name="description" content="How mass decides a star's life, how stars end as white dwarfs or supernovae, and how clusters tell us their ages.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="course.css"><script src="course.js" defer></script></head>
+<body data-lesson="m5-l3-star-lives">
+<a class="skip" href="#main">Skip to lesson</a>
+<header class="c-top"><a class="c-home" href="./">How We Know the Cosmos</a><button class="c-toc-btn" type="button" aria-controls="toc" aria-expanded="false">Contents</button><a class="c-app" href="../"><span aria-hidden="true">✦</span><span class="lbl">Open the 3D explorer</span></a></header>
+<nav id="toc" aria-label="Contents"></nav>
+<main id="main" class="lesson">
+ <p class="kicker">Intermediate · Module 5 · Lesson 3 · 30 min</p>
+ <h1>Lives of stars</h1>
+ <section class="goals" aria-label="Goals"><h2 class="vh">Goals</h2><p>You will be able to:</p><ul>
+  <li>explain why a star's mass sets how long it lives;</li>
+  <li>estimate a main-sequence lifetime from a star's mass;</li>
+  <li>describe the two ways stars end, below and above about 8 solar masses;</li>
+  <li>explain how a star cluster's turn-off point gives its age.</li></ul></section>
+ <aside class="co predict"><p class="co-k">◇ Predict</p><p>A star with 10 times the Sun's fuel burns it much faster. Does it live longer than the Sun, or shorter? By how much, roughly?</p></aside>
+
+ <section><h2>Born in clouds</h2>
+  <p>Stars form in cold clouds of gas and dust. Gravity pulls clumps together until their centres are hot and dense enough to fuse hydrogen. The <a href="../#l=2&amp;o=Orion%20Nebula&amp;ret=m5-l3-star-lives">Orion Nebula</a> is the nearest large nursery, about 1,300 to 1,350 light-years away [1]. Thousands of young stars are forming there now.</p>
+  <p>A cloud makes stars of many masses at once. That gives us a natural experiment. Stars born together share an age and a make-up, so mass is the main thing that differs.</p>
+ </section>
+
+ <section><h2>Mass sets the clock</h2>
+  <p>A massive star has more fuel, but it burns it far faster. Its core is hotter and denser, so fusion runs much quicker. Light output rises steeply with mass. A rough rule for stars on the main sequence:</p>
+  <div class="eq" role="math" aria-label="t is about 10 billion years times M over M sun to the power minus 2.5"><var>t</var> ≈ 10&nbsp;Gyr × <span class="frac"><span><var>M</var></span><span><var>M</var><sub>☉</sub></span></span><sup>−2.5</sup></div>
+  <dl class="where"><dt>t</dt><dd>main-sequence lifetime, in billions of years (Gyr)</dd><dt>M</dt><dd>the star's mass</dd><dt>M<sub>☉</sub></dt><dd>the Sun's mass</dd></dl>
+  <div class="worked"><p><strong>Worked example.</strong> A star of 10 solar masses: 10<sup>−2.5</sup> = 1/316. So <var>t</var> ≈ 10 / 316 Gyr ≈ <span class="num">32&nbsp;million years</span>. A red dwarf like Proxima Centauri, about 0.12 solar masses: 0.12<sup>−2.5</sup> ≈ 200. So <var>t</var> ≈ <span class="num">2,000&nbsp;Gyr</span>. That is over a hundred times the present age of the universe. Not one red dwarf has yet died of old age.</p></div>
+  <p>The Sun is about 4.6 billion years old, roughly halfway through its 10 billion years [3]. The rule is only rough. For the most massive stars, lifetimes level off at a few million years.</p>
+  <figure class="fig" id="f1">
+   <svg class="dg" viewBox="0 0 400 372" role="img" aria-labelledby="f1-t f1-d">
+    <title id="f1-t">How a star's life depends on its mass</title>
+    <desc id="f1-d">A flow from a gas cloud splitting into two paths. Below about 8 solar masses: main sequence for billions of years, red giant, planetary nebula, white dwarf. Above about 8 solar masses: main sequence for a few million years, red supergiant, supernova, neutron star or black hole.</desc>
+    <defs><marker id="f1-ah" viewBox="0 0 10 7" refX="9" refY="3.5" markerWidth="10" markerHeight="7" orient="auto-start-reverse"><path class="dg-ah" d="M0 0L10 3.5 0 7z"/></marker></defs>
+    <rect class="dg-box" x="90" y="4" width="220" height="34"/><text class="dg-lbl" x="200" y="26">Cloud of gas and dust</text>
+    <path class="dg-line" d="M160 38L110 76" marker-end="url(#f1-ah)"/><path class="dg-line" d="M240 38L290 76" marker-end="url(#f1-ah)"/>
+    <text class="dg-lbl t-focus" x="105" y="96">Below 8 Suns (the Sun)</text><text class="dg-lbl" x="295" y="96">Above 8 Suns</text>
+    <rect class="dg-box" x="15" y="106" width="180" height="44"/><text class="dg-lbl" x="105" y="124">Main sequence</text><text class="dg-lbl dg-dim" x="105" y="142">billions of years</text>
+    <rect class="dg-box" x="205" y="106" width="180" height="44"/><text class="dg-lbl" x="295" y="124">Main sequence</text><text class="dg-lbl dg-dim" x="295" y="142">a few million years</text>
+    <path class="dg-line" d="M105 150V172" marker-end="url(#f1-ah)"/><path class="dg-line" d="M295 150V172" marker-end="url(#f1-ah)"/>
+    <rect class="dg-box" x="15" y="176" width="180" height="44"/><text class="dg-lbl" x="105" y="194">Red giant</text><text class="dg-lbl dg-dim" x="105" y="212">e.g. Arcturus</text>
+    <rect class="dg-box" x="205" y="176" width="180" height="44"/><text class="dg-lbl" x="295" y="194">Red supergiant</text><text class="dg-lbl dg-dim" x="295" y="212">e.g. Betelgeuse</text>
+    <path class="dg-line" d="M105 220V242" marker-end="url(#f1-ah)"/><path class="dg-line" d="M295 220V242" marker-end="url(#f1-ah)"/>
+    <rect class="dg-box" x="15" y="246" width="180" height="44"/><text class="dg-lbl" x="105" y="264">Planetary nebula</text><text class="dg-lbl dg-dim" x="105" y="282">e.g. Ring, Helix</text>
+    <rect class="dg-box" x="205" y="246" width="180" height="44"/><text class="dg-lbl" x="295" y="264">Supernova</text><text class="dg-lbl dg-dim" x="295" y="282">e.g. Crab, Cas A</text>
+    <path class="dg-line" d="M105 290V312" marker-end="url(#f1-ah)"/><path class="dg-line" d="M295 290V312" marker-end="url(#f1-ah)"/>
+    <rect class="dg-box" x="15" y="316" width="180" height="44"/><text class="dg-lbl" x="105" y="334">White dwarf</text><text class="dg-lbl dg-dim" x="105" y="352">e.g. Van Maanen's</text>
+    <rect class="dg-box" x="205" y="316" width="180" height="44"/><text class="dg-lbl" x="295" y="334">Neutron star</text><text class="dg-lbl dg-dim" x="295" y="352">or black hole</text>
+   </svg>
+   <figcaption>Two endings, split by mass at about 8 times the Sun. The Sun takes the left path. Each example opens in the app. <span class="tag illus">Diagram: the standard model of stellar evolution</span></figcaption>
+   <details class="dg-text"><summary>Text version</summary><p>A cloud of gas and dust forms stars. Stars below about 8 solar masses, like the Sun, spend billions of years on the main sequence. They become red giants such as Arcturus. Then they shed planetary nebulae such as the Ring and Helix, and leave white dwarfs such as Van Maanen's Star. Stars above about 8 solar masses spend a few million years on the main sequence. They become red supergiants such as Betelgeuse. Then they explode as supernovae such as the Crab and Cassiopeia A, leaving a neutron star or a black hole.</p></details>
+  </figure>
+ </section>
+
+ <section><h2>Quiet endings: below about 8 Suns</h2>
+  <p>When hydrogen runs low in the core, the core shrinks and heats up. The outer layers swell and cool. The star becomes a red giant, like <a href="../#l=2&amp;o=Arcturus&amp;ret=m5-l3-star-lives">Arcturus</a>. In about 5 billion years, the Sun will do the same [1].</p>
+  <p>Later the giant puffs off its outer layers. The hot core lights them up as a <dfn><a href="glossary.html#planetary-nebula">planetary nebula</a></dfn>. The name is historical: these clouds have nothing to do with planets.</p>
+  <figure class="fig" id="f2">
+   <a class="shot" href="../#l=2&amp;o=Ring%20Nebula&amp;ret=m5-l3-star-lives.f2"><img src="img/m5-l3-ring-1280.webp" srcset="img/m5-l3-ring-720.webp 720w, img/m5-l3-ring-1280.webp 1280w" sizes="(min-width:1081px) 680px, 100vw" width="1280" height="720" alt="The Ring Nebula, Webb's infrared photograph, with its card and photo tag." loading="lazy" decoding="async"></a>
+   <figcaption>The Ring Nebula, about 2,600 light-years away: the shed layers of a dying Sun-like star. The card's green tag says what it is: a Webb photograph, shown flat facing Earth. <span class="tag photo">Photograph (Webb, infrared)</span> <a class="open3d" href="../#l=2&amp;o=Ring%20Nebula&amp;ret=m5-l3-star-lives.f2">Open this view →</a></figcaption>
+  </figure>
+  <p>The core left behind is a <dfn><a href="glossary.html#white-dwarf">white dwarf</a></dfn>: about the size of Earth, with about half the Sun's mass. It no longer fuses anything. It simply cools for billions of years. <a href="../#l=2&amp;o=Van%20Maanen&amp;ret=m5-l3-star-lives">Van Maanen's Star</a>, 14 light-years away, is one. A white dwarf cannot be heavier than about 1.4 solar masses [4].</p>
+ </section>
+
+ <aside class="co myth"><p class="co-k">✕ A common mix-up</p><dl><dt>Common idea</dt><dd>The Sun will end in a supernova.</dd><dt>What we see</dt><dd>Not quite: here's what we see. The Sun has far too little mass. It will swell into a red giant, shed a planetary nebula like the <a href="../#l=2&amp;o=Helix%20Nebula&amp;ret=m5-l3-star-lives">Helix</a>, and leave a white dwarf. Only stars above about 8 solar masses explode [5].</dd></dl></aside>
+
+ <section><h2>Violent endings: above about 8 Suns</h2>
+  <p>Massive stars fuse heavier and heavier elements in their cores, up to iron. Fusing iron releases no energy. The iron core collapses in under a second. The rebound and a flood of neutrinos blow the star apart in a <dfn><a href="glossary.html#supernova">supernova</a></dfn>.</p>
+  <p>The collapsed core becomes a <dfn><a href="glossary.html#neutron-star">neutron star</a></dfn>, about 20&nbsp;km across, or a black hole. The Crab Nebula's neutron star spins 30 times a second [1]. Chinese astronomers recorded its supernova in 1054.</p>
+  <figure class="fig" id="f3">
+   <a class="shot" href="../#l=3&amp;o=Crab%20Nebula&amp;ret=m5-l3-star-lives.f3"><img src="img/m5-l3-crab-1280.webp" srcset="img/m5-l3-crab-720.webp 720w, img/m5-l3-crab-1280.webp 1280w" sizes="(min-width:1081px) 680px, 100vw" width="1280" height="720" alt="The Crab Nebula's 3D model of its X-ray ring and jets, with the card's illustration tag." loading="lazy" decoding="async"></a>
+   <figcaption>The Crab Nebula in level 3. This is a 3D model drawn from Chandra X-ray images, not a photograph, and its violet tag says so. It shows the ring and jets blown by the spinning neutron star. <span class="tag illus">3D model from X-ray images</span> <a class="open3d" href="../#l=3&amp;o=Crab%20Nebula&amp;ret=m5-l3-star-lives.f3">Open this view →</a></figcaption>
+  </figure>
+  <p>Level 3 holds more of these stories. <a href="../#l=3&amp;o=Cassiopeia%20A&amp;ret=m5-l3-star-lives">Cassiopeia A</a> is the debris of a star whose light reached Earth around 1680. <a href="../#l=3&amp;o=Eta%20Carinae&amp;ret=m5-l3-star-lives">Eta Carinae</a> is a giant double star that erupted in the 1840s and may explode next. In the <a href="../#l=3&amp;o=Pillars&amp;ret=m5-l3-star-lives">Pillars of Creation</a>, new stars are forming from the gas.</p>
+  <p>Supernovae matter to us directly. They spread the heavy elements made inside stars. The oxygen you breathe and the iron in your blood were made in earlier stars.</p>
+ </section>
+
+ <section><h2>Reading a cluster's age</h2>
+  <p>Put one cluster's stars on an HR diagram. All were born together, so the most massive ones leave the main sequence first. The main sequence is eaten away from the top. The point where it bends off is the <dfn><a href="glossary.html#turn-off-point">turn-off point</a></dfn>. The lower the turn-off, the older the cluster.</p>
+  <figure class="fig" id="f4">
+   <svg class="dg" viewBox="0 0 400 304" role="img" aria-labelledby="f4-t f4-d">
+    <title id="f4-t">Cluster turn-off points</title>
+    <desc id="f4-d">A sketch of an HR diagram for two clusters. The young Pleiades keep their main sequence almost to the hot, bright top. The older Hyades have lost their brightest stars: their main sequence turns off lower down, and a few giants sit above it on the right.</desc>
+    <path class="dg-scaf" d="M50 20V250H385"/>
+    <text class="dg-lbl" x="218" y="292">hotter ← temperature → cooler</text>
+    <text class="dg-lbl" transform="translate(34 135) rotate(-90)">brighter →</text>
+    <path class="dg-light" d="M78 46L370 236"/>
+    <path class="dg-model" d="M374 228L172 98C186 82 214 74 250 70"/>
+    <g class="dg-model"><circle class="dg-fill-model" cx="262" cy="68" r="4"/><circle class="dg-fill-model" cx="280" cy="64" r="4"/><circle class="dg-fill-model" cx="296" cy="70" r="4"/></g>
+    <g class="dg-focus"><circle cx="78" cy="46" r="5"/></g>
+    <text class="dg-lbl-s t-focus" x="120" y="34">Pleiades turn-off</text>
+    <text class="dg-lbl-s t-light" x="120" y="52">about 100 million years</text>
+    <circle class="dg-fill-model" cx="172" cy="98" r="5"/>
+    <path class="dg-scaf" d="M176 104L196 164"/><text class="dg-lbl-e t-model" x="232" y="184">Hyades turn-off</text>
+    <text class="dg-lbl-e t-model" x="232" y="202">about 650 million years</text>
+    <text class="dg-lbl-s t-model" x="306" y="94">giants</text>
+    <text class="dg-lbl-e dg-dim" x="384" y="270">dim red dwarfs</text>
+   </svg>
+   <figcaption>Sketch of two clusters on an HR diagram. The Pleiades still have hot, bright blue stars; the Hyades have lost theirs, and their turn-off sits lower. Ages from the app's cluster cards. <span class="tag illus">Sketch, not data</span></figcaption>
+   <details class="dg-text"><summary>Text version</summary><p>Temperature runs along the bottom, hotter to the left, and brightness up the side. The Pleiades' main sequence runs from dim red dwarfs almost to the hot, bright top. Its turn-off is high, at an age of about 100 million years. The Hyades' main sequence stops lower down and bends off toward a few giants on the right. Its turn-off marks an age of about 650 million years.</p></details>
+  </figure>
+  <p>The <a href="../#l=2&amp;o=Pleiades&amp;ret=m5-l3-star-lives">Pleiades</a> still have hot blue stars, at an age of about 100 million years. The <a href="../#l=2&amp;o=Hyades&amp;ret=m5-l3-star-lives">Hyades</a>, about 650 million years old, have lost them [1]. The lifetime rule gives a check. A cluster of 650 million years has lost stars above about 3 solar masses: 3<sup>−2.5</sup> × 10&nbsp;Gyr ≈ 0.64&nbsp;Gyr.</p>
+ </section>
+
+ <aside class="co key"><p class="co-k">◆ Key idea</p><p>Mass decides everything: how bright a star is, how long it lives, and how it ends. We never watch one star's whole life; we read it from many stars caught at different stages.</p></aside>
+
+ <aside class="co maths"><details><summary><span class="co-k">∑ Deeper</span>&nbsp;Where the −2.5 comes from</summary>
+  <p>Lifetime is fuel divided by burn rate. The fuel is proportional to mass: <var>t</var> ∝ <var>M</var>/<var>L</var>. On the main sequence, measured luminosity rises steeply with mass, roughly <var>L</var> ∝ <var>M</var><sup>3.5</sup> for stars like the Sun. So <var>t</var> ∝ <var>M</var>/<var>M</var><sup>3.5</sup> = <var>M</var><sup>−2.5</sup>.</p>
+  <p>The exponent is not fixed. For the most massive stars, <var>L</var> rises only in step with <var>M</var>, so lifetimes level off at a few million years. For the smallest red dwarfs, the whole star mixes and burns slowly, so they last even longer than the rule says.</p>
+ </details></aside>
+
+ <aside class="co try"><p class="co-k">▶ Try it in 3D</p><ol>
+  <li>Open the Orion Nebula, a nursery. Read its distance and the width of the picture.</li>
+  <li>Open the <a href="../#l=2&amp;o=Ring%20Nebula&amp;ret=m5-l3-star-lives">Ring</a> and <a href="../#l=2&amp;o=Helix%20Nebula&amp;ret=m5-l3-star-lives">Helix</a> nebulae. Which tag do they carry?</li>
+  <li>Go to level 3 and open the <a href="../#l=3&amp;o=Crab%20Nebula&amp;ret=m5-l3-star-lives">Crab Nebula</a>. Compare its tag with the Ring's. Why the difference?</li>
+  <li>Open the Pleiades and the Hyades. Which cluster is older?</li></ol>
+  <a class="btn-3d" href="../#l=2&amp;o=Orion%20Nebula&amp;ret=m5-l3-star-lives">Open the Orion Nebula in 3D </a></aside>
+
+ <section class="co check" aria-labelledby="chk"><h2 id="chk"><span class="co-k">? Check</span></h2>
+  <details><summary>Betelgeuse's light left it about 500 years ago. Is Betelgeuse probably still there? (a) Probably not: most stars we see have died. (b) Almost certainly yes. (c) Nobody can say anything about it.</summary><!-- targets DEAD --><p><strong>(b).</strong> Its light is only about 500 years old [1]. Betelgeuse is still burning helium in its core, which suggests about 100,000 years before it explodes [6]. The chance it has already gone is well under 1%. Not quite (a): here's what we see. Most stars we see by eye are within a few thousand light-years, and they live millions to billions of years. Not (c): the star's stage of life gives a good estimate.</p></details>
+  <details><summary>Why will the Sun never become a supernova? (a) It is too far from other stars. (b) It has too little mass. (c) It is too young.</summary><!-- targets "the Sun will go supernova" --><p><strong>(b).</strong> Core collapse needs a star above about 8 solar masses. The Sun will end as a white dwarf. Not (a): supernovae of this kind need no neighbour. Not (c): age only decides when the Sun dies, not how.</p></details>
+  <details><summary>Cluster X has blue stars of 6 solar masses still on its main sequence. Cluster Y's turn-off is at 2 solar masses. Which is older? (a) X (b) Y (c) They could be the same age.</summary><!-- targets DEAD (stars' lives are long compared with the light's travel time) --><p><strong>(b).</strong> Y has lost every star above 2 solar masses. So it is old enough for a 2-solar-mass star to finish: about 10 × 2<sup>−2.5</sup> ≈ 1.8&nbsp;Gyr. X is younger than a 6-solar-mass star's life, about 0.1&nbsp;Gyr. Not (a) or (c): the turn-off moves steadily down as a cluster ages.</p></details>
+ </section>
+
+ <section class="know"><h2>How we know</h2>
+  <p>No one lives long enough to watch a star age. We read the story from clusters, whose stars share a birthday, and from computer models of stellar interiors. The models must match the HR diagrams of many clusters at once. Neutrinos from supernova 1987A, caught on Earth, confirmed that collapsing cores really happen [7].</p>
+  <h2>What we don't know</h2>
+  <p>Nobody knows exactly when <a href="../#l=3&amp;o=Eta%20Carinae&amp;ret=m5-l3-star-lives">Eta Carinae</a> or Betelgeuse will explode. Which massive stars leave black holes rather than neutron stars is still debated. How supernovae explode at all is hard to model: many simulated stars fail to explode.</p>
+ </section>
+ <section class="sources"><h2>Sources</h2><ol>
+  <li>Cosmos Explorer cards for the Orion, Ring and Helix nebulae, the Pleiades, the Hyades, Betelgeuse, the Crab Nebula, Cassiopeia A and Eta Carinae, read 22 Dec 2026.</li>
+  <li>Carroll, B. W. &amp; Ostlie, D. A. (2017), <i>An Introduction to Modern Astrophysics</i>, 2nd ed., Cambridge University Press: main-sequence lifetimes and the mass–luminosity relation.</li>
+  <li>Bouvier, A. &amp; Wadhwa, M. (2010), "The age of the Solar System redefined by the oldest Pb–Pb age of a meteoritic inclusion", <i>Nature Geoscience</i> 3, 637: 4.568 billion years.</li>
+  <li>Chandrasekhar, S. (1931), "The maximum mass of ideal white dwarfs", <i>The Astrophysical Journal</i> 74, 81.</li>
+  <li>Woosley, S. E., Heger, A. &amp; Weaver, T. A. (2002), "The evolution and explosion of massive stars", <i>Reviews of Modern Physics</i> 74, 1015.</li>
+  <li>Joyce, M. et al. (2020), <i>The Astrophysical Journal</i> 902, 63; Australian National University news release, "Supergiant star Betelgeuse smaller, closer than first thought", 16 Oct 2020.</li>
+  <li>Hirata, K. et al. (1987), "Observation of a neutrino burst from the supernova SN1987A", <i>Physical Review Letters</i> 58, 1490.</li>
+ </ol></section>
+ <button class="done-btn" type="button">Mark as read</button>
+ <nav class="pn" aria-label="Lesson"><a rel="prev" href="m5-l2-colour-hr.html">← Colour, temperature and the HR diagram</a><a rel="next" href="m6-l1-milky-way.html">Our galaxy from inside →</a></nav>
+</main>
+<footer class="c-foot">Part of <a href="../">Cosmos Explorer</a>. Pictures are taken from the explorer; credits on the <a href="./#cred">course home</a>.</footer>
+</body></html>

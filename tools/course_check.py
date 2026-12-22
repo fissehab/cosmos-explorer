@@ -1,0 +1,142 @@
+#!/usr/bin/env python3
+"""Check course lessons: template, honesty and reading-level lint, images, and (with --links) every link into the 3D app.
+
+  python3 tools/course_check.py                         # every lesson in course/
+  python3 tools/course_check.py course/m3-l2-constellations.html
+  python3 tools/course_check.py --links [files]         # also open each ../#… link (needs: python3 -m http.server 8765)
+
+Exit code 1 on any ERROR. WARN lines are for the writer to judge.
+"""
+import asyncio, glob, html, json, os, re, sys
+from html.parser import HTMLParser
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+C = os.path.join(ROOT, "course")
+MAXW = {"Beginner": 15, "Intermediate": 20, "Advanced": 25, "Capstone": 20}
+
+class P(HTMLParser):
+    def __init__(s):
+        super().__init__(); s.stack = []; s.tags = []; s.text = []; s.skip = 0; s.svg = 0; s.cur = None
+    def handle_starttag(s, t, a):
+        a = dict(a); cls = a.get("class", "") or ""
+        s.tags.append((t, a)); s.stack.append((t, cls))
+        if t == "svg": s.svg += 1
+        if t in ("table", "figcaption", "script", "style", "nav", "header", "footer") or "maths" in cls.split() or "where" in cls.split() or "eq" in cls.split() or "worked" in cls.split() or "sources" in cls.split() or "kicker" in cls.split() or "co-k" in cls.split() or t == "summary":
+            s.skip += 1; s.stack[-1] = (t, cls + " __skip")
+        if t in ("p", "li", "dd") and not s.skip and not s.svg: s.cur = []
+    def handle_endtag(s, t):
+        while s.stack:
+            tt, cls = s.stack.pop()
+            if "__skip" in cls: s.skip -= 1
+            if tt == "svg": s.svg -= 1
+            if tt in ("p", "li", "dd") and s.cur is not None and tt == t:
+                s.text.append(" ".join(s.cur)); s.cur = None
+            if tt == t: break
+    def handle_data(s, d):
+        if s.cur is not None and not s.skip and not s.svg: s.cur.append(d)
+
+def lint(path):
+    src = open(path, encoding="utf-8").read(); errs, warns = [], []
+    slug = os.path.basename(path)[:-5]
+    E = errs.append; W = warns.append
+    p = P(); p.feed(src)
+    m = re.search(r'<body data-lesson="([^"]+)"', src)
+    if not m or m.group(1) != slug: E("body data-lesson must equal the file slug")
+    if src.count("<h1") != 1: E("exactly one h1")
+    for need, what in [('class="kicker"', "kicker"), ('class="goals"', "goals section"), ('class="co predict"', "Predict callout"),
+                       ('class="co try"', "Try it callout"), ('class="btn-3d"', "Open in 3D button"), ('class="co check"', "Check section"),
+                       ('class="know"', "How we know / What we don't know"), ('class="sources"', "Sources"), ('class="done-btn"', "Mark as read"),
+                       ('class="pn"', "prev/next nav"), ('<nav id="toc"', "#toc"), ('href="course.css"', "course.css"), ('src="course.js"', "course.js")]:
+        if need not in src and not (slug.startswith("glossary") and what not in ("#toc", "course.css", "course.js")): E("missing " + what)
+    if "What we don't know" not in src and "What we don’t know" not in src and not slug.startswith("glossary"): E("missing 'What we don't know' heading")
+    km = re.search(r'class="kicker">([A-Za-z]+)', src); track = km.group(1) if km else "Beginner"
+    mx = MAXW.get(track, 20)
+    body = re.sub(r"<[^>]+>", " ", " ".join(p.text)); body = html.unescape(body)
+    if "!" in body.replace("!=", ""): E("'!' in lesson text")
+    if re.search(r"\bwrong\b", body, re.I): E("the word 'wrong' (use 'Not quite: here's what we see')")
+    long = []
+    for para in p.text:
+        t = html.unescape(re.sub(r"\s+", " ", para)).strip()
+        for sent in re.split(r"(?<=[.?])\s+(?=[A-Z0-9“\"(])", t):
+            n = len([w for w in sent.split() if re.search(r"[A-Za-z0-9]", w)])
+            if n > mx: long.append((n, sent[:70]))
+    if long: W(f"{len(long)} sentence(s) over {mx} words ({track}): " + " | ".join(f"{n}: {s}…" for n, s in long[:4]))
+    words = len(body.split())
+    rng = {"Beginner": (450, 950), "Intermediate": (800, 1500), "Advanced": (1000, 1900)}.get(track)
+    if rng and not (rng[0] <= words <= rng[1]): W(f"{words} words of body text (target {rng[0]}–{rng[1]} for {track})")
+    for t, a in p.tags:
+        if t == "img":
+            if not a.get("alt"): E("img without alt: " + a.get("src", ""))
+            elif a["alt"].lower().startswith("screenshot"): E("alt starts with 'Screenshot'")
+            for u in [a.get("src", "")] + re.findall(r"([^\s,]+\.webp)", a.get("srcset", "") or ""):
+                if u and not os.path.exists(os.path.join(C, u)): E("missing image file " + u)
+            if not a.get("width") or not a.get("height"): E("img without width/height: " + a.get("src", ""))
+        if t == "svg" and "dg" in (a.get("class") or ""):
+            if a.get("role") != "img" or not a.get("aria-labelledby"): E("svg.dg needs role=img and aria-labelledby")
+        if t == "text":
+            fs = a.get("font-size")
+            if fs and float(re.sub(r"[^\d.]", "", fs) or 99) < 15: E("svg text below 15 units")
+        if t == "a" and (a.get("href") or "").startswith("../#"):
+            h = a["href"]
+            if "btn-3d" in (a.get("class") or "") and "ret=" not in h: E("Try-it link without ret=: " + h)
+    for s in re.findall(r"<svg class=\"dg\"[\s\S]*?</svg>", src):
+        if "<title" not in s or "<desc" not in s: E("svg.dg without title/desc")
+        if re.search(r'\sfill="#|\sstroke="#|style="[^"]*(fill|stroke)\s*:', s): W("svg uses inline colours; use the dg-* classes so print can recolour")
+    ids = re.findall(r'\sid="([^"]+)"', src)
+    d = {i for i in ids if ids.count(i) > 1}
+    if d: E("duplicate ids: " + ", ".join(sorted(d)))
+    if re.search(r'href="(?!\.\./|https?://|[a-z0-9-]+\.(html|css)\b|#|\./|mailto:)', src): W("unusual href (check relative paths)")
+    return errs, warns, re.findall(r'href="(\.\./#[^"]+)"', src), track, words
+
+async def links(urls):
+    from playwright.async_api import async_playwright
+    base = os.environ.get("COSMOS_BASE", "http://localhost:8765/")
+    bad = 0
+    async with async_playwright() as p:
+        b = await p.chromium.launch(args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"])
+        for u in sorted(urls):
+            h = html.unescape(u)[3:]
+            ctx = await b.new_context(viewport={"width": 1000, "height": 700})
+            await ctx.add_init_script("try{localStorage.setItem('cosmos.v1',JSON.stringify({howto:1}))}catch(e){}")
+            pg = await ctx.new_page(); errs = []
+            pg.on("pageerror", lambda e: errs.append(str(e)))
+            pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
+            try:
+                await pg.goto(base + h); await pg.wait_for_function("window.__cosmos && __cosmos.nav"); await pg.evaluate("__cosmos.ready")
+                await pg.wait_for_timeout(700)
+                q = dict(x.split("=", 1) for x in h[1:].split("&") if "=" in x)
+                from urllib.parse import unquote
+                st = await pg.evaluate("({lvl:__cosmos.level,sel:__cosmos.state.sel,play:__cosmos.playState.on})")
+                msg = []
+                if "l" in q and "play" not in q and st["lvl"] != int(q["l"]): msg.append(f"level {st['lvl']} not {q['l']}")
+                if "o" in q and "play" not in q:
+                    want = unquote(q["o"]).lower()
+                    got = (st["sel"] or "").lower()
+                    if not (got == want or got.startswith(want)): msg.append(f"selected '{st['sel']}' not '{unquote(q['o'])}'")
+                if "z" in q:
+                    ok = await pg.evaluate("z=>{const L=__cosmos.deep[__cosmos.level];const n=z.toLowerCase();return L.objs.some(o=>o.zone&&(o.name.toLowerCase()===n||o.name.toLowerCase().startsWith(n)))}", unquote(q["z"]))
+                    if not ok: msg.append("zone not found")
+                if "play" in q and q["play"] != "bday" and not st["play"]: msg.append("activity did not start")
+                if errs: msg.append("console: " + errs[0][:100])
+                if msg: bad += 1; print("LINK FAIL", h, "→", "; ".join(msg))
+                else: print("link ok  ", h)
+            except Exception as e:
+                bad += 1; print("LINK FAIL", h, e)
+            await ctx.close()
+        await b.close()
+    return bad
+
+def main(argv):
+    files = [a for a in argv if a.endswith(".html")] or sorted(f for f in glob.glob(os.path.join(C, "*.html")) if not f.endswith("index.html") and not os.path.basename(f).startswith("_"))
+    tot_e = 0; urls = set()
+    for f in files:
+        e, w, u, track, words = lint(f); urls |= set(u); tot_e += len(e)
+        print(f"== {os.path.basename(f)} ({track}, {words} words): {len(e)} error(s), {len(w)} warning(s)")
+        for x in e: print("   ERROR", x)
+        for x in w: print("   WARN ", x)
+    bad = asyncio.run(links(urls)) if "--links" in argv else 0
+    print(f"\n{len(files)} file(s), {tot_e} error(s)" + (f", {bad} bad link(s) of {len(urls)}" if "--links" in argv else ""))
+    return 1 if tot_e or bad else 0
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

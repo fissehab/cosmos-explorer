@@ -1,0 +1,146 @@
+[
+ {
+  "id": "provenance-tag",
+  "term": "Provenance tag",
+  "def": "A short label on every picture saying where it came from: a photo, radar, an illustration or data. It tells you how far to trust what you see.",
+  "lesson": "m1-l1-six-zooms"
+ },
+ {
+  "id": "radar",
+  "term": "Radar",
+  "def": "Sending radio waves at something and timing the echoes. Radar can map ground hidden under clouds, as on Venus.",
+  "lesson": "m1-l1-six-zooms"
+ },
+ {
+  "id": "model",
+  "term": "Model",
+  "def": "A picture or simulation built from measurements and physics, not a direct photo. Our view of the Milky Way from outside is a model.",
+  "lesson": "m1-l1-six-zooms"
+ },
+ {
+  "id": "true-scale",
+  "term": "True scale",
+  "def": "Sizes and distances drawn with the same ruler. At true scale, planets shrink to dots far apart.",
+  "lesson": "m1-l2-true-scale"
+ },
+ {
+  "id": "orbit",
+  "term": "Orbit",
+  "def": "The path one object follows around another, held by gravity. The Moon orbits Earth; Earth orbits the Sun.",
+  "lesson": "m1-l2-true-scale"
+ },
+ {
+  "id": "speed-of-light",
+  "term": "Speed of light",
+  "def": "How fast light travels: about 300,000 km every second. Nothing goes faster.",
+  "lesson": "m1-l3-light-takes-time"
+ },
+ {
+  "id": "perihelion",
+  "term": "Perihelion",
+  "def": "The point in a planet's orbit closest to the Sun. Earth reaches it in early January.",
+  "lesson": "m1-l4-seasons"
+ },
+ {
+  "id": "aphelion",
+  "term": "Aphelion",
+  "def": "The point in a planet's orbit farthest from the Sun. Earth reaches it in early July.",
+  "lesson": "m1-l4-seasons"
+ },
+ {
+  "id": "axial-tilt",
+  "term": "Axial tilt",
+  "def": "How far a planet's spin axis leans from upright, compared with its orbit. Earth's is about 23.4 degrees, and it causes the seasons.",
+  "lesson": "m1-l4-seasons"
+ },
+ {
+  "id": "solstice",
+  "term": "Solstice",
+  "def": "The day when the Sun is highest or lowest at noon for the year. It falls around 21 June and 21 December.",
+  "lesson": "m1-l4-seasons"
+ },
+ {
+  "id": "equinox",
+  "term": "Equinox",
+  "def": "One of the two days a year when day and night are about equal everywhere. It falls around 20 March and 22 September.",
+  "lesson": "m1-l4-seasons"
+ },
+ {
+  "id": "moon-phase",
+  "term": "Moon phase",
+  "def": "How much of the Moon's sunlit half we can see from Earth. It changes as the Moon goes round us, about every 29.5 days.",
+  "lesson": "m1-l5-moon-phases"
+ },
+ {
+  "id": "far-side",
+  "term": "Far side",
+  "def": "The half of the Moon that always faces away from Earth. It gets as much sunlight as the near side; it is not dark.",
+  "lesson": "m1-l5-moon-phases"
+ },
+ {
+  "id": "rocky-planet",
+  "term": "Rocky planet",
+  "def": "A planet made mostly of rock and metal, with a solid surface. Mercury, Venus, Earth and Mars are the rocky planets.",
+  "lesson": "m2-l1-rocky-worlds"
+ },
+ {
+  "id": "atmosphere",
+  "term": "Atmosphere",
+  "def": "The layer of gas around a planet or moon, held by its gravity. A thick atmosphere can trap heat.",
+  "lesson": "m2-l1-rocky-worlds"
+ },
+ {
+  "id": "greenhouse-effect",
+  "term": "Greenhouse effect",
+  "def": "Gases in an atmosphere let sunlight in but slow the escape of heat. It warms Earth a little and Venus enormously.",
+  "lesson": "m2-l1-rocky-worlds"
+ },
+ {
+  "id": "gas-giant",
+  "term": "Gas giant",
+  "def": "A huge planet made mostly of hydrogen and helium, with no solid surface. Jupiter and Saturn are gas giants.",
+  "lesson": "m2-l2-giants-ocean-moons"
+ },
+ {
+  "id": "ice-giant",
+  "term": "Ice giant",
+  "def": "A giant planet made mostly of water, methane and ammonia, in a hot, dense fluid. Uranus and Neptune are ice giants.",
+  "lesson": "m2-l2-giants-ocean-moons"
+ },
+ {
+  "id": "tidal-heating",
+  "term": "Tidal heating",
+  "def": "Heat made inside a moon as a planet's gravity squeezes and stretches it again and again. It can keep an ocean under ice liquid.",
+  "lesson": "m2-l2-giants-ocean-moons"
+ },
+ {
+  "id": "asteroid",
+  "term": "Asteroid",
+  "def": "A small rocky or metal body circling the Sun. Most are in the asteroid belt between Mars and Jupiter.",
+  "lesson": "m2-l3-small-worlds-robots"
+ },
+ {
+  "id": "comet",
+  "term": "Comet",
+  "def": "A small body of ice and dust. Near the Sun its ice turns to gas and forms a glowing head and tail.",
+  "lesson": "m2-l3-small-worlds-robots"
+ },
+ {
+  "id": "dwarf-planet",
+  "term": "Dwarf planet",
+  "def": "A body circling the Sun that its own gravity has pulled round, but that has not cleared its path of other objects. Ceres and Pluto are dwarf planets.",
+  "lesson": "m2-l3-small-worlds-robots"
+ },
+ {
+  "id": "heliosphere",
+  "term": "Heliosphere",
+  "def": "The huge bubble blown by the solar wind, the stream of particles from the Sun. Voyager 1 crossed its edge in 2012.",
+  "lesson": "m2-l3-small-worlds-robots"
+ },
+ {
+  "id": "oort-cloud",
+  "term": "Oort cloud",
+  "def": "A vast, distant shell of icy bodies thought to surround the solar system. No one has seen it directly; long-period comets point to it.",
+  "lesson": "m2-l3-small-worlds-robots"
+ }
+]

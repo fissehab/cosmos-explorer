@@ -1,0 +1,124 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Other suns' planets · How We Know the Cosmos</title><meta name="description" content="Almost no exoplanet has been photographed. We find them from tiny dips and wobbles in their stars' light. Work out a transit depth with the app's numbers.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="course.css"><script src="course.js" defer></script></head>
+<body data-lesson="m4-l3-exoplanets">
+<a class="skip" href="#main">Skip to lesson</a>
+<header class="c-top"><a class="c-home" href="./">How We Know the Cosmos</a><button class="c-toc-btn" type="button" aria-controls="toc" aria-expanded="false">Contents</button><a class="c-app" href="../"><span aria-hidden="true">✦</span><span class="lbl">Open the 3D explorer</span></a></header>
+<nav id="toc" aria-label="Contents"></nav>
+<main id="main" class="lesson">
+ <p class="kicker">Intermediate · Module 4 · Lesson 3 · 30 min</p>
+ <h1>Other suns' planets</h1>
+ <section class="goals" aria-label="Goals"><h2 class="vh">Goals</h2><p>You will be able to:</p><ul><li>explain the two main ways planets around other stars are found;</li><li>work out how much a planet dims its star;</li><li>say what "habitable zone" does and does not mean.</li></ul></section>
+ <aside class="co predict"><p class="co-k">◇ Predict</p><p>More than 6,000 planets are known around other stars. Out of every hundred, how many do you think have been photographed?</p></aside>
+
+ <section><h2>Thousands of worlds, almost none seen</h2>
+  <p>A planet circling another star is an <dfn><a href="glossary.html#exoplanet">exoplanet</a></dfn>. The first one around a Sun-like star was found in 1995, circling 51 Pegasi. On 22 December 2026, NASA's Exoplanet Archive listed 6,488 confirmed exoplanets.</p>
+  <p>Only 99 of them were discovered in pictures: about 1.5%. A planet is billions of times fainter than its star and sits right beside it. So nearly all are found indirectly, from what they do to their star's light.</p>
+  <div class="tbl"><table>
+   <caption>Confirmed exoplanets by discovery method, NASA Exoplanet Archive, queried 22 Dec 2026.</caption>
+   <thead><tr><th>Method</th><th class="num">Planets</th><th class="num">Share</th></tr></thead>
+   <tbody>
+    <tr><td>Transit (the star dims)</td><td class="num">4,803</td><td class="num">74%</td></tr>
+    <tr><td>Radial velocity (the star wobbles)</td><td class="num">1,207</td><td class="num">19%</td></tr>
+    <tr><td>Microlensing</td><td class="num">296</td><td class="num">5%</td></tr>
+    <tr><td>Direct imaging</td><td class="num">99</td><td class="num">1.5%</td></tr>
+    <tr><td>Other methods</td><td class="num">83</td><td class="num">1%</td></tr>
+   </tbody>
+  </table></div>
+ </section>
+
+ <aside class="co myth"><p class="co-k">✕ A common mix-up</p><dl><dt>Common idea</dt><dd>Exoplanets are photographed, like the planets in pictures of our solar system.</dd><dt>What we see</dt><dd>About 98% were found without seeing the planet at all, from starlight alone. Pictures of exoplanet surfaces are artists' illustrations.</dd></dl></aside>
+
+ <section><h2>Method 1: the transit</h2>
+  <p>If a planet's orbit is edge-on to us, it crosses in front of its star once per orbit. This is a <dfn><a href="glossary.html#transit">transit</a></dfn>. The star dims by the fraction of its disc that the planet covers.</p>
+  <div class="eq" role="math" aria-label="delta equals R p over R star, squared"><var>δ</var> = <span class="frac"><span><var>R</var><sub>p</sub><sup>2</sup></span><span><var>R</var><sub>★</sub><sup>2</sup></span></span></div>
+  <dl class="where"><dt>δ</dt><dd>transit depth: the fraction of starlight blocked</dd><dt>R<sub>p</sub></dt><dd>radius of the planet, in km</dd><dt>R<sub>★</sub></dt><dd>radius of the star, in km</dd></dl>
+  <div class="worked"><p><strong>Worked example 1: Earth crossing the Sun.</strong> Earth's radius is <span class="num">6,371&nbsp;km</span> and the Sun's <span class="num">695,700&nbsp;km</span>. The ratio is 0.00916, and squared that is <span class="num">8.4×10<sup>−5</sup></span>. That is 84 parts per million (ppm): a dimming of less than one part in ten thousand.</p>
+   <p><strong>Worked example 2: an Earth crossing TRAPPIST-1.</strong> TRAPPIST-1 is a small red dwarf, 0.1192 times the Sun's radius, or <span class="num">82,900&nbsp;km</span>. Now the ratio is 6,371 / 82,900 = 0.0768. Squared, <var>δ</var> = <span class="num">0.0059</span>, or about 0.6%.</p>
+   <p>The same planet dims a small star 70 times more. TRAPPIST-1&nbsp;e is listed at 0.92 Earth radii, so <var>δ</var> should be about 0.50%. The archive's measured depth is 0.501%.</p></div>
+  <p>Small stars make small planets easy to spot. That is one reason so many known Earth-sized planets circle red dwarfs. The timing of the dips gives the period, and Kepler's third law then gives the orbit's size.</p>
+  <figure class="fig" id="f1">
+   <a class="shot" href="../#l=2&amp;o=TRAPPIST-1&amp;more=1&amp;ret=m4-l3-exoplanets.f1"><img src="img/m4-l3-trappist-1280.webp" srcset="img/m4-l3-trappist-720.webp 720w, img/m4-l3-trappist-1280.webp 1280w" sizes="(min-width:1081px) 680px, 100vw" width="1280" height="720" alt="TRAPPIST-1's card lists seven planets about Earth's size, all found by transits in 2016 and 2017." loading="eager" decoding="async"></a>
+   <figcaption>TRAPPIST-1's card: seven planets about Earth's width, with orbits from 36 hours to 19 days, all found by transits. The star itself is too faint for the app's main catalogue. <span class="tag data">NASA Exoplanet Archive, 21 Dec 2026</span> <a class="open3d" href="../#l=2&amp;o=TRAPPIST-1&amp;more=1&amp;ret=m4-l3-exoplanets.f1">Open this view →</a></figcaption>
+  </figure>
+  <p>TRAPPIST-1 is 40.7 light-years away, or about 12.5&nbsp;parsecs (pc). All seven orbits would fit well inside Mercury's: the outermost is 0.062&nbsp;AU from its star.</p>
+  <aside class="co maths"><details><summary><span class="co-k">∑ Deeper</span>&nbsp;Kepler's third law around another star</summary>
+   <p>Newton's form of Kepler's law, in AU and years, is <var>P</var><sup>2</sup> = <var>a</var><sup>3</sup>/<var>M</var>, with <var>M</var> in solar masses. TRAPPIST-1 has <var>M</var> = 0.0898. Planet e takes 6.101 days, or 0.016704 years.</p>
+   <p>Then <var>a</var><sup>3</sup> = 0.0898 × 0.016704<sup>2</sup> = 2.506×10<sup>−5</sup>, so <var>a</var> = 0.0293&nbsp;AU. The archive lists 0.02925&nbsp;AU. The transit timing, the star's mass and the orbit size all agree.</p>
+   <p>Depth needs one more thing: the star's radius. That comes from its brightness, temperature and distance, so a planet's size is only as good as its star's.</p>
+  </details></aside>
+ </section>
+
+ <section><h2>Method 2: the wobble</h2>
+  <p>A planet and its star both circle their shared centre of mass. So the star moves in a small loop, toward us and then away. Its light shifts slightly blue, then red. Measuring this is the <dfn><a href="glossary.html#radial-velocity">radial-velocity</a></dfn> method.</p>
+  <p>51 Pegasi b was found this way in 1995. Its star swings back and forth at about 56&nbsp;m/s, every 4.2 days. Jupiter moves our Sun by only about 12.5&nbsp;m/s, and Earth by about 9&nbsp;cm/s.</p>
+  <figure class="fig" id="f2">
+   <svg class="dg" viewBox="0 0 400 330" role="img" aria-labelledby="f2-t f2-d">
+    <title id="f2-t">A transit light curve and a radial-velocity curve</title>
+    <desc id="f2-d">Top: a star's brightness stays flat, dips with sloping sides while the planet crosses, then recovers. The depth equals the planet-to-star radius ratio squared. Bottom: the star's speed toward and away from us rises and falls smoothly, repeating each orbit. Its height K grows with the planet's mass.</desc>
+    <defs><marker id="f2-ah" viewBox="0 0 10 7" refX="9" refY="3.5" markerWidth="10" markerHeight="7" orient="auto-start-reverse"><path class="dg-ah" d="M0 0L10 3.5 0 7z"/></marker></defs>
+    <text class="dg-title" x="20" y="22">Transit: the star dims</text>
+    <path class="dg-obs" d="M30 60H150L165 100H245L260 60H380"/>
+    <line class="dg-scaf" x1="205" y1="60" x2="205" y2="100"/><line class="dg-scaf" x1="197" y1="60" x2="213" y2="60"/><line class="dg-scaf" x1="197" y1="100" x2="213" y2="100"/>
+    <text class="dg-lbl-s" x="268" y="96">depth = (Rp/R★)²</text>
+    <text class="dg-lbl-s dg-dim" x="30" y="50">brightness</text>
+    <text class="dg-lbl-e dg-dim" x="380" y="128">time (hours)</text>
+    <text class="dg-title" x="20" y="172">Radial velocity: the star wobbles</text>
+    <line class="dg-scaf dg-dash" x1="30" y1="245" x2="380" y2="245"/>
+    <path class="dg-focus" d="M30.0 245.0 L35.8 239.1 L41.7 233.3 L47.5 227.7 L53.3 222.7 L59.2 218.1 L65.0 214.3 L70.8 211.1 L76.7 208.9 L82.5 207.5 L88.3 207.0 L94.2 207.5 L100.0 208.9 L105.8 211.1 L111.7 214.3 L117.5 218.1 L123.3 222.7 L129.2 227.7 L135.0 233.3 L140.8 239.1 L146.7 245.0 L152.5 250.9 L158.3 256.7 L164.2 262.3 L170.0 267.3 L175.8 271.9 L181.7 275.7 L187.5 278.9 L193.3 281.1 L199.2 282.5 L205.0 283.0 L210.8 282.5 L216.7 281.1 L222.5 278.9 L228.3 275.7 L234.2 271.9 L240.0 267.3 L245.8 262.3 L251.7 256.7 L257.5 250.9 L263.3 245.0 L269.2 239.1 L275.0 233.3 L280.8 227.7 L286.7 222.7 L292.5 218.1 L298.3 214.3 L304.2 211.1 L310.0 208.9 L315.8 207.5 L321.7 207.0 L327.5 207.5 L333.3 208.9 L339.2 211.1 L345.0 214.3 L350.8 218.1 L356.7 222.7 L362.5 227.7 L368.3 233.3 L374.2 239.1 L380.0 245.0"/>
+    <line class="dg-scaf" x1="88" y1="243" x2="88" y2="209" marker-end="url(#f2-ah)"/><text class="dg-lbl-s" x="96" y="236">K</text>
+    <text class="dg-lbl" x="205" y="198">away: redder</text>
+    <text class="dg-lbl" x="320" y="276">toward: bluer</text>
+    <text class="dg-lbl-e dg-dim" x="380" y="318">time (days)</text>
+   </svg>
+   <figcaption>Shapes are sketches, not real data. A transit lasts hours; a wobble repeats every orbit. Transits give the planet's size, wobbles its mass. <span class="tag illus">Diagram</span> <a class="open3d" href="../#l=2&amp;o=51%20Peg&amp;ret=m4-l3-exoplanets.f2">Open 51 Pegasi →</a></figcaption>
+   <details class="dg-text"><summary>Text version</summary><p>Top: brightness against time. The line is flat, slopes down as the planet starts to cross, stays low, then climbs back. The drop equals the planet's radius over the star's radius, squared. Bottom: the star's speed along our line of sight against time. It swings smoothly between moving away (light shifted redder) and moving toward us (bluer). The swing's height, K, grows with the planet's mass.</p></details>
+  </figure>
+  <p>A wobble gives the planet's mass, but only a lower limit, since we rarely know the orbit's tilt. It gives no size at all. So 51 Peg's card says "estimated from its mass, about 14× Earth's width". Proxima's two planets are listed the same way.</p>
+ </section>
+
+ <aside class="co key"><p class="co-k">◆ Key idea</p><p>Nearly every exoplanet is known from its star's light: a dip gives its size, a wobble its mass. Together they give its density, and so whether it is rock or gas.</p></aside>
+
+ <section><h2>Where the known planets are</h2>
+  <p>Switch on "Planet hosts" in the app to see 3,922 host stars within 3,260 light-years, or 1,000&nbsp;pc. One patch of sky stands out.</p>
+  <figure class="fig" id="f3">
+   <a class="shot" href="../#l=2&amp;v=exo&amp;d=5800&amp;ret=m4-l3-exoplanets.f3"><img src="img/m4-l3-hosts-1280.webp" srcset="img/m4-l3-hosts-720.webp 720w, img/m4-l3-hosts-1280.webp 1280w" sizes="(min-width:1081px) 680px, 100vw" width="1280" height="720" alt="Nearby stars seen from far outside. A green plume of planet hosts streams out toward Lyra and Cygnus, top right." loading="lazy" decoding="async"></a>
+   <figcaption>The green plume at the top right is about 1,400 host stars, all in the one field the Kepler telescope stared at, toward Lyra and Cygnus. Hosts elsewhere are lost among ordinary stars at this distance. <span class="tag data">NASA Exoplanet Archive, 21 Dec 2026</span> <a class="open3d" href="../#l=2&amp;v=exo&amp;d=5800&amp;ret=m4-l3-exoplanets.f3">Open this view →</a></figcaption>
+  </figure>
+  <p>NASA's Kepler telescope watched about 100 square degrees of sky from 2009 to 2013. That is about 0.25% of the sky, yet it holds over a third of the app's hosts. The map shows where we looked, not where planets are.</p>
+ </section>
+
+ <section><h2>Habitable is not inhabited</h2>
+  <p>The <dfn><a href="glossary.html#habitable-zone">habitable zone</a></dfn> is the range of distances where a planet could keep liquid water on its surface. That needs the right atmosphere too. It says nothing about life.</p>
+  <p>Proxima Centauri b, the nearest exoplanet, orbits in its star's habitable zone. Nobody knows whether it has an atmosphere at all. The James Webb Space Telescope found that TRAPPIST-1&nbsp;b, the innermost planet, has no thick atmosphere.</p>
+ </section>
+
+ <aside class="co try"><p class="co-k">▶ Try it in 3D</p><ol><li>Open TRAPPIST-1 with More. Pick a planet and work out its transit depth from its width.</li><li>Open 51 Pegasi and read how its planet was found.</li><li>Switch on Planet hosts and zoom out. Find the Kepler field.</li></ol><a class="btn-3d" href="../#l=2&amp;o=TRAPPIST-1&amp;more=1&amp;ret=m4-l3-exoplanets">Open in 3D </a>
+  <p>More: <a href="../#l=2&amp;o=51%20Peg&amp;ret=m4-l3-exoplanets">51 Pegasi</a> · <a href="../#l=2&amp;o=Proxima%20Centauri&amp;more=1&amp;ret=m4-l3-exoplanets">Proxima Centauri</a> · <a href="../#l=2&amp;v=exo&amp;d=5800&amp;ret=m4-l3-exoplanets">Planet hosts</a></p></aside>
+
+ <section class="co check" aria-labelledby="chk"><h2 id="chk"><span class="co-k">? Check</span></h2>
+  <!-- targets: most exoplanets are photographed -->
+  <details><summary>How were most known exoplanets found? (a) photographed by big telescopes (b) from dips in their stars' light (c) by spacecraft visiting them</summary><p><strong>(b).</strong> About 74% were found by transits. Not quite (a): only 99 of 6,488 were found in images, about 1.5%. Not quite (c): no spacecraft has left the solar system's neighbourhood; Voyager 1 would need 75,000 years to reach Proxima. (Targets "most exoplanets are photographed".)</p></details>
+  <!-- targets: most exoplanets are photographed -->
+  <details><summary>A planet twice Earth's width crosses a Sun-like star. How deep is the dip? (a) 84 ppm (b) 168 ppm (c) about 340 ppm</summary><p><strong>(c).</strong> Depth goes as radius squared: 2<sup>2</sup> × 84 = 336&nbsp;ppm. Not quite (a): that is Earth's own dip. Not quite (b): doubling the width quadruples the area, not doubles it. (Targets "most exoplanets are photographed": we measure dips, not pictures.)</p></details>
+  <!-- targets: habitable means inhabited -->
+  <details><summary>Proxima b is in its star's habitable zone. What does that tell us? (a) it has life (b) it has oceans (c) it is at a distance where water could be liquid, given an atmosphere</summary><p><strong>(c).</strong> The habitable zone is only about temperature. Not quite (b): we do not even know if Proxima b has air. Not quite (a): nothing so far shows life on any exoplanet. (Targets "habitable means inhabited".)</p></details>
+ </section>
+
+ <section class="know"><h2>How we know</h2><p>Space telescopes such as Kepler and TESS watch hundreds of thousands of stars for dips. Ground spectrographs measure wobbles of under a metre per second. A candidate becomes "confirmed" only once other causes, such as an eclipsing pair of stars, are ruled out.</p><h2>What we don't know</h2><p>Most planets have a size or a mass, rarely both. We do not know how common true Earth twins are around Sun-like stars, because their dips are so shallow. Nobody knows yet whether any exoplanet has life.</p></section>
+ <section class="sources"><h2>Sources</h2><ol>
+  <li>NASA Exoplanet Archive, Planetary Systems Composite Parameters table, queried 22 Dec 2026: 6,488 confirmed planets; methods as tabled; TRAPPIST-1 (<var>R</var><sub>★</sub> = 0.1192&nbsp;R☉, <var>M</var><sub>★</sub> = 0.0898&nbsp;M☉, planet e 0.920 Earth radii, depth 0.5012%, <var>a</var> = 0.02925&nbsp;AU); 51 Peg b (<var>K</var> = 55.77&nbsp;m/s). <a href="https://exoplanetarchive.ipac.caltech.edu/">exoplanetarchive.ipac.caltech.edu</a></li>
+  <li>Cosmos Explorer cards for TRAPPIST-1, 51 Pegasi and Proxima Centauri, and the Planet hosts layer (3,922 hosts within 1,000&nbsp;pc; archive data of 21 Dec 2026), read 22 Dec 2026.</li>
+  <li>Mayor, M. &amp; Queloz, D. (1995), "A Jupiter-mass companion to a solar-type star", <i>Nature</i> 378, 355. <a href="https://doi.org/10.1038/378355a0">doi:10.1038/378355a0</a></li>
+  <li>Agol, E. et al. (2021), "Refining the transit-timing and photometric analysis of TRAPPIST-1", <i>PSJ</i> 2, 1. <a href="https://doi.org/10.3847/PSJ/abd022">doi:10.3847/PSJ/abd022</a></li>
+  <li>Wright, J. T. (2018), "Radial velocities as an exoplanet discovery method", in <i>Handbook of Exoplanets</i> (Jupiter's pull on the Sun, about 12.5&nbsp;m/s; Earth's, about 9&nbsp;cm/s). <a href="https://arxiv.org/abs/1707.07983">arXiv:1707.07983</a></li>
+  <li>NASA/JPL, "Where Kepler sees" (PIA11983): a field of about 100 square degrees in Cygnus and Lyra. <a href="https://www.jpl.nasa.gov/images/pia11983-where-kepler-sees/">jpl.nasa.gov</a></li>
+  <li>Greene, T. P. et al. (2023), "Thermal emission from the Earth-sized exoplanet TRAPPIST-1 b using JWST", <i>Nature</i> 618, 39. <a href="https://doi.org/10.1038/s41586-023-05951-7">doi:10.1038/s41586-023-05951-7</a></li>
+  <li>Sun's radius 695,700&nbsp;km: IAU 2015 Resolution B3 (nominal solar radius). Earth's mean radius 6,371&nbsp;km: NASA Earth Fact Sheet. <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html">nssdc.gsfc.nasa.gov</a></li>
+ </ol></section>
+ <button class="done-btn" type="button">Mark as read</button>
+ <nav class="pn" aria-label="Lesson"><a rel="prev" href="m4-l2-weighing-worlds.html">← Newton: weighing worlds</a><a rel="next" href="m5-l1-parallax-brightness.html">Parallax and brightness →</a></nav>
+</main>
+<footer class="c-foot">Part of <a href="../">Cosmos Explorer</a>. Pictures are taken from the explorer; credits on the <a href="./#cred">course home</a>.</footer>
+</body></html>

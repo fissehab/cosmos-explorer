@@ -1,0 +1,104 @@
+[
+ {
+  "id": "light-year",
+  "term": "Light-year",
+  "def": "The distance light travels in one year: about 9.46 trillion km, or about 63,000 AU. It measures distance, not time.",
+  "lesson": "m3-l1-light-year"
+ },
+ {
+  "id": "constellation",
+  "term": "Constellation",
+  "def": "A pattern of stars as seen from Earth, and the area of sky around it. The IAU recognises 88. Its stars are usually at very different distances.",
+  "lesson": "m3-l2-constellations"
+ },
+ {
+  "id": "asterism",
+  "term": "Asterism",
+  "def": "A well-known star pattern that is not one of the 88 official constellations, such as the Big Dipper, which is part of Ursa Major.",
+  "lesson": "m3-l2-constellations"
+ },
+ {
+  "id": "ecliptic",
+  "term": "Ecliptic",
+  "def": "The path the Sun appears to follow against the stars over a year. It is Earth's orbit seen from Earth.",
+  "lesson": "m3-l3-zodiac"
+ },
+ {
+  "id": "zodiac",
+  "term": "Zodiac",
+  "def": "The band of constellations along the ecliptic. Under the official borders, the Sun crosses 13 of them, including Ophiuchus.",
+  "lesson": "m3-l3-zodiac"
+ },
+ {
+  "id": "precession",
+  "term": "Precession",
+  "def": "The slow wobble of Earth's spin axis, like a spinning top, taking about 26,000 years. It shifts the seasons against the stars.",
+  "lesson": "m3-l3-zodiac"
+ },
+ {
+  "id": "ellipse",
+  "term": "Ellipse",
+  "def": "A stretched circle. Every orbit is an ellipse, with the body it circles at one focus.",
+  "lesson": "m4-l1-kepler"
+ },
+ {
+  "id": "semi-major-axis",
+  "term": "Semi-major axis",
+  "def": "Half the longest width of an elliptical orbit, written a. It is the orbit's average distance and sets its period.",
+  "lesson": "m4-l1-kepler"
+ },
+ {
+  "id": "eccentricity",
+  "term": "Eccentricity",
+  "def": "How stretched an orbit is, written e: 0 is a circle, and values close to 1 are long and thin. Earth's is 0.017; comet 67P's is 0.64.",
+  "lesson": "m4-l1-kepler"
+ },
+ {
+  "id": "astronomical-unit",
+  "term": "Astronomical unit (AU)",
+  "def": "Earth's average distance from the Sun, fixed at exactly 149,597,870.7 km. Used for distances within planetary systems.",
+  "lesson": "m4-l1-kepler"
+ },
+ {
+  "id": "gravitational-constant",
+  "term": "Gravitational constant (G)",
+  "def": "The number that sets the strength of gravity in Newton's law: about 6.674×10⁻¹¹ N m²/kg².",
+  "lesson": "m4-l2-weighing-worlds"
+ },
+ {
+  "id": "inverse-square-law",
+  "term": "Inverse-square law",
+  "def": "A rule where something weakens with the square of distance: twice as far, a quarter as strong. Gravity and light both follow it.",
+  "lesson": "m4-l2-weighing-worlds"
+ },
+ {
+  "id": "surface-gravity",
+  "term": "Surface gravity",
+  "def": "How strongly a world pulls on things at its surface, often given in g, where Earth's is 1 g. It depends on the world's mass and radius.",
+  "lesson": "m4-l2-weighing-worlds"
+ },
+ {
+  "id": "exoplanet",
+  "term": "Exoplanet",
+  "def": "A planet orbiting a star other than the Sun. The first around a Sun-like star was found in 1995.",
+  "lesson": "m4-l3-exoplanets"
+ },
+ {
+  "id": "transit",
+  "term": "Transit",
+  "def": "When a planet crosses in front of its star as seen from Earth, dimming it slightly. The dip's depth gives the planet's size.",
+  "lesson": "m4-l3-exoplanets"
+ },
+ {
+  "id": "radial-velocity",
+  "term": "Radial velocity",
+  "def": "A star's speed toward or away from us, measured from shifts in its light. A planet makes its star's radial velocity swing back and forth.",
+  "lesson": "m4-l3-exoplanets"
+ },
+ {
+  "id": "habitable-zone",
+  "term": "Habitable zone",
+  "def": "The range of distances from a star where a planet with the right atmosphere could keep liquid water on its surface. It says nothing about life.",
+  "lesson": "m4-l3-exoplanets"
+ }
+]

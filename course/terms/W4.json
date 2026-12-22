@@ -1,0 +1,110 @@
+[
+ {
+  "id": "redshift",
+  "term": "Redshift (z)",
+  "def": "The stretch of light toward longer wavelengths: 1 + z is the observed wavelength divided by the emitted one. For distant galaxies, it measures how much the universe has grown since the light left.",
+  "lesson": "m7-l1-hubble-law"
+ },
+ {
+  "id": "scale-factor",
+  "term": "Scale factor",
+  "def": "A number, written a, that tracks the size of the universe. It equals 1 today, and 1 + z = 1/a for light emitted at scale factor a.",
+  "lesson": "m7-l1-hubble-law"
+ },
+ {
+  "id": "hubble-lemaitre-law",
+  "term": "Hubble–Lemaître law",
+  "def": "Galaxies recede at a speed proportional to their distance: v = H₀ d. Found by Lemaître in 1927 and Hubble in 1929.",
+  "lesson": "m7-l1-hubble-law"
+ },
+ {
+  "id": "hubble-constant",
+  "term": "Hubble constant (H₀)",
+  "def": "Today's expansion rate of the universe, in km/s per megaparsec. The early universe gives about 67.4; the local distance ladder gives about 73.5.",
+  "lesson": "m7-l1-hubble-law"
+ },
+ {
+  "id": "megaparsec",
+  "term": "Megaparsec (Mpc)",
+  "def": "A million parsecs, about 3.26 million light-years. The usual unit for distances between galaxies.",
+  "lesson": "m7-l1-hubble-law"
+ },
+ {
+  "id": "peculiar-velocity",
+  "term": "Peculiar velocity",
+  "def": "A galaxy's own motion through space, on top of the expansion, caused by the pull of its neighbours. It is typically a few hundred km/s.",
+  "lesson": "m7-l1-hubble-law"
+ },
+ {
+  "id": "distance-ladder",
+  "term": "Distance ladder",
+  "def": "The chain of methods used to measure distance, each calibrating the next. Its rungs: radar, parallax, Cepheids and red giants, then Type Ia supernovae.",
+  "lesson": "m7-l1-hubble-law"
+ },
+ {
+  "id": "standard-candle",
+  "term": "Standard candle",
+  "def": "An object whose true brightness is known, such as a Cepheid star or a Type Ia supernova. Comparing true and apparent brightness gives its distance.",
+  "lesson": "m7-l1-hubble-law"
+ },
+ {
+  "id": "hubble-tension",
+  "term": "Hubble tension",
+  "def": "The disagreement between the Hubble constant measured nearby, about 73.5, and the early-universe value, about 67.4. Nobody knows yet what causes it.",
+  "lesson": "m7-l1-hubble-law"
+ },
+ {
+  "id": "lookback-time",
+  "term": "Lookback time",
+  "def": "How long the light from an object has been travelling to us. We see the object as it was that long ago.",
+  "lesson": "m7-l2-three-distances"
+ },
+ {
+  "id": "light-travel-distance",
+  "term": "Light-travel distance",
+  "def": "The lookback time multiplied by the speed of light. It is a time of flight in disguise, not a position.",
+  "lesson": "m7-l2-three-distances"
+ },
+ {
+  "id": "proper-distance",
+  "term": "Proper distance",
+  "def": "The distance to an object at one moment, as if rulers could be laid out with the expansion frozen. The app's cards call today's value \"Distance today\".",
+  "lesson": "m7-l2-three-distances"
+ },
+ {
+  "id": "recombination",
+  "term": "Recombination",
+  "def": "The moment, about 380,000 years after the Big Bang, when electrons joined nuclei to form atoms. Light could then travel freely.",
+  "lesson": "m7-l3-cmb-horizons"
+ },
+ {
+  "id": "cosmic-microwave-background",
+  "term": "Cosmic microwave background (CMB)",
+  "def": "The light released at recombination, now stretched into microwaves. It fills the sky at 2.7255 K, the oldest light we can see.",
+  "lesson": "m7-l3-cmb-horizons"
+ },
+ {
+  "id": "hubble-radius",
+  "term": "Hubble radius",
+  "def": "The distance c/H₀, where the recession speed today equals the speed of light. It is about 14.5 billion light-years in the app's model.",
+  "lesson": "m7-l3-cmb-horizons"
+ },
+ {
+  "id": "event-horizon-cosmic",
+  "term": "Event horizon (cosmic)",
+  "def": "The boundary beyond which light sent today will never arrive, because expansion is speeding up. It is about 16.7 billion light-years away in the app's model. Not the same as a black hole's event horizon.",
+  "lesson": "m7-l3-cmb-horizons"
+ },
+ {
+  "id": "observable-universe",
+  "term": "Observable universe",
+  "def": "The region from which light has had time to reach us since the Big Bang. Its edge, where the CMB comes from, is about 45 to 46 billion light-years away.",
+  "lesson": "m7-l3-cmb-horizons"
+ },
+ {
+  "id": "particle-horizon",
+  "term": "Particle horizon",
+  "def": "The greatest distance from which any signal could have reached us since the Big Bang: about 46 billion light-years today.",
+  "lesson": "m7-l3-cmb-horizons"
+ }
+]

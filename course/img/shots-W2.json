@@ -1,0 +1,228 @@
+[
+ {
+  "id": "m3-l1-radio-ring",
+  "lesson": "m3-l1-light-year",
+  "owner": "W2",
+  "link": "#l=2&z=Our%20radio%20reach",
+  "steps": [],
+  "viewport": [
+   1280,
+   720
+  ],
+  "dpr": 1,
+  "chrome": "scene",
+  "settle": 4000,
+  "widths": [
+   1280,
+   720
+  ],
+  "alt": "A dashed ring around the Sun marks how far our radio signals have travelled, about 100 light-years.",
+  "mustShow": "dashed radio-reach band and its label, camera past 110 ly",
+  "taken": "2026-12-22",
+  "bytes": {
+   "1280": 217116,
+   "720": 79200
+  }
+ },
+ {
+  "id": "m3-l1-proxima",
+  "lesson": "m3-l1-light-year",
+  "owner": "W2",
+  "link": "#l=2&o=Proxima%20Centauri",
+  "steps": [],
+  "viewport": [
+   1280,
+   720
+  ],
+  "dpr": 1,
+  "chrome": "card",
+  "settle": 3000,
+  "widths": [
+   1280,
+   720
+  ],
+  "alt": "Proxima Centauri's card: 4.23 light-years away, so the light we see left it in about 2023.",
+  "mustShow": "card with Distance and 'The light you see left in' rows",
+  "taken": "2026-12-22",
+  "bytes": {
+   "1280": 111148,
+   "720": 30524
+  }
+ },
+ {
+  "id": "m3-l2-orion-sun",
+  "lesson": "m3-l2-constellations",
+  "owner": "W2",
+  "link": "#l=2&o=Orion&v=con,art",
+  "steps": [],
+  "viewport": [
+   1280,
+   720
+  ],
+  "dpr": 1,
+  "chrome": "scene",
+  "settle": 5000,
+  "widths": [
+   1280,
+   720
+  ],
+  "alt": "From the Sun, Orion's stick figure and Johan Meuris's drawing of the hunter fit the stars.",
+  "mustShow": "lines and art aligned",
+  "taken": "2026-12-22",
+  "bytes": {
+   "1280": 134392,
+   "720": 41660
+  }
+ },
+ {
+  "id": "m3-l2-orion-side",
+  "lesson": "m3-l2-constellations",
+  "owner": "W2",
+  "link": "#l=2&o=Orion&v=con,art&side=1",
+  "steps": [],
+  "viewport": [
+   1280,
+   720
+  ],
+  "dpr": 1,
+  "chrome": "scene",
+  "settle": 5000,
+  "widths": [
+   1280,
+   720
+  ],
+  "alt": "Seen from the side, Orion's lines stretch into a long zigzag and the drawing fades away.",
+  "mustShow": "lines distorted, art faded",
+  "taken": "2026-12-22",
+  "bytes": {
+   "1280": 64972,
+   "720": 18024
+  }
+ },
+ {
+  "id": "m3-l3-zodiac",
+  "lesson": "m3-l3-zodiac",
+  "owner": "W2",
+  "link": "#l=2&o=Sagittarius&v=zod",
+  "steps": [],
+  "viewport": [
+   1280,
+   720
+  ],
+  "dpr": 1,
+  "chrome": "scene",
+  "settle": 4000,
+  "widths": [
+   1280,
+   720
+  ],
+  "alt": "The zodiac band crosses the Milky Way. A label marks the Sun's place today, in front of Sagittarius.",
+  "mustShow": "the band, with today's constellation",
+  "taken": "2026-12-22",
+  "time": "2026-12-22T12:00Z",
+  "bytes": {
+   "1280": 110934,
+   "720": 34508
+  }
+ },
+ {
+  "id": "m4-l1-67p-orbit",
+  "lesson": "m4-l1-kepler",
+  "owner": "W2",
+  "link": "#l=1&o=comet67p&t=2021-12-28T12:00&d=9&el=60",
+  "steps": [],
+  "viewport": [
+   1280,
+   720
+  ],
+  "dpr": 1,
+  "chrome": "scene",
+  "settle": 4000,
+  "widths": [
+   1280,
+   720
+  ],
+  "alt": "Comet 67P near the Sun. Its off-centre orbit loops from near Earth's path out beyond Jupiter's.",
+  "mustShow": "the whole ellipse",
+  "taken": "2026-12-22",
+  "bytes": {
+   "1280": 158118,
+   "720": 47650
+  }
+ },
+ {
+  "id": "m4-l2-jupiter-gravity",
+  "lesson": "m4-l2-weighing-worlds",
+  "owner": "W2",
+  "link": "#l=1&o=jupiter&t=2026-12-22T12:00&more=1",
+  "steps": [],
+  "viewport": [
+   1280,
+   720
+  ],
+  "dpr": 1,
+  "chrome": "card",
+  "settle": 4000,
+  "widths": [
+   1280,
+   720
+  ],
+  "alt": "Jupiter's card shows a surface gravity of 2.53 g, set by its mass and size.",
+  "mustShow": "the Surface gravity row",
+  "taken": "2026-12-22",
+  "bytes": {
+   "1280": 122158,
+   "720": 41760
+  }
+ },
+ {
+  "id": "m4-l3-trappist",
+  "lesson": "m4-l3-exoplanets",
+  "owner": "W2",
+  "link": "#l=2&o=TRAPPIST-1&more=1",
+  "steps": [],
+  "viewport": [
+   1280,
+   720
+  ],
+  "dpr": 1,
+  "chrome": "card",
+  "settle": 3000,
+  "widths": [
+   1280,
+   720
+  ],
+  "alt": "TRAPPIST-1's card lists seven planets about Earth's size, all found by transits in 2016 and 2017.",
+  "mustShow": "the planet table",
+  "taken": "2026-12-22",
+  "bytes": {
+   "1280": 120234,
+   "720": 35278
+  }
+ },
+ {
+  "id": "m4-l3-hosts",
+  "lesson": "m4-l3-exoplanets",
+  "owner": "W2",
+  "link": "#l=2&v=exo&d=5800",
+  "steps": [],
+  "viewport": [
+   1280,
+   720
+  ],
+  "dpr": 1,
+  "chrome": "scene",
+  "settle": 4000,
+  "widths": [
+   1280,
+   720
+  ],
+  "alt": "Nearby stars seen from far outside. A green plume of planet hosts streams out toward Lyra and Cygnus, top right.",
+  "mustShow": "the host points, especially the Kepler-field plume",
+  "taken": "2026-12-22",
+  "bytes": {
+   "1280": 192624,
+   "720": 77484
+  }
+ }
+]
