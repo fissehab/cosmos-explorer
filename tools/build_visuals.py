@@ -31,7 +31,7 @@ def r(x, n=5):
 
 def main():
     out = {"stars": {}, "xstars": [], "photos": [], "discs": [], "dwarfs": {}, "orbits": [], "lineup": [], "credits": []}
-    srcs = sorted(glob.glob(os.path.join(HERE, "visuals", "*.json")))
+    srcs = sorted(p for p in glob.glob(os.path.join(HERE, "visuals", "*.json")) if not p.endswith("_spec.json"))
     files = {os.path.basename(p)[:-5]: json.load(open(p)) for p in srcs}
     for name, F in files.items():
         for s in F.get("photos", []) + F.get("objects", []):

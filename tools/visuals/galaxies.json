@@ -1,0 +1,1403 @@
+{
+ "note": "Galaxy photographs (task 'galaxies'), spec copied from the asset agent; processing commands recorded per entry.",
+ "galaxies": [
+  {
+   "name": "Bode's Galaxy (M81)",
+   "aliases": [
+    "M81",
+    "NGC 3031",
+    "Bode's Galaxy"
+   ],
+   "mode": "disc",
+   "file": "gal_m81.webp",
+   "obj_ra": 148.88822,
+   "obj_dec": 69.06529,
+   "obj_pos_src": "NED preferred position (2017ApJS..233....3T)",
+   "dist_mly": 11.839,
+   "dist_text": "about 12 million light-years",
+   "dist_src": "Cepheid distance 3.63 Mpc (Freedman et al. 2001, ApJ 553, 47)",
+   "level": 4,
+   "pa": 330.2,
+   "inc": 59.0,
+   "i_src": "de Blok et al. 2008 (THINGS HI kinematics), as listed in Walter et al. 2008 (VizieR J/AJ/136/2563): i 59, PA 330",
+   "plane_mly": 0.12054,
+   "plane_side_arcmin": 35.0,
+   "processing": "Deprojected with tools/deproject_galaxy.py: python3 tools/deproject_galaxy.py <scratch>/sky/m81.webp tex/gal_m81.webp --fov 58.87x32.87 --rot=90.2 --pa 330.2 --inc 59.0 --side 35 --off=1.392,-15.240 --max 2048 --mly 11.84",
+   "d25_arcmin": 26.9,
+   "diam_text": "about 93,000 light-years (to the standard faint edge, D25)",
+   "d25_src": "RC3 (de Vaucouleurs et al. 1991, VizieR VII/155)",
+   "type": "Spiral galaxy",
+   "facility": "KPNO 0.9-metre telescope (Mosaic camera), visible light",
+   "false_colour": false,
+   "colours": "Close to natural colour, from blue, green, red and near-infrared filters. Extra red from a hydrogen filter marks glowing gas where stars are forming.",
+   "title": "Galaxies M81 & M82",
+   "credit": "T.A. Rector (University of Alaska Anchorage) and NOIRLab/NSF/AURA",
+   "licence": "CC BY 4.0",
+   "page": "https://noirlab.edu/public/images/noao-m81m82/",
+   "url": "https://noirlab.edu/public/media/archives/images/large/noao-m81m82.jpg",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 12 million light-years"
+    ],
+    [
+     "Width",
+     "about 93,000 light-years"
+    ],
+    [
+     "Central black hole",
+     "about 70 million times the Sun's mass (Devereux et al. 2003)"
+    ]
+   ],
+   "how": "This picture was taken with the Kitt Peak 0.9-metre telescope (NOIRLab, released 2020). It has been turned face-on using the disc's measured tilt of 59°. From Earth's side it matches the photograph exactly. From other angles it is the same picture on a thin disc, so those views are approximate.",
+   "unk": "Streams of gas link M81 with M82 and NGC 3077 after a close pass long ago. How much that encounter reshaped M81's own arms is still debated.",
+   "kb": 76,
+   "note": "Same frame also holds M82 (cut away by the deprojection). AVM placement confirmed against Gaia DR3: 143 stars, rms 1.2 arcsec; the ~9' offset in the notes is just the framing on M81+M82."
+  },
+  {
+   "name": "Sculptor Galaxy (NGC 253)",
+   "aliases": [
+    "NGC 253",
+    "Sculptor Galaxy",
+    "Silver Coin"
+   ],
+   "mode": "disc",
+   "file": "gal_ngc253.webp",
+   "obj_ra": 11.88804,
+   "obj_dec": -25.28808,
+   "obj_pos_src": "NED preferred position (2016ApJS..224...18P)",
+   "dist_mly": 12.068,
+   "dist_text": "about 12 million light-years",
+   "dist_src": "TRGB 3.70 Mpc, PHANGS distance compilation (Anand et al. 2021) as tabulated in Leroy et al. 2021, ApJS 257, 43",
+   "level": 5,
+   "pa": 52.5,
+   "inc": 78.5,
+   "i_src": "PA 52.5 from PHANGS-ALMA (Leroy et al. 2021); i 78.5 from CO kinematics as quoted by Lucero et al. 2015 (MNRAS 450, 3935), whose HI fit gives 76",
+   "plane_mly": 0.12637,
+   "plane_side_arcmin": 36.0,
+   "processing": "Deprojected with tools/deproject_galaxy.py: python3 tools/deproject_galaxy.py <scratch>/sky/n253.webp tex/gal_ngc253.webp --fov 40.58x32.09 --rot=0.0 --pa 52.5 --inc 78.5 --side 36 --off=0.393,0.763 --max 2048 --mly 12.07",
+   "d25_arcmin": 27.5,
+   "diam_text": "about 97,000 light-years (to the standard faint edge, D25)",
+   "d25_src": "RC3 (de Vaucouleurs et al. 1991, VizieR VII/155)",
+   "type": "Starburst spiral galaxy",
+   "facility": "ESO VLT Survey Telescope (OmegaCAM), visible light",
+   "false_colour": false,
+   "colours": "Blue, red and near-infrared filters shown as blue, green and red, so the colours look close to natural. Brown streaks are dust.",
+   "title": "Wide-field view of NGC 253 from the VLT Survey Telescope",
+   "credit": "ESO/INAF-VST. Acknowledgement: A. Grado/L. Limatola/INAF-Capodimonte Observatory",
+   "licence": "CC BY 4.0",
+   "page": "https://www.eso.org/public/images/eso1152a/",
+   "url": "https://cdn.eso.org/images/large/eso1152a.jpg",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 12 million light-years"
+    ],
+    [
+     "Width",
+     "about 97,000 light-years"
+    ],
+    [
+     "New stars made each year",
+     "about 5 times the Sun's mass (Leroy et al. 2021)"
+    ]
+   ],
+   "how": "This picture was taken with ESO's VLT Survey Telescope in Chile (2011). It has been turned face-on using the disc's measured tilt of about 78°. From Earth's side it matches the photograph exactly. From other angles it is the same picture on a thin disc, so those views are approximate.",
+   "unk": "Its centre is making stars fast and blowing gas out above the disc. How long this starburst can last before the gas runs out is unclear.",
+   "kb": 182,
+   "note": "Seen nearly edge-on, so the face-on view is stretched about 5 times across the disc and is soft in that direction."
+  },
+  {
+   "name": "NGC 55",
+   "aliases": [
+    "NGC 55",
+    "Caldwell 72",
+    "String of Pearls"
+   ],
+   "mode": "disc",
+   "file": "gal_ngc55.webp",
+   "obj_ra": 3.72335,
+   "obj_dec": -39.19657,
+   "obj_pos_src": "NED preferred position (2006AJ....131.1163S)",
+   "dist_mly": 6.301,
+   "dist_text": "about 6.3 million light-years",
+   "dist_src": "LVDB v1.1.3 (Pace 2024), distance modulus 26.43 from McConnachie 2012; matches the app catalogue (ngc_0055)",
+   "level": 4,
+   "pa": 109.7,
+   "inc": 79.0,
+   "i_src": "PA 109.7 (inner disc) from Westmeier, Koribalski & Braun 2013 (MNRAS 434, 3511) HI tilted rings, whose inclination falls from 85 to 65 outwards; i 79 from Puche, Carignan & Wainscoat 1991",
+   "plane_mly": 0.06965,
+   "plane_side_arcmin": 38.0,
+   "processing": "Deprojected with tools/deproject_galaxy.py: python3 tools/deproject_galaxy.py <scratch>/sky/n55.webp tex/gal_ngc55.webp --fov 34.88x31.80 --rot=0.0 --pa 109.7 --inc 79.0 --side 38 --off=-2.169,1.345 --max 2048 --mly 6.3012",
+   "d25_arcmin": 32.4,
+   "diam_text": "about 59,000 light-years (to the standard faint edge, D25)",
+   "d25_src": "RC3 (de Vaucouleurs et al. 1991, VizieR VII/155)",
+   "type": "Edge-on barred spiral galaxy",
+   "facility": "MPG/ESO 2.2-metre telescope (Wide Field Imager), visible light",
+   "false_colour": false,
+   "colours": "Close to natural colour from blue, green and red filters. Pink patches are glowing hydrogen where stars are forming.",
+   "title": "Irregular galaxy NGC 55",
+   "credit": "ESO",
+   "licence": "CC BY 4.0",
+   "page": "https://www.eso.org/public/images/eso0914a/",
+   "url": "https://cdn.eso.org/images/large/eso0914a.jpg",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 6.3 million light-years"
+    ],
+    [
+     "Width",
+     "about 59,000 light-years"
+    ],
+    [
+     "Tilt of its gas disc",
+     "changes from about 85° near the centre to 65° further out (Westmeier et al. 2013)"
+    ]
+   ],
+   "how": "This picture was taken with the MPG/ESO 2.2-metre telescope in Chile (2009). It has been turned face-on using the disc's measured tilt of about 79°. From Earth's side it matches the photograph exactly. From other angles it is the same picture on a thin disc, so those views are approximate.",
+   "unk": "Its brightest part sits off to one side of the disc. Astronomers are unsure whether a past encounter, perhaps with NGC 300, caused this.",
+   "kb": 294,
+   "note": "Nearly edge-on (stretch about 5x across the disc); the bright part is off-centre in the real galaxy too."
+  },
+  {
+   "name": "NGC 2403",
+   "aliases": [
+    "NGC 2403",
+    "Caldwell 7"
+   ],
+   "mode": "disc",
+   "file": "gal_ngc2403.webp",
+   "obj_ra": 114.21374,
+   "obj_dec": 65.60268,
+   "obj_pos_src": "NED preferred position (2006AJ....131.1163S)",
+   "dist_mly": 10.437,
+   "dist_text": "about 10 million light-years",
+   "dist_src": "Cepheid distance 3.2 Mpc (Freedman et al. 2001), as listed in Walter et al. 2008 (THINGS)",
+   "level": 4,
+   "pa": 123.7,
+   "inc": 62.9,
+   "i_src": "de Blok et al. 2008 (THINGS HI kinematics), as listed in Walter et al. 2008: i 63, PA 124",
+   "plane_mly": 0.08501,
+   "plane_side_arcmin": 28.0,
+   "processing": "Deprojected with tools/deproject_galaxy.py: python3 tools/deproject_galaxy.py <scratch>/sky/n2403.webp tex/gal_ngc2403.webp --fov 28.90x20.32 --rot=-0.3 --pa 123.7 --inc 62.9 --side 28 --off=0.061,0.689 --max 2048 --mly 10.4",
+   "d25_arcmin": 21.9,
+   "diam_text": "about 66,000 light-years (to the standard faint edge, D25)",
+   "d25_src": "RC3 (de Vaucouleurs et al. 1991, VizieR VII/155)",
+   "type": "Spiral galaxy",
+   "facility": "Kitt Peak National Observatory, visible light",
+   "false_colour": false,
+   "colours": "Ultraviolet, blue, red and hydrogen filters. The colours are roughly natural; pink marks glowing hydrogen where stars are forming.",
+   "title": "A Galaxy of Birth and Death",
+   "credit": "KPNO/NOIRLab/NSF/AURA/M. T. Patterson (New Mexico State University). Image processing: T.A. Rector (University of Alaska Anchorage/NSF NOIRLab), M. Zamani & D. de Martin (NSF NOIRLab)",
+   "licence": "CC BY 4.0",
+   "page": "https://noirlab.edu/public/images/iotw2221a/",
+   "url": "https://noirlab.edu/public/media/archives/images/large/iotw2221a.jpg",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 10 million light-years"
+    ],
+    [
+     "Width",
+     "about 66,000 light-years"
+    ],
+    [
+     "New stars made each year",
+     "about 0.85 times the Sun's mass (Walter et al. 2008)"
+    ]
+   ],
+   "how": "This picture was taken at Kitt Peak National Observatory (NOIRLab, 2022). It has been turned face-on using the disc's measured tilt of 63°. From Earth's side it matches the photograph exactly. From other angles it is the same picture on a thin disc, so those views are approximate.",
+   "unk": "Its thin outer gas holds a few young star clusters. How stars form in gas that thin is still an open question.",
+   "kb": 352
+  },
+  {
+   "name": "IC 342",
+   "aliases": [
+    "IC 342",
+    "Caldwell 5",
+    "Hidden Galaxy"
+   ],
+   "mode": "disc",
+   "file": "gal_ic342.webp",
+   "obj_ra": 56.70209,
+   "obj_dec": 68.09637,
+   "obj_pos_src": "NED preferred position (2010ApJS..189...37E)",
+   "dist_mly": 10.698,
+   "dist_text": "about 11 million light-years",
+   "dist_src": "TRGB 3.28 Mpc (Wu et al. 2014, AJ 148, 7)",
+   "level": 4,
+   "pa": 37,
+   "inc": 31,
+   "i_src": "Crosthwaite, Turner & Ho 2000 (AJ 119, 1720) HI kinematics, as quoted by Momose et al. 2013 (arXiv:1311.0091)",
+   "plane_mly": 0.08713,
+   "plane_side_arcmin": 28.0,
+   "processing": "Deprojected with tools/deproject_galaxy.py: python3 tools/deproject_galaxy.py <scratch>/sky/ic342.webp tex/gal_ic342.webp --fov 35.52x35.18 --rot=-90.2 --pa 37 --inc 31 --side 28 --off=-1.491,-0.385 --max 2048 --mly 10.7",
+   "d25_arcmin": 21.4,
+   "diam_text": "about 67,000 light-years (to the standard faint edge, D25)",
+   "d25_src": "RC3 (de Vaucouleurs et al. 1991, VizieR VII/155)",
+   "type": "Spiral galaxy",
+   "facility": "KPNO Mayall 4-metre telescope (Mosaic camera), visible light",
+   "false_colour": false,
+   "colours": "Blue, green and near-infrared filters plus a hydrogen filter. Dust in our own Galaxy reddens it; pink marks glowing hydrogen.",
+   "title": "Spiral Galaxy IC 342",
+   "credit": "NOIRLab/NSF/AURA/T.A. Rector (NSF NOIRLab/University of Alaska Anchorage) & H. Schweiker (WIYN/NSF NOIRLab)",
+   "licence": "CC BY 4.0",
+   "page": "https://noirlab.edu/public/images/noao0703a/",
+   "url": "https://noirlab.edu/public/media/archives/images/large/noao0703a.jpg",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 11 million light-years"
+    ],
+    [
+     "Width",
+     "about 67,000 light-years"
+    ],
+    [
+     "Seen through",
+     "the dusty disc of our own Galaxy, only about 11° from its plane"
+    ]
+   ],
+   "how": "This picture was taken with the Kitt Peak Mayall 4-metre telescope in late 2006 (NOIRLab, 2007). It has been turned face-on using the disc's measured tilt of 31°. From Earth's side it matches the photograph exactly. From other angles it is the same picture on a thin disc, so those views are approximate.",
+   "unk": "Milky Way dust dims it so much that its true brightness and size are hard to pin down. Infrared and radio maps are still refining both.",
+   "kb": 536,
+   "note": "Fact row: galactic latitude +10.6 deg computed from the NED position. Many orange foreground Milky Way stars are in the frame."
+  },
+  {
+   "name": "Whirlpool Galaxy (M51)",
+   "aliases": [
+    "M51",
+    "M51a",
+    "NGC 5194",
+    "Whirlpool Galaxy"
+   ],
+   "mode": "disc",
+   "file": "gal_m51.webp",
+   "obj_ra": 202.46963,
+   "obj_dec": 47.19521,
+   "obj_pos_src": "NED preferred position (2015MNRAS.452...32R)",
+   "dist_mly": 24.741,
+   "dist_text": "about 25 million light-years",
+   "dist_src": "LVDB v1.1.3, distance modulus 29.40 (Csörnyei et al. 2023, A&A 678, A44); matches the app catalogue (ngc_5194)",
+   "level": 5,
+   "pa": 173,
+   "inc": 22,
+   "i_src": "Colombo et al. 2014 (PAWS, ApJ 784, 4; arXiv:1401.3759): PA 173 +/- 3, i 22 +/- 5",
+   "plane_mly": 0.10076,
+   "plane_side_arcmin": 14.0,
+   "processing": "Deprojected with tools/deproject_galaxy.py: python3 tools/deproject_galaxy.py <scratch>/sky/m51n8.webp tex/gal_m51.webp --fov 33.22x30.98 --rot=0.4 --pa 173 --inc 22 --side 14 --off=-0.602,-2.826 --max 2048 --mly 24.7415",
+   "d25_arcmin": 11.2,
+   "diam_text": "about 81,000 light-years (to the standard faint edge, D25)",
+   "d25_src": "RC3 (de Vaucouleurs et al. 1991, VizieR VII/155)",
+   "type": "Spiral galaxy",
+   "facility": "WIYN 3.5-metre telescope (One Degree Imager), visible light",
+   "false_colour": false,
+   "colours": "Natural-looking colour. Pink knots are clusters of young stars in glowing gas; dark lanes are dust.",
+   "title": "M51, Whirlpool Galaxy",
+   "credit": "K. Rhode, M. Young and WIYN/NOIRLab/NSF/AURA",
+   "licence": "CC BY 4.0",
+   "page": "https://noirlab.edu/public/images/noao1309a/",
+   "url": "https://noirlab.edu/public/media/archives/images/large/noao1309a.jpg",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 25 million light-years"
+    ],
+    [
+     "Width",
+     "about 81,000 light-years"
+    ],
+    [
+     "Tilt from face-on",
+     "about 22°, measured from its gas motions (Colombo et al. 2014)"
+    ]
+   ],
+   "how": "This picture was taken with the WIYN 3.5-metre telescope at Kitt Peak in May 2013. It has been turned face-on using the disc's measured tilt of 22°. Its companion, NGC 5195, rides on the same disc, though it really lies a little behind. From other angles it is one picture on a thin disc, so those views are approximate.",
+   "unk": "NGC 5195 probably passed through M51's disc a few hundred million years ago. Whether one pass or several shaped the spiral is still debated.",
+   "kb": 99,
+   "note": "Chose the wide WIYN image over Hubble heic0506a because Hubble's 9.6' x 6.6' frame cuts the disc edges. Sky image taken at 8000 px (0.25 arcsec/px)."
+  },
+  {
+   "name": "Pinwheel Galaxy (M101)",
+   "aliases": [
+    "M101",
+    "NGC 5457",
+    "Pinwheel Galaxy"
+   ],
+   "mode": "disc",
+   "file": "gal_m101.webp",
+   "obj_ra": 210.80227,
+   "obj_dec": 54.34895,
+   "obj_pos_src": "NED preferred position (2010ApJS..189...37E)",
+   "dist_mly": 21.265,
+   "dist_text": "about 21 million light-years",
+   "dist_src": "TRGB 6.52 Mpc (Beaton et al. 2019, ApJ 885, 141)",
+   "level": 5,
+   "pa": 39,
+   "inc": 18,
+   "i_src": "Bosma et al. 1981 (AJ 86, 1791), as listed in Walter et al. 2008 (THINGS): i 18, PA 39",
+   "plane_mly": 0.20413,
+   "plane_side_arcmin": 33.0,
+   "processing": "Deprojected with tools/deproject_galaxy.py: python3 tools/deproject_galaxy.py <scratch>/sky/m101.webp tex/gal_m101.webp --fov 31.65x31.81 --rot=-89.9 --pa 39 --inc 18 --side 33 --off=-1.396,-0.171 --max 2048 --mly 21.27",
+   "d25_arcmin": 28.8,
+   "diam_text": "about 180,000 light-years (to the standard faint edge, D25)",
+   "d25_src": "RC3 (de Vaucouleurs et al. 1991, VizieR VII/155)",
+   "type": "Spiral galaxy",
+   "facility": "KPNO Mayall 4-metre telescope (Mosaic camera), visible light",
+   "false_colour": false,
+   "colours": "Ultraviolet, blue, green and near-infrared filters plus hydrogen. The colours are roughly natural; pink marks star-forming gas.",
+   "title": "M101; Pinwheel Galaxy",
+   "credit": "T.A. Rector (University of Alaska Anchorage) and H. Schweiker (WIYN and NOIRLab/NSF/AURA)",
+   "licence": "CC BY 4.0",
+   "page": "https://noirlab.edu/public/images/noao-m101ubviha/",
+   "url": "https://noirlab.edu/public/media/archives/images/large/noao-m101ubviha.jpg",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 21 million light-years"
+    ],
+    [
+     "Width",
+     "about 180,000 light-years"
+    ],
+    [
+     "Supernova",
+     "SN 2011fe exploded here in August 2011 (Nugent et al. 2011)"
+    ]
+   ],
+   "how": "This picture was taken with the Kitt Peak Mayall 4-metre telescope (NOIRLab, released 2020). It has been turned face-on using the disc's measured tilt of only 18°. From Earth's side it matches the photograph exactly. From other angles it is the same picture on a thin disc, so those views are approximate.",
+   "unk": "Its disc is lopsided, with arms stretched out to one side. Which neighbouring galaxy pulled it out of shape is not settled.",
+   "kb": 191,
+   "note": "AVM placement confirmed against Gaia DR3 (24 stars, rms 1.2 arcsec, shift < 0.03'); the ~12' offset in the notes is not real. The frame (31.7') is slightly narrower than the 33' square, so far corners are empty (black = transparent)."
+  },
+  {
+   "name": "Southern Pinwheel Galaxy (M83)",
+   "aliases": [
+    "M83",
+    "NGC 5236",
+    "Southern Pinwheel"
+   ],
+   "mode": "disc",
+   "file": "gal_m83.webp",
+   "obj_ra": 204.25396,
+   "obj_dec": -29.86542,
+   "obj_pos_src": "NED preferred position (2006ApJ...652.1122D)",
+   "dist_mly": 15.949,
+   "dist_text": "about 16 million light-years",
+   "dist_src": "TRGB 4.89 Mpc, PHANGS compilation (Anand et al. 2021) as tabulated in Leroy et al. 2021",
+   "level": 5,
+   "pa": 225,
+   "inc": 24,
+   "i_src": "Leroy et al. 2021 PHANGS-ALMA table (i 24, PA 225); same as Tilanus & Allen 1993 listed in Walter et al. 2008",
+   "plane_mly": 0.07887,
+   "plane_side_arcmin": 17.0,
+   "processing": "Deprojected with tools/deproject_galaxy.py: python3 tools/deproject_galaxy.py <scratch>/sky/m83.webp tex/gal_m83.webp --fov 32.71x27.53 --rot=0.0 --pa 225 --inc 24 --side 17 --off=0.409,0.587 --max 2048 --mly 15.95",
+   "d25_arcmin": 12.9,
+   "diam_text": "about 60,000 light-years (to the standard faint edge, D25)",
+   "d25_src": "RC3 (de Vaucouleurs et al. 1991, VizieR VII/155)",
+   "type": "Barred spiral galaxy",
+   "facility": "CTIO Blanco 4-metre telescope (Dark Energy Camera), visible light",
+   "false_colour": false,
+   "colours": "Green, red and near-infrared filters plus hydrogen. The colours are roughly natural; pink marks star-forming gas.",
+   "title": "The Outskirts of the Southern Pinwheel Galaxy",
+   "credit": "CTIO/NOIRLab/DOE/NSF/AURA. Image processing: T.A. Rector (University of Alaska Anchorage/NSF NOIRLab), D. de Martin (NSF NOIRLab) & M. Zamani (NSF NOIRLab)",
+   "licence": "CC BY 4.0",
+   "page": "https://noirlab.edu/public/images/noirlab2429a/",
+   "url": "https://noirlab.edu/public/media/archives/images/large/noirlab2429a.jpg",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 16 million light-years"
+    ],
+    [
+     "Width",
+     "about 60,000 light-years"
+    ],
+    [
+     "Supernovae seen",
+     "six since 1923 (NOIRLab, 2024)"
+    ]
+   ],
+   "how": "This picture was taken with the Dark Energy Camera on the Blanco 4-metre telescope in Chile (NOIRLab, 2024). It has been turned face-on using the disc's measured tilt of 24°. From Earth's side it matches the photograph exactly. From other angles it is the same picture on a thin disc, so those views are approximate.",
+   "unk": "Its faint outer disc of gas reaches far beyond the bright arms. How stars manage to form in such thin gas is still unclear.",
+   "kb": 342
+  },
+  {
+   "name": "M106 (NGC 4258)",
+   "aliases": [
+    "M106",
+    "NGC 4258"
+   ],
+   "mode": "disc",
+   "file": "gal_m106.webp",
+   "obj_ra": 184.7396,
+   "obj_dec": 47.30397,
+   "obj_pos_src": "NED preferred position (2005ApJ...629..719H)",
+   "dist_mly": 24.71,
+   "dist_text": "about 25 million light-years",
+   "dist_src": "Water-maser geometric distance 7.576 Mpc (Reid, Pesce & Riess 2019, ApJL 886, L27)",
+   "level": 5,
+   "pa": 150,
+   "inc": 70,
+   "i_src": "RC3 (de Vaucouleurs et al. 1991, VizieR VII/155): PA 150, axis ratio 0.39 -> i 70 assuming disc thickness 0.2 (van Albada 1980 HI gives about 72; not checked)",
+   "plane_mly": 0.17251,
+   "plane_side_arcmin": 24.0,
+   "processing": "Deprojected with tools/deproject_galaxy.py: python3 tools/deproject_galaxy.py <scratch>/sky/m106.webp tex/gal_m106.webp --fov 32.37x31.06 --rot=90.0 --pa 150 --inc 70 --side 24 --off=0.256,-0.062 --max 2048 --mly 24.71",
+   "d25_arcmin": 18.6,
+   "diam_text": "about 130,000 light-years (to the standard faint edge, D25)",
+   "d25_src": "RC3 (de Vaucouleurs et al. 1991, VizieR VII/155)",
+   "type": "Spiral galaxy",
+   "facility": "Kitt Peak National Observatory, visible light",
+   "false_colour": false,
+   "colours": "Ultraviolet, blue, red and hydrogen filters. The colours are roughly natural; pink marks glowing hydrogen.",
+   "title": "Wide View of Spiral Galaxy Messier 106",
+   "credit": "KPNO/NOIRLab/NSF/AURA. Acknowledgment: PI: M.T. Patterson (New Mexico State University). Image processing: T.A. Rector (University of Alaska Anchorage), M. Zamani & D. de Martin",
+   "licence": "CC BY 4.0",
+   "page": "https://noirlab.edu/public/images/noirlab2112b/",
+   "url": "https://noirlab.edu/public/media/archives/images/large/noirlab2112b.jpg",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 25 million light-years"
+    ],
+    [
+     "Width",
+     "about 130,000 light-years"
+    ],
+    [
+     "Distance measured by",
+     "timing water masers that circle its central black hole (Reid et al. 2019)"
+    ]
+   ],
+   "how": "This picture was taken at Kitt Peak National Observatory (NOIRLab, 2021). It has been turned face-on using the disc's measured tilt of about 70°. From Earth's side it matches the photograph exactly. From other angles it is the same picture on a thin disc, so those views are approximate.",
+   "unk": "Two extra 'arms' of hot gas glow in radio light and X-rays. Many think jets from its black hole heat them, but this is still argued.",
+   "kb": 278
+  },
+  {
+   "name": "Black Eye Galaxy (M64)",
+   "aliases": [
+    "M64",
+    "NGC 4826",
+    "Black Eye Galaxy",
+    "Evil Eye"
+   ],
+   "mode": "disc",
+   "file": "gal_m64.webp",
+   "obj_ra": 194.18196,
+   "obj_dec": 21.68299,
+   "obj_pos_src": "NED preferred position (2020CSC...C2..0000:)",
+   "dist_mly": 14.383,
+   "dist_text": "about 14 million light-years",
+   "dist_src": "TRGB 4.41 Mpc, PHANGS compilation (Anand et al. 2021) as tabulated in Leroy et al. 2021",
+   "level": 5,
+   "pa": 293.6,
+   "inc": 59.1,
+   "i_src": "Leroy et al. 2021 PHANGS-ALMA table (from Lang et al. 2020 CO kinematics): PA 293.6, i 59.1",
+   "plane_mly": 0.05439,
+   "plane_side_arcmin": 13.0,
+   "processing": "Deprojected with tools/deproject_galaxy.py: python3 tools/deproject_galaxy.py <scratch>/sky/m64.webp tex/gal_m64.webp --fov 23.26x15.50 --rot=177.4 --pa 293.6 --inc 59.1 --side 13 --off=-0.922,-0.319 --max 1024 --mly 14.38",
+   "d25_arcmin": 10.0,
+   "diam_text": "about 42,000 light-years (to the standard faint edge, D25)",
+   "d25_src": "RC3 (de Vaucouleurs et al. 1991, VizieR VII/155)",
+   "type": "Spiral galaxy",
+   "facility": "Kitt Peak Visitor Center telescope (Advanced Observing Program), visible light",
+   "false_colour": false,
+   "colours": "Natural-looking colour from blue, green and red filters. The dark band near the centre is dust.",
+   "title": "M64 (The Black Eye Galaxy)",
+   "credit": "KPNO/NOIRLab/NSF/AURA/Brandon Chadwell/Flynn Haase",
+   "licence": "CC BY 4.0",
+   "page": "https://noirlab.edu/public/images/noao-m64chadwell/",
+   "url": "https://noirlab.edu/public/media/archives/images/large/noao-m64chadwell.jpg",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 14 million light-years"
+    ],
+    [
+     "Width",
+     "about 42,000 light-years"
+    ],
+    [
+     "Outer gas",
+     "spins the opposite way to the inner disc (Braun et al. 1994)"
+    ]
+   ],
+   "how": "This picture was taken at the Kitt Peak Visitor Center during public observing in 2014. It has been turned face-on using the disc's measured tilt of 59°. From Earth's side it matches the photograph exactly. From other angles it is the same picture on a thin disc, so those views are approximate.",
+   "unk": "The opposite spin suggests it swallowed a gas-rich companion long ago. When this happened, and what the companion was, is unknown.",
+   "kb": 11,
+   "note": "Source image is only 1800 px across, so the texture is 1024 px (no extra detail would come from 2048)."
+  },
+  {
+   "name": "M94 (NGC 4736)",
+   "aliases": [
+    "M94",
+    "NGC 4736",
+    "Croc's Eye"
+   ],
+   "mode": "disc",
+   "file": "gal_m94.webp",
+   "obj_ra": 192.72109,
+   "obj_dec": 41.12046,
+   "obj_pos_src": "NED preferred position (1995ApJ...450..559B)",
+   "dist_mly": 15.329,
+   "dist_text": "about 15 million light-years",
+   "dist_src": "4.7 Mpc (Karachentsev et al. 2004), as listed in Walter et al. 2008 (THINGS)",
+   "level": 5,
+   "pa": 296.1,
+   "inc": 41.4,
+   "i_src": "de Blok et al. 2008 (THINGS HI kinematics), as listed in Walter et al. 2008: i 41, PA 296",
+   "plane_mly": 0.06466,
+   "plane_side_arcmin": 14.5,
+   "processing": "Deprojected with tools/deproject_galaxy.py: python3 tools/deproject_galaxy.py <scratch>/sky/m94.webp tex/gal_m94.webp --fov 16.94x17.01 --rot=-1.4 --pa 296.1 --inc 41.4 --side 14.5 --off=0.112,0.016 --max 2048 --mly 15.33",
+   "d25_arcmin": 11.2,
+   "diam_text": "about 50,000 light-years (to the standard faint edge, D25)",
+   "d25_src": "RC3 (de Vaucouleurs et al. 1991, VizieR VII/155)",
+   "type": "Spiral galaxy",
+   "facility": "KPNO 0.9-metre telescope, visible light",
+   "false_colour": false,
+   "colours": "Brightness was strongly compressed to show the faint outer ring. The colours are roughly natural.",
+   "title": "M94, NGC 4736",
+   "credit": "Hillary Mathis, N.A. Sharp/NOIRLab/NSF/AURA",
+   "licence": "CC BY 4.0",
+   "page": "https://noirlab.edu/public/images/noao-m94/",
+   "url": "https://noirlab.edu/public/media/archives/images/large/noao-m94.jpg",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 15 million light-years"
+    ],
+    [
+     "Width",
+     "about 50,000 light-years"
+    ],
+    [
+     "New stars made each year",
+     "about 0.4 times the Sun's mass (Walter et al. 2008)"
+    ]
+   ],
+   "how": "This picture was taken with the Kitt Peak 0.9-metre telescope in May 1998. It has been turned face-on using the disc's measured tilt of 41°. From Earth's side it matches the photograph exactly. From other angles it is the same picture on a thin disc, so those views are approximate.",
+   "unk": "Its faint outer ring may be a true ring or tightly wound spiral arms. Studies disagree on which it is.",
+   "kb": 387
+  },
+  {
+   "name": "Messier 77 (NGC 1068)",
+   "aliases": [
+    "M77",
+    "NGC 1068",
+    "Cetus A"
+   ],
+   "mode": "disc",
+   "file": "gal_m77.webp",
+   "obj_ra": 40.6696,
+   "obj_dec": -0.01329,
+   "obj_pos_src": "NED preferred position (2013wise.rept....1C)",
+   "dist_mly": 45.564,
+   "dist_text": "about 46 million light-years",
+   "dist_src": "13.97 Mpc, PHANGS compilation (Anand et al. 2021) as tabulated in Leroy et al. 2021",
+   "level": 5,
+   "pa": 72.7,
+   "inc": 34.7,
+   "i_src": "Leroy et al. 2021 PHANGS-ALMA table: PA 72.7, i 34.7",
+   "plane_mly": 0.09808,
+   "plane_side_arcmin": 7.4,
+   "processing": "Deprojected with tools/deproject_galaxy.py: python3 tools/deproject_galaxy.py <scratch>/sky/m77.webp tex/gal_m77.webp --fov 7.21x7.20 --rot=0.0 --pa 72.7 --inc 34.7 --side 7.4 --off=-0.078,0.103 --max 2048 --mly 45.56",
+   "d25_arcmin": 7.1,
+   "diam_text": "about 94,000 light-years (to the standard faint edge, D25)",
+   "d25_src": "RC3 (de Vaucouleurs et al. 1991, VizieR VII/155)",
+   "type": "Spiral galaxy with an active centre",
+   "facility": "ESO Very Large Telescope (FORS2), visible light",
+   "false_colour": false,
+   "colours": "Blue, green and red filters plus hydrogen. The colours are roughly natural; red marks glowing hydrogen.",
+   "title": "Dazzling galaxy Messier 77",
+   "credit": "ESO",
+   "licence": "CC BY 4.0",
+   "page": "https://www.eso.org/public/images/eso1720a/",
+   "url": "https://cdn.eso.org/images/large/eso1720a.jpg",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 46 million light-years"
+    ],
+    [
+     "Width",
+     "about 94,000 light-years"
+    ],
+    [
+     "Mass in stars",
+     "about 80 billion times the Sun's (Leroy et al. 2021)"
+    ]
+   ],
+   "how": "This picture was taken with ESO's Very Large Telescope in Chile (2017). It has been turned face-on using the disc's measured tilt of 35°. From Earth's side it matches the photograph exactly. From other angles it is the same picture on a thin disc, so those views are approximate.",
+   "unk": "Its centre hides a feeding black hole behind thick dust. How that dust is arranged around the black hole is still being studied.",
+   "kb": 186,
+   "note": "Frame (7.2') is about the D25 size; the faint outer disc reaches the frame edge."
+  },
+  {
+   "name": "NGC 1300",
+   "aliases": [
+    "NGC 1300"
+   ],
+   "mode": "disc",
+   "file": "gal_ngc1300.webp",
+   "obj_ra": 49.92094,
+   "obj_dec": -19.41115,
+   "obj_pos_src": "NED preferred position (2013wise.rept....1C)",
+   "dist_mly": 61.937,
+   "dist_text": "about 62 million light-years",
+   "dist_src": "18.99 Mpc, PHANGS compilation (Anand et al. 2021) as tabulated in Leroy et al. 2021",
+   "level": 5,
+   "pa": 278.0,
+   "inc": 31.8,
+   "i_src": "Leroy et al. 2021 PHANGS-ALMA table (Lang et al. 2020): PA 278.0, i 31.8. Note the Lang et al. 2020 VizieR table lists PA 286.1",
+   "plane_mly": 0.14413,
+   "plane_side_arcmin": 8.0,
+   "processing": "Deprojected with tools/deproject_galaxy.py: python3 tools/deproject_galaxy.py <scratch>/ls/n1300.jpg tex/gal_ngc1300.webp --fov 9.6067x9.6067 --rot=0.0 --pa 278.0 --inc 31.8 --side 8.0 --off=0.002,0.003 --max 2048 --mly 61.94",
+   "d25_arcmin": 6.2,
+   "diam_text": "about 110,000 light-years (to the standard faint edge, D25)",
+   "d25_src": "RC3 (de Vaucouleurs et al. 1991, VizieR VII/155)",
+   "type": "Barred spiral galaxy",
+   "facility": "DESI Legacy Imaging Surveys DR10 (Dark Energy Camera, Blanco 4-metre telescope), visible and near-infrared light",
+   "false_colour": false,
+   "colours": "Green, red and near-infrared filters shown as blue, green and red. The colours are close to natural.",
+   "title": "NGC 1300, Legacy Surveys DR10 sky viewer cutout",
+   "credit": "Legacy Surveys / D. Lang (Perimeter Institute)",
+   "licence": "CC BY 4.0",
+   "page": "https://www.legacysurvey.org/viewer?ra=49.9209&dec=-19.4112&layer=ls-dr10&zoom=13",
+   "url": "https://www.legacysurvey.org/viewer/jpeg-cutout?ra=49.9209&dec=-19.4112&layer=ls-dr10&pixscale=0.262&size=2200",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 62 million light-years"
+    ],
+    [
+     "Width",
+     "about 110,000 light-years"
+    ],
+    [
+     "Mass in stars",
+     "about 40 billion times the Sun's (Leroy et al. 2021)"
+    ]
+   ],
+   "how": "This picture comes from the Legacy Surveys, made with the Dark Energy Camera in Chile (data release 2023). It has been turned face-on using the disc's measured tilt of 32°. From Earth's side it matches the photograph exactly. From other angles it is the same picture on a thin disc, so those views are approximate.",
+   "unk": "Bars like this one funnel gas towards the centre. How long such bars last is still uncertain.",
+   "kb": 501,
+   "note": "Hubble opo0501a skipped: its 5.5' x 3.2' frame cuts the arms (D25 6.2'); its AVM also flags east-right, though stars match unmirrored. Legacy cutout: north up, exact TAN WCS, checked against Gaia (26 stars, rms 0.3 arcsec)."
+  },
+  {
+   "name": "Great Barred Spiral Galaxy (NGC 1365)",
+   "aliases": [
+    "NGC 1365",
+    "Great Barred Spiral"
+   ],
+   "mode": "disc",
+   "file": "gal_ngc1365.webp",
+   "obj_ra": 53.4017,
+   "obj_dec": -36.14019,
+   "obj_pos_src": "NED preferred position (2013wise.rept....1C)",
+   "dist_mly": 63.829,
+   "dist_text": "about 64 million light-years",
+   "dist_src": "19.57 Mpc, PHANGS compilation (Anand et al. 2021) as tabulated in Leroy et al. 2021",
+   "level": 5,
+   "pa": 201.1,
+   "inc": 55.4,
+   "i_src": "Leroy et al. 2021 PHANGS-ALMA table (Lang et al. 2020): PA 201.1, i 55.4. Note the Lang et al. 2020 VizieR table lists PA 210.7",
+   "plane_mly": 0.26922,
+   "plane_side_arcmin": 14.5,
+   "processing": "Deprojected with tools/deproject_galaxy.py: python3 tools/deproject_galaxy.py <scratch>/sky/n1365.webp tex/gal_ngc1365.webp --fov 14.82x14.30 --rot=0.0 --pa 201.1 --inc 55.4 --side 14.5 --off=-0.116,0.325 --max 2048 --mly 63.83",
+   "d25_arcmin": 11.2,
+   "diam_text": "about 210,000 light-years (to the standard faint edge, D25)",
+   "d25_src": "RC3 (de Vaucouleurs et al. 1991, VizieR VII/155)",
+   "type": "Barred spiral galaxy",
+   "facility": "CTIO Blanco 4-metre telescope (Dark Energy Camera, Dark Energy Survey), visible light",
+   "false_colour": false,
+   "colours": "Green, red and near-infrared filters. The colours are close to natural; brown lanes along the bar are dust.",
+   "title": "Portrait of the Great Barred Spiral",
+   "credit": "Dark Energy Survey/DOE/FNAL/DECam/CTIO/NOIRLab/NSF/AURA. Image processing: Travis Rector (University of Alaska Anchorage/NSF NOIRLab), Jen Miller (Gemini Observatory/NSF NOIRLab), Mahdi Zamani & Davide de Martin (NSF NOIRLab)",
+   "licence": "CC BY 4.0",
+   "page": "https://noirlab.edu/public/images/iotw2127a/",
+   "url": "https://noirlab.edu/public/media/archives/images/large/iotw2127a.jpg",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 64 million light-years"
+    ],
+    [
+     "Width",
+     "about 210,000 light-years"
+    ],
+    [
+     "Mass in stars",
+     "about 100 billion times the Sun's (Leroy et al. 2021)"
+    ]
+   ],
+   "how": "This picture was taken by the Dark Energy Survey with the Blanco 4-metre telescope in Chile (NOIRLab, 2021). It has been turned face-on using the disc's measured tilt of 55°. From Earth's side it matches the photograph exactly. From other angles it is the same picture on a thin disc, so those views are approximate.",
+   "unk": "Gas flows along its bar into a busy ring round the centre. How fast the bar feeds the central black hole is uncertain.",
+   "kb": 305
+  },
+  {
+   "name": "Fireworks Galaxy (NGC 6946)",
+   "aliases": [
+    "NGC 6946",
+    "Fireworks Galaxy",
+    "Caldwell 12"
+   ],
+   "mode": "disc",
+   "file": "gal_ngc6946.webp",
+   "obj_ra": 308.71801,
+   "obj_dec": 60.15391,
+   "obj_pos_src": "NED preferred position (2010ApJS..189...37E)",
+   "dist_mly": 25.179,
+   "dist_text": "about 25 million light-years",
+   "dist_src": "TRGB 7.72 Mpc (Anand, Rizzi & Tully 2018, AJ 156, 105)",
+   "level": 5,
+   "pa": 242.7,
+   "inc": 32.6,
+   "i_src": "de Blok et al. 2008 (THINGS HI kinematics), as listed in Walter et al. 2008: i 33, PA 243",
+   "plane_mly": 0.10986,
+   "plane_side_arcmin": 15.0,
+   "processing": "Deprojected with tools/deproject_galaxy.py: python3 tools/deproject_galaxy.py <scratch>/sky/n6946.webp tex/gal_ngc6946.webp --fov 23.56x16.30 --rot=-90.0 --pa 242.7 --inc 32.6 --side 15 --off=-0.552,0.793 --max 2048 --mly 25.18",
+   "d25_arcmin": 11.5,
+   "diam_text": "about 84,000 light-years (to the standard faint edge, D25)",
+   "d25_src": "RC3 (de Vaucouleurs et al. 1991, VizieR VII/155)",
+   "type": "Spiral galaxy",
+   "facility": "KPNO Mayall 4-metre telescope (Mosaic camera), visible light",
+   "false_colour": false,
+   "colours": "Ultraviolet, blue, green and near-infrared filters plus hydrogen and oxygen. The colours are roughly natural; pink marks star-forming gas.",
+   "title": "Spiral Galaxy NGC 6946",
+   "credit": "KPNO/NOIRLab/NSF/AURA/T.A. Rector (University of Alaska Anchorage)/H. Schweiker (WIYN)",
+   "licence": "CC BY 4.0",
+   "page": "https://noirlab.edu/public/images/noao-ngc6946kpno/",
+   "url": "https://noirlab.edu/public/media/archives/images/large/noao-ngc6946kpno.jpg",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 25 million light-years"
+    ],
+    [
+     "Width",
+     "about 84,000 light-years"
+    ],
+    [
+     "Supernovae seen",
+     "ten between 1917 and 2017, more than any other known galaxy"
+    ]
+   ],
+   "how": "This picture was taken with the Kitt Peak Mayall 4-metre telescope on 5 September 2008. It has been turned face-on using the disc's measured tilt of 33°. From Earth's side it matches the photograph exactly. From other angles it is the same picture on a thin disc, so those views are approximate.",
+   "unk": "A bright star here faded from view around 2015 without a big explosion. Whether it collapsed straight into a black hole is still debated.",
+   "kb": 727,
+   "note": "Supernova count: SN 2017eaw was the tenth (e.g. Van Dyk et al. 2019); not re-checked here."
+  },
+  {
+   "name": "NGC 4945",
+   "aliases": [
+    "NGC 4945",
+    "Caldwell 83"
+   ],
+   "mode": "disc",
+   "file": "gal_ngc4945.webp",
+   "obj_ra": 196.36449,
+   "obj_dec": -49.46817,
+   "obj_pos_src": "NED preferred position (2019MNRAS.485...88P)",
+   "dist_mly": 11.318,
+   "dist_text": "about 11 million light-years",
+   "dist_src": "TRGB 3.47 Mpc, PHANGS compilation (Anand et al. 2021) as tabulated in Leroy et al. 2021",
+   "level": 4,
+   "pa": 43.8,
+   "inc": 78,
+   "i_src": "PA 43.8 from Leroy et al. 2021 (which fixes i at 90 for edge-on); i 78 for the large-scale disc as quoted by Chou et al. 2007 (arXiv:0709.3960)",
+   "plane_mly": 0.0823,
+   "plane_side_arcmin": 25.0,
+   "processing": "Deprojected with tools/deproject_galaxy.py: python3 tools/deproject_galaxy.py <scratch>/sky/n4945.webp tex/gal_ngc4945.webp --fov 21.96x21.96 --rot=0.0 --pa 43.8 --inc 78 --side 25 --off=0.998,0.848 --max 2048 --mly 11.32",
+   "d25_arcmin": 20.0,
+   "diam_text": "about 66,000 light-years (to the standard faint edge, D25)",
+   "d25_src": "RC3 (de Vaucouleurs et al. 1991, VizieR VII/155)",
+   "type": "Barred spiral galaxy",
+   "facility": "MPG/ESO 2.2-metre telescope (Wide Field Imager), visible light",
+   "false_colour": false,
+   "colours": "Blue, green and red filters plus hydrogen. The colours are roughly natural; pink marks glowing hydrogen.",
+   "title": "Spiral galaxy NGC 4945",
+   "credit": "ESO",
+   "licence": "CC BY 4.0",
+   "page": "https://www.eso.org/public/images/eso0931a/",
+   "url": "https://cdn.eso.org/images/large/eso0931a.jpg",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 11 million light-years"
+    ],
+    [
+     "Width",
+     "about 66,000 light-years"
+    ],
+    [
+     "New stars made each year",
+     "about 1.5 times the Sun's mass (Leroy et al. 2021)"
+    ]
+   ],
+   "how": "This picture was taken with the MPG/ESO 2.2-metre telescope in Chile (2009). It has been turned face-on using the disc's measured tilt of about 78°. From Earth's side it matches the photograph exactly. From other angles it is the same picture on a thin disc, so those views are approximate.",
+   "unk": "Its centre hides both a starburst and a feeding black hole behind thick dust. Which of them powers most of its glow is still argued.",
+   "kb": 155,
+   "note": "Nearly edge-on (stretch about 5x across the disc); still looks a little oval face-on, as a thick dusty disc would."
+  },
+  {
+   "name": "Sombrero Galaxy (M104)",
+   "aliases": [
+    "M104",
+    "NGC 4594",
+    "Sombrero Galaxy"
+   ],
+   "mode": "facing",
+   "file": "gal_m104.webp",
+   "obj_ra": 189.99763,
+   "obj_dec": -11.62309,
+   "obj_pos_src": "NED preferred position (2022MNRAS.512.5755I)",
+   "dist_mly": 31.148,
+   "dist_text": "about 31 million light-years",
+   "dist_src": "TRGB 9.55 Mpc (McQuinn et al. 2016, AJ 152, 144)",
+   "level": 5,
+   "ra": 189.9972,
+   "dec": -11.6213,
+   "w_mly": 0.08644,
+   "w_ly_text": "about 86,000 light-years",
+   "h": 0.592,
+   "rot": 4.8,
+   "processing": "Written with tools/fetch_image.py (resized only), AVM placement",
+   "pa_info": 90,
+   "inc_info": 84,
+   "i_src": "PA 90 (RC3); disc tilt 84 (MPIfR Atlas of Galaxies; 83 in other work). Shown facing, not as a disc: see note",
+   "d25_arcmin": 8.7,
+   "diam_text": "about 79,000 light-years (to the standard faint edge, D25)",
+   "d25_src": "RC3 (de Vaucouleurs et al. 1991, VizieR VII/155)",
+   "type": "Spiral galaxy",
+   "facility": "Hubble Space Telescope (ACS), visible light",
+   "false_colour": false,
+   "colours": "Close to natural colour from blue, green and red filters. The dark band is a ring of dust seen edge-on.",
+   "title": "Sombrero Galaxy",
+   "credit": "ESA/Hubble & NASA, K. Noll",
+   "licence": "CC BY 4.0",
+   "page": "https://esahubble.org/images/heic2506a/",
+   "url": "https://cdn.esahubble.org/archives/images/large/heic2506a.jpg",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 31 million light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 86,000 light-years"
+    ],
+    [
+     "Width of the galaxy",
+     "about 79,000 light-years"
+    ],
+    [
+     "Central black hole",
+     "about 1 billion times the Sun's mass (Kormendy et al. 1996)"
+    ]
+   ],
+   "how": "This is a Hubble Space Telescope picture, reprocessed in 2025. We see it almost edge-on, and its huge bulge is not flat. So it is shown as a picture facing Earth, and other angles are approximate.",
+   "unk": "Its huge glow of old stars is unusual for a spiral galaxy. Whether it grew by swallowing other galaxies is still debated.",
+   "kb": 60,
+   "note": "Listed as a disc in the brief, but deprojecting at i=84 smears the bulge into a tall column (tried and rejected). Facing mode instead."
+  },
+  {
+   "name": "Needle Galaxy (NGC 4565)",
+   "aliases": [
+    "NGC 4565",
+    "Needle Galaxy",
+    "Caldwell 38"
+   ],
+   "mode": "facing",
+   "file": "gal_ngc4565.webp",
+   "obj_ra": 189.08655,
+   "obj_dec": 25.98769,
+   "obj_pos_src": "NED preferred position (2022MNRAS.512.5755I)",
+   "dist_mly": 38.813,
+   "dist_text": "about 39 million light-years",
+   "dist_src": "TRGB 11.9 Mpc (Radburn-Smith et al. 2011, ApJS 195, 18), as used by CHANG-ES",
+   "level": 5,
+   "ra": 189.0865,
+   "dec": 25.9877,
+   "w_mly": 0.16179,
+   "w_ly_text": "about 160,000 light-years",
+   "h": 1.0,
+   "rot": 0.0,
+   "processing": "Written with tools/fetch_image.py (resized only), manual --ra/--dec/--fov/--rot",
+   "pa_info": 135,
+   "inc_info": 87.5,
+   "i_src": "i 87.5 from HI modelling (Zschaechner et al. 2012, ApJ 760, 37); PA 135 (Yim et al. 2014; RC3 136). Shown facing: see note",
+   "d25_arcmin": 15.8,
+   "diam_text": "about 180,000 light-years (to the standard faint edge, D25)",
+   "d25_src": "RC3 (de Vaucouleurs et al. 1991, VizieR VII/155)",
+   "type": "Edge-on spiral galaxy",
+   "facility": "DESI Legacy Imaging Surveys DR9 (Dark Energy Camera, Blanco 4-metre telescope), visible and near-infrared light",
+   "false_colour": false,
+   "colours": "Green, red and near-infrared filters shown as blue, green and red. The colours are close to natural; the dark line is dust.",
+   "title": "NGC 4565, Legacy Surveys DR9 sky viewer cutout",
+   "credit": "Legacy Surveys / D. Lang (Perimeter Institute)",
+   "licence": "CC BY 4.0",
+   "page": "https://www.legacysurvey.org/viewer?ra=189.0865&dec=25.9877&layer=ls-dr9&zoom=12",
+   "url": "https://www.legacysurvey.org/viewer/jpeg-cutout?ra=189.0865&dec=25.9877&layer=ls-dr9&pixscale=0.4&size=2150",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 39 million light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 160,000 light-years"
+    ],
+    [
+     "Width of the galaxy",
+     "about 180,000 light-years"
+    ],
+    [
+     "Tilt",
+     "about 87.5°, almost exactly edge-on (Zschaechner et al. 2012)"
+    ]
+   ],
+   "how": "This picture comes from the Legacy Surveys, made with the Dark Energy Camera in Chile (data release 2021). We see the galaxy almost exactly edge-on, so it is shown as a picture facing Earth. Views from other angles are approximate.",
+   "unk": "Its thin disc sits inside a faint halo of stars and gas. How much gas falls from that halo onto the disc is unknown.",
+   "kb": 647,
+   "note": "Black-and-white NOIRLab noao-02286 (1973 plate) replaced by a colour Legacy Surveys cutout; field cropped to 14.3' to leave out a satellite trail. Deprojection at i=87.5 tried and rejected (streaks)."
+  },
+  {
+   "name": "Whale Galaxy (NGC 4631)",
+   "aliases": [
+    "NGC 4631",
+    "Whale Galaxy",
+    "Caldwell 32",
+    "Arp 281"
+   ],
+   "mode": "facing",
+   "file": "gal_ngc4631.webp",
+   "obj_ra": 190.53218,
+   "obj_dec": 32.54169,
+   "obj_pos_src": "NED preferred position (2022MNRAS.512.5755I)",
+   "dist_mly": 24.788,
+   "dist_text": "about 25 million light-years",
+   "dist_src": "TRGB 7.6 Mpc (Seth et al. 2005), as used by CHANG-ES (Mora-Partiarroyo et al. 2019)",
+   "level": 5,
+   "ra": 190.5091,
+   "dec": 32.5373,
+   "w_mly": 0.13707,
+   "w_ly_text": "about 140,000 light-years",
+   "h": 0.787,
+   "rot": 0.2,
+   "processing": "Written with tools/fetch_image.py (resized only), manual --ra/--dec/--fov/--rot",
+   "pa_info": 85,
+   "inc_info": 86,
+   "i_src": "i 86, PA 85 (Mora & Krause 2013 Effelsberg table; CHANG-ES XIV argues 89). Shown facing: see note",
+   "d25_arcmin": 15.5,
+   "diam_text": "about 110,000 light-years (to the standard faint edge, D25)",
+   "d25_src": "RC3 (de Vaucouleurs et al. 1991, VizieR VII/155)",
+   "type": "Edge-on barred spiral galaxy",
+   "facility": "KPNO Mayall 4-metre telescope, photographic plate",
+   "false_colour": false,
+   "colours": "Black-and-white photograph, so there is no colour.",
+   "title": "NGC 4631, Arp 281",
+   "credit": "NOIRLab/NSF/AURA",
+   "licence": "CC BY 4.0",
+   "page": "https://noirlab.edu/public/images/noao-02287/",
+   "url": "https://noirlab.edu/public/media/archives/images/large/noao-02287.jpg",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 25 million light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 140,000 light-years"
+    ],
+    [
+     "Width of the galaxy",
+     "about 110,000 light-years"
+    ],
+    [
+     "Tilt",
+     "about 86–89°, nearly edge-on (Mora-Partiarroyo et al. 2019)"
+    ]
+   ],
+   "how": "This black-and-white photograph was taken with the Kitt Peak Mayall 4-metre telescope in 1975. We see the galaxy almost edge-on, so it is shown as a picture facing Earth. Views from other angles are approximate.",
+   "unk": "Huge plumes of gas stretch from it towards its neighbours. How much of its halo they pulled out is still debated.",
+   "kb": 50,
+   "note": "AVM in the file is wrong (centre about 12' off and turned 180 deg). Solved against Gaia DR3 here: centre 190.5091, +32.5373, field 19.01' x 14.97', rot +0.2 (13 stars, rms 1.3 arcsec; old plate). Use these values, not the file's AVM."
+  },
+  {
+   "name": "Centaurus A (NGC 5128)",
+   "aliases": [
+    "Centaurus A",
+    "Cen A",
+    "NGC 5128",
+    "Caldwell 77"
+   ],
+   "mode": "facing",
+   "file": "gal_cena.webp",
+   "obj_ra": 201.36506,
+   "obj_dec": -43.01911,
+   "obj_pos_src": "NED preferred position (2021AJ....162..121H)",
+   "dist_mly": 12.035,
+   "dist_text": "about 12 million light-years",
+   "dist_src": "TRGB 3.69 Mpc, PHANGS compilation (Anand et al. 2021) as tabulated in Leroy et al. 2021",
+   "level": 5,
+   "ra": 201.387,
+   "dec": -43.0008,
+   "w_mly": 0.11858,
+   "w_ly_text": "about 120,000 light-years",
+   "h": 0.978,
+   "rot": -0.0,
+   "processing": "Written with tools/fetch_image.py (resized only), AVM placement",
+   "d25_arcmin": 25.7,
+   "diam_text": "about 90,000 light-years (to the standard faint edge, D25)",
+   "d25_src": "RC3 (de Vaucouleurs et al. 1991, VizieR VII/155)",
+   "type": "Peculiar elliptical galaxy",
+   "facility": "MPG/ESO 2.2-metre telescope (Wide Field Imager), visible light",
+   "false_colour": false,
+   "colours": "Natural-looking colour. Red patches in the dark dust lane are glowing hydrogen where stars are forming.",
+   "title": "A deep look at the strange galaxy Centaurus A",
+   "credit": "ESO",
+   "licence": "CC BY 4.0",
+   "page": "https://www.eso.org/public/images/eso1221a/",
+   "url": "https://cdn.eso.org/images/large/eso1221a.jpg",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 12 million light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 120,000 light-years"
+    ],
+    [
+     "Width of the galaxy",
+     "about 90,000 light-years"
+    ],
+    [
+     "Central black hole",
+     "about 55 million times the Sun's mass (Cappellari et al. 2009)"
+    ]
+   ],
+   "how": "This picture was taken with the MPG/ESO 2.2-metre telescope in Chile (2012). The galaxy is a big ball of stars, not a flat disc. So it is shown as a picture facing Earth.",
+   "unk": "The dust lane is probably the remains of a spiral galaxy it swallowed. When that merger happened is still debated.",
+   "kb": 281
+  },
+  {
+   "name": "Virgo A (M87)",
+   "aliases": [
+    "M87",
+    "NGC 4486",
+    "Virgo A"
+   ],
+   "mode": "facing",
+   "file": "gal_m87.webp",
+   "obj_ra": 187.70593,
+   "obj_dec": 12.39112,
+   "obj_pos_src": "NED preferred position (2017ApJS..233....3T)",
+   "dist_mly": 54.794,
+   "dist_text": "about 55 million light-years",
+   "dist_src": "16.8 Mpc adopted by the Event Horizon Telescope Collaboration 2019 (ApJL 875, L6)",
+   "level": 5,
+   "ra": 187.7054,
+   "dec": 12.3915,
+   "w_mly": 0.1103,
+   "w_ly_text": "about 110,000 light-years",
+   "h": 1.012,
+   "rot": 0.0,
+   "processing": "Written with tools/fetch_image.py (resized only), AVM placement",
+   "d25_arcmin": 8.3,
+   "diam_text": "about 130,000 light-years (to the standard faint edge, D25)",
+   "d25_src": "RC3 (de Vaucouleurs et al. 1991, VizieR VII/155)",
+   "type": "Giant elliptical galaxy",
+   "facility": "ESO Very Large Telescope (FORS2), visible light",
+   "false_colour": false,
+   "colours": "Natural-looking colour from blue, green and red filters. The short streak near the centre is the jet.",
+   "title": "Messier 87 Captured by ESO's Very Large Telescope",
+   "credit": "ESO",
+   "licence": "CC BY 4.0",
+   "page": "https://www.eso.org/public/images/eso1907b/",
+   "url": "https://cdn.eso.org/images/large/eso1907b.jpg",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 55 million light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 110,000 light-years"
+    ],
+    [
+     "Width of the galaxy",
+     "about 130,000 light-years"
+    ],
+    [
+     "Central black hole",
+     "about 6.5 billion times the Sun's mass (Event Horizon Telescope, 2019)"
+    ]
+   ],
+   "how": "This picture was taken with ESO's Very Large Telescope in Chile (2019). The galaxy is a huge ball of stars, not a flat disc. So it is shown as a picture facing Earth.",
+   "unk": "Its jet shoots out at nearly the speed of light. Exactly how the black hole launches it is still being studied.",
+   "kb": 137
+  },
+  {
+   "name": "Cigar Galaxy (M82)",
+   "aliases": [
+    "M82",
+    "NGC 3034",
+    "Cigar Galaxy"
+   ],
+   "mode": "facing",
+   "file": "gal_m82.webp",
+   "obj_ra": 148.9705,
+   "obj_dec": 69.67948,
+   "obj_pos_src": "NED preferred position (2013MNRAS.430.3086G)",
+   "dist_mly": 11.513,
+   "dist_text": "about 12 million light-years",
+   "dist_src": "TRGB 3.53 Mpc (Dalcanton et al. 2009, ApJS 183, 67)",
+   "level": 4,
+   "ra": 148.9773,
+   "dec": 69.6759,
+   "w_mly": 0.06333,
+   "w_ly_text": "about 63,000 light-years",
+   "h": 0.978,
+   "rot": 179.0,
+   "processing": "Written with tools/fetch_image.py (resized only), AVM placement",
+   "pa_info": 65,
+   "inc_info": 80,
+   "i_src": "PA 65 (RC3); seen about 77-80 deg edge-on. Shown facing",
+   "d25_arcmin": 11.2,
+   "diam_text": "about 38,000 light-years (to the standard faint edge, D25)",
+   "d25_src": "RC3 (de Vaucouleurs et al. 1991, VizieR VII/155)",
+   "type": "Starburst galaxy",
+   "facility": "Kitt Peak Visitor Center telescope (Advanced Observing Program), visible light",
+   "false_colour": false,
+   "colours": "Natural-looking colour plus a hydrogen filter. The red plumes are hydrogen gas blown out by the burst of star birth.",
+   "title": "M82",
+   "credit": "KPNO/NOIRLab/NSF/AURA/Steve Peterson/Katy Garmany",
+   "licence": "CC BY 4.0",
+   "page": "https://noirlab.edu/public/images/noao-m82final/",
+   "url": "https://noirlab.edu/public/media/archives/images/large/noao-m82final.jpg",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 12 million light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 63,000 light-years"
+    ],
+    [
+     "Width of the galaxy",
+     "about 38,000 light-years"
+    ],
+    [
+     "Supernova",
+     "SN 2014J exploded here in January 2014 (Fossey et al. 2014)"
+    ]
+   ],
+   "how": "This picture was taken at the Kitt Peak Visitor Center during public observing in 2014. We see M82 nearly edge-on and its shape is irregular, so it is shown as a picture facing Earth.",
+   "unk": "Its burst of star birth was probably set off by a close pass of M81. How long the starburst will continue is unclear.",
+   "kb": 104
+  },
+  {
+   "name": "Barnard's Galaxy (NGC 6822)",
+   "aliases": [
+    "NGC 6822",
+    "Barnard's Galaxy",
+    "Caldwell 57"
+   ],
+   "mode": "facing",
+   "file": "gal_ngc6822.webp",
+   "obj_ra": 296.24042,
+   "obj_dec": -14.80333,
+   "obj_pos_src": "NED preferred position (2015MNRAS.446..943V)",
+   "dist_mly": 1.86,
+   "dist_text": "about 1.9 million light-years",
+   "dist_src": "LVDB v1.1.3, distance modulus 23.78 (Higgs et al. 2021); matches the app catalogue (ngc_6822)",
+   "level": 4,
+   "ra": 296.2396,
+   "dec": -14.8335,
+   "w_mly": 0.01535,
+   "w_ly_text": "about 15,000 light-years",
+   "h": 0.917,
+   "rot": -0.0,
+   "processing": "Written with tools/fetch_image.py (resized only), AVM placement",
+   "d25_arcmin": 15.5,
+   "diam_text": "about 8,400 light-years (to the standard faint edge, D25)",
+   "d25_src": "RC3 (de Vaucouleurs et al. 1991, VizieR VII/155)",
+   "type": "Dwarf irregular galaxy",
+   "facility": "CTIO Blanco 4-metre telescope (Mosaic camera), visible light",
+   "false_colour": false,
+   "colours": "Seven filters including hydrogen and oxygen. The colours are roughly natural; pink and red patches are glowing gas.",
+   "title": "NOIRLab releases best view yet of a neighboring dwarf galaxy",
+   "credit": "CTIO/NOIRLab/NSF/AURA. Acknowledgments: P. Massey (Lowell Obs.), G. Jacoby, K. Olsen, C. Smith (NOAO/AURA/NSF) & T.A. Rector (NRAO/AUI/NSF). Image processing: Travis Rector (University of Alaska Anchorage), Mahdi Zamani & Davide de Martin",
+   "licence": "CC BY 4.0",
+   "page": "https://noirlab.edu/public/images/noirlab2010a/",
+   "url": "https://noirlab.edu/public/media/archives/images/large/noirlab2010a.jpg",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 1.9 million light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 15,000 light-years"
+    ],
+    [
+     "Width of the galaxy",
+     "about 8,400 light-years"
+    ],
+    [
+     "Half its light lies within",
+     "about 6,500 light-years of the centre (Higgs et al. 2021)"
+    ]
+   ],
+   "how": "This picture was taken with the Blanco 4-metre telescope in Chile (NOIRLab, 2020). The galaxy has no neat disc, so it is shown as a picture facing Earth.",
+   "unk": "Its stars and its gas are stretched in different directions, almost at right angles. How it came to be shaped like this is still debated.",
+   "kb": 614,
+   "note": "Facing photo at the Local Group level; consider also data/lvdb_shapes.json ngc_6822."
+  },
+  {
+   "name": "IC 10",
+   "aliases": [
+    "IC 10",
+    "Caldwell 2"
+   ],
+   "mode": "facing",
+   "file": "gal_ic10.webp",
+   "obj_ra": 5.07205,
+   "obj_dec": 59.30385,
+   "obj_pos_src": "NED preferred position (2006AJ....131.1163S)",
+   "dist_mly": 2.509,
+   "dist_text": "about 2.5 million light-years",
+   "dist_src": "LVDB v1.1.3, distance modulus 24.43 (McQuinn et al. 2017); matches the app catalogue (ic_0010)",
+   "level": 4,
+   "ra": 5.0743,
+   "dec": 59.3009,
+   "w_mly": 0.01265,
+   "w_ly_text": "about 13,000 light-years",
+   "h": 0.643,
+   "rot": -0.1,
+   "processing": "Written with tools/fetch_image.py (resized only), AVM placement",
+   "d25_arcmin": 6.3,
+   "diam_text": "about 4,600 light-years (to the standard faint edge, D25)",
+   "d25_src": "RC3 (de Vaucouleurs et al. 1991, VizieR VII/155)",
+   "type": "Starburst dwarf galaxy",
+   "facility": "KPNO Mayall 4-metre telescope (Mosaic camera), visible light",
+   "false_colour": false,
+   "colours": "Eight filters including hydrogen, oxygen and near-infrared. The colours are roughly natural; Milky Way dust makes everything look redder.",
+   "title": "Portrait of a Starburst Galaxy",
+   "credit": "KPNO/NOIRLab/NSF/AURA. Data obtained and processed by: P. Massey (Lowell Obs.), G. Jacoby, K. Olsen, & C. Smith (NOAO/AURA/NSF). Image processing: Travis Rector (University of Alaska Anchorage), Mahdi Zamani & Davide de Martin",
+   "licence": "CC BY 4.0",
+   "page": "https://noirlab.edu/public/images/noirlab2013a/",
+   "url": "https://noirlab.edu/public/media/archives/images/large/noirlab2013a.jpg",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 2.5 million light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 13,000 light-years"
+    ],
+    [
+     "Width of the galaxy",
+     "about 4,600 light-years"
+    ],
+    [
+     "Half its light lies within",
+     "about 1,900 light-years of the centre (McConnachie 2012)"
+    ]
+   ],
+   "how": "This picture was taken with the Kitt Peak Mayall 4-metre telescope (NOIRLab, 2020). The galaxy has no neat disc, so it is shown as a picture facing Earth.",
+   "unk": "Dust in our own Galaxy hides it, so its exact brightness is uncertain. Why it is making stars so fast is also unclear.",
+   "kb": 528
+  },
+  {
+   "name": "Antennae Galaxies (NGC 4038/4039)",
+   "aliases": [
+    "Antennae Galaxies",
+    "NGC 4038",
+    "NGC 4039",
+    "Arp 244",
+    "Caldwell 60",
+    "Caldwell 61"
+   ],
+   "mode": "facing",
+   "file": "gal_antennae.webp",
+   "obj_ra": 180.47089,
+   "obj_dec": -18.86762,
+   "obj_pos_src": "NED preferred position (2006AJ....131.1163S)",
+   "dist_mly": 71.754,
+   "dist_text": "about 72 million light-years",
+   "dist_src": "22 Mpc from Type Ia supernova 2007sr (Schweizer et al. 2008, AJ 136, 1482); a TRGB study gives 13.3 Mpc (Saviane et al. 2008)",
+   "level": 5,
+   "ra": 180.4711,
+   "dec": -18.8791,
+   "w_mly": 0.75266,
+   "w_ly_text": "about 750,000 light-years",
+   "h": 0.625,
+   "rot": -90.0,
+   "processing": "Written with tools/fetch_image.py (resized only), AVM placement",
+   "d25_arcmin": 5.3,
+   "diam_text": "about 110,000 light-years (to the standard faint edge, D25)",
+   "d25_src": "RC3 (de Vaucouleurs et al. 1991, VizieR VII/155)",
+   "type": "Colliding galaxies",
+   "facility": "CTIO Blanco 4-metre telescope (Dark Energy Camera), visible light",
+   "false_colour": false,
+   "colours": "Green, red and near-infrared filters plus hydrogen. The colours are roughly natural; pink marks new star-forming gas.",
+   "title": "The Far-Flung Antennae Galaxies",
+   "credit": "CTIO/NOIRLab/DOE/NSF/AURA. Image processing: T.A. Rector (University of Alaska Anchorage/NSF's NOIRLab), M. Rodriguez (Gemini Observatory/NSF's NOIRLab), D. de Martin & M. Zamani (NSF NOIRLab)",
+   "licence": "CC BY 4.0",
+   "page": "https://noirlab.edu/public/images/iotw2648a/",
+   "url": "https://noirlab.edu/public/media/archives/images/large/iotw2648a.jpg",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 72 million light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 750,000 light-years"
+    ],
+    [
+     "Width of the galaxy",
+     "about 110,000 light-years"
+    ],
+    [
+     "Distance",
+     "disputed: about 43 or 72 million light-years, depending on the method (Saviane et al. 2008; Schweizer et al. 2008)"
+    ]
+   ],
+   "how": "This picture was taken with the Dark Energy Camera on the Blanco 4-metre telescope in Chile (NOIRLab, 2026). Two galaxies are merging, so there is no single disc; it is shown as a picture facing Earth.",
+   "unk": "Its distance is still argued, between about 43 and 72 million light-years. Different methods give different answers, so its true size is uncertain.",
+   "kb": 311,
+   "note": "obj_ra/dec is NGC 4038; NGC 4039 is at 180.4729, -18.8862. Picture width at 72 Mly."
+  }
+ ]
+}

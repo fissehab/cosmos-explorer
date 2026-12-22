@@ -1297,7 +1297,7 @@ function buildGroup4(cat){const big=[["Andromeda (M31)",galRD(10.6847,41.2688,2.
   const bary=V.mul(big[0][1],.55);L4.count=cat.galaxies.filter(g=>V.len(V.sub(g.p,bary))<3.26).length;
   for(const g of near){p.push(...g.p);const br=g.mv==null?.5:Math.max(.35,Math.min(1,(-g.mv)/16));c.push(.75*br,.85*br,1*br);
     const lum=g.mv==null?null:Math.pow(10,-.4*(g.mv-4.83));
-    addObj(L4,{name:g.n,k:g.k,cls:"moon",prio:g.mv==null?4:2.5+(g.mv+20)/8,p:g.p,group:g.h==="mw"?"Milky Way satellites":g.h==="m_031"?"Andromeda satellites":"Other nearby galaxies",kind:"Dwarf galaxy"+(HN[g.h]?", satellite of "+HN[g.h]:""),tag:MEAS,
+    addObj(L4,{name:g.n,k:g.k,mv:g.mv,cls:"moon",prio:g.mv==null?4:2.5+(g.mv+20)/8,p:g.p,group:g.h==="mw"?"Milky Way satellites":g.h==="m_031"?"Andromeda satellites":"Other nearby galaxies",kind:"Dwarf galaxy"+(HN[g.h]?", satellite of "+HN[g.h]:""),tag:MEAS,
       rows:[["Distance",fmtLy(g.d*1e6)],["Seen as it was",fmtYears(g.d*1e6)+" ago"],["Light output",lum==null?"–":lum<1e6?nf(lum,0)+" Suns":nf(lum/1e6,lum<1e8?1:0)+" million Suns"]],
       how:"Distance from the brightness of known star types, such as the tip of the red giant branch. Source: Local Volume Database.",unk:lum!=null&&lum<1e5?"Galaxies this faint are only found close by. Many more like it surely exist, unseen, around other galaxies.":"How much of it is dark matter."});}
   for(const b of big){p.push(...b[1]);c.push(1,.9,.7);}p.push(0,0,0);c.push(1,.9,.7);
@@ -1671,7 +1671,7 @@ function visPhoto(s){const L=deep[s.lv];if(!L)return;const u=L.unitLy,d=s.dist_l
 function visDiscs(L){const pts=[],cols=[];
   for(const g of VIS.discs||[]){if(g.lv!==L.n)continue;let o=visFind(L,g);const known=!!o;
     if(!o){const p=galRD(g.ra,g.dec,g.mly);o=addObj(L,{name:g.name,cls:"star",prio:1.2,p,group:"Large galaxies",kind:g.type,rows:[["Distance",fmtLy(g.mly*1e6)],["Seen as it was",fmtYears(g.mly*1e6)+" ago"]]});pts.push(...p);cols.push(1,.9,.7);}
-    o.aka=(o.aka||[]).concat(g.aka||[]);o.kind=g.type;o.how=g.how+(known?" Distance: Local Volume Database.":"");o.unk=g.unk;o.fromHome=1;
+    o.aka=(o.aka||[]).concat(g.aka||[]);o.kind=g.type;o.how=g.how+(known&&o.k?" Distance: Local Volume Database.":"");o.unk=g.unk;o.fromHome=1;
     o.rows=o.rows.slice(0,known?3:2).concat((g.rows||[]).filter(r=>r[0]!=="Distance"));
     if(g.mode==="facing"){o.photo={f:g.f,ra:g.ra_img,dec:g.dec_img,ly:g.w_mly*1e6,h:g.h||1,rot:g.rot||0,c:galRD(g.ra_img,g.dec_img,g.mly)};o.tag=photoTag(g);o.view=g.w_mly*1.6;o.near=g.w_mly*.05;}
     else{const m=galaxyPlane(L,g.f,o.p,discBasis(g.ra,g.dec,g.pa,g.inc,1),g.plane);m.userData.lod=1;m.userData.o=o;o.disc=m;o.discW=g.plane;o.view=g.plane*1.7;o.near=g.plane*.06;
@@ -1682,7 +1682,7 @@ let glowT=null;function glowTex(){if(glowT)return glowT;const c=document.createE
   for(let j=0;j<128;j++)for(let i=0;i<128;i++){const r=Math.hypot(i-63.5,j-63.5)/16,a=Math.exp(-1.68*r)*Math.max(0,Math.min(1,(4-r)/.6));im.data.set([a*255,a*248,a*235,255],(j*128+i)*4);}   // exponential profile, r in half-light radii, 4 r½ to the edge
   x.putImageData(im,0,0);glowT=new THREE.CanvasTexture(c);glowT.encoding=THREE.sRGBEncoding;return glowT;}
 function visDwarfs(L){const D=VIS.dwarfs||{};for(const o of L.objs){const s=o.k&&D[o.k];if(!s||o.photo||o.disc)continue;const[rh,e,pa]=s,[ra,dec]=raDecOf(o.p),ly=rh*3.2616,ax=Math.max(.15,1-(e||0));
-    o.photo={glow:.55,ra,dec,ly:ly*8*ax,h:1/ax,rot:pa||0};o.rows=o.rows.concat([["Half its light within",fmtLy(ly)+" of the centre"]]);
+    o.photo={glow:o.mv==null?.08:Math.max(.05,Math.min(.45,.06+(-o.mv-6)*.035)),ra,dec,ly:ly*8*ax,h:1/ax,rot:pa||0};   // brighter galaxies glow brighter (absolute magnitude)o.rows=o.rows.concat([["Half its light within",fmtLy(ly)+" of the centre"]]);
     o.tag=["model","Measured position, size and shape; the smooth glow is a model, no detail drawn"];o.view=Math.max(o.view||0,ly*6/1e6);o.near=ly*.3/1e6;o.fromHome=1;}delete L.photos;}
 function visDeep(){for(const s of VIS.photos||[])if(s.lv>2)visPhoto(s);visDiscs(L5);visDwarfs(L4);}
 function visNear(){for(const x of VIS.xstars||[])addObj(L2,{name:x.name,aka:x.aka,cls:"star",prio:2.6,p:galRD(x.ra,x.dec,x.dist_ly),group:"Stars with a photographed surface",kind:x.kind,tag:MEAS,rows:[["Distance",fmtLy(x.dist_ly)]],how:"",unk:x.unk});
