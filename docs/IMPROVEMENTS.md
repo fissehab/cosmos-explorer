@@ -159,3 +159,9 @@ Three senior engineers (UX, 3D camera, accessibility and education) argued over 
   - audio files generated in advance, which only works for fixed text, and most captions include live numbers;
   - a neural voice model run in the browser (for example Kokoro-82M, Apache 2.0), which is a download of about 80 to 300 MB and slow on phones;
   - a paid cloud voice service, which a static site cannot call without exposing its key.
+
+## Fixes (2026-12-22, later)
+
+- The tour's "dashed blue ring" (our radio reach, about 100 light-years) was three thin 1-pixel dashed circles at half opacity, lost among the stars. Seen from outside, it is now one dashed band about 3 px wide: the sphere's edge, turned to face the camera and drawn over the stars, with its label riding on top. From inside the sphere the three great circles remain. On narrow screens the tour step steps back so the ring fits.
+- A line comment in `figTick` had swallowed two statements. The gold zodiac ring showed in Nearby stars even with the Zodiac band off, and the zodiac figures never turned gold. Fixed.
+- The orange-shell tour caption now says where the oldest light set off: from gas only about 41 million light-years away at the time, now about 46 billion light-years away because space stretched (the next step).

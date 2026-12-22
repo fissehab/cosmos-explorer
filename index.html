@@ -1055,12 +1055,24 @@ function buildStars(cat,posBuf,colBuf){
 }
 (function(){const R=rnd(5),n=5000,p=new Float32Array(n*3),c=new Float32Array(n*3);for(let i=0;i<n;i++){const r=.03+Math.pow(R(),1.6)*1.55,u=R()*2-1,a=R()*2*Math.PI,s=Math.sqrt(1-u*u);
     p.set([r*s*Math.cos(a),r*s*Math.sin(a),r*u],i*3);c.set([.42,.4,.6],i*3);}L2.oort=addPoints(L2,p,c,1.2,.22);})();
-L2.radio=ringSet(L2,[0,0,0],100,0x7db7e8,.5,true);L2.limit=ringSet(L2,[0,0,0],3261.6,0xe8a65a,.45,true);
+L2.radio=ringSet(L2,[0,0,0],100,0x8ccfff,.55,true);   // our radio reach seen from inside: three great circles
+L2.radioRim=(()=>{   // seen from outside: the sphere's edge as a dashed band about 3 px wide at any zoom, turned to face the camera, drawn over the stars
+  const N=72,K=6,pos=[],side=[],idx=[];
+  for(let d=0;d<N;d++)for(let k=0;k<=K;k++){const a=(d+.62*k/K)/N*2*Math.PI;for(const sd of[0,1]){pos.push(Math.cos(a),Math.sin(a),0);side.push(sd);}}
+  for(let d=0;d<N;d++)for(let k=0;k<K;k++){const b=(d*(K+1)+k)*2;idx.push(b,b+1,b+2,b+1,b+3,b+2);}
+  const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));g.setAttribute("side",new THREE.Float32BufferAttribute(side,1));g.setIndex(idx);
+  const m=new THREE.ShaderMaterial({uniforms:{uR:{value:100},uW:{value:1}},transparent:true,depthTest:false,depthWrite:false,side:THREE.DoubleSide,
+    vertexShader:"attribute float side;uniform float uR,uW;void main(){gl_Position=projectionMatrix*modelViewMatrix*vec4(position.xy*(uR+(side-.5)*uW),0.,1.);}",
+    fragmentShader:"void main(){gl_FragColor=vec4(.62,.85,1.,.95);}"});
+  const l=new THREE.Mesh(g,m);l.renderOrder=3;l.frustumCulled=false;L2.root.add(l);return l;})();L2.limit=ringSet(L2,[0,0,0],3261.6,0xe8a65a,.45,true);
 addObj(L2,{name:"Oort cloud (inferred)",full:"Oort cloud: inferred, never observed (illustrative points)",zone:1,cls:"zone",prio:6,p:[0,.7,.3],showMax:9});
-addObj(L2,{name:"Our radio reach",full:"About 100 light-years: as far as our radio broadcasts have reached",zone:1,cls:"zone",prio:6,p:[0,100,0],showMin:60,showMax:1500});
+L2.radioLab=addObj(L2,{name:"Our radio reach",full:"About 100 light-years: as far as our radio broadcasts have reached",zone:1,cls:"zone",prio:1,p:[0,100,0],showMin:60,showMax:1500});
 addObj(L2,{name:"Catalogue limit",full:"The catalogue ends here: a survey limit, not an edge",zone:1,cls:"zone",prio:2,p:[0,-3261.6,0],showMin:1500});
 L2.tick=()=>{figTick();artTick();const rc=camera.position.distanceTo(L2.root.position);   // exposure follows where the camera is: at the Sun the sky looks as it does from Earth
-  L2.starMat&&(L2.starMat.uniforms.uBoost.value=Math.min(figSel?1.5:99,4*Math.log10(Math.max(1,Math.min(dist,rc)/12))));L2.oort.visible=dist<9;L2.radio.visible=dist>30;};
+  L2.starMat&&(L2.starMat.uniforms.uBoost.value=Math.min(figSel?1.5:99,4*Math.log10(Math.max(1,Math.min(dist,rc)/12))));L2.oort.visible=dist<9;
+  const out=rc>110;L2.radio.visible=rc>30&&!out;L2.radioRim.visible=out&&rc<3000;
+  if(out){L2.radioRim.lookAt(camera.position);L2.radioRim.material.uniforms.uW.value=3*2*rc*Math.tan(camera.fov*D2R/2)/innerHeight;_rv.set(0,1,0).applyQuaternion(L2.radioRim.quaternion);const q=L2.radioLab.p;q[0]=_rv.x*107;q[1]=-_rv.z*107;q[2]=_rv.y*107;}};   // the label rides the top of the ring
+const _rv=new THREE.Vector3();
 
 /* ---------- level 3: the Milky Way ---------- */
 const L3=mkLevel(3,{name:"The Milky Way",unit:"kly",unitLy:1e3,min:6,max:400,start:150,view:12,
@@ -1423,7 +1435,8 @@ function buildFigures(F){FIG=F;const S=F.stars,P=i=>[S[i][1],S[i][2],S[i][3]],by
 function figHighlight(){if(L2.figHi){L2.root.remove(L2.figHi);L2.figHi.geometry.dispose();L2.figHi.material.dispose();L2.figHi=null;}
   if(figSel&&figSel.f&&figSel.f.seg.length){const S=FIG.stars;L2.figHi=segLines(L2,figSel.f.seg.map(i=>[S[i][1],S[i][2],S[i][3]]),0xe8f0ff,.9);}}
 function figTick(){if(!FIG)return;const zodOn=showZod||showCon;L2.conAll.visible=showCon;L2.conZod.visible=zodOn;
-  for(const m of [L2.conAll.material,L2.conZod.material]){if(m.userData.op==null)m.userData.op=m.opacity;m.opacity=figSel&&figSel.f?m.userData.op*.25:m.userData.op;}  // the chosen figure stands outL2.conZod.material.color.setHex(showZod?0xe0b860:0x7f95c0);L2.zring.visible=showZod;
+  for(const m of [L2.conAll.material,L2.conZod.material]){if(m.userData.op==null)m.userData.op=m.opacity;m.opacity=figSel&&figSel.f?m.userData.op*.25:m.userData.op;}   // the chosen figure stands out
+  L2.conZod.material.color.setHex(showZod?0xe0b860:0x7f95c0);L2.zring.visible=showZod;
   const s=L2.sunDir;if(showZod){const l=sunLon(simMs),p=V.mul(eclDir(l),ZR);s.p[0]=p[0];s.p[1]=p[1];s.p[2]=p[2];const t="Sun today: in front of "+conName(zodAt(l));if(s.label.e.textContent!==t){s.label.e.textContent=t;s.label.w=0;}}
   if(L2.exoPts)L2.exoPts.visible=showExo;if(L2.wave)L2.wave.visible=true;}
 function setFig(con,zod){if(con!=null)showCon=con;if(zod!=null)showZod=zod;$("#tCon").setAttribute("aria-pressed",String(showCon));$("#tZod").setAttribute("aria-pressed",String(showZod));if(showCon||showZod)loadMyths();}
@@ -1623,12 +1636,12 @@ const TOUR=[
   {go:"1:voyager1",dist:350,cap:()=>"Voyager 1 is the farthest thing people have made. It has flown for "+Math.floor((simMs-Date.UTC(1977,8,5))/31557600000)+" years. Its radio messages take about "+Math.round(lsec(re("voyager1"))/3600)+" hours to reach us."},
   {go:"2:home",dist:14,cap:"Now our whole solar system is one tiny dot. A light-year is how far light travels in a year: about 9.5 trillion km."},
   {go:"2:Proxima Centauri",cap:()=>{const d=resolve("2:Proxima Centauri").d;return"Proxima Centauri is the closest star, about "+nf(d,1)+" light-years away. At Voyager's speed, the trip would take about "+nice(d*299792.458/vVoy())+" years.";}},
-  {go:"2:home",dist:400,cap:"Our first radio signals left Earth about 100 years ago. By now they have spread about as far as this dashed blue ring."},
+  {go:"2:home",get dist(){return 400/Math.min(1,camera.aspect*1.35);},cap:"Our first radio signals left Earth about 100 years ago. By now they have spread about as far as this dashed blue ring."},
   {go:"3:home",dist:150,cap:"This is our galaxy, the Milky Way. Nobody has seen it from outside. This picture is built from measurements."},
   {go:"3:Sagittarius A*",cap:"At the centre sits a black hole as heavy as about 4 million Suns. The Sun circles the centre about once every 230 million years."},
   G_AND,
   {go:"5:Coma cluster",cap:"The Coma cluster holds over 1,000 galaxies. They move so fast that something unseen must hold them together. We call it dark matter."},
-  {go:"6:home",dist:130,cap:()=>"The faint orange shell is the oldest light we can see. It set off about "+nf(L6.cm.look,1)+" billion years ago."},
+  {go:"6:home",dist:130,cap:()=>"The faint orange shell is the oldest light we see. It left about "+nf(L6.cm.look,1)+" billion years ago, from gas then just "+nf(L6.cm.dc*1e3/1090,0)+" million light-years away."},
   {cap:()=>"Space kept stretching while that light travelled. So that place is now about "+nf(L6.cm.dc,0)+" billion light-years away."}];
 const G_JUP=[{go:"1:jupiter",card:true,ask:{q:"How many Earths would fit side by side across Jupiter?",
     opts:()=>{const n=Math.round(byId.jupiter.r/byId.earth.r);return[String(Math.max(2,Math.round(n/4))),String(n),String(Math.round(n*9/10)*10)];},ok:()=>1,
