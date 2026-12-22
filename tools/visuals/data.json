@@ -1,0 +1,39 @@
+{
+ "note": "Credits for data (numbers, not pictures) added in the visual-richness pass.",
+ "credits": [
+  {
+   "what": "Level-5 galaxy sizes, shapes and tilts (data/galaxies_2mrs_shape.json)",
+   "title": "The 2MASS Redshift Survey (table 3); 2MASS Extended Source Catalog; 2MASS Large Galaxy Atlas",
+   "credit": "Huchra et al. 2012 (ApJS 199, 26); Jarrett et al. 2000, 2003; Skrutskie et al. 2006. This uses data products from the Two Micron All Sky Survey, a joint project of the University of Massachusetts and IPAC/Caltech, funded by NASA and the NSF.",
+   "licence": "Public catalogues, credit as asked",
+   "page": "https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/ApJS/199/26",
+   "note": "axis ratio, position angle and near-infrared radius matched to each galaxy",
+   "copied": "2026-12-22"
+  },
+  {
+   "what": "Level-3 star-forming regions (data/mw_hii.json)",
+   "title": "WISE Catalog of Galactic HII Regions, version 3.0",
+   "credit": "L. D. Anderson et al. 2014 (ApJS 212, 1) and later versions (Anderson et al. 2015, 2018; Wenger et al. 2019, 2021; Linville et al. 2023)",
+   "licence": "Public research catalogue; credit the papers",
+   "page": "http://astro.phys.wvu.edu/wise/",
+   "note": "regions with a measured distance",
+   "copied": "2026-12-22"
+  },
+  {
+   "what": "Level-3 thick disc, halo and dust lanes (sizes)",
+   "title": "The Galaxy in Context: Structural, Kinematic, and Integrated Properties; Three-dimensional structure of the Milky Way dust",
+   "credit": "Bland-Hawthorn & Gerhard 2016 (ARA&A 54, 529); Drimmel & Spergel 2001 (ApJ 556, 181)",
+   "licence": "Numbers from published papers",
+   "page": "https://doi.org/10.1146/annurev-astro-081915-023441",
+   "copied": "2026-12-22"
+  },
+  {
+   "what": "Star sizes, temperatures and double-star orbits",
+   "title": "JMDC (VizieR II/345), the papers named on each star's card, and the Sixth Catalog of Orbits of Visual Binary Stars",
+   "credit": "Chelli et al. 2016 (JMDC) and the interferometry papers cited per star; Hartkopf, Mason et al., USNO/GSU (ORB6); NASA Exoplanet Archive",
+   "licence": "Numbers from published catalogues and papers",
+   "page": "https://www.astro.gsu.edu/wds/orb6.html",
+   "copied": "2026-12-22"
+  }
+ ]
+}

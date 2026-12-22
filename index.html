@@ -303,14 +303,14 @@ body.playing #toast{display:none}
     <li>The Moon's orbit ring is drawn at its average distance, 384,400 km, tilted 5.1° to Earth's orbit and turning once every 18.6 years. The real distance swings between about 356,000 and 407,000 km.</li>
     <li>Travel times use Voyager 1's speed from its tracking data, about 17 km/s, along a straight line at today's distance.</li>
     <li>Other moons: real orbit sizes and periods; where they sit along the orbit is approximate. Other bodies spin at the right rate and tilt, with an arbitrary starting angle.</li>
-    <li>Ceres, Eris, Makemake, Haumea and Sedna: JPL small-body database elements for epoch 2026 June 30, moved along a simple two-body orbit, so marked approximate away from that date.</li>
+    <li>Ceres, Eris, Makemake, Haumea, Sedna, Quaoar, Gonggong and Orcus: JPL small-body database elements for epoch 2026 June 30, moved along a simple two-body orbit, so marked approximate away from that date.</li>
     <li>Spacecraft: positions every 30 days from JPL Horizons (queried 21 Dec 2026), from launch onward; after the table ends, a straight line from the 21 Dec 2026 position and velocity. Voyager 1 is one light-day from Earth on 18 Nov 2026. Pioneer 10 and 11 fell silent in 2003 and 1995, so their positions are predictions. The Webb telescope is drawn at the L2 point, 1.5 million km beyond Earth; its real loop around L2 is not shown.</li>
     <li>Asteroids and the comet: JPL small-body database elements (fetched 21 Dec 2026), moved along a simple two-body orbit, so approximate away from their epoch. The comet's orbit changes at every pass of the Sun. Their orbits are drawn only when one is selected.</li>
     <li>Phobos, Deimos and Dimorphos: real orbit sizes and periods; Dimorphos uses the period measured after the DART impact.</li>
   </ul>
   <h3>Counts that change</h3>
   <ul><li>Moons: Jupiter 115 and Saturn 293 (NASA, from Minor Planet Center circulars, as of mid-2026), Neptune 16. Uranus 29 includes the moon found by the Webb telescope in 2025; some tallies still say 28.</li>
-  <li>Dwarf planets: the IAU recognises five (Ceres, Pluto, Haumea, Makemake, Eris). Sedna is widely accepted but not official.</li></ul>
+  <li>Dwarf planets: the IAU recognises five (Ceres, Pluto, Haumea, Makemake, Eris). Sedna, Quaoar, Gonggong and Orcus are widely accepted but not official. Haumea's shape and ring (Ortiz et al. 2017) and Quaoar's two rings (Morgado et al. 2023; Pereira et al. 2023) were measured as they passed in front of stars.</li></ul>
   <h3>Lighting</h3>
   <p>One light, the Sun. Brightness is "eye-adapted": Neptune really receives about 900 times less sunlight than Earth, which would render it black next to Earth.</p>
   <h3>Belts and boundaries</h3>
@@ -1066,8 +1066,8 @@ $("#chip").onclick=()=>{const n=$("#note"),c=$("#chip");n.hidden=!n.hidden;c.set
 const HEAD={1:"Almost all empty: sunlight needs hours to reach the outer planets.",2:"Our Sun is one ordinary star. The next is 4.2 light-years away.",3:"We live inside this disc and have never seen it from outside.",
   4:"Galaxies are islands. Andromeda's light left 2.5 million years ago.",5:"Galaxies gather in clusters and walls around vast empty voids.",6:"Farther is earlier: the edge is the oldest light, not a wall."};
 const CHIP={1:["True scale","True sizes and distances; far planets are brightened so you can see them."],2:["Catalogue limit","Real stars, but the catalogue stops at 3,260 light-years and misses most faint red dwarfs."],
-  3:["Model","An illustration built from measurements: the arms and the face-on map are models, the far side unmapped."],4:["Sizes enlarged","Real galaxy positions; most galaxies drawn as dots far larger than true size. Andromeda, Triangulum and the Milky Way are true size."],
-  5:["Real survey","Real galaxies from the 2MASS survey; depths inside each cluster are spread out for display."],6:["Illustrative web","The blue web is illustrative; quasars and the background map are real. Objects sit where they are today."]};
+  3:["Model","An illustration built from measurements: the arms and the face-on map are models, the far side unmapped."],4:["Sizes enlarged","Real galaxy positions. Far away, galaxies are dots larger than true size; up close they become glows at their measured size, or photographs at true size."],
+  5:["Real survey","Real galaxies from the 2MASS survey; depths inside each cluster are spread out for display. Up close, illustrations of each galaxy's type at its measured size and tilt."],6:["Illustrative web","The blue web is illustrative; quasars and the background map are real. Objects sit where they are today."]};
 let toastT=0;function toast(t){const e=$("#toast");e.textContent=t;e.classList.remove("off");clearTimeout(toastT);toastT=setTimeout(()=>e.classList.add("off"),6000);}
 function hideToast(){$("#toast").classList.add("off");}
 function note(){const en=level===1&&compressed,ch=en?["Not to scale","Planets drawn 1,000× too large and the Sun 30×; distances squeezed."]:CHIP[level],c=$("#chip");
@@ -1261,7 +1261,7 @@ function starBodies(){STARBODY=VIS.stars||{};const SYS={};for(const S of VIS.orb
 
 /* ---------- level 3: the Milky Way ---------- */
 const L3=mkLevel(3,{name:"The Milky Way",unit:"kly",unitLy:1e3,min:6,max:400,start:150,view:12,
-  note:"<strong>This picture of the Galaxy is an illustration built from measurements.</strong> Nobody has seen the Milky Way from outside. The Sun's place, the centre, the bar and the globular clusters (gold points, real data) are measured. The arms are a model, and astronomers still disagree whether there are four or two main ones. The far side of the disc is largely unmapped and is drawn dim."});
+  note:"<strong>This picture of the Galaxy is an illustration built from measurements.</strong> Nobody has seen the Milky Way from outside. The Sun's place, the centre, the bar and the globular clusters (gold points, real data) are measured. The arms are a model, and astronomers still disagree whether there are four or two main ones. The far side of the disc is largely unmapped and is drawn dim. Also measured: the thick disc and the faint halo of old stars (their sizes and thickness), the dark dust lanes along the inner edge of each arm, and the star-forming regions (pink points, real data, from radio surveys). Nebulae and clusters with a photograph show it at their real size, facing Earth."});
 const RSUN=8.275;
 // measured structure of the Galaxy, in kpc (sources in the Sources dialog): thick disc [scale length, scale height]; stellar halo density ∝ r^-n from r0 to r1, flattened by haloQ; dust lanes [height σ, how far inside each arm]
 const MWM={thick:[2.0,.9],thickN:9000,halo:[1,30,2.5],haloQ:.7,haloN:5000,dustN:14000,dustH:.134,lane:.035};   // Bland-Hawthorn & Gerhard 2016; Drimmel & Spergel 2001 (dust scale height 134 pc)
@@ -1311,7 +1311,7 @@ function buildGalaxy3(cat){const n=cat.globulars.length,p=new Float32Array(n*3),
 
 /* ---------- level 4: the Local Group ---------- */
 const L4=mkLevel(4,{name:"The Local Group",unit:"Mly",unitLy:1e6,min:.4,max:12,start:7,view:1.2,
-  note:"Every point is a real galaxy at its measured distance (Local Volume Database). Most are dwarf galaxies thousands of times fainter than the Milky Way. The dashed sphere marks roughly where the Local Group's gravity gives way to the expansion of space. Galaxy sizes are not to scale: at true size even Andromeda would be a small smudge here."});
+  note:"Every point is a real galaxy at its measured distance (Local Volume Database). Most are dwarf galaxies thousands of times fainter than the Milky Way. The dashed sphere marks roughly where the Local Group's gravity gives way to the expansion of space. Points are drawn larger than the galaxies so you can find them. Zoom in and each one becomes a faint glow at its measured size and shape: a model, because no detail is drawn. Galaxies with a photograph show it at their true size."});
 L4.home=addObj(L4,{name:"Milky Way (you are here)",cls:"star",prio:0,p:[0,0,0],group:"Large galaxies",kind:"Barred spiral galaxy",tag:MEAS,rows:[["Stars","100 to 400 billion"],["Disc width","about 100,000 light-years"]],
   how:"Everything in level 3 is inside this point.",unk:"Our total mass, mostly dark matter, is known only to within a factor of about two."});
 function buildGroup4(cat){const big=[["Andromeda (M31)",galRD(10.6847,41.2688,2.50),"Spiral galaxy, the nearest large one",[["Distance","about 2.5 million light-years"],["Seen as it was","2.5 million years ago"],["Motion","approaching at about 110 km/s"]],
@@ -1432,7 +1432,7 @@ addObj(L3,{name:"G292.0+1.8",cls:"dwarf",prio:3.6,p:galRD(171.15,-59.267,20),gro
 
 /* ---------- level 5: the local universe ---------- */
 const L5=mkLevel(5,{name:"The local universe",unit:"Mly",unitLy:1e6,min:12,max:1500,start:420,view:60,
-  note:"Every point is a real galaxy: dwarf galaxies near the middle (Local Volume Database), then 43,000 bright galaxies from the 2MASS Redshift Survey, warm for elliptical galaxies and blue for spirals. Distances come from redshift with a Hubble constant of 75, or from Cosmicflows-4 measurements where they exist. Inside each group the depths are spread out for display. <strong>The flat band through the middle is not empty:</strong> it is the zone hidden from us by the Milky Way's own dust."});
+  note:"Every point is a real galaxy: dwarf galaxies near the middle (Local Volume Database), then 43,000 bright galaxies from the 2MASS Redshift Survey, warm for elliptical galaxies and blue for spirals. Distances come from redshift with a Hubble constant of 75, or from Cosmicflows-4 measurements where they exist. Inside each group the depths are spread out for display. <strong>The flat band through the middle is not empty:</strong> it is the zone hidden from us by the Milky Way's own dust. Up close, nearby galaxies become small pictures at their measured size, shape and tilt: an illustration of their type (elliptical, lens-shaped, spiral or irregular), not a photograph. Famous ones show their real photograph."});
 L5.home=addObj(L5,{name:"Local Group (you are here)",cls:"star",prio:0,p:[0,0,0],group:"Home",kind:"Our group of galaxies",tag:MEAS,rows:[["Our motion against the cosmic background","about 620 km/s, toward Hydra–Centaurus"]],
   how:"Everything in level 4 is inside this point. Our motion is read from the cosmic microwave background, which looks slightly warmer in the direction we are heading.",unk:"How much of that motion is caused by the Great Attractor, by the Shapley supercluster behind it, and by the push of the Local Void."});
 const CF4=new Set(["Virgo cluster","Fornax cluster","Centaurus A group","Leo I group","Antlia cluster","Centaurus cluster","Hydra cluster","Norma cluster","Perseus cluster","Leo cluster (Abell 1367)","Coma cluster","Ophiuchus cluster","Hercules cluster","Shapley supercluster"]);
