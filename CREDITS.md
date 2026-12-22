@@ -30,6 +30,13 @@ Constellation illustrations by Johan Meuris, from the Stellarium western sky cul
 - Local Volume Database (CC0). Radcliffe Wave model: Konietzka et al. 2024 (CC0).
 - 2MASS Redshift Survey, Cosmicflows-4, SDSS DR16Q.
 
+## Scripture and texts (Natural Contemplation, `glory/`)
+
+- Scripture quotations are from the Revised Standard Version of the Bible, copyright © 1946, 1952, and 1971 the Division of Christian Education of the National Council of the Churches of Christ in the United States of America. Used by permission. All rights reserved. (The copyright notice requires written approval from the National Council of Churches for quotations of more than 500 verses; `python3 tools/glory_check.py --count` keeps the total under that.)
+- 1 Enoch and Jubilees: R. H. Charles, *The Book of Enoch* (SPCK, 1917) and *The Book of Jubilees* in *The Apocrypha and Pseudepigrapha of the Old Testament* (Clarendon Press, 1913), public domain.
+- Further passages on each page: the Septuagint in Sir Lancelot C. L. Brenton's translation (1851) and the American Standard Version (1901), both public domain, from eBible.org's USFM files.
+- The Church Fathers and liturgical texts: public-domain translations (Nicene and Post-Nicene Fathers, Ante-Nicene Fathers, 1885-1900, and others published before 1929), each named with its translator and edition on the page that quotes it.
+
 ## Code
 
 - three.js r128, MIT licence (`vendor/`), including its GLTF and Draco loaders.

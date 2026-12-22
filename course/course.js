@@ -28,30 +28,57 @@ const LESSONS=[
  ["m7-l3-cmb-horizons","The oldest light and the horizons","A",7,40],
  ["capstone-journey-out","The Journey out, explained","C",8,30]
 ].map(([slug,title,track,module,min])=>({slug,title,track,module,min}));
-window.COURSE={LESSONS,MODULES,TRACKS};
-const KEY="cosmos.course.v1";
+/* Natural Contemplation (glory/): the same pages, contents and progress, with their own list and store */
+const NC_PARTS={1:"Earth and its lights",2:"Order, distance and the stars",3:"Galaxies, the unseen and the edge",4:"Christ, the Word and the Light"};
+const NC=[
+ ["nc-01-heavens","The heavens are telling",1,16],
+ ["nc-02-earth-home","Earth, a home made to be lived in",1,25],
+ ["nc-03-lights-seasons","Lights for signs and seasons",1,25],
+ ["nc-04-moon-times","The moon and the appointed times",1,31],
+ ["nc-05-order-law","Order and law in the heavens",2,26],
+ ["nc-06-scale-voyager","Emptiness and scale",2,27],
+ ["nc-07-stars-by-name","He calls the stars by name",2,24],
+ ["nc-08-pleiades-orion","The Pleiades and Orion",2,20],
+ ["nc-09-light-time","Light and time: seeing the past",2,19],
+ ["nc-10-milky-way","The Milky Way and our smallness",3,24],
+ ["nc-11-galaxies","Galaxies beyond counting",3,22],
+ ["nc-12-unseen","What cannot be seen",3,23],
+ ["nc-13-edge","The edge of what can be seen",3,28],
+ ["nc-14-hold-together","All things hold together",4,24],
+ ["nc-15-star-bethlehem","The star and the Sun of righteousness",4,23],
+ ["nc-16-tabor-light","Created light and the light of Tabor",4,31]
+].map(([slug,title,module,min])=>({slug,title,track:"N",module,min}));
+const isNC=document.body.dataset.series==="nc";
+const LIST=isNC?NC:LESSONS,MODS=isNC?NC_PARTS:MODULES,TRK=isNC?{N:"Meditations"}:TRACKS;
+window.COURSE={LESSONS,MODULES,TRACKS,NC,NC_PARTS};
+const KEY=isNC?"cosmos.nc.v1":"cosmos.course.v1";
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{};}catch(e){return{};}};
 const st=load();st.done=st.done||{};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
 const $=s=>document.querySelector(s);
 const here=document.body.dataset.lesson||"";
 const esc=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;");
-if(here&&LESSONS.some(l=>l.slug===here)){st.last=here;save();}
+if(here&&LIST.some(l=>l.slug===here)){st.last=here;save();}
 
 /* contents column / drawer */
 const toc=$("#toc");
 if(toc){
   let h="",tr="",mod=0;
-  for(const l of LESSONS){
-    if(l.track!==tr){if(tr)h+="</ol>";tr=l.track;h+="<h2>"+TRACKS[tr]+"</h2><ol>";mod=0;}
-    if(l.module!==mod){mod=l.module;h+='<li class="mod">'+(l.module<8?"Module "+l.module+": ":"")+esc(MODULES[l.module])+"</li>";}
+  for(const l of LIST){
+    if(l.track!==tr){if(tr)h+="</ol>";tr=l.track;h+="<h2>"+TRK[tr]+"</h2><ol>";mod=0;}
+    if(l.module!==mod){mod=l.module;h+='<li class="mod">'+(isNC?"Part "+l.module+": ":l.module<8?"Module "+l.module+": ":"")+esc(MODS[l.module])+"</li>";}
     h+='<li><a href="'+l.slug+'.html"'+(l.slug===here?' aria-current="page"':"")+'><span class="tick" aria-hidden="true">'+(st.done[l.slug]?"✓":"")+"</span><span>"+esc(l.title)+(st.done[l.slug]?'<span class="vh"> (read)</span>':"")+"</span></a></li>";}
-  h+='</ol><h2>Reference</h2><ol><li><a href="glossary.html"'+(here==="glossary"?' aria-current="page"':"")+'><span class="tick"></span><span>Glossary</span></a></li><li><a href="./"><span class="tick"></span><span>Course home</span></a></li></ol>';
+  h+=isNC?'</ol><h2>Reference</h2><ol><li><a href="scripture.html"'+(here==="scripture"?' aria-current="page"':"")+'><span class="tick"></span><span>Scripture index</span></a></li><li><a href="./"><span class="tick"></span><span>Natural Contemplation home</span></a></li><li><a href="../course/"><span class="tick"></span><span>The course</span></a></li></ol>'
+    :'</ol><h2>Reference</h2><ol><li><a href="glossary.html"'+(here==="glossary"?' aria-current="page"':"")+'><span class="tick"></span><span>Glossary</span></a></li><li><a href="./"><span class="tick"></span><span>Course home</span></a></li></ol>';
   toc.innerHTML=h;document.body.classList.add("has-toc");
   const b=$(".c-toc-btn");
   if(b)b.onclick=()=>{const o=toc.classList.toggle("open");b.setAttribute("aria-expanded",String(o));if(o){const c=toc.querySelector('[aria-current="page"]')||toc.querySelector("a");c&&c.focus();}};
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&toc.classList.contains("open")){toc.classList.remove("open");b&&(b.setAttribute("aria-expanded","false"),b.focus());}});
 }
+
+/* Natural Contemplation: quiet reading (larger text, more space) is the default; the Aa button toggles it, remembered on the device */
+if(isNC){const qb=$(".c-quiet");const setQ=q=>{document.body.classList.toggle("quiet",q);if(qb){qb.setAttribute("aria-pressed",String(q));qb.title=q?"Quiet reading on: tap for standard text":"Quiet reading off: tap for larger, calmer text";}};
+  setQ(st.quiet!==false);if(qb)qb.onclick=()=>{st.quiet=!document.body.classList.contains("quiet");save();setQ(st.quiet);};}
 
 /* Mark as read */
 const db=$(".done-btn");
@@ -61,15 +88,15 @@ if(db&&here){const sync=()=>{const d=!!st.done[here];db.setAttribute("aria-press
 
 /* course home: ticks, progress, Continue */
 document.querySelectorAll("[data-slug]").forEach(a=>{const t=a.querySelector(".tick");if(t&&st.done[a.dataset.slug]){t.textContent="✓";a.insertAdjacentHTML("beforeend",'<span class="vh"> (read)</span>');}});
-const pg=$("#progress");if(pg){const n=LESSONS.filter(l=>st.done[l.slug]).length;pg.textContent=n?n+" of "+LESSONS.length+" lessons read on this device":"";}
-const cn=$("#continue");if(cn){const i=LESSONS.findIndex(l=>l.slug===st.last);const nx=i<0?LESSONS[0]:(st.done[LESSONS[i].slug]&&LESSONS[i+1])?LESSONS[i+1]:LESSONS[i];
+const pg=$("#progress");if(pg){const n=LIST.filter(l=>st.done[l.slug]).length;pg.textContent=n?n+" of "+LIST.length+(isNC?" meditations":" lessons")+" read on this device":"";}
+const cn=$("#continue");if(cn){const i=LIST.findIndex(l=>l.slug===st.last);const nx=i<0?LIST[0]:(st.done[LIST[i].slug]&&LIST[i+1])?LIST[i+1]:LIST[i];
   cn.href=nx.slug+".html";cn.textContent=(i<0?"Start: ":"Continue: ")+nx.title;}
 
 /* Read aloud: the best voice on the device (same ranking as the 3D app), the text tidied for the ear, spoken a few sentences at a time
    (Chrome cuts single utterances off after about 15 s), the passage being read highlighted. Pause restarts the current passage, which is
    more reliable across browsers than speechSynthesis.pause(). */
 const SS=window.speechSynthesis,mainEl=$("main");
-if(SS&&mainEl&&here){
+if(SS&&mainEl&&here&&here!=="scripture"){
   const VBAD=/\b(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Ralph|Fred|Junior|Kathy|Princess|Grandma|Grandpa|Eddy|Flo|Reed|Rocko|Sandy|Shelley|eSpeak)\b/i;
   const score=v=>{const n=v.name;let s=VBAD.test(n)?-100:0;
     if(/Natural|Neural/i.test(n))s+=60;if(/Premium/i.test(n))s+=55;if(/Enhanced/i.test(n))s+=45;if(/Siri/i.test(n))s+=40;if(/^Google/i.test(n))s+=35;if(/Online/i.test(n))s+=20;
@@ -78,7 +105,10 @@ if(SS&&mainEl&&here){
   let voice=null;const pick=()=>{const vs=SS.getVoices().filter(v=>/^en([-_]|$)/i.test(v.lang));voice=vs.length?vs.sort((a,b)=>score(b)-score(a))[0]:null;};
   pick();SS.addEventListener?SS.addEventListener("voiceschanged",pick):(SS.onvoiceschanged=pick);
   const SUP={"⁰":"0","¹":"1","²":"2","³":"3","⁴":"4","⁵":"5","⁶":"6","⁷":"7","⁸":"8","⁹":"9","⁻":"minus "};
-  const ear=t=>(" "+t+" ")
+  const BOOK="(?:[1-4] )?(?:[A-Z][a-z]+)(?: of [A-Z][a-z]+)?";   // "Psalm 19 (18):1–6" → "Psalm 19, verses 1 to 6"
+  const refs=t=>t.replace(new RegExp("\\b("+BOOK+") (\\d+)(?: \\(\\d+\\))?:(\\d+)\\s*[–-]\\s*(\\d+)","g"),"$1 $2, verses $3 to $4")
+    .replace(new RegExp("\\b("+BOOK+") (\\d+)(?: \\(\\d+\\))?:(\\d+)","g"),"$1 $2, verse $3").replace(/\b([1-4]) (Enoch|Kings|Samuel|Chronicles|Corinthians|Thessalonians|Timothy|Peter|John|Esdras|Maccabees)\b/g,(m,n,b)=>["","First","Second","Third","Fourth"][n]+" "+b);
+  const ear=t=>(" "+refs(t)+" ")
     .replace(/([⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g,m=>{const n=[...m].map(c=>SUP[c]).join("");return n==="2"?" squared ":n==="3"?" cubed ":" to the power "+n+" ";})
     .replace(/[₀-₉]/g,c=>" "+(c.charCodeAt(0)-8320)).replace(/\bH\s?0\b/g,"H-nought")
     .replace(/[✓✕◇◆▶∑✦→←↑↓▾]/g," ").replace(/\s*·\s*/g,", ").replace(/≈/g," about ").replace(/~\s*/g,"about ").replace(/≤/g," at most ").replace(/≥/g," at least ").replace(/−/g,"-")
@@ -92,10 +122,10 @@ if(SS&&mainEl&&here){
     .replace(/\s=\s/g," equals ").replace(/\s?\(([a-d])\)\s/g,", $1: ").replace(/\bUTC\b/g,"U T C").replace(/\s+([,.;:!?])/g,"$1").replace(/([?.!:]),/g,"$1").replace(/\s+/g," ").trim();
   const chunks=t=>{const out=[];let cur="";for(const p of ear(t).replace(/([.!?])\s+(?=[A-Z"'(“])/g,"$1\u0001").split("\u0001")){if(cur&&cur.length+p.length>200){out.push(cur);cur=p;}else cur=cur?cur+" "+p:p;}if(cur)out.push(cur);return out;};
   /* what to read, in page order */
-  const SKIP=".vh,.sources,.pn,.done-btn,.dg-text,svg,table,.tbl,dl.where,.worked .num-only,.listen-row,#reader,nav,.co.maths details:not([open]),.co.check details>:not(summary),.kicker";
-  const clean=e=>{const c=e.cloneNode(true);c.querySelectorAll(".tag,.open3d,.vh,sup.ref,.co-k,svg").forEach(x=>x.remove());return c.textContent.replace(/\[\d+(?:[,–-]\d+)*\]/g,"").replace(/\s+/g," ").trim();};
+  const SKIP=".vh,.fnote,.nc-more,.sources,.pn,.done-btn,.dg-text,svg,table,.tbl,dl.where,.worked .num-only,.listen-row,#reader,nav,.co.maths details:not([open]),.co.check details>:not(summary),.kicker";
+  const clean=e=>{const c=e.cloneNode(true);c.querySelectorAll(".tag,.open3d,.vh,sup.ref,sup.v,sup.fn,.co-k,svg").forEach(x=>x.remove());c.querySelectorAll((e.closest(".know-row")?"strong,":"")+".q,.opt").forEach(x=>x.append(". "));return c.textContent.replace(/\[\d+(?:[,–-]\d+)*\]/g,"").replace(/\?\. /g,"? ").replace(/\s+([.,;:])/g,"$1").replace(/\s+/g," ").trim();};
   const items=()=>{const out=[];
-    mainEl.querySelectorAll("h1,h2,h3,p,li,dd,.eq,figcaption,summary").forEach(e=>{
+    mainEl.querySelectorAll("h1,h2,h3,p,li,dd,.eq,figcaption,summary,blockquote>footer").forEach(e=>{
       if(e.closest(SKIP)||e.matches(".co-k"))return;
       if(e.matches("p,li")&&e.closest("figcaption"))return;
       if(e.matches("p")&&e.parentElement.closest("li,dd"))return;
@@ -105,6 +135,8 @@ if(SS&&mainEl&&here){
       else if(e.matches("summary")){if(!e.closest(".co.check"))return;t="Question: "+clean(e);}
       else if(e.matches("dd")&&e.closest(".co.myth")){const dt=e.previousElementSibling;t=(dt?dt.textContent+": ":"")+clean(e);}
       else t=clean(e);
+      if(e.matches("blockquote>footer"))t="— "+t+".";
+      else if(e.matches(".nc-prayer blockquote>p:first-of-type"))t="Prayer. "+t;
       const co=e.closest(".co");
       if(co&&co.querySelector(".co-k")&&!co.dataset.said){const k=co.querySelector(".co-k").textContent.replace(/[◇◆▶✕∑?]/g,"").trim();if(k){t=k+". "+t;co.dataset.said=1;}}
       if(t&&/[A-Za-z0-9]/.test(t))out.push({e,t});});
