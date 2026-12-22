@@ -1,0 +1,2422 @@
+{
+ "note": "Star sizes, temperatures, rotating-star shapes, binary orbits and the size line-up (task 'stars'). Every value carries its source in src; method conventions in stars.notes.",
+ "stars": {
+  "stars": {
+   "Proxima Centauri": {
+    "R": 0.154,
+    "T": 3050,
+    "R_method": "interferometry",
+    "src": "theta_LD 1.103 mas (Rabus et al. 2019, VLTI/PIONIER); parallax 768.07 mas (Gaia DR3); T: Boyajian et al. 2012 (via PASTEL)",
+    "theta_LD_mas": 1.103,
+    "plx_mas": 768.07
+   },
+   "Toliman": {
+    "R": 0.859,
+    "T": 5230,
+    "R_method": "interferometry",
+    "src": "theta_LD 5.999 mas (Kervella et al. 2017, VLTI/PIONIER); parallax 750.81 mas (Akeson et al. 2021 (ALMA + orbit)); T: PASTEL catalogue (Soubiran et al. 2016), median of post-2000 values",
+    "theta_LD_mas": 5.999,
+    "plx_mas": 750.81,
+    "component": "alpha Cen B"
+   },
+   "Rigil Kentaurus": {
+    "R": 1.22,
+    "T": 5800,
+    "R_method": "interferometry",
+    "src": "theta_LD 8.502 mas (Kervella et al. 2017, VLTI/PIONIER); parallax 750.81 mas (Akeson et al. 2021 (ALMA + orbit)); T: PASTEL catalogue (Soubiran et al. 2016), median of post-2000 values",
+    "theta_LD_mas": 8.502,
+    "plx_mas": 750.81,
+    "component": "alpha Cen A"
+   },
+   "Barnard's Star": {
+    "R": 0.187,
+    "T": 3230,
+    "R_method": "interferometry",
+    "src": "theta_LD 0.952 mas (Boyajian et al. 2012, CHARA); parallax 546.98 mas (Gaia DR3); T: Mann et al. 2015 (ApJ 804, 64)",
+    "theta_LD_mas": 0.952,
+    "plx_mas": 546.98
+   },
+   "Wolf 359": {
+    "R": 0.151,
+    "T": 2820,
+    "R_method": "interferometry",
+    "src": "theta_LD 0.582 mas (Rabus et al. 2019, VLTI/PIONIER); parallax 415.18 mas (Gaia DR3); T: Mann et al. 2015 (ApJ 804, 64)",
+    "theta_LD_mas": 0.582,
+    "plx_mas": 415.18
+   },
+   "Lalande 21185": {
+    "R": 0.392,
+    "T": 3560,
+    "R_method": "interferometry",
+    "src": "theta_LD 1.432 mas (Boyajian et al. 2012, CHARA); parallax 392.75 mas (Gaia DR3); T: Mann et al. 2015 (ApJ 804, 64)",
+    "theta_LD_mas": 1.432,
+    "plx_mas": 392.75
+   },
+   "Gl 65A": {
+    "R": 0.165,
+    "T": 2850,
+    "R_method": "interferometry",
+    "src": "theta_LD 0.573 mas (Kervella et al. 2016, VLTI/PIONIER); parallax 373.7 mas (van Altena et al. 1995 (as used by Kervella 2016)); T: estimate only: no measured value found; set near Wolf 359 (M6, 2818 K, Mann 2015)",
+    "theta_LD_mas": 0.573,
+    "plx_mas": 373.7,
+    "component": "GJ 65 A = BL Ceti",
+    "note": "T is an estimate from spectral type"
+   },
+   "Gl 65B": {
+    "R": 0.159,
+    "T": 2850,
+    "R_method": "interferometry",
+    "src": "theta_LD 0.554 mas (Kervella et al. 2016, VLTI/PIONIER); parallax 373.7 mas (van Altena et al. 1995 (as used by Kervella 2016)); T: estimate only: no measured value found; set near Wolf 359 (M6, 2818 K, Mann 2015)",
+    "theta_LD_mas": 0.554,
+    "plx_mas": 373.7,
+    "component": "GJ 65 B = UV Ceti",
+    "note": "T is an estimate from spectral type"
+   },
+   "Sirius": {
+    "R": 1.71,
+    "T": 9840,
+    "R_method": "interferometry",
+    "src": "Bond et al. 2017 (ApJ 840, 70): Davis et al. 2011 diameter rescaled to parallax 378.9 mas gives R = 1.7144 +/- 0.0090, Teff 9845 +/- 64 K; Kervella et al. 2003 theta_LD 6.039 mas gives the same 1.71",
+    "component": "Sirius A"
+   },
+   "Gl 244B": {
+    "R": 0.0081,
+    "T": 25400,
+    "R_method": "SED/parallax",
+    "src": "Bond et al. 2017 (ApJ 840, 70): HST/STIS spectrum fit Teff 25369 +/- 46 K, log g 8.591; radius from absolute flux and parallax 0.008098 +/- 0.000046 Rsun; dynamical mass 1.018 Msun",
+    "component": "Sirius B (white dwarf)"
+   },
+   "Ross 154": {
+    "R": 0.205,
+    "T": 3240,
+    "R_method": "interferometry",
+    "src": "theta_LD 0.642 mas (Rabus et al. 2019, VLTI/PIONIER); parallax 336.03 mas (Gaia DR3); T: Mann et al. 2015 (ApJ 804, 64)",
+    "theta_LD_mas": 0.642,
+    "plx_mas": 336.03
+   },
+   "Ross 248": {
+    "R": 0.189,
+    "T": 2930,
+    "R_method": "L+T",
+    "src": "Mann et al. 2015: R from bolometric flux, parallax and spectroscopic Teff"
+   },
+   "Ran": {
+    "R": 0.735,
+    "T": 5090,
+    "R_method": "interferometry",
+    "src": "theta_LD 2.126 mas (Di Folco et al. 2007, CHARA/FLUOR); parallax 310.94 mas (Hipparcos 2007 (van Leeuwen 2007)); T: PASTEL catalogue (Soubiran et al. 2016), median of post-2000 values",
+    "theta_LD_mas": 2.126,
+    "plx_mas": 310.94,
+    "component": "epsilon Eridani"
+   },
+   "Lacaille 9352": {
+    "R": 0.469,
+    "T": 3690,
+    "R_method": "interferometry",
+    "src": "theta_LD 1.328 mas (Rabus et al. 2019, VLTI/PIONIER); parallax 304.14 mas (Gaia DR3); T: Mann et al. 2015 (ApJ 804, 64)",
+    "theta_LD_mas": 1.328,
+    "plx_mas": 304.14
+   },
+   "Ross 128": {
+    "R": 0.196,
+    "T": 3190,
+    "R_method": "interferometry",
+    "src": "theta_LD 0.54 mas (Rabus et al. 2019, VLTI/PIONIER); parallax 296.31 mas (Gaia DR3); T: Mann et al. 2015 (ApJ 804, 64)",
+    "theta_LD_mas": 0.54,
+    "plx_mas": 296.31
+   },
+   "EZ Aqr": {
+    "R": 0.221,
+    "T": 3000,
+    "R_method": "M_K relation",
+    "src": "2MASS Ks 5.537, parallax 294.4 mas -> M_K 7.88; R from the empirical M_K-radius relation of Mann et al. 2015 (ApJ 804, 64, eq. 4); T: estimate for an M5 dwarf (no measured value found)",
+    "component": "EZ Aqr A+B+C blended",
+    "note": "Upper limit: the 2MASS K light is the blended triple, so each star is smaller; parallax from the app catalogue distance (no Gaia DR3 parallax)",
+    "uncertain_gt20pct": true
+   },
+   "Struve 2398 B": {
+    "R": 0.322,
+    "T": 3340,
+    "R_method": "interferometry",
+    "src": "theta_LD 0.851 mas (Boyajian et al. 2012, CHARA); parallax 283.84 mas (Gaia DR3); T: Mann et al. 2015 (ApJ 804, 64)",
+    "theta_LD_mas": 0.851,
+    "plx_mas": 283.84,
+    "component": "GJ 725 B"
+   },
+   "61    Cyg": [
+    {
+     "R": 0.667,
+     "T": 4410,
+     "R_method": "interferometry",
+     "src": "theta_LD 1.775 mas (Kervella et al. 2008, CHARA/FLUOR); parallax 285.99 mas (Gaia DR3); T: PASTEL catalogue (Soubiran et al. 2016), median of post-2000 values",
+     "theta_LD_mas": 1.775,
+     "plx_mas": 285.99,
+     "component": "61 Cyg A",
+     "match": {
+      "d": 11.37,
+      "sp": "K5V"
+     }
+    },
+    {
+     "R": 0.594,
+     "T": 4000,
+     "R_method": "interferometry",
+     "src": "theta_LD 1.581 mas (Kervella et al. 2008, CHARA/FLUOR); parallax 286.01 mas (Gaia DR3); T: PASTEL catalogue (Soubiran et al. 2016), median of post-2000 values",
+     "theta_LD_mas": 1.581,
+     "plx_mas": 286.01,
+     "component": "61 Cyg B",
+     "match": {
+      "d": 11.41,
+      "sp": "K7V"
+     }
+    }
+   ],
+   "Gl 280B": {
+    "R": 0.0123,
+    "T": 7740,
+    "R_method": "SED/parallax",
+    "src": "Bond et al. 2015 (ApJ 813, 106): R_B = 0.01232 +/- 0.00032 Rsun from Teff 7740 +/- 50 K (Provencal et al. 2002 spectra) and flux; dynamical mass 0.592 Msun",
+    "component": "Procyon B (white dwarf)"
+   },
+   "Procyon": {
+    "R": 2.06,
+    "T": 6570,
+    "R_method": "interferometry",
+    "src": "theta_LD 5.448 mas (Kervella et al. 2004, VLTI/VINCI); parallax 284.56 mas (Hipparcos 2007 (van Leeuwen 2007)); T: PASTEL catalogue (Soubiran et al. 2016), median of post-2000 values",
+    "theta_LD_mas": 5.448,
+    "plx_mas": 284.56,
+    "component": "Procyon A"
+   },
+   "Struve 2398 A": {
+    "R": 0.355,
+    "T": 3440,
+    "R_method": "interferometry",
+    "src": "theta_LD 0.937 mas (Boyajian et al. 2012, CHARA); parallax 283.84 mas (Gaia DR3); T: Mann et al. 2015 (ApJ 804, 64)",
+    "theta_LD_mas": 0.937,
+    "plx_mas": 283.84,
+    "component": "GJ 725 A"
+   },
+   "Gl 15B": {
+    "R": 0.192,
+    "T": 3220,
+    "R_method": "L+T",
+    "src": "Mann et al. 2015: R from bolometric flux, parallax and spectroscopic Teff",
+    "component": "Groombridge 34 B = GQ And"
+   },
+   "Groombridge 34": {
+    "R": 0.385,
+    "T": 3600,
+    "R_method": "interferometry",
+    "src": "theta_LD 1.005 mas (Boyajian et al. 2012, CHARA); parallax 280.71 mas (Gaia DR3); T: Mann et al. 2015 (ApJ 804, 64)",
+    "theta_LD_mas": 1.005,
+    "plx_mas": 280.71,
+    "component": "Groombridge 34 A = GX And"
+   },
+   "Eps Ind": {
+    "R": 0.739,
+    "T": 4690,
+    "R_method": "interferometry",
+    "src": "theta_LD 1.89 mas (Kervella et al. 2004, VLTI/VINCI); parallax 274.84 mas (Gaia DR3); T: PASTEL catalogue (Soubiran et al. 2016), median of post-2000 values",
+    "theta_LD_mas": 1.89,
+    "plx_mas": 274.84,
+    "component": "epsilon Indi A"
+   },
+   "GJ 1111": {
+    "R": 0.123,
+    "T": 2800,
+    "R_method": "L+T",
+    "src": "Mann et al. 2015: R from bolometric flux, parallax and spectroscopic Teff"
+   },
+   "52Tau Cet": {
+    "R": 0.791,
+    "T": 5350,
+    "R_method": "interferometry",
+    "src": "theta_LD 2.015 mas (Di Folco et al. 2007, CHARA/FLUOR); parallax 273.96 mas (Hipparcos 2007 (van Leeuwen 2007)); T: PASTEL catalogue (Soubiran et al. 2016), median of post-2000 values",
+    "theta_LD_mas": 2.015,
+    "plx_mas": 273.96,
+    "component": "tau Ceti"
+   },
+   "Gl 54.1": {
+    "R": 0.168,
+    "T": 3060,
+    "R_method": "L+T",
+    "src": "Mann et al. 2015: R from bolometric flux, parallax and spectroscopic Teff",
+    "component": "YZ Ceti"
+   },
+   "Luyten's Star": {
+    "R": 0.319,
+    "T": 3320,
+    "R_method": "interferometry",
+    "src": "theta_LD 0.783 mas (Rabus et al. 2019, VLTI/PIONIER); parallax 264.13 mas (Gaia DR3); T: Mann et al. 2015 (ApJ 804, 64)",
+    "theta_LD_mas": 0.783,
+    "plx_mas": 264.13
+   },
+   "Kapteyn's Star": {
+    "R": 0.293,
+    "T": 3570,
+    "R_method": "interferometry",
+    "src": "theta_LD 0.692 mas (Segransan et al. 2003, VLTI/VINCI); parallax 254.2 mas (Gaia DR3); T: PASTEL (single value)",
+    "theta_LD_mas": 0.692,
+    "plx_mas": 254.2,
+    "note": "diameter error about 9%"
+   },
+   "Lacaille 8760": {
+    "R": 0.592,
+    "T": 3700,
+    "R_method": "M_K relation",
+    "src": "2MASS Ks 3.1, parallax 251.91 mas -> M_K 5.11; R from the empirical M_K-radius relation of Mann et al. 2015 (ApJ 804, 64, eq. 4); T: PASTEL (median of 2)",
+    "component": "AX Mic",
+    "note": "2MASS K has quality flag C"
+   },
+   "Kruger 60": {
+    "R": 0.339,
+    "T": 3620,
+    "R_method": "M_K relation",
+    "src": "2MASS Ks 4.777, parallax 249.94 mas -> M_K 6.77; R from the empirical M_K-radius relation of Mann et al. 2015 (ApJ 804, 64, eq. 4); T: PASTEL (single value, listed for HD 239960 B)",
+    "component": "Kruger 60 A",
+    "note": "Upper limit: 2MASS K blends A and B (about 2 arcsec apart)",
+    "uncertain_gt20pct": true
+   },
+   "Ross 614": {
+    "R": 0.266,
+    "T": 3200,
+    "R_method": "M_K relation",
+    "src": "2MASS Ks 5.486, parallax 242.32 mas -> M_K 7.41; R from the empirical M_K-radius relation of Mann et al. 2015 (ApJ 804, 64, eq. 4); T: estimate for an M4.5 dwarf (no measured value found)",
+    "component": "Ross 614 A",
+    "note": "Upper limit: 2MASS K blends A and B",
+    "uncertain_gt20pct": true
+   },
+   "Van Maanen's Star": {
+    "R": 0.0105,
+    "T": 6460,
+    "R_method": "SED/Gaia",
+    "src": "Gentile Fusillo et al. 2021 Gaia white-dwarf catalogue (pure-He fit, appropriate for this DZ star): Teff 6455 K, log g 8.262, M 0.741 Msun; R = sqrt(GM/g)",
+    "component": "white dwarf"
+   },
+   "Wolf 1061": {
+    "R": 0.306,
+    "T": 3270,
+    "R_method": "interferometry",
+    "src": "theta_LD 0.661 mas (Rabus et al. 2019, VLTI/PIONIER); parallax 232.14 mas (Gaia DR3); T: Mann et al. 2015 (ApJ 804, 64)",
+    "theta_LD_mas": 0.661,
+    "plx_mas": 232.14
+   },
+   "Keid": {
+    "R": 0.806,
+    "T": 5160,
+    "R_method": "interferometry",
+    "src": "theta_LD 1.504 mas (Boyajian et al. 2012, CHARA); parallax 200.62 mas (Hipparcos 2007 (van Leeuwen 2007)); T: PASTEL catalogue (Soubiran et al. 2016), median of post-2000 values",
+    "theta_LD_mas": 1.504,
+    "plx_mas": 200.62,
+    "component": "40 Eridani A"
+   },
+   "Altair": {
+    "R": 2.03,
+    "T": 7700,
+    "R_method": "interferometry",
+    "src": "Monnier et al. 2007: oblate model, R_eq 2.029 / R_pole 1.634; T 6860-8450 K (see rotators)",
+    "note": "drawn as a rotator; R here is equatorial, T a rough mean"
+   },
+   "Vega": {
+    "R": 2.73,
+    "T": 9500,
+    "R_method": "interferometry",
+    "src": "Monnier et al. 2012: R_eq 2.726 / R_pole 2.418; T 8910-10070 K (see rotators)",
+    "note": "drawn as a rotator; R equatorial, T a rough mean"
+   },
+   "Fomalhaut": {
+    "R": 1.85,
+    "T": 8610,
+    "R_method": "interferometry",
+    "src": "theta_LD 2.228 mas (Di Folco et al. 2004, VLTI/VINCI); parallax 129.81 mas (Hipparcos 2007 (van Leeuwen 2007)); T: PASTEL catalogue (Soubiran et al. 2016), median of post-2000 values",
+    "theta_LD_mas": 2.228,
+    "plx_mas": 129.81,
+    "component": "Fomalhaut A"
+   },
+   "Pollux": {
+    "R": 9.06,
+    "T": 4890,
+    "R_method": "interferometry",
+    "src": "theta_LD 8.134 mas (Baines et al. 2018, NPOI); parallax 96.54 mas (Hipparcos 2007 (van Leeuwen 2007)); T: PASTEL catalogue (Soubiran et al. 2016), median of post-2000 values",
+    "theta_LD_mas": 8.134,
+    "plx_mas": 96.54
+   },
+   "Denebola": {
+    "R": 1.71,
+    "T": 8520,
+    "R_method": "interferometry",
+    "src": "theta_LD 1.449 mas (Di Folco et al. 2004, VLTI/VINCI); parallax 90.91 mas (Hipparcos 2007 (van Leeuwen 2007)); T: PASTEL catalogue (Soubiran et al. 2016), median of post-2000 values",
+    "theta_LD_mas": 1.449,
+    "plx_mas": 90.91,
+    "note": "Akeson et al. 2009 found 1.339 mas (R 1.58)"
+   },
+   "Arcturus": {
+    "R": 25.5,
+    "T": 4300,
+    "R_method": "interferometry",
+    "src": "theta_LD 21.05 mas (Lacour et al. 2008, IOTA (Rosseland diameter)); parallax 88.83 mas (Hipparcos 2007 (van Leeuwen 2007)); T: Lacour et al. 2008",
+    "theta_LD_mas": 21.05,
+    "plx_mas": 88.83
+   },
+   "Capella": {
+    "R": 12.0,
+    "T": 4970,
+    "R_method": "interferometry",
+    "src": "Torres et al. 2015 (ApJ 807, 26): component angular diameters with orbital parallax 75.994 mas; Aa 11.98 +/- 0.57 Rsun, 4970 K; Ab 8.83 Rsun, 5730 K",
+    "component": "Capella Aa (cool giant, the more massive star); see orbits for Ab"
+   },
+   "Rasalhague": {
+    "R": 2.87,
+    "T": 8400,
+    "R_method": "interferometry",
+    "src": "Zhao et al. 2009: R_eq 2.871 / R_pole 2.390; T 7460-9300 K (see rotators)",
+    "component": "alpha Oph A",
+    "note": "drawn as a rotator"
+   },
+   "Alderamin": {
+    "R": 2.74,
+    "T": 7600,
+    "R_method": "interferometry",
+    "src": "Zhao et al. 2009: R_eq 2.740 / R_pole 2.162; T 6574-8588 K (see rotators)",
+    "note": "drawn as a rotator"
+   },
+   "Castor": {
+    "R": 2.09,
+    "T": 9750,
+    "R_method": "interferometry",
+    "src": "Torres et al. 2022 (ApJ 941, 8): CHARA theta_LD 1.289 mas at orbital parallax 66.356 mas -> R_Aa 2.089 +/- 0.005; T 9750 K is the template temperature that best matched the spectrum (same paper)",
+    "component": "Castor Aa; Castor Ba is 1.648 Rsun, about 8250 K"
+   },
+   "Helvetios": {
+    "R": 1.14,
+    "T": 5780,
+    "R_method": "interferometry",
+    "src": "theta_LD 0.685 mas (Boyajian et al. 2013, CHARA); parallax 64.4 mas (Gaia DR3); T: PASTEL catalogue (Soubiran et al. 2016), median of post-2000 values",
+    "theta_LD_mas": 0.685,
+    "plx_mas": 64.4,
+    "component": "51 Peg"
+   },
+   "Caph": {
+    "R": 3.79,
+    "T": 6700,
+    "R_method": "interferometry",
+    "src": "Che et al. 2011: R_eq 3.79 / R_pole 3.06; T 6167-7208 K (see rotators)",
+    "note": "drawn as a rotator"
+   },
+   "Zosma": {
+    "R": 2.56,
+    "T": 8080,
+    "R_method": "interferometry",
+    "src": "theta_LD 1.328 mas (Boyajian et al. 2012, CHARA); parallax 55.82 mas (Hipparcos 2007 (van Leeuwen 2007)); T: PASTEL catalogue (Soubiran et al. 2016), median of post-2000 values",
+    "theta_LD_mas": 1.328,
+    "plx_mas": 55.82
+   },
+   "Menkent": {
+    "R": 10.4,
+    "T": 4800,
+    "R_method": "interferometry",
+    "src": "theta_LD 5.341 mas (VLTI/MIDI fit in the MDFC catalogue (Cruzalebes et al. 2019, VizieR II/361)); parallax 55.45 mas (Hipparcos 2007 (van Leeuwen 2007)); T: Teff from the same MIDI fit (MDFC)",
+    "theta_LD_mas": 5.341,
+    "plx_mas": 55.45,
+    "note": "Kervella et al. 2003 VINCI uniform disc 5.305 mas agrees"
+   },
+   "Larawag": {
+    "R": 12.6,
+    "T": 4520,
+    "R_method": "SED/Gaia",
+    "src": "theta_LD 5.99 mas (Cohen et al. diameter in MDFC (spectrophotometric calibrator template)); parallax 51.19 mas (Hipparcos 2007 (van Leeuwen 2007)); T: PASTEL (single value)",
+    "theta_LD_mas": 5.99,
+    "plx_mas": 51.19
+   },
+   "Hamal": {
+    "R": 14.7,
+    "T": 4550,
+    "R_method": "interferometry",
+    "src": "theta_LD 6.792 mas (Hutter et al. 2016, NPOI); parallax 49.56 mas (Hipparcos 2007 (van Leeuwen 2007)); T: PASTEL catalogue (Soubiran et al. 2016), median of post-2000 values",
+    "theta_LD_mas": 6.792,
+    "plx_mas": 49.56
+   },
+   "Aldebaran": {
+    "R": 45.2,
+    "T": 3920,
+    "R_method": "interferometry",
+    "src": "theta_LD 20.58 mas (Richichi & Roccatagliata 2005, lunar occultations + interferometry); parallax 48.94 mas (Hipparcos 2007 (van Leeuwen 2007)); T: PASTEL catalogue (Soubiran et al. 2016), median of post-2000 values",
+    "theta_LD_mas": 20.58,
+    "plx_mas": 48.94,
+    "note": "Richichi quote 44.2 Rsun with the older Hipparcos 1997 parallax"
+   },
+   "Aljanah": {
+    "R": 11.0,
+    "T": 4750,
+    "R_method": "interferometry",
+    "src": "theta_LD 4.61 mas (2017A&A...600L...2C, VLTI, via JMDC); parallax 44.86 mas (Hipparcos 2007); T: PASTEL median",
+    "theta_LD_mas": 4.61,
+    "plx_mas": 44.86
+   },
+   "Alphecca": {
+    "R": 2.97,
+    "T": 9790,
+    "R_method": "interferometry",
+    "src": "theta_LD 1.202 mas (Mennesson et al. 2014, Keck nuller (KIN, 8-13 micron)); parallax 43.46 mas (Hipparcos 2007 (van Leeuwen 2007)); T: PASTEL catalogue (Soubiran et al. 2016), median of post-2000 values",
+    "theta_LD_mas": 1.202,
+    "plx_mas": 43.46,
+    "component": "alpha CrB A (eclipsing binary; secondary is a faint G star)",
+    "note": "diameter error about 5%"
+   },
+   "Regulus": {
+    "R": 4.21,
+    "T": 12500,
+    "R_method": "interferometry",
+    "src": "Che et al. 2011: R_eq 4.21 / R_pole 3.22; T 11010-14520 K (see rotators)",
+    "component": "Regulus A",
+    "note": "drawn as a rotator"
+   },
+   "Merak": {
+    "R": 3.02,
+    "T": 9480,
+    "R_method": "interferometry",
+    "src": "theta_LD 1.149 mas (Boyajian et al. 2012, CHARA); parallax 40.9 mas (Hipparcos 2007 (van Leeuwen 2007)); T: PASTEL catalogue (Soubiran et al. 2016), median of post-2000 values",
+    "theta_LD_mas": 1.149,
+    "plx_mas": 40.9
+   },
+   "Alsephina": {
+    "R": 2.97,
+    "T": 9450,
+    "R_method": "interferometry",
+    "src": "Merand et al. 2011 (A&A 532, A50): eclipsing pair modelled with VLTI interferometry + light curve; Aa R_eq 2.97 / R_pole 2.79, mean Teff 9450 K; Ab R_eq 2.52, 9830 K",
+    "component": "delta Vel Aa"
+   },
+   "Menkalinan": {
+    "R": 2.76,
+    "T": 9350,
+    "R_method": "eclipsing binary",
+    "src": "Southworth et al. 2007 (A&A 467, 1215): R_A 2.762, R_B 2.568 Rsun; Teff 9350 / 9200 K; M 2.376 / 2.291 Msun",
+    "component": "beta Aur A"
+   },
+   "Alioth": {
+    "R": 4.15,
+    "T": 9240,
+    "R_method": "SED/Gaia",
+    "src": "theta_LD 1.526 mas (JSDC v2 estimated diameter from photometry (Chelli et al. 2016, VizieR II/346)); parallax 39.51 mas (Hipparcos 2007 (van Leeuwen 2007)); T: PASTEL (single value)",
+    "theta_LD_mas": 1.526,
+    "plx_mas": 39.51
+   },
+   "Phecda": {
+    "R": 2.53,
+    "T": 9310,
+    "R_method": "interferometry",
+    "src": "theta_LD 0.922 mas (Jones et al. 2015, CHARA (gravity-darkened rotator models)); parallax 39.21 mas (Hipparcos 2007 (van Leeuwen 2007)); T: PASTEL (single value)",
+    "theta_LD_mas": 0.922,
+    "plx_mas": 39.21,
+    "note": "diameter error about 12%"
+   },
+   "Ankaa": {
+    "R": 14.7,
+    "T": 4440,
+    "R_method": "SED/Gaia",
+    "src": "theta_LD 5.25 mas (Cohen et al. diameter in MDFC (spectrophotometric calibrator template)); parallax 38.5 mas (Hipparcos 2007 (van Leeuwen 2007)); T: no PASTEL value; typical for K0.5 IIIb (estimate)",
+    "theta_LD_mas": 5.25,
+    "plx_mas": 38.5,
+    "note": "T is an estimate"
+   },
+   "Mizar": {
+    "R": 2.34,
+    "T": 9300,
+    "R_method": "L+T",
+    "src": "L = 37 Lsun (half of the Mizar A (Aa+Ab) luminosity from V 2.27, parallax 38.01 mas, BC (Torres 2010); Aa and Ab are near-twins); T = 9300 K (PASTEL (single value, zeta1 UMa)); R = sqrt(L)/(T/5772)^2",
+    "component": "Mizar Aa (Ab is a near-twin)",
+    "note": "no measured diameter",
+    "uncertain_gt20pct": true
+   },
+   "Ascella": {
+    "R": 3.2,
+    "T": 8870,
+    "R_method": "L+T",
+    "src": "L = 57.22 Lsun (McDonald et al. 2012 SED fit (combined light of A+B)); T = 8870 K (McDonald et al. 2012); R = sqrt(L)/(T/5772)^2",
+    "component": "zeta Sgr A+B combined light",
+    "note": "close binary; the primary alone is smaller",
+    "uncertain_gt20pct": true
+   },
+   "Sabik": {
+    "R": 3.47,
+    "T": 8720,
+    "R_method": "L+T",
+    "src": "L = 62.74 Lsun (McDonald et al. 2012 SED fit (combined light of A+B)); T = 8718 K (McDonald et al. 2012); R = sqrt(L)/(T/5772)^2",
+    "component": "eta Oph A+B combined light",
+    "note": "close binary; the primary alone is smaller",
+    "uncertain_gt20pct": true
+   },
+   "Gacrux": {
+    "R": 81.9,
+    "T": 3630,
+    "R_method": "SED/Gaia",
+    "src": "theta_LD 28.054 mas (JSDC v2 estimated diameter from photometry (Chelli et al. 2016, VizieR II/346)); parallax 36.83 mas (Hipparcos 2007 (van Leeuwen 2007)); T: estimate for M3.5 III (no PASTEL/MIDI value)",
+    "theta_LD_mas": 28.054,
+    "plx_mas": 36.83,
+    "note": "T is an estimate"
+   },
+   "Algol": {
+    "R": 2.73,
+    "T": 12600,
+    "R_method": "interferometry",
+    "src": "Baron et al. 2012 (ApJ 752, 20): CHARA angular diameter 0.88 mas at parallax 34.7 mas -> R_A 2.73 +/- 0.20; T: PASTEL median 12622 K",
+    "component": "Algol Aa1 (B8 V); see orbits for Aa2 and Ab"
+   },
+   "Diphda": {
+    "R": 17.5,
+    "T": 4890,
+    "R_method": "interferometry",
+    "src": "theta_LD 5.51 mas (Cruzalebes et al. 2013, VLTI/AMBER); parallax 33.86 mas (Hipparcos 2007 (van Leeuwen 2007)); T: PASTEL catalogue (Soubiran et al. 2016), median of post-2000 values",
+    "theta_LD_mas": 5.51,
+    "plx_mas": 33.86
+   },
+   "Alpheratz": {
+    "R": 3.39,
+    "T": 12800,
+    "R_method": "SED/Gaia",
+    "src": "theta_LD 1.06 mas (JSDC v2 estimated diameter from photometry (Chelli et al. 2016, VizieR II/346)); parallax 33.62 mas (Hipparcos 2007 (van Leeuwen 2007)); T: PASTEL (single value)",
+    "theta_LD_mas": 1.06,
+    "plx_mas": 33.62,
+    "component": "alpha And A (B star; companion contributes some light)"
+   },
+   "Alnair": {
+    "R": 3.4,
+    "T": 13400,
+    "R_method": "interferometry",
+    "src": "theta_LD 1.02 mas (Hanbury Brown et al. 1974 (Narrabri intensity interferometer)); parallax 32.29 mas (Hipparcos 2007 (van Leeuwen 2007)); T: PASTEL (median of 2)",
+    "theta_LD_mas": 1.02,
+    "plx_mas": 32.29
+   },
+   "Alkaid": {
+    "R": 2.86,
+    "T": 17900,
+    "R_method": "interferometry",
+    "src": "theta_LD 0.834 mas (Gordon et al. 2019, CHARA); parallax 31.38 mas (Hipparcos 2007 (van Leeuwen 2007)); T: PASTEL (single value)",
+    "theta_LD_mas": 0.834,
+    "plx_mas": 31.38,
+    "note": "Baines et al. 2018 NPOI gives 0.981 mas (R 3.36)"
+   },
+   "Alhena": {
+    "R": 5.01,
+    "T": 9140,
+    "R_method": "interferometry",
+    "src": "theta_LD 1.39 mas (Hanbury Brown et al. 1974 (Narrabri intensity interferometer)); parallax 29.84 mas (Hipparcos 2007 (van Leeuwen 2007)); T: PASTEL (median of 2)",
+    "theta_LD_mas": 1.39,
+    "plx_mas": 29.84,
+    "component": "gamma Gem A"
+   },
+   "Miaplacidus": {
+    "R": 5.93,
+    "T": 8950,
+    "R_method": "interferometry",
+    "src": "theta_LD 1.59 mas (Hanbury Brown et al. 1974 (Narrabri intensity interferometer)); parallax 28.82 mas (Hipparcos 2007 (van Leeuwen 2007)); T: PASTEL (median of 2)",
+    "theta_LD_mas": 1.59,
+    "plx_mas": 28.82
+   },
+   "Dubhe": {
+    "R": 26.0,
+    "T": 4640,
+    "R_method": "interferometry",
+    "src": "theta_LD 6.419 mas (Baines et al. 2018, NPOI); parallax 26.54 mas (Hipparcos 2007 (van Leeuwen 2007)); T: PASTEL (single value)",
+    "theta_LD_mas": 6.419,
+    "plx_mas": 26.54,
+    "component": "alpha UMa A"
+   },
+   "Algieba": {
+    "R": 28.8,
+    "T": 4410,
+    "R_method": "interferometry",
+    "src": "theta_LD 6.707 mas (VLTI/MIDI fit in the MDFC catalogue (Cruzalebes et al. 2019, VizieR II/361)); parallax 25.07 mas (Hipparcos 2007 (van Leeuwen 2007)); T: Teff from the same MIDI fit (MDFC)",
+    "theta_LD_mas": 6.707,
+    "plx_mas": 25.07,
+    "component": "gamma1 Leo (A)"
+   },
+   "Kochab": {
+    "R": 44.5,
+    "T": 3990,
+    "R_method": "interferometry",
+    "src": "theta_LD 10.301 mas (Mozurkewich et al. 2003 (Mark III)); parallax 24.91 mas (Hipparcos 2007 (van Leeuwen 2007)); T: PASTEL catalogue (Soubiran et al. 2016), median of post-2000 values",
+    "theta_LD_mas": 10.301,
+    "plx_mas": 24.91
+   },
+   "Markab": {
+    "R": 4.62,
+    "T": 9850,
+    "R_method": "interferometry",
+    "src": "theta_LD 1.052 mas (Gordon et al. 2019, CHARA); parallax 24.46 mas (Hipparcos 2007 (van Leeuwen 2007)); T: PASTEL (single value)",
+    "theta_LD_mas": 1.052,
+    "plx_mas": 24.46
+   },
+   "Elnath": {
+    "R": 4.81,
+    "T": 14000,
+    "R_method": "interferometry",
+    "src": "theta_LD 1.09 mas (Gordon et al. 2019, CHARA); parallax 24.36 mas (Hipparcos 2007 (van Leeuwen 2007)); T: PASTEL (single value)",
+    "theta_LD_mas": 1.09,
+    "plx_mas": 24.36
+   },
+   "Achernar": {
+    "R": 9.16,
+    "T": 15000,
+    "R_method": "interferometry",
+    "src": "Domiciano de Souza et al. 2014: R_eq 9.16 / R_pole 6.78; T 12673-17124 K (see rotators)",
+    "note": "drawn as a rotator"
+   },
+   "Kaus Australis": {
+    "R": 6.8,
+    "T": 9520,
+    "R_method": "interferometry",
+    "src": "theta_LD 1.44 mas (Hanbury Brown et al. 1974 (Narrabri intensity interferometer)); parallax 22.76 mas (Hipparcos 2007 (van Leeuwen 2007)); T: PASTEL (single value)",
+    "theta_LD_mas": 1.44,
+    "plx_mas": 22.76
+   },
+   "Gienah": {
+    "R": 3.8,
+    "T": 12400,
+    "R_method": "interferometry",
+    "src": "theta_LD 0.75 mas (Hanbury Brown et al. 1974 (Narrabri intensity interferometer)); parallax 21.23 mas (Hipparcos 2007 (van Leeuwen 2007)); T: PASTEL (single value)",
+    "theta_LD_mas": 0.75,
+    "plx_mas": 21.23
+   },
+   "Eltanin": {
+    "R": 50.1,
+    "T": 3930,
+    "R_method": "interferometry",
+    "src": "theta_LD 9.86 mas (Mozurkewich et al. 2003 (Mark III)); parallax 21.14 mas (Hipparcos 2007 (van Leeuwen 2007)); T: PASTEL catalogue (Soubiran et al. 2016), median of post-2000 values",
+    "theta_LD_mas": 9.86,
+    "plx_mas": 21.14
+   },
+   "Tiaki": {
+    "R": 152,
+    "T": 3480,
+    "R_method": "L+T",
+    "src": "L = 3070 Lsun (from V 2.07, parallax 18.43 mas (Hipparcos 2007), BC -2.38 (Torres 2010 / Flower 1996), no extinction); T = 3480 K (estimate for M5 III); R = sqrt(L)/(T/5772)^2",
+    "component": "beta Gru",
+    "note": "BC for cool M giants from V is very uncertain",
+    "uncertain_gt20pct": true
+   },
+   "Peacock": {
+    "R": 4.72,
+    "T": 17600,
+    "R_method": "interferometry",
+    "src": "theta_LD 0.8 mas (Hanbury Brown et al. 1974 (Narrabri intensity interferometer)); parallax 18.24 mas (Hipparcos 2007 (van Leeuwen 2007)); T: PASTEL (single value)",
+    "theta_LD_mas": 0.8,
+    "plx_mas": 18.24
+   },
+   "Alphard": {
+    "R": 55.6,
+    "T": 4120,
+    "R_method": "interferometry",
+    "src": "theta_LD 9.36 mas (Cruzalebes et al. 2013, VLTI/AMBER); parallax 18.09 mas (Hipparcos 2007 (van Leeuwen 2007)); T: PASTEL catalogue (Soubiran et al. 2016), median of post-2000 values",
+    "theta_LD_mas": 9.36,
+    "plx_mas": 18.09
+   },
+   "Scheat": {
+    "R": 116,
+    "T": 3650,
+    "R_method": "interferometry",
+    "src": "theta_LD 17.98 mas (Mozurkewich et al. 2003 (Mark III)); parallax 16.64 mas (Hipparcos 2007 (van Leeuwen 2007)); T: PASTEL (single value)",
+    "theta_LD_mas": 17.98,
+    "plx_mas": 16.64
+   },
+   "Mirach": {
+    "R": 89.5,
+    "T": 3810,
+    "R_method": "interferometry",
+    "src": "theta_LD 13.75 mas (Mozurkewich et al. 2003 (Mark III)); parallax 16.52 mas (Hipparcos 2007 (van Leeuwen 2007)); T: PASTEL catalogue (Soubiran et al. 2016), median of post-2000 values",
+    "theta_LD_mas": 13.75,
+    "plx_mas": 16.52
+   },
+   "Izar": {
+    "R": 29.4,
+    "T": 5010,
+    "R_method": "L+T",
+    "src": "L = 492.58 Lsun (McDonald et al. 2012 SED fit (A+B combined)); T = 5012 K (McDonald et al. 2012); R = sqrt(L)/(T/5772)^2",
+    "component": "epsilon Boo A",
+    "note": "SED fit includes the faint B companion"
+   },
+   "Nunki": {
+    "R": 5.26,
+    "T": 18900,
+    "R_method": "SED/Gaia",
+    "src": "theta_LD 0.7 mas (JSDC v2 estimated diameter from photometry (Chelli et al. 2016, VizieR II/346)); parallax 14.32 mas (Hipparcos 2007 (van Leeuwen 2007)); T: PASTEL (single value)",
+    "theta_LD_mas": 0.7,
+    "plx_mas": 14.32
+   },
+   "Schedar": {
+    "R": 42.2,
+    "T": 4580,
+    "R_method": "interferometry",
+    "src": "theta_LD 5.608 mas (Mozurkewich et al. 2003 (Mark III)); parallax 14.29 mas (Hipparcos 2007 (van Leeuwen 2007)); T: PASTEL catalogue (Soubiran et al. 2016), median of post-2000 values",
+    "theta_LD_mas": 5.608,
+    "plx_mas": 14.29
+   },
+   "Menkar": {
+    "R": 109,
+    "T": 3750,
+    "R_method": "interferometry",
+    "src": "theta_LD 13.24 mas (Mozurkewich et al. 2003 (Mark III)); parallax 13.09 mas (Hipparcos 2007 (van Leeuwen 2007)); T: PASTEL catalogue (Soubiran et al. 2016), median of post-2000 values",
+    "theta_LD_mas": 13.24,
+    "plx_mas": 13.09
+   },
+   "Spica": {
+    "R": 7.16,
+    "T": 25600,
+    "R_method": "interferometry",
+    "src": "theta_LD 0.87 mas (Hanbury Brown et al. 1974 (Narrabri intensity interferometer)); parallax 13.06 mas (Hipparcos 2007 (van Leeuwen 2007)); T: Teff from MDFC/MIDI fit",
+    "theta_LD_mas": 0.87,
+    "plx_mas": 13.06,
+    "component": "Spica Aa (light dominated by Aa; Ab is a smaller B star)",
+    "note": "Hipparcos parallax error about 5%"
+   },
+   "Bellatrix": {
+    "R": 5.91,
+    "T": 21800,
+    "R_method": "interferometry",
+    "src": "theta_LD 0.71 mas (Challouf et al. 2014, CHARA/VEGA); parallax 12.92 mas (Hipparcos 2007 (van Leeuwen 2007)); T: PASTEL (median of 2)",
+    "theta_LD_mas": 0.71,
+    "plx_mas": 12.92
+   },
+   "Mimosa": {
+    "R": 6.63,
+    "T": 27000,
+    "R_method": "interferometry",
+    "src": "theta_LD 0.722 mas (Hanbury Brown et al. 1974 (Narrabri intensity interferometer)); parallax 11.71 mas (Hipparcos 2007 (van Leeuwen 2007)); T: PASTEL (single value)",
+    "theta_LD_mas": 0.722,
+    "plx_mas": 11.71,
+    "note": "Hipparcos parallax error 8%"
+   },
+   "Mira": {
+    "R": 282,
+    "T": 2900,
+    "R_method": "interferometry",
+    "src": "theta_LD 28.6 mas (Wittkowski et al. 2016, VLTI (K band uniform disc; varies with pulsation)); parallax 10.91 mas (Hipparcos 2007 (van Leeuwen 2007)); T: estimate for Mira near maximum (no single value; it varies)",
+    "theta_LD_mas": 28.6,
+    "plx_mas": 10.91,
+    "component": "Mira A (omicron Ceti)",
+    "note": "Mira pulsates; size changes by tens of percent over its 332-day cycle and with wavelength. App catalogue V 6.47 is a mean.",
+    "uncertain_gt20pct": true
+   },
+   "Sargas": {
+    "R": 27.7,
+    "T": 6610,
+    "R_method": "interferometry",
+    "src": "theta_LD 2.797 mas (VLTI/MIDI fit in the MDFC catalogue (Cruzalebes et al. 2019, VizieR II/361)); parallax 10.86 mas (Hipparcos 2007 (van Leeuwen 2007)); T: Teff from the same MIDI fit (MDFC)",
+    "theta_LD_mas": 2.797,
+    "plx_mas": 10.86,
+    "note": "Hipparcos parallax error 14%"
+   },
+   "Canopus": {
+    "R": 70.5,
+    "T": 7560,
+    "R_method": "interferometry",
+    "src": "theta_LD 6.92 mas (Cruzalebes et al. 2013, VLTI/AMBER); parallax 10.55 mas (Hipparcos 2007 (van Leeuwen 2007)); T: PASTEL (single value)",
+    "theta_LD_mas": 6.92,
+    "plx_mas": 10.55
+   },
+   "Acrux": {
+    "R": 9.04,
+    "T": 28000,
+    "R_method": "L+T",
+    "src": "L = 45300 Lsun (from V 0.77, parallax 10.13 mas (Hipparcos 2007), BC -2.70 (Torres 2010 / Flower 1996), no extinction); T = 28000 K (estimate for B0.5 IV (no PASTEL value)); R = sqrt(L)/(T/5772)^2",
+    "component": "alpha Cru A (Aa+Ab) + B combined V",
+    "note": "combined light of a triple; the primary alone is smaller",
+    "uncertain_gt20pct": true
+   },
+   "Atria": {
+    "R": 119,
+    "T": 4200,
+    "R_method": "interferometry",
+    "src": "theta_LD 9.24 mas (Cruzalebes et al. 2013, VLTI/AMBER); parallax 8.35 mas (Hipparcos 2007 (van Leeuwen 2007)); T: PASTEL (median of 2)",
+    "theta_LD_mas": 9.24,
+    "plx_mas": 8.35
+   },
+   "Hadar": {
+    "R": 13.0,
+    "T": 25000,
+    "R_method": "L+T",
+    "src": "L = 59400 Lsun (from V 0.61, parallax 8.32 mas (Hipparcos 2007), BC -2.41 (Torres 2010 / Flower 1996), no extinction); T = 25000 K (estimate for B1 III (PASTEL 26720 K, single value)); R = sqrt(L)/(T/5772)^2",
+    "component": "beta Cen Aa+Ab combined",
+    "note": "near-twin pair; each star is about 1/sqrt(2) of this",
+    "uncertain_gt20pct": true
+   },
+   "Almach": {
+    "R": 101,
+    "T": 4250,
+    "R_method": "interferometry",
+    "src": "theta_LD 7.814 mas (Mozurkewich et al. 2003 (Mark III)); parallax 8.3 mas (Hipparcos 2007 (van Leeuwen 2007)); T: PASTEL catalogue (Soubiran et al. 2016), median of post-2000 values",
+    "theta_LD_mas": 7.814,
+    "plx_mas": 8.3,
+    "component": "gamma1 And",
+    "note": "Hipparcos parallax error 13%"
+   },
+   "Alcyone": {
+    "R": 11.2,
+    "T": 13500,
+    "R_method": "SED/Gaia",
+    "src": "theta_LD 0.842 mas (JSDC v2 estimated diameter from photometry (Chelli et al. 2016, VizieR II/346)); parallax 8.09 mas (Hipparcos 2007 (van Leeuwen 2007)); T: PASTEL (single value)",
+    "theta_LD_mas": 0.842,
+    "plx_mas": 8.09,
+    "component": "eta Tau A"
+   },
+   "Acrab": {
+    "R": 4.97,
+    "T": 28000,
+    "R_method": "L+T",
+    "src": "L = 13700 Lsun (from V 2.56, parallax 8.07 mas (Hipparcos 2007), BC -2.70 (Torres 2010 / Flower 1996), no extinction); T = 28000 K (estimate for B0.5 V (PASTEL 30540 K, single value)); R = sqrt(L)/(T/5772)^2",
+    "component": "beta1 Sco combined light",
+    "note": "multiple system",
+    "uncertain_gt20pct": true
+   },
+   "Adhara": {
+    "R": 10.7,
+    "T": 22000,
+    "R_method": "interferometry",
+    "src": "theta_LD 0.8 mas (Hanbury Brown et al. 1974 (Narrabri intensity interferometer)); parallax 8.05 mas (Hipparcos 2007 (van Leeuwen 2007)); T: PASTEL (single value)",
+    "theta_LD_mas": 0.8,
+    "plx_mas": 8.05
+   },
+   "Polaris": {
+    "R": 46.3,
+    "T": 5930,
+    "R_method": "interferometry",
+    "src": "Evans et al. 2024 (ApJ 971, 190): CHARA mean theta_LD 3.143 +/- 0.027 mas at the Gaia DR3 distance of Polaris B (136.90 pc) -> 46.27 +/- 0.42 Rsun; T: PASTEL median 5933 K (Cepheid, varies slightly)",
+    "component": "Polaris Aa (the Cepheid)",
+    "note": "at the app's Hipparcos distance (132.6 pc) the same diameter gives 44.8"
+   },
+   "Albireo": {
+    "R": 69.2,
+    "T": 4270,
+    "R_method": "interferometry",
+    "src": "theta_LD 4.834 mas (Mozurkewich et al. 2003 (Mark III)); parallax 7.51 mas (Hipparcos 2007 (van Leeuwen 2007)); T: PASTEL (single value)",
+    "theta_LD_mas": 4.834,
+    "plx_mas": 7.51,
+    "component": "Albireo Aa (K giant)"
+   },
+   "Dschubba": {
+    "R": 7.45,
+    "T": 29600,
+    "R_method": "interferometry",
+    "src": "theta_LD 0.46 mas (Hanbury Brown et al. 1974 (Narrabri intensity interferometer)); parallax 6.64 mas (Hipparcos 2007 (van Leeuwen 2007)); T: PASTEL (single value)",
+    "theta_LD_mas": 0.46,
+    "plx_mas": 6.64,
+    "component": "delta Sco A",
+    "note": "diameter error 9%, parallax error 13%"
+   },
+   "Mirzam": {
+    "R": 8.8,
+    "T": 24700,
+    "R_method": "interferometry",
+    "src": "theta_LD 0.542 mas (Abeysekara et al. 2020, VERITAS intensity interferometry); parallax 6.62 mas (Hipparcos 2007 (van Leeuwen 2007)); T: PASTEL (median of 2)",
+    "theta_LD_mas": 0.542,
+    "plx_mas": 6.62
+   },
+   "Betelgeuse": {
+    "R": 694,
+    "T": 3600,
+    "R_method": "interferometry",
+    "src": "theta_LD 42.28 mas (Montarges et al. 2014, VLTI/PIONIER); parallax 6.55 mas (Hipparcos 2007 (van Leeuwen 2007)); T: Levesque & Massey 2020",
+    "theta_LD_mas": 42.28,
+    "plx_mas": 6.55,
+    "note": "See notes: with the Harper et al. 2017 parallax 5.95 mas the same diameter gives 764 Rsun, matching Joyce et al. 2020 (764 +116/-62). The value here (694) matches the app's catalogue distance.",
+    "uncertain_gt20pct": true,
+    "R_best": 764,
+    "R_best_src": "Joyce et al. 2020 (ApJ 902, 63): 764 +116/-62 Rsun at 168 +27/-15 pc"
+   },
+   "Mirfak": {
+    "R": 53.2,
+    "T": 6560,
+    "R_method": "interferometry",
+    "src": "theta_LD 3.188 mas (van Belle et al. 2009 / Mozurkewich et al. 2003); parallax 6.44 mas (Hipparcos 2007 (van Leeuwen 2007)); T: PASTEL catalogue (Soubiran et al. 2016), median of post-2000 values",
+    "theta_LD_mas": 3.188,
+    "plx_mas": 6.44
+   },
+   "Suhail": {
+    "R": 214,
+    "T": 4160,
+    "R_method": "SED/Gaia",
+    "src": "theta_LD 11.908 mas (JSDC v2 estimated diameter from photometry (Chelli et al. 2016, VizieR II/346)); parallax 5.99 mas (Hipparcos 2007 (van Leeuwen 2007)); T: PASTEL (single value)",
+    "theta_LD_mas": 11.908,
+    "plx_mas": 5.99
+   },
+   "Cih": {
+    "R": 8.95,
+    "T": 25000,
+    "R_method": "L+T",
+    "src": "L = 28200 Lsun (from V 2.15, parallax 5.94 mas (Hipparcos 2007), BC -2.41 (Torres 2010 / Flower 1996), no extinction); T = 25000 K (estimate for B0.5 IVe (PASTEL 27990 K, single value)); R = sqrt(L)/(T/5772)^2",
+    "component": "gamma Cas A",
+    "note": "Be star; disc light included; V varies",
+    "uncertain_gt20pct": true
+   },
+   "Antares": {
+    "R": 681,
+    "T": 3660,
+    "R_method": "interferometry",
+    "src": "theta_LD 37.31 mas (Ohnaka et al. 2013, VLTI/AMBER); parallax 5.89 mas (Hipparcos 2007 (van Leeuwen 2007)); T: Ohnaka et al. 2013",
+    "theta_LD_mas": 37.31,
+    "plx_mas": 5.89,
+    "component": "Antares A",
+    "note": "Hipparcos parallax error 17%"
+   },
+   "Shaula": {
+    "R": 15.2,
+    "T": 25000,
+    "R_method": "SED/Gaia",
+    "src": "theta_LD 0.805 mas (JSDC v2 estimated diameter from photometry (Chelli et al. 2016, VizieR II/346)); parallax 5.71 mas (Hipparcos 2007 (van Leeuwen 2007)); T: estimate for B1.5 IV (PASTEL none)",
+    "theta_LD_mas": 0.805,
+    "plx_mas": 5.71,
+    "component": "lambda Sco A+B combined light",
+    "note": "triple system; the photometric diameter is for combined light",
+    "uncertain_gt20pct": true
+   },
+   "Markeb": {
+    "R": 10.1,
+    "T": 22100,
+    "R_method": "SED/Gaia",
+    "src": "theta_LD 0.536 mas (JSDC v2 estimated diameter from photometry (Chelli et al. 2016, VizieR II/346)); parallax 5.7 mas (Hipparcos 2007 (van Leeuwen 2007)); T: PASTEL (single value)",
+    "theta_LD_mas": 0.536,
+    "plx_mas": 5.7
+   },
+   "Avior": {
+    "R": 223,
+    "T": 4210,
+    "R_method": "L+T",
+    "src": "L = 14086.3 Lsun (McDonald et al. 2012 SED fit (combined light)); T = 4209 K (McDonald et al. 2012); R = sqrt(L)/(T/5772)^2",
+    "component": "epsilon Car A (K giant; a B star companion adds light)",
+    "uncertain_gt20pct": true
+   },
+   "Saiph": {
+    "R": 9.6,
+    "T": 26500,
+    "R_method": "interferometry",
+    "src": "theta_LD 0.45 mas (Hanbury Brown et al. 1974 uniform disc 0.44 mas, x1.023 limb-darkening factor (the ratio HB74 used for similar B stars)); parallax 5.04 mas (Hipparcos 2007 (van Leeuwen 2007)); T: PASTEL catalogue (Soubiran et al. 2016), median of post-2000 values",
+    "theta_LD_mas": 0.45,
+    "plx_mas": 5.04
+   },
+   "Enif": {
+    "R": 170,
+    "T": 4160,
+    "R_method": "interferometry",
+    "src": "theta_LD 7.459 mas (Mozurkewich et al. 2003 (Mark III)); parallax 4.73 mas (Hipparcos 2007 (van Leeuwen 2007)); T: PASTEL catalogue (Soubiran et al. 2016), median of post-2000 values",
+    "theta_LD_mas": 7.459,
+    "plx_mas": 4.73
+   },
+   "Mintaka": {
+    "R": 16.5,
+    "T": 29500,
+    "R_method": "L+T",
+    "src": "Shenar et al. 2015 (ApJ 809, 135): delta Ori Aa1 Teff 29.5 kK, log L 5.28, R 16.5 Rsun (distance 380 pc)",
+    "component": "delta Ori Aa1",
+    "uncertain_gt20pct": true
+   },
+   "Alnitak": {
+    "R": 13.5,
+    "T": 29000,
+    "R_method": "interferometry",
+    "src": "theta_LD 0.556 mas (Gordon et al. 2018, CHARA (companion flux modelled)); parallax 4.43 mas (Hipparcos 2007 (van Leeuwen 2007)); T: estimate for O9.7 Ib",
+    "theta_LD_mas": 0.556,
+    "plx_mas": 4.43,
+    "component": "zeta Ori Aa",
+    "note": "Hipparcos parallax error 14%"
+   },
+   "Aspidiske": {
+    "R": 46.8,
+    "T": 7440,
+    "R_method": "interferometry",
+    "src": "theta_LD 1.854 mas (VLTI/MIDI fit in the MDFC catalogue (Cruzalebes et al. 2019, VizieR II/361)); parallax 4.26 mas (Hipparcos 2007 (van Leeuwen 2007)); T: Teff from the same MIDI fit (MDFC)",
+    "theta_LD_mas": 1.854,
+    "plx_mas": 4.26
+   },
+   "Rigel": {
+    "R": 74.1,
+    "T": 12100,
+    "R_method": "interferometry",
+    "src": "theta_LD 2.606 mas (Baines et al. 2018, NPOI); parallax 3.78 mas (Hipparcos 2007 (van Leeuwen 2007)); T: Przybilla et al. 2006",
+    "theta_LD_mas": 2.606,
+    "plx_mas": 3.78,
+    "component": "Rigel A",
+    "note": "Hipparcos parallax error 9%"
+   },
+   "Naos": {
+    "R": 15.0,
+    "T": 40000,
+    "R_method": "interferometry",
+    "src": "theta_LD 0.42 mas (Hanbury Brown et al. 1974 (Narrabri intensity interferometer)); parallax 3.01 mas (Hipparcos 2007 (van Leeuwen 2007)); T: estimate for O4 If (PASTEL median 39000 K)",
+    "theta_LD_mas": 0.42,
+    "plx_mas": 3.01,
+    "note": "diameter error 7%"
+   },
+   "Deneb": {
+    "R": 108,
+    "T": 8520,
+    "R_method": "interferometry",
+    "src": "theta_LD 2.324 mas (van Belle et al. 2009, PTI (UD 2.285 x 1.017)); parallax 2.31 mas (Hipparcos 2007 (van Leeuwen 2007)); T: Schiller & Przybilla 2008",
+    "theta_LD_mas": 2.324,
+    "plx_mas": 2.31,
+    "note": "Hipparcos parallax is poor; Schiller & Przybilla 2008 adopt 802 pc, which gives about 200 Rsun",
+    "uncertain_gt20pct": true,
+    "R_best": 200,
+    "R_best_src": "same diameter at 802 pc (Schiller & Przybilla 2008, Cyg OB7 distance): 0.1075 x 2.324 x 802 = 200 Rsun"
+   },
+   "Wezen": {
+    "R": 189,
+    "T": 6000,
+    "R_method": "interferometry",
+    "src": "theta_LD 3.564 mas (VLTI/MIDI fit in the MDFC catalogue (Cruzalebes et al. 2019, VizieR II/361)); parallax 2.03 mas (Hipparcos 2007 (van Leeuwen 2007)); T: Teff from the same MIDI fit (MDFC)",
+    "theta_LD_mas": 3.564,
+    "plx_mas": 2.03,
+    "note": "Hipparcos parallax error 19%; HB74 gives 3.60 mas",
+    "uncertain_gt20pct": true
+   },
+   "Sadr": {
+    "R": 178,
+    "T": 6200,
+    "R_method": "interferometry",
+    "src": "theta_LD 2.955 mas (van Belle et al. 2009, PTI (UD 2.903 x 1.018)); parallax 1.78 mas (Hipparcos 2007 (van Leeuwen 2007)); T: PASTEL catalogue (Soubiran et al. 2016), median of post-2000 values",
+    "theta_LD_mas": 2.955,
+    "plx_mas": 1.78,
+    "note": "parallax error 15%"
+   },
+   "Alnilam": {
+    "R": 43.0,
+    "T": 27000,
+    "R_method": "interferometry",
+    "src": "theta_LD 0.66 mas (Abeysekara et al. 2020, VERITAS intensity interferometry); parallax 1.65 mas (Hipparcos 2007 (van Leeuwen 2007)); T: Puebla et al. 2016 (about 27 kK)",
+    "theta_LD_mas": 0.66,
+    "plx_mas": 1.65,
+    "note": "Hipparcos parallax error 27%",
+    "uncertain_gt20pct": true
+   },
+   "Aludra": {
+    "R": 49.2,
+    "T": 12700,
+    "R_method": "interferometry",
+    "src": "theta_LD 0.75 mas (Hanbury Brown et al. 1974 (Narrabri intensity interferometer)); parallax 1.64 mas (Hipparcos 2007 (van Leeuwen 2007)); T: PASTEL (single value)",
+    "theta_LD_mas": 0.75,
+    "plx_mas": 1.64,
+    "note": "parallax error 24%",
+    "uncertain_gt20pct": true
+   },
+   "Arneb": {
+    "R": 118,
+    "T": 7380,
+    "R_method": "interferometry",
+    "src": "theta_LD 1.619 mas (VLTI/MIDI fit in the MDFC catalogue (Cruzalebes et al. 2019, VizieR II/361)); parallax 1.47 mas (Hipparcos 2007 (van Leeuwen 2007)); T: Teff from the same MIDI fit (MDFC)",
+    "theta_LD_mas": 1.619,
+    "plx_mas": 1.47,
+    "note": "parallax error 10%"
+   }
+  },
+  "hosts": {
+   "Proxima Cen": {
+    "R": 0.154,
+    "T": 3050,
+    "R_method": "interferometry",
+    "src": "theta_LD 1.103 mas (Rabus et al. 2019, VLTI/PIONIER); parallax 768.07 mas (Gaia DR3); T: Boyajian et al. 2012 (via PASTEL)",
+    "theta_LD_mas": 1.103,
+    "plx_mas": 768.07,
+    "same_as_catalog_star": "Proxima Centauri"
+   },
+   "Barnard's star": {
+    "R": 0.187,
+    "T": 3230,
+    "R_method": "interferometry",
+    "src": "theta_LD 0.952 mas (Boyajian et al. 2012, CHARA); parallax 546.98 mas (Gaia DR3); T: Mann et al. 2015 (ApJ 804, 64)",
+    "theta_LD_mas": 0.952,
+    "plx_mas": 546.98,
+    "same_as_catalog_star": "Barnard's Star"
+   },
+   "eps Eri": {
+    "R": 0.735,
+    "T": 5090,
+    "R_method": "interferometry",
+    "src": "theta_LD 2.126 mas (Di Folco et al. 2007, CHARA/FLUOR); parallax 310.94 mas (Hipparcos 2007 (van Leeuwen 2007)); T: PASTEL catalogue (Soubiran et al. 2016), median of post-2000 values",
+    "theta_LD_mas": 2.126,
+    "plx_mas": 310.94,
+    "component": "epsilon Eridani",
+    "same_as_catalog_star": "Ran"
+   },
+   "Ross 128": {
+    "R": 0.196,
+    "T": 3190,
+    "R_method": "interferometry",
+    "src": "theta_LD 0.54 mas (Rabus et al. 2019, VLTI/PIONIER); parallax 296.31 mas (Gaia DR3); T: Mann et al. 2015 (ApJ 804, 64)",
+    "theta_LD_mas": 0.54,
+    "plx_mas": 296.31,
+    "same_as_catalog_star": "Ross 128"
+   },
+   "tau Cet": {
+    "R": 0.791,
+    "T": 5350,
+    "R_method": "interferometry",
+    "src": "theta_LD 2.015 mas (Di Folco et al. 2007, CHARA/FLUOR); parallax 273.96 mas (Hipparcos 2007 (van Leeuwen 2007)); T: PASTEL catalogue (Soubiran et al. 2016), median of post-2000 values",
+    "theta_LD_mas": 2.015,
+    "plx_mas": 273.96,
+    "component": "tau Ceti",
+    "same_as_catalog_star": "52Tau Cet"
+   },
+   "eps Ind A": {
+    "R": 0.739,
+    "T": 4690,
+    "R_method": "interferometry",
+    "src": "theta_LD 1.89 mas (Kervella et al. 2004, VLTI/VINCI); parallax 274.84 mas (Gaia DR3); T: PASTEL catalogue (Soubiran et al. 2016), median of post-2000 values",
+    "theta_LD_mas": 1.89,
+    "plx_mas": 274.84,
+    "component": "epsilon Indi A",
+    "same_as_catalog_star": "Eps Ind"
+   },
+   "Teegarden's Star": {
+    "R": 0.12,
+    "T": 3030,
+    "R_method": "model (archive)",
+    "src": "NASA Exoplanet Archive pscomppars (queried 22 Dec 2026): radius from Dreizler et al. 2024; Teff 3034.0 K."
+   },
+   "Wolf 1061": {
+    "R": 0.306,
+    "T": 3270,
+    "R_method": "interferometry",
+    "src": "theta_LD 0.661 mas (Rabus et al. 2019, VLTI/PIONIER); parallax 232.14 mas (Gaia DR3); T: Mann et al. 2015 (ApJ 804, 64)",
+    "theta_LD_mas": 0.661,
+    "plx_mas": 232.14,
+    "same_as_catalog_star": "Wolf 1061"
+   },
+   "GJ 876": {
+    "R": 0.354,
+    "T": 3290,
+    "R_method": "interferometry",
+    "src": "theta_LD 0.705 mas (Rabus et al. 2019, VLTI/PIONIER); parallax 213.867 mas (Gaia DR3 (archive sy_plx)); T: archive (Rosenthal et al. 2021)",
+    "theta_LD_mas": 0.705,
+    "plx_mas": 213.867,
+    "note": "von Braun et al. 2014 (CHARA) found 0.3761 Rsun"
+   },
+   "GJ 273": {
+    "R": 0.319,
+    "T": 3320,
+    "R_method": "interferometry",
+    "src": "theta_LD 0.783 mas (Rabus et al. 2019, VLTI/PIONIER); parallax 264.13 mas (Gaia DR3); T: Mann et al. 2015 (ApJ 804, 64)",
+    "theta_LD_mas": 0.783,
+    "plx_mas": 264.13,
+    "same_as_catalog_star": "Luyten's Star"
+   },
+   "LTT 1445 A": {
+    "R": 0.271,
+    "T": 3560,
+    "R_method": "model (archive)",
+    "src": "NASA Exoplanet Archive pscomppars (queried 22 Dec 2026): radius from Pass et al. 2023; Teff 3562.0 K. exo_notable.json lists 3340 K; the archive now lists 3562 K (ExoFOP)."
+   },
+   "GJ 667 C": {
+    "R": 0.343,
+    "T": 3350,
+    "R_method": "M_K relation",
+    "src": "2MASS Ks 6.036, parallax 138.017 mas -> M_K 6.74; R from the empirical M_K-radius relation of Mann et al. 2015 (ApJ 804, 64, eq. 4); T: Anglada-Escudé et al. 2013 (archive)",
+    "note": "the archive has no radius for this star"
+   },
+   "AU Mic": {
+    "R": 0.862,
+    "T": 3540,
+    "R_method": "model (archive)",
+    "src": "NASA Exoplanet Archive pscomppars (queried 22 Dec 2026): radius from Mallorquín et al. 2024; Teff 3540.0 K."
+   },
+   "TRAPPIST-1": {
+    "R": 0.119,
+    "T": 2570,
+    "R_method": "transit density + mass",
+    "src": "NASA Exoplanet Archive pscomppars (queried 22 Dec 2026): radius from Agol et al. 2021; Teff 2566.0 K. Agol et al. 2021 combine the stellar density from the seven transiting planets with a mass estimate."
+   },
+   "55 Cnc": {
+    "R": 0.962,
+    "T": 5200,
+    "R_method": "interferometry",
+    "src": "theta_LD 0.711 mas (von Braun et al. 2011, CHARA); parallax 79.4274 mas (Gaia DR3 (archive sy_plx)); T: von Braun et al. 2011",
+    "theta_LD_mas": 0.711,
+    "plx_mas": 79.4274,
+    "component": "55 Cnc A"
+   },
+   "GJ 1214": {
+    "R": 0.216,
+    "T": 3100,
+    "R_method": "model (archive)",
+    "src": "NASA Exoplanet Archive pscomppars (queried 22 Dec 2026): radius from Mahajan et al. 2024; Teff 3101.0 K."
+   },
+   "LHS 1140": {
+    "R": 0.216,
+    "T": 3100,
+    "R_method": "model (archive)",
+    "src": "NASA Exoplanet Archive pscomppars (queried 22 Dec 2026): radius from Cadieux et al. 2024; Teff 3096.0 K."
+   },
+   "51 Peg": {
+    "R": 1.14,
+    "T": 5780,
+    "R_method": "interferometry",
+    "src": "theta_LD 0.685 mas (Boyajian et al. 2013, CHARA); parallax 64.4 mas (Gaia DR3); T: PASTEL catalogue (Soubiran et al. 2016), median of post-2000 values",
+    "theta_LD_mas": 0.685,
+    "plx_mas": 64.4,
+    "component": "51 Peg",
+    "same_as_catalog_star": "Helvetios"
+   },
+   "bet Pic": {
+    "R": 1.54,
+    "T": 8040,
+    "R_method": "SED/Gaia",
+    "src": "NASA Exoplanet Archive pscomppars (queried 22 Dec 2026): radius from Wang et al. 2016; Teff 8038.68 K."
+   },
+   "HD 189733": {
+    "R": 0.818,
+    "T": 5040,
+    "R_method": "interferometry",
+    "src": "theta_LD 0.3848 mas (Boyajian et al. 2015, CHARA); parallax 50.5685 mas (Gaia DR3 (archive sy_plx)); T: PASTEL catalogue (Soubiran et al. 2016), median of post-2000 values",
+    "theta_LD_mas": 0.3848,
+    "plx_mas": 50.5685,
+    "component": "HD 189733 A"
+   },
+   "51 Eri": {
+    "R": 1.66,
+    "T": 7220,
+    "R_method": "interferometry",
+    "src": "theta_LD 0.518 mas (Simon & Schaefer 2011, CHARA (K band; LD correction negligible)); parallax 33.577 mas (Gaia DR3 (archive sy_plx)); T: PASTEL (median of 2)",
+    "theta_LD_mas": 0.518,
+    "plx_mas": 33.577,
+    "note": "the archive radius (Elliott et al. 2024) is 1.45"
+   },
+   "TOI-700": {
+    "R": 0.41,
+    "T": 3460,
+    "R_method": "model (archive)",
+    "src": "NASA Exoplanet Archive pscomppars (queried 22 Dec 2026): radius from Pass et al. 2026; Teff 3459.0 K."
+   },
+   "K2-18": {
+    "R": 0.411,
+    "T": 3460,
+    "R_method": "model (archive)",
+    "src": "NASA Exoplanet Archive pscomppars (queried 22 Dec 2026): radius from Sarkis et al. 2018; Teff 3457.0 K."
+   },
+   "HR 8799": {
+    "R": 1.52,
+    "T": 7190,
+    "R_method": "interferometry",
+    "src": "theta_LD 0.342 mas (Baines et al. 2012, CHARA); parallax 24.2175 mas (Gaia DR3 (archive sy_plx)); T: PASTEL (median of 2)",
+    "theta_LD_mas": 0.342,
+    "plx_mas": 24.2175
+   },
+   "HD 209458": {
+    "R": 1.17,
+    "T": 6100,
+    "R_method": "interferometry",
+    "src": "theta_LD 0.2254 mas (Boyajian et al. 2015, CHARA); parallax 20.6745 mas (Gaia DR3 (archive sy_plx)); T: PASTEL catalogue (Soubiran et al. 2016), median of post-2000 values",
+    "theta_LD_mas": 0.2254,
+    "plx_mas": 20.6745
+   },
+   "HD 80606": {
+    "R": 1.05,
+    "T": 5560,
+    "R_method": "model (archive)",
+    "src": "NASA Exoplanet Archive pscomppars (queried 22 Dec 2026): radius from Pearson et al. 2022; Teff 5565.0 K."
+   },
+   "Kepler-16": {
+    "R": 0.649,
+    "T": 4450,
+    "R_method": "eclipsing binary",
+    "src": "NASA Exoplanet Archive pscomppars (queried 22 Dec 2026): radius from Doyle et al. 2011; Teff 4450.0 K. Kepler-16 A; the planet orbits both A and the small M dwarf B (0.226 Rsun, Doyle et al. 2011)."
+   },
+   "PDS 70": {
+    "R": 1.26,
+    "T": 4110,
+    "R_method": "model (archive)",
+    "src": "NASA Exoplanet Archive pscomppars (queried 22 Dec 2026): radius from Keppler et al. 2018; Teff 4109.0 K."
+   },
+   "Kepler-186": {
+    "R": 0.472,
+    "T": 3790,
+    "R_method": "model (archive)",
+    "src": "NASA Exoplanet Archive pscomppars (queried 22 Dec 2026): radius from Quintana et al. 2014; Teff 3788.0 K."
+   },
+   "Kepler-22": {
+    "R": 0.869,
+    "T": 5600,
+    "R_method": "model (archive)",
+    "src": "NASA Exoplanet Archive pscomppars (queried 22 Dec 2026): radius from Bonomo et al. 2023; Teff 5596.0 K."
+   },
+   "KELT-9": {
+    "R": 2.42,
+    "T": 9270,
+    "R_method": "model (archive)",
+    "src": "NASA Exoplanet Archive pscomppars (queried 22 Dec 2026): radius from Borsa et al. 2019; Teff 9270.0 K."
+   },
+   "WASP-39": {
+    "R": 0.939,
+    "T": 5480,
+    "R_method": "model (archive)",
+    "src": "NASA Exoplanet Archive pscomppars (queried 22 Dec 2026): radius from Mancini et al. 2018; Teff 5485.0 K."
+   },
+   "WASP-12": {
+    "R": 1.69,
+    "T": 6260,
+    "R_method": "model (archive)",
+    "src": "NASA Exoplanet Archive pscomppars (queried 22 Dec 2026): radius from Leonardi et al. 2024; Teff 6265.0 K."
+   },
+   "Kepler-452": {
+    "R": 1.11,
+    "T": 5760,
+    "R_method": "model (archive)",
+    "src": "NASA Exoplanet Archive pscomppars (queried 22 Dec 2026): radius from Jenkins et al. 2015; Teff 5757.0 K."
+   },
+   "PSR B1257+12": {
+    "R": 1.7e-05,
+    "R_km": 12,
+    "T": null,
+    "R_method": "assumed",
+    "src": "No measurement for this pulsar. 12 km is a typical neutron-star radius (NICER: about 12-13 km for PSR J0030+0451 and PSR J0740+6620; Riley et al. 2019, 2021; Miller et al. 2019, 2021). Mass 1.4 Msun in the archive is also assumed.",
+    "note": "draw as a point; a 12 km sphere is invisible at any star-sized scale",
+    "uncertain_gt20pct": true
+   },
+   "Kepler-11": {
+    "R": 1.06,
+    "T": 5660,
+    "R_method": "model (archive)",
+    "src": "NASA Exoplanet Archive pscomppars (queried 22 Dec 2026): radius from Lissauer et al. 2013; Teff 5663.0 K."
+   },
+   "KOI-351": {
+    "R": 1.2,
+    "T": 6080,
+    "R_method": "model (archive)",
+    "src": "NASA Exoplanet Archive pscomppars (queried 22 Dec 2026): radius from Cabrera et al. 2014; Teff 6080.0 K. Kepler-90."
+   }
+  },
+  "rotators": {
+   "Altair": {
+    "R": [
+     2.029,
+     1.634
+    ],
+    "T": [
+     6860,
+     8450
+    ],
+    "inc": 57.2,
+    "pa": -61.8,
+    "period_h": 8.6,
+    "period_note": "not printed in the paper; 2*pi*R_eq/v_eq with v_eq about 286 km/s",
+    "dist_pc": 5.14,
+    "src": "Monnier et al. 2007, Science 317, 342, Table 1, beta-free model",
+    "pa_convention": "position angle of the visible (nearer) rotation pole, degrees east of north; all six papers quote the pole PA, not the major axis"
+   },
+   "Vega": {
+    "R": [
+     2.726,
+     2.418
+    ],
+    "T": [
+     8910,
+     10070
+    ],
+    "inc": 6.2,
+    "pa": -58,
+    "period_h": 17.0,
+    "period_note": "0.71 +/- 0.02 d (paper)",
+    "dist_pc": 7.68,
+    "src": "Monnier et al. 2012, ApJL 761, L3, Table 2, Model 3 'Concordance'",
+    "note": "the paper says the pole PA is weakly constrained (fits to different epochs differ by up to 90 deg); seen almost pole-on, so PA hardly changes the picture",
+    "pa_convention": "position angle of the visible (nearer) rotation pole, degrees east of north; all six papers quote the pole PA, not the major axis"
+   },
+   "Regulus": {
+    "R": [
+     4.21,
+     3.22
+    ],
+    "T": [
+     11010,
+     14520
+    ],
+    "inc": 86.3,
+    "pa": 258,
+    "period_h": 14.6,
+    "period_note": "1.64 rotations per day in the paper -> 0.610 d",
+    "dist_pc": 24.31,
+    "src": "Che et al. 2011, ApJ 732, 68, Table 4, beta-free model",
+    "pa_convention": "position angle of the visible (nearer) rotation pole, degrees east of north; all six papers quote the pole PA, not the major axis"
+   },
+   "Caph": {
+    "R": [
+     3.79,
+     3.06
+    ],
+    "T": [
+     6167,
+     7208
+    ],
+    "inc": 19.9,
+    "pa": -7.1,
+    "period_h": 21.4,
+    "period_note": "1.12 rotations per day in the paper -> 0.893 d",
+    "dist_pc": 16.8,
+    "src": "Che et al. 2011, ApJ 732, 68, Table 3, beta-free model",
+    "pa_convention": "position angle of the visible (nearer) rotation pole, degrees east of north; all six papers quote the pole PA, not the major axis"
+   },
+   "Alderamin": {
+    "R": [
+     2.74,
+     2.162
+    ],
+    "T": [
+     6574,
+     8588
+    ],
+    "inc": 55.7,
+    "pa": -178.8,
+    "period_h": 12.2,
+    "period_note": "not printed; from v sin i 225 km/s and i (v_eq about 272 km/s)",
+    "dist_pc": 14.96,
+    "src": "Zhao et al. 2009, ApJ 701, 209, Table 3, beta-free model (adopted)",
+    "pa_convention": "position angle of the visible (nearer) rotation pole, degrees east of north; all six papers quote the pole PA, not the major axis"
+   },
+   "Rasalhague": {
+    "R": [
+     2.871,
+     2.39
+    ],
+    "T": [
+     7460,
+     9300
+    ],
+    "inc": 87.7,
+    "pa": -53.9,
+    "period_h": 14.7,
+    "period_note": "not printed; from v sin i 237 km/s and i",
+    "dist_pc": 14.68,
+    "src": "Zhao et al. 2009, ApJ 701, 209, Table 4 (beta fixed at 0.25; only model)",
+    "note": "nearly edge-on, so which pole is nearer cannot be checked from the image; assumed the same code convention as Alderamin",
+    "pa_convention": "position angle of the visible (nearer) rotation pole, degrees east of north; all six papers quote the pole PA, not the major axis"
+   },
+   "Achernar": {
+    "R": [
+     9.16,
+     6.78
+    ],
+    "T": [
+     12673,
+     17124
+    ],
+    "inc": 60.6,
+    "pa": 216.9,
+    "period_h": 37.25,
+    "period_note": "37.25 h = 1.552 d (paper)",
+    "dist_pc": 42.75,
+    "src": "Domiciano de Souza et al. 2014, A&A 569, A10, Table 6 (R_eq/R_pole 1.352; mass fixed at 6.1 Msun)",
+    "pa_convention": "position angle of the visible (nearer) rotation pole, degrees east of north; all six papers quote the pole PA, not the major axis"
+   }
+  },
+  "orbits": [
+   {
+    "system": "alpha Centauri AB",
+    "wds": "14396-6050",
+    "elements": {
+     "P_yr": 79.762,
+     "T0_yr": 1955.564,
+     "e": 0.51947,
+     "a_arcsec": 17.493,
+     "i_deg": 79.243,
+     "Omega_deg": 205.073,
+     "omega_deg": 231.519,
+     "equinox": "J2000",
+     "grade": 2,
+     "ref": "Akeson et al. 2021 (AJ 162, 14), via ORB6 'Ake2021'",
+     "node_identified": true
+    },
+    "plx_mas": 750.81,
+    "plx_src": "Akeson et al. 2021",
+    "total_mass_dyn": 1.988,
+    "components": [
+     {
+      "name": "Rigil Kentaurus (alpha Cen A)",
+      "M": 1.0788,
+      "R": 1.22,
+      "T": 5801,
+      "src": "mass Akeson et al. 2021; R from Kervella et al. 2017 theta_LD 8.502 mas at 750.81 mas; T PASTEL",
+      "catalog_name": "Rigil Kentaurus"
+     },
+     {
+      "name": "Toliman (alpha Cen B)",
+      "M": 0.9092,
+      "R": 0.859,
+      "T": 5230,
+      "src": "mass Akeson et al. 2021; R from Kervella et al. 2017 theta_LD 5.999 mas; T PASTEL",
+      "catalog_name": "Toliman"
+     }
+    ],
+    "note": "Primary A, secondary B. Proxima (alpha Cen C) orbits the pair every ~550,000 yr (ORB6 'Krv2017', grade 5) - not worth animating.",
+    "mass_note": "masses from memory of Akeson 2021; they reproduce this orbit's dynamical total (1.988) exactly",
+    "check_ephemeris": [
+     {
+      "epoch_besselian": 2025.0,
+      "theta_deg": 9.2,
+      "rho_arcsec": 8.737,
+      "src": "ORB6 ephemeris file orb6ephem.txt"
+     }
+    ]
+   },
+   {
+    "system": "Sirius AB",
+    "wds": "06451-1643",
+    "elements": {
+     "P_yr": 50.1284,
+     "T0_yr": 1994.5715,
+     "e": 0.59142,
+     "a_arcsec": 7.4957,
+     "i_deg": 136.336,
+     "Omega_deg": 45.4,
+     "omega_deg": 149.161,
+     "equinox": "J2000",
+     "grade": 2,
+     "ref": "Bond et al. 2017 (ApJ 840, 70), ORB6 'BdH2017'",
+     "node_identified": false
+    },
+    "plx_mas": 378.9,
+    "plx_src": "Bond et al. 2017 (weighted mean of Hipparcos 2007 and ground-based)",
+    "total_mass_dyn": 3.081,
+    "components": [
+     {
+      "name": "Sirius A",
+      "M": 2.063,
+      "R": 1.71,
+      "T": 9845,
+      "src": "Bond et al. 2017 (mass; R 1.7144 and Teff 9845 from Davis et al. 2011 rescaled)",
+      "catalog_name": "Sirius"
+     },
+     {
+      "name": "Sirius B",
+      "M": 1.018,
+      "R": 0.008098,
+      "T": 25369,
+      "src": "Bond et al. 2017 (mass; STIS fit Teff, R)",
+      "catalog_name": "Gl 244B"
+     }
+    ],
+    "check_ephemeris": [
+     {
+      "epoch_besselian": 2025.0,
+      "theta_deg": 59.0,
+      "rho_arcsec": 11.256,
+      "src": "ORB6 ephemeris file orb6ephem.txt"
+     }
+    ]
+   },
+   {
+    "system": "Procyon AB",
+    "wds": "07393+0514",
+    "elements": {
+     "P_yr": 40.84,
+     "T0_yr": 1968.076,
+     "e": 0.39785,
+     "a_arcsec": 4.3075,
+     "i_deg": 31.408,
+     "Omega_deg": 100.683,
+     "omega_deg": 89.23,
+     "equinox": "J2000",
+     "grade": 3,
+     "ref": "Bond et al. 2015 (ApJ 813, 106), ORB6 'BdH2015'",
+     "node_identified": false
+    },
+    "plx_mas": 285.0,
+    "plx_src": "Bond et al. 2015 (weighted mean)",
+    "total_mass_dyn": 2.07,
+    "components": [
+     {
+      "name": "Procyon A",
+      "M": 1.478,
+      "R": 2.06,
+      "T": 6573,
+      "src": "Bond et al. 2015 (mass); R from Kervella et al. 2004 theta_LD 5.448 mas; T PASTEL",
+      "catalog_name": "Procyon"
+     },
+     {
+      "name": "Procyon B",
+      "M": 0.592,
+      "R": 0.01232,
+      "T": 7740,
+      "src": "Bond et al. 2015 (mass, R, Teff)",
+      "catalog_name": "Gl 280B"
+     }
+    ],
+    "check_ephemeris": [
+     {
+      "epoch_besselian": 2025.0,
+      "theta_deg": 348.7,
+      "rho_arcsec": 5.07,
+      "src": "ORB6 ephemeris file orb6ephem.txt"
+     }
+    ]
+   },
+   {
+    "system": "61 Cygni AB",
+    "wds": "21069+3845",
+    "elements": {
+     "P_yr": 664.37,
+     "T0_yr": 1700.37,
+     "e": 0.457,
+     "a_arcsec": 24.36,
+     "i_deg": 53.29,
+     "Omega_deg": 174.88,
+     "omega_deg": 149.32,
+     "equinox": "J2000",
+     "grade": 4,
+     "ref": "Shakht, Gorshanov & Vasilkova 2017 (Ap 60, 507), ORB6 'PkO2017b'",
+     "node_identified": false
+    },
+    "plx_mas": 286.0,
+    "plx_src": "Gaia DR3 (A 285.99, B 286.01)",
+    "total_mass_dyn": 1.4,
+    "components": [
+     {
+      "name": "61 Cygni A",
+      "M": 0.69,
+      "R": 0.667,
+      "T": 4414,
+      "src": "mass: CESAM2k model of Kervella et al. 2008 (not dynamical); R from Kervella et al. 2008 theta_LD with Gaia DR3; T PASTEL",
+      "catalog_name": "61    Cyg (d 11.37, K5V)"
+     },
+     {
+      "name": "61 Cygni B",
+      "M": 0.605,
+      "R": 0.594,
+      "T": 3999,
+      "src": "as for A",
+      "catalog_name": "61    Cyg (d 11.41, K7V)"
+     }
+    ],
+    "note": "Grade 4 ('preliminary'): only about half an orbit observed; the dynamical total (about 1.40) is 8% above the model masses. Fine for a visual animation, not for precision.",
+    "check_ephemeris": [
+     {
+      "epoch_besselian": 2025.0,
+      "theta_deg": 154.0,
+      "rho_arcsec": 32.04,
+      "src": "ORB6 ephemeris file orb6ephem.txt"
+     }
+    ]
+   },
+   {
+    "system": "Castor A-B (visual pair)",
+    "wds": "07346+3153",
+    "elements": {
+     "P_yr": 459.1,
+     "T0_yr": 1959.59,
+     "e": 0.3382,
+     "a_arcsec": 6.722,
+     "i_deg": 115.107,
+     "Omega_deg": 41.304,
+     "omega_deg": 251.84,
+     "equinox": "J2000",
+     "grade": 3,
+     "ref": "Torres et al. 2022 (ApJ 941, 8), ORB6 'CIA2022d'",
+     "node_identified": true
+    },
+    "plx_mas": 66.356,
+    "plx_src": "Torres et al. 2022 orbital parallax",
+    "total_mass_dyn": 4.932,
+    "components": [
+     {
+      "name": "Castor A (Aa + Ab)",
+      "M": 2.757,
+      "R": 2.089,
+      "T": 9750,
+      "src": "Torres et al. 2022: M_Aa 2.371 + M_Ab 0.3859; R_Aa from CHARA; T = template temperature that matched the spectrum",
+      "catalog_name": "Castor"
+     },
+     {
+      "name": "Castor B (Ba + Bb)",
+      "M": 2.176,
+      "R": 1.648,
+      "T": 8250,
+      "src": "Torres et al. 2022: M_Ba 1.789 + M_Bb 0.3865; R_Ba from CHARA; T template"
+     }
+    ],
+    "inner_orbits": [
+     {
+      "pair": "Castor Aa,Ab",
+      "elements": {
+       "P_yr": 0.02522313210130048,
+       "T0_yr": 2011.69978,
+       "e": 0.48769,
+       "a_arcsec": 0.008002,
+       "i_deg": 35.0,
+       "Omega_deg": 95.1,
+       "omega_deg": 84.968,
+       "equinox": "J2000",
+       "grade": 1,
+       "ref": "Torres et al. 2022 (ORB6 omega 84.968 'q' = paper's 264.968 - 180)",
+       "node_identified": true,
+       "T0_JD": 2455817.7868
+      },
+      "M": [
+       2.371,
+       0.3859
+      ]
+     },
+     {
+      "pair": "Castor Ba,Bb",
+      "elements": {
+       "P_yr": 0.008017387624914442,
+       "T0_yr": 2014.13024,
+       "e": 0.0,
+       "a_arcsec": 0.0034442,
+       "i_deg": 110.5,
+       "Omega_deg": 106.47,
+       "omega_deg": 180.0,
+       "equinox": "J2000",
+       "grade": 3,
+       "ref": "Torres et al. 2022 (circular; T0 is a reference time)",
+       "node_identified": true,
+       "T0_JD": 2456705.4942
+      },
+      "M": [
+       1.789,
+       0.3865
+      ]
+     }
+    ],
+    "note": "Castor C (YY Gem) is ~71 arcsec away; its 'orbit' (~14,500 yr) is indeterminate. The two inner orbits are listed but are far below what the app can show (8 mas and 3 mas).",
+    "check_ephemeris": [
+     {
+      "epoch_besselian": 2025.0,
+      "theta_deg": 49.8,
+      "rho_arcsec": 5.66,
+      "src": "ORB6 ephemeris file orb6ephem.txt"
+     }
+    ]
+   },
+   {
+    "system": "Mizar A (Aa,Ab spectroscopic-interferometric pair)",
+    "wds": "13239+5456",
+    "elements": {
+     "P_yr": 0.0562309377138946,
+     "T0_yr": 1989.29898,
+     "e": 0.5354,
+     "a_arcsec": 0.00983,
+     "i_deg": 60.5,
+     "Omega_deg": 106.0,
+     "omega_deg": 104.3,
+     "equinox": "J2000",
+     "grade": 2,
+     "ref": "Hummel et al. 1998 (AJ 116, 2536, NPOI), ORB6 'MkT1998'",
+     "node_identified": false,
+     "T0_JD": 2447636.07
+    },
+    "plx_mas": 38.01,
+    "plx_src": "Hipparcos 2007 (error 4.5%)",
+    "total_mass_dyn": 5.47,
+    "components": [
+     {
+      "name": "Mizar Aa",
+      "M": null,
+      "R": 2.37,
+      "T": 9300,
+      "src": "near-twin A2 stars; split the dynamical mass equally. R: L+T estimate (see stars['Mizar']). Hummel et al. 1998 masses not checked here",
+      "catalog_name": "Mizar",
+      "uncertain_gt20pct": true
+     },
+     {
+      "name": "Mizar Ab",
+      "M": null,
+      "R": 2.37,
+      "T": 9300,
+      "src": "as Aa",
+      "uncertain_gt20pct": true
+     }
+    ],
+    "note": "a = 9.8 mas = 0.26 au at 26 pc. The dynamical total with the Hipparcos parallax is about 5.5 Msun; it drops to 4.6 with Gaia DR3's 40.2 mas (RUWE 3.9, unreliable). Mizar A-B (14.4 arcsec, about 380 au) has no orbit: the motion seen since the 1700s is tiny compared with its thousands-of-years period. Mizar B is itself a spectroscopic binary; Alcor is a further 12 arcmin away.",
+    "check_ephemeris": [
+     {
+      "epoch_besselian": 2025.0,
+      "theta_deg": 106.4,
+      "rho_arcsec": 0.008,
+      "src": "ORB6 ephemeris file orb6ephem.txt"
+     }
+    ]
+   },
+   {
+    "system": "Capella Aa,Ab",
+    "wds": "05167+4600",
+    "elements": {
+     "P_yr": 0.28479474332648874,
+     "T0_yr": 1990.6995,
+     "e": 0.00089,
+     "a_arcsec": 0.056442,
+     "i_deg": 137.156,
+     "Omega_deg": 40.522,
+     "omega_deg": 342.6,
+     "equinox": "J2000",
+     "grade": 1,
+     "ref": "Torres et al. 2015 (ApJ 807, 26), ORB6 'Trr2015'",
+     "node_identified": true,
+     "T0_JD": 2448147.6
+    },
+    "plx_mas": 75.994,
+    "plx_src": "Torres et al. 2015 orbital parallax",
+    "total_mass_dyn": 5.051,
+    "components": [
+     {
+      "name": "Capella Aa",
+      "M": 2.5687,
+      "R": 11.98,
+      "T": 4970,
+      "src": "Torres et al. 2015 Table 3",
+      "catalog_name": "Capella"
+     },
+     {
+      "name": "Capella Ab",
+      "M": 2.4828,
+      "R": 8.83,
+      "T": 5730,
+      "src": "Torres et al. 2015 Table 3"
+     }
+    ],
+    "note": "omega here (342.6) is the paper's omega_A, the PRIMARY's argument (Torres's star 'A' = the cooler, more massive giant). ORB6 copied it unchanged, and the ORB6 ephemeris reproduces with it, so ORB6 must be treating it as the relative-orbit value. Physically, the secondary-relative value would be 162.6. The orbit is nearly circular (e = 0.0009), so the two choices put Ab on opposite sides of Aa at a given date. Check against a published relative position before relying on the phase. Capella H and L (red dwarfs) are 12 arcmin away (ORB6 grade 5).",
+    "check_ephemeris": [
+     {
+      "epoch_besselian": 2025.0,
+      "theta_deg": 252.4,
+      "rho_arcsec": 0.051,
+      "src": "ORB6 ephemeris file orb6ephem.txt"
+     }
+    ]
+   },
+   {
+    "system": "Algol (Aa1,Aa2 inner; Aa,Ab outer)",
+    "wds": "03082+4057",
+    "elements": {
+     "P_yr": 1.862198494182067,
+     "T0_yr": 1987.35821,
+     "e": 0.227,
+     "a_arcsec": 0.09343,
+     "i_deg": 83.66,
+     "Omega_deg": 132.66,
+     "omega_deg": 310.02,
+     "equinox": "J2000",
+     "grade": 1,
+     "ref": "Baron et al. 2012 (ApJ 752, 20), ORB6 'CIA2012b' (outer orbit: Ab around the eclipsing pair)",
+     "node_identified": false,
+     "T0_JD": 2446927.22
+    },
+    "plx_mas": 34.7,
+    "plx_src": "Zavala et al. 2010 / Peterson et al. 2011 (as used by Baron et al. 2012)",
+    "total_mass_dyn": 5.629,
+    "components": [
+     {
+      "name": "Algol Aa (eclipsing pair Aa1+Aa2)",
+      "M": 3.87,
+      "R": null,
+      "T": null,
+      "src": "Baron et al. 2012: M_Aa1 3.17 + M_Aa2 0.70",
+      "catalog_name": "Algol"
+     },
+     {
+      "name": "Algol Ab (Algol C)",
+      "M": 1.76,
+      "R": 1.73,
+      "T": 7500,
+      "src": "Baron et al. 2012 (mass 1.76 +/- 0.15, R 1.73 +/- 0.33); T is an estimate for an early-F/Am dwarf",
+      "uncertain_gt20pct": true
+     }
+    ],
+    "inner_orbits": [
+     {
+      "pair": "Algol Aa1,Aa2",
+      "elements": {
+       "P_yr": 0.007850316221765914,
+       "T0_yr": 1973.24192,
+       "e": 0.0,
+       "a_arcsec": 0.00215,
+       "i_deg": 98.7,
+       "Omega_deg": 43.43,
+       "omega_deg": 270.0,
+       "equinox": "J2000",
+       "grade": 4,
+       "ref": "Baron et al. 2012 (circular)",
+       "node_identified": false,
+       "T0_JD": 2441771.353
+      },
+      "components": [
+       {
+        "name": "Algol Aa1 (B8 V)",
+        "M": 3.17,
+        "R": 2.73,
+        "T": 12600,
+        "src": "Baron et al. 2012 (M, R); T PASTEL median"
+       },
+       {
+        "name": "Algol Aa2 (K-type subgiant, fills its Roche lobe)",
+        "M": 0.7,
+        "R": 3.48,
+        "T": 4500,
+        "src": "Baron et al. 2012 (M, R; elongated, aspect 1.04-1.22); T is an estimate for a K0-K2 IV star",
+        "uncertain_gt20pct": true
+       }
+      ],
+      "note": "Eclipse timing drifts by hours over decades, so the 1973 T0 will not phase eclipses exactly; for the eclipse look, use a recent primary minimum. The two orbits are at 90 deg to each other (Baron et al. 2012)."
+     }
+    ],
+    "check_ephemeris": [
+     {
+      "epoch_besselian": 2025.0,
+      "theta_deg": 141.1,
+      "rho_arcsec": 0.057,
+      "src": "ORB6 ephemeris file orb6ephem.txt"
+     }
+    ]
+   },
+   {
+    "system": "Polaris Aa,Ab",
+    "wds": "02318+8916",
+    "elements": {
+     "P_yr": 29.416,
+     "T0_yr": 2016.831,
+     "e": 0.6354,
+     "a_arcsec": 0.12955,
+     "i_deg": 127.57,
+     "Omega_deg": 201.28,
+     "omega_deg": 124.54,
+     "equinox": "J2000",
+     "grade": 2,
+     "ref": "Evans et al. 2024 (ApJ 971, 190, 'Replicated' column), ORB6 'CIA2024c' (paper omega_Aa 304.54 -> 124.54 for Ab relative to Aa)",
+     "node_identified": true
+    },
+    "plx_mas": 7.3045,
+    "plx_src": "Gaia DR3 parallax of Polaris B (used by Evans et al. 2024)",
+    "total_mass_dyn": 6.447,
+    "components": [
+     {
+      "name": "Polaris Aa (Cepheid)",
+      "M": 5.13,
+      "R": 46.27,
+      "T": 5930,
+      "src": "Evans et al. 2024 (M, R); T PASTEL",
+      "catalog_name": "Polaris"
+     },
+     {
+      "name": "Polaris Ab",
+      "M": 1.316,
+      "R": 1.3,
+      "T": 6500,
+      "src": "mass Evans et al. 2024; R and T are estimates for an F6 V dwarf",
+      "uncertain_gt20pct": true
+     }
+    ],
+    "note": "T0 and P in the paper are Julian years. Polaris B (F3 V, 18 arcsec) has no orbit.",
+    "check_ephemeris": [
+     {
+      "epoch_besselian": 2025.0,
+      "theta_deg": 282.7,
+      "rho_arcsec": 0.112,
+      "src": "ORB6 ephemeris file orb6ephem.txt"
+     }
+    ]
+   },
+   {
+    "system": "Porrima (gamma Vir AB)",
+    "wds": "12417-0127",
+    "not_in_catalog": true,
+    "ra": 190.41668,
+    "dec": -1.44952,
+    "elements": {
+     "P_yr": 169.104,
+     "T0_yr": 2005.511,
+     "e": 0.8815,
+     "a_arcsec": 3.639,
+     "i_deg": 149.46,
+     "Omega_deg": 35.34,
+     "omega_deg": 255.02,
+     "equinox": "J2000",
+     "grade": 2,
+     "ref": "Scardia et al. 2007 (AN 328, 146), ORB6 'Sca2007c'",
+     "node_identified": false
+    },
+    "plx_mas": 85.58,
+    "plx_src": "Hipparcos 2007",
+    "total_mass_dyn": 2.689,
+    "components": [
+     {
+      "name": "Porrima A",
+      "M": 1.34,
+      "R": 1.4,
+      "T": 7000,
+      "src": "mass: half the dynamical total (near-twin F0 V stars, V 3.48 and 3.53). R: L = 4.24 Lsun (from V 3.48, parallax 85.58 mas (Hipparcos 2007), BC 0.03 (Torres 2010 / Flower 1996), no extinction); T = 7000 K (estimate for F0 V); R = sqrt(L)/(T/5772)^2",
+      "uncertain_gt20pct": true
+     },
+     {
+      "name": "Porrima B",
+      "M": 1.34,
+      "R": 1.4,
+      "T": 7000,
+      "src": "as A",
+      "uncertain_gt20pct": true
+     }
+    ],
+    "note": "Very eccentric: periastron in 2005 at 0.4 arcsec.",
+    "check_ephemeris": [
+     {
+      "epoch_besselian": 2025.0,
+      "theta_deg": 351.8,
+      "rho_arcsec": 3.474,
+      "src": "ORB6 ephemeris file orb6ephem.txt"
+     }
+    ]
+   },
+   {
+    "system": "70 Ophiuchi AB",
+    "wds": "18055+0230",
+    "not_in_catalog": true,
+    "ra": 271.36339,
+    "dec": 2.50244,
+    "elements": {
+     "P_yr": 88.3983,
+     "T0_yr": 1895.8216,
+     "e": 0.49803,
+     "a_arcsec": 4.55038,
+     "i_deg": 120.892,
+     "Omega_deg": 121.692,
+     "omega_deg": 193.376,
+     "equinox": "J2000",
+     "grade": 1,
+     "ref": "Izmailov 2019 (AstL 45, 30), ORB6 'Izm2019'",
+     "node_identified": false
+    },
+    "plx_mas": 196.72,
+    "plx_src": "Hipparcos 2007",
+    "total_mass_dyn": 1.584,
+    "components": [
+     {
+      "name": "70 Oph A",
+      "M": 0.9,
+      "R": 0.838,
+      "T": 5300,
+      "src": "mass: approximate split of the dynamical total; R: L = 0.499 Lsun (from V 4.22, parallax 196.72 mas (Hipparcos 2007), BC -0.19 (Torres 2010 / Flower 1996), no extinction); T = 5300 K (estimate for K0 V); R = sqrt(L)/(T/5772)^2",
+      "uncertain_gt20pct": true
+     },
+     {
+      "name": "70 Oph B",
+      "M": 0.7,
+      "R": 0.618,
+      "T": 4400,
+      "src": "as A; R: L = 0.129 Lsun (from V 6.17, parallax 196.72 mas (Hipparcos 2007), BC -0.68 (Torres 2010 / Flower 1996), no extinction); T = 4400 K (estimate for K4 V); R = sqrt(L)/(T/5772)^2",
+      "uncertain_gt20pct": true
+     }
+    ],
+    "check_ephemeris": [
+     {
+      "epoch_besselian": 2025.0,
+      "theta_deg": 117.4,
+      "rho_arcsec": 6.738,
+      "src": "ORB6 ephemeris file orb6ephem.txt"
+     }
+    ]
+   },
+   {
+    "system": "xi Ursae Majoris AB",
+    "wds": "11182+3132",
+    "not_in_catalog": true,
+    "ra": 169.5455,
+    "dec": 31.5292,
+    "elements": {
+     "P_yr": 59.8903,
+     "T0_yr": 1935.17,
+     "e": 0.40432,
+     "a_arcsec": 2.50442,
+     "i_deg": 122.187,
+     "Omega_deg": 100.939,
+     "omega_deg": 126.964,
+     "equinox": "J2000",
+     "grade": 1,
+     "ref": "Izmailov 2019, ORB6 'Izm2019'",
+     "node_identified": false
+    },
+    "plx_mas": 119.7,
+    "plx_src": "Söderhjelm 1999 (Hipparcos + orbit), as quoted by Wright et al. 2013; no Gaia DR3 or Hipparcos 2007 parallax",
+    "total_mass_dyn": 2.553,
+    "components": [
+     {
+      "name": "xi UMa A (Aa+Ab)",
+      "M": 1.0,
+      "R": 0.973,
+      "T": 5950,
+      "src": "mass: approximate split; Aa,Ab is a 1.83-yr astrometric pair (ORB6 grade 9); R: L = 1.07 Lsun (from V 4.33, parallax 119.7 mas (Hipparcos 2007), BC -0.05 (Torres 2010 / Flower 1996), no extinction); T = 5950 K (estimate for G0 V); R = sqrt(L)/(T/5772)^2",
+      "uncertain_gt20pct": true
+     },
+     {
+      "name": "xi UMa B (Ba+Bb)",
+      "M": 0.9,
+      "R": 0.783,
+      "T": 5950,
+      "src": "as A; B is a 4-day spectroscopic pair; R: L = 0.693 Lsun (from V 4.8, parallax 119.7 mas (Hipparcos 2007), BC -0.05 (Torres 2010 / Flower 1996), no extinction); T = 5950 K (estimate for G0 V); R = sqrt(L)/(T/5772)^2",
+      "uncertain_gt20pct": true
+     }
+    ],
+    "note": "Parallax is the weak point: 119.7 mas here; another catalogue value of about 114.5 mas would change the dynamical mass by 14%.",
+    "check_ephemeris": [
+     {
+      "epoch_besselian": 2025.0,
+      "theta_deg": 136.3,
+      "rho_arcsec": 2.591,
+      "src": "ORB6 ephemeris file orb6ephem.txt"
+     }
+    ]
+   },
+   {
+    "system": "zeta Herculis AB",
+    "wds": "16413+3136",
+    "not_in_catalog": true,
+    "ra": 250.32282,
+    "dec": 31.60189,
+    "elements": {
+     "P_yr": 34.4638,
+     "T0_yr": 1933.3518,
+     "e": 0.46342,
+     "a_arcsec": 1.32834,
+     "i_deg": 131.6,
+     "Omega_deg": 50.601,
+     "omega_deg": 113.177,
+     "equinox": "J2000",
+     "grade": 1,
+     "ref": "Izmailov 2019, ORB6 'Izm2019'",
+     "node_identified": false
+    },
+    "plx_mas": 93.32,
+    "plx_src": "Hipparcos 2007",
+    "total_mass_dyn": 2.428,
+    "components": [
+     {
+      "name": "zeta Her A",
+      "M": 1.45,
+      "R": 2.61,
+      "T": 5800,
+      "src": "mass: approximate split of the dynamical total. R: interferometry, theta_LD 2.266 +/- 0.014 mas (2014ApJ...781...90B, via JMDC) at Hipparcos 2007 parallax 93.32 mas; T estimate for G0 IV"
+     },
+     {
+      "name": "zeta Her B",
+      "M": 0.98,
+      "R": 1.03,
+      "T": 5300,
+      "src": "as A; R: L = 0.748 Lsun (from V 5.4, parallax 93.32 mas (Hipparcos 2007), BC -0.19 (Torres 2010 / Flower 1996), no extinction); T = 5300 K (estimate for G7 V); R = sqrt(L)/(T/5772)^2",
+      "uncertain_gt20pct": true
+     }
+    ],
+    "check_ephemeris": [
+     {
+      "epoch_besselian": 2025.0,
+      "theta_deg": 81.2,
+      "rho_arcsec": 1.559,
+      "src": "ORB6 ephemeris file orb6ephem.txt"
+     }
+    ]
+   }
+  ],
+  "orbits_skipped": [
+   {
+    "system": "Mizar A-B",
+    "reason": "14.4 arcsec apart (about 380 au); no orbit in ORB6, period thousands of years"
+   },
+   {
+    "system": "alpha Cen AB-C (Proxima)",
+    "reason": "ORB6 grade 5 (indeterminate), period about 550,000 yr"
+   },
+   {
+    "system": "Capella AB-HL",
+    "reason": "ORB6 grade 5; red-dwarf pair 12 arcmin away"
+   }
+  ],
+  "lineup": [
+   {
+    "name": "Sirius B",
+    "R": 0.0081,
+    "T": 25400,
+    "kind": "white dwarf",
+    "src": "Bond et al. 2017",
+    "note": "An Earth-sized dead core of a star, heavier than the Sun."
+   },
+   {
+    "name": "TRAPPIST-1",
+    "R": 0.119,
+    "T": 2570,
+    "kind": "red dwarf",
+    "src": "Agol et al. 2021",
+    "note": "Only a little bigger than Jupiter, with seven rocky planets."
+   },
+   {
+    "name": "Proxima Centauri",
+    "R": 0.154,
+    "T": 3050,
+    "kind": "red dwarf",
+    "src": "Rabus et al. 2019 diameter + Gaia DR3",
+    "note": "The nearest star to the Sun."
+   },
+   {
+    "name": "Sun",
+    "R": 1.0,
+    "T": 5772,
+    "kind": "yellow dwarf",
+    "src": "IAU 2015 nominal values (Prsa et al. 2016)",
+    "note": "Our star, the yardstick for all the others."
+   },
+   {
+    "name": "Sirius A",
+    "R": 1.71,
+    "T": 9850,
+    "kind": "white main-sequence star",
+    "src": "Bond et al. 2017",
+    "note": "The brightest star in the night sky."
+   },
+   {
+    "name": "Vega",
+    "R": 2.73,
+    "T": 9500,
+    "kind": "fast-spinning white star",
+    "src": "Monnier et al. 2012 (equator; poles 2.42)",
+    "note": "Spins so fast that its equator bulges."
+   },
+   {
+    "name": "Arcturus",
+    "R": 25.5,
+    "T": 4300,
+    "kind": "orange giant",
+    "src": "Lacour et al. 2008 + Hipparcos 2007",
+    "note": "An old star that has swollen into a giant."
+   },
+   {
+    "name": "Aldebaran",
+    "R": 45.2,
+    "T": 3920,
+    "kind": "orange giant",
+    "src": "Richichi & Roccatagliata 2005 + Hipparcos 2007",
+    "note": "The red eye of Taurus the bull."
+   },
+   {
+    "name": "Rigel",
+    "R": 74.1,
+    "T": 12100,
+    "kind": "blue supergiant",
+    "src": "Baines et al. 2018 + Hipparcos 2007; T Przybilla et al. 2006",
+    "note": "A hot, young supergiant in Orion."
+   },
+   {
+    "name": "Deneb",
+    "R": 200,
+    "T": 8530,
+    "kind": "white supergiant",
+    "src": "van Belle et al. 2009 diameter at 802 pc (Schiller & Przybilla 2008)",
+    "note": "One of the most luminous stars we can see by eye.",
+    "uncertain_gt20pct": true,
+    "uncertainty": "distance uncertain: 108 at the Hipparcos distance, about 200 at 802 pc"
+   },
+   {
+    "name": "Antares",
+    "R": 681,
+    "T": 3660,
+    "kind": "red supergiant",
+    "src": "Ohnaka et al. 2013 + Hipparcos 2007",
+    "note": "Its name means 'rival of Mars' for its red colour.",
+    "uncertainty": "parallax error 17%"
+   },
+   {
+    "name": "Betelgeuse",
+    "R": 764,
+    "T": 3600,
+    "kind": "red supergiant",
+    "src": "Joyce et al. 2020 (764 +116/-62 at 168 pc)",
+    "note": "Will explode as a supernova, perhaps within 100,000 years.",
+    "uncertain_gt20pct": false,
+    "uncertainty": "+15%/-8%; 694 at the Hipparcos distance"
+   },
+   {
+    "name": "Mu Cephei",
+    "R": 972,
+    "T": 3750,
+    "kind": "red supergiant",
+    "src": "Perrin et al. 2005 angular diameter 14.11 mas at 641 pc; T Levesque et al. 2005",
+    "note": "Herschel's 'Garnet Star', deep red even in binoculars.",
+    "uncertain_gt20pct": true,
+    "uncertainty": "distance 641-940 pc in the literature gives 970-1,430 Rsun"
+   },
+   {
+    "name": "VY Canis Majoris",
+    "R": 1420,
+    "T": 3490,
+    "kind": "red hypergiant",
+    "src": "Wittkowski et al. 2012 (11.3 mas at 1.2 kpc maser parallax)",
+    "note": "One of the largest stars measured, wrapped in its own dust.",
+    "uncertainty": "+/-120 Rsun (8%) as quoted; the edge is fuzzy"
+   },
+   {
+    "name": "UY Scuti",
+    "R": 1708,
+    "T": 3365,
+    "kind": "red supergiant",
+    "src": "Arroyo-Torres et al. 2013 (5.48 mas at an assumed 2.9 kpc)",
+    "note": "Once listed as the largest known star.",
+    "uncertain_gt20pct": true,
+    "uncertainty": "Gaia suggests it is closer (about 1.5-1.9 kpc), which would make it roughly half this size"
+   }
+  ],
+  "lineup_neutron_star": {
+   "name": "neutron star",
+   "R_km": 12,
+   "R": 1.7e-05,
+   "note": "About 12 km across a city-sized ball, 700 times smaller than Sirius B. NICER X-ray timing gives about 12-13 km for PSR J0030+0451 and J0740+6620 (Riley et al. 2019, 2021; Miller et al. 2019, 2021).",
+   "uncertainty": "11-14 km"
+  },
+  "lineup_note": "WOH G64 (LMC) is left out: its radius (about 1,500 Rsun) comes from luminosity and temperature, not a measured disc, and in 2024 it was reported to be changing into a hotter yellow hypergiant (Munoz-Sanchez et al. 2024). Ohnaka et al. 2024 imaged its dusty cocoon with VLTI/GRAVITY.",
+  "extra_stars": [
+   {
+    "name": "R Doradus",
+    "ra": 69.19032,
+    "dec": -62.07698,
+    "dist_pc": 54.6,
+    "dist_ly": 178,
+    "dist_src": "Hipparcos 2007 parallax 18.31 +/- 0.99 mas",
+    "theta_mas": 57,
+    "theta_src": "Bedding et al. 1997 (MNRAS 286, 957), uniform disc, near-infrared/visible aperture masking",
+    "R": 335,
+    "T": 2740,
+    "T_src": "Bedding et al. 1997",
+    "note": "Largest apparent disc of any star after the Sun. ALMA (Vlemmings et al. 2024, Nature) imaged surface convection; at 338 GHz its radius is 1.64 au (about 350 Rsun) at 55 pc.",
+    "src": "R = 0.1075 x 57 x 54.6 pc"
+   },
+   {
+    "name": "pi1 Gruis",
+    "ra": 335.68409,
+    "dec": -45.94792,
+    "dist_pc": 163,
+    "dist_ly": 532,
+    "dist_src": "Hipparcos 2007 parallax 6.13 +/- 0.76 mas (12%)",
+    "theta_mas": 18.37,
+    "theta_src": "Paladini et al. 2018 (Nature 553, 310), VLTI/PIONIER H band, uniform disc",
+    "R": 322,
+    "T": 3200,
+    "T_src": "Paladini et al. 2018",
+    "L": 7200,
+    "note": "An S-type AGB star whose surface shows a few giant convection cells, each about a quarter of the star's width.",
+    "src": "R = 107.5 x 18.37 / 6.13",
+    "uncertain_gt20pct": false
+   },
+   {
+    "name": "W Hydrae",
+    "ra": 207.25846,
+    "dec": -28.36749,
+    "dist_pc": 98,
+    "dist_ly": 320,
+    "dist_src": "VLBI maser parallax (Vlemmings et al. 2003), 98 +30/-18 pc; Hipparcos 2007 gives 104 pc",
+    "theta_mas": 41.4,
+    "theta_src": "near-infrared stellar diameter at minimum light adopted by Ohnaka et al. 2024 (A&A; arXiv 2411.09759), from VLTI",
+    "R": 436,
+    "T": 2500,
+    "T_src": "estimate for a cool Mira-like AGB star (no single value; it varies)",
+    "note": "Changes size by about 10% in the near-infrared and about 50% in visible light over its 388-day cycle.",
+    "uncertain_gt20pct": true,
+    "src": "R = 0.1075 x 41.4 x 98 pc"
+   }
+  ],
+  "notes": "Methods. 'interferometry' = measured limb-darkened angular diameter (JMDC, VizieR II/345 as mirrored at vizier.cfa.harvard.edu, plus newer papers named in src) x parallax: R = 107.516 x theta_LD[mas] / parallax[mas]. Lunar-occultation (Aldebaran), intensity interferometry (Narrabri 1974, VERITAS 2020) and VLTI/MIDI mid-infrared fits (MDFC, Cruzalebes et al. 2019) are counted as interferometry. 'SED/Gaia' = an angular diameter predicted from photometry (JSDC v2 or Cohen templates) x parallax, or a Gaia white-dwarf fit. 'L+T' = R = sqrt(L)/(T/5772)^2, with L from a published SED fit or from V + parallax + bolometric correction (Torres 2010). 'M_K relation' = Mann et al. 2015 empirical radius from absolute K magnitude (M dwarfs without a diameter). 'eclipsing binary' / 'SED/parallax' / 'model (archive)' as stated in src. Parallaxes: Hipparcos 2007 for bright stars (the same values the app catalogue uses, so the drawn sphere subtends the measured angle); Gaia DR3 for fainter dwarfs (differences from the catalogue are under 1%). Temperatures: the interferometry paper's own value where it gives one, otherwise the PASTEL median of post-2000 values, Mann et al. 2015 for M dwarfs, or MDFC/MIDI fits; entries marked 'estimate' are typical values for the spectral type, not measurements. Duplicate catalogue name: '61    Cyg' appears twice in catalog.json; stars['61    Cyg'] is a list of two entries, each with match {d, sp} to tell A (d 11.37, K5V) from B (d 11.41, K7V). For multiple stars the 'component' field says which star the numbers describe. Betelgeuse: the app's distance (497.95 ly = 152.7 pc) is the Hipparcos 2007 parallax 6.55 mas. The measured diameter 42.28 mas (Montarges et al. 2014) gives 694 Rsun at that distance. Joyce et al. 2020 derive 764 (+116/-62) Rsun and 168 pc (parallax 5.95 mas, close to Harper et al. 2017's 5.95). Radio/VLA parallaxes have suggested 197-222 pc, which would mean about 900-1,000 Rsun. Recommendation: draw the sphere at 694 Rsun so its on-sky size matches the measured disc at the app's distance, and say in the card 'about 700-760 times the Sun; the distance is uncertain'. Deneb has the same issue, worse (108 Rsun at the Hipparcos distance vs about 200 at 802 pc). Rotators: R and T arrays are [equator, pole]; pa = position angle of the visible pole east of north (the app's convention, as for Altair). Radii are for the paper's distance (dist_pc); scale by d_app/d_paper if needed (all within 1.5%). Orbits: ORB6 conventions (Sixth Catalog of Orbits of Visual Binary Stars, USNO/GSU; checked here by reproducing the catalogue's own ephemeris to 0.1-0.2 deg): the elements describe the SECONDARY's motion relative to the PRIMARY (the reference star). P in years; T0 = time of periastron as a Besselian year (when ORB6 gives JD-2400000 it is kept as T0_JD too); a = angular semi-major axis of the relative orbit; i = inclination (i > 90 deg means the position angle decreases, i.e. clockwise motion on the sky); Omega = position angle of the node (J2000), measured north through east; omega = argument of periastron measured from that node in the direction of motion. Sky offset of secondary from primary: with true anomaly nu and r = a(1-e^2)/(1+e cos nu): dRA*cos(Dec) = r[sin Omega cos(omega+nu) + cos i cos Omega sin(omega+nu)], dDec = r[cos Omega cos(omega+nu) - cos i sin Omega sin(omega+nu)]. Line-of-sight offset z = r sin(omega+nu) sin i, positive AWAY from the observer, but only if Omega is the true ascending node (set by radial velocities; flagged 'node_identified'). Without that, the visual orbit cannot tell which side is nearer and z may need its sign flipped. Each star moves about the barycentre: primary offset = -q/(1+q) x relative vector, secondary = +1/(1+q), with q = M2/M1. Spectroscopic papers often quote omega for the PRIMARY; the secondary-relative value is that +180 deg. ORB6 has already applied this for Polaris (paper omega_Aa 304.54 -> 124.54) but lists Capella's omega_A (342.6) as published.",
+  "generated": "2026-12-22",
+  "constants": {
+   "R_from_theta": "R[Rsun] = 107.516 * theta_LD[mas] / parallax[mas]",
+   "Rsun_km": 695700
+  }
+ }
+}

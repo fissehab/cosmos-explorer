@@ -12,6 +12,8 @@ import glob, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 LV = {"LMC": 3, "SMC": 3}
+METH = {"interferometry": "interferometry", "SED/Gaia": "SED", "L+T": "L+T", "M_K relation": "MK", "SED/parallax": "WD", "eclipsing binary": "EB",
+        "model (archive)": "ARCH", "transit density + mass": "TD"}
 
 
 def colours_into(how, col):
@@ -64,18 +66,47 @@ def main():
             out["discs"].append(d)
             out["credits"].append(credit(g["name"] + " photograph", g))
         st = F.get("stars", {})
-        for n, s in (st.get("stars") or {}).items():
-            out["stars"][n] = {"R": [r(s["R"], 3)] * 2, "T": [round(s["T"])] * 2, "m": s.get("R_method", "SED"), "src": s.get("src", "")}
-        for n, s in (st.get("hosts") or {}).items():
-            out["stars"].setdefault(n, {"R": [r(s["R"], 3)] * 2, "T": [round(s["T"])] * 2, "m": s.get("R_method", "SED"), "src": s.get("src", "")})
+        def one(s):
+            b = {"R": [r(s["R"], 3)] * 2, "T": [round(s["T"])] * 2, "m": METH.get(s.get("R_method"), "SED"), "src": s.get("src", "")}
+            if s.get("uncertain_gt20pct"):
+                b["unc"] = 1
+            if s.get("R_best"):
+                b["Rb"] = [r(s["R_best"], 3), s.get("R_best_src", "")]
+            return b
+        for n, s in list((st.get("stars") or {}).items()) + list((st.get("hosts") or {}).items()):
+            n = " ".join(n.split())
+            if isinstance(s, list):          # the same name twice in the catalogue: the app keeps the first one
+                s = s[0]
+            if s.get("T") is None or s.get("same_as_catalog_star") or n in out["stars"]:
+                continue
+            out["stars"][n] = one(s)
         for n, s in (st.get("rotators") or {}).items():
             b = {"R": [r(x, 4) for x in s["R"]], "T": [round(x) for x in s["T"]], "inc": s["inc"], "pa": s["pa"], "m": "interferometry", "src": s["src"]}
-            if s.get("how"):
-                b["how"] = s["how"]
+            how = s.get("how") or (out["stars"].get(n, {}).get("how"))
+            b["how"] = how or ("Measured: the star's outline, by interferometry, which shows it is squashed by its fast spin, and how the temperature changes from pole to equator. "
+                               "Filled in by the model: the smooth shading between the measured pole and equator, and the darkening towards the edge, from theory. Surface detail is not known and none is drawn.")
+            if s.get("note"):
+                b["src"] += "; " + s["note"]
             out["stars"][n] = b
-        out["xstars"] += st.get("extra_stars", [])
-        out["orbits"] += st.get("orbits", [])
-        out["lineup"] += st.get("lineup", [])
+        for x in st.get("extra_stars", []):
+            out["stars"][x["name"]] = {"R": [r(x["R"], 3)] * 2, "T": [round(x["T"])] * 2, "m": "UD", "src": x["theta_src"] + "; " + x["dist_src"] + "; T: " + x.get("T_src", "")}
+            out["xstars"].append({"name": x["name"], "ra": x["ra"], "dec": x["dec"], "dist_ly": x["dist_ly"], "kind": "Red giant star", "note": x.get("note", ""),
+                                  "unk": "How its giant convection cells come and go, and how it loses its outer layers."})
+        if st.get("lineup"):
+            out["lineup"] += st["lineup"] + ([dict(st["lineup_neutron_star"], T=600000, kind="neutron star")] if st.get("lineup_neutron_star") else [])
+        for o in st.get("orbits", []):
+            el = dict(o["elements"])
+            if o["system"].startswith("Capella"):    # ORB6 lists the primary's omega (342.6); the secondary-relative orbit needs +180 (stars.notes)
+                el["omega_deg"] = (el["omega_deg"] + 180) % 360
+            c = [{k: x.get(k) for k in ("name", "catalog_name", "R", "T", "src")} for x in o["components"]]
+            for x in c:
+                x["name"] = {"Rigil Kentaurus (alpha Cen A)": "Alpha Centauri A", "Toliman (alpha Cen B)": "Alpha Centauri B"}.get(x["name"], x["name"])   # the app's names (RENAME)
+                if x["catalog_name"]:
+                    x["catalog_name"] = " ".join(x["catalog_name"].split(" (")[0].split())
+            if c[0]["R"] is None or c[1]["R"] is None or c[1]["T"] is None:
+                continue
+            out["orbits"].append({"sys": o["system"], "P": el["P_yr"], "T0": el["T0_yr"], "e": el["e"], "a": el["a_arcsec"], "i": el["i_deg"], "O": el["Omega_deg"], "w": el["omega_deg"],
+                                  "node": bool(el.get("node_identified")), "plx": o["plx_mas"], "c": c, "ra": o.get("ra"), "dec": o.get("dec"), "src": el.get("ref", "")})
         out["dwarfs"].update(F.get("dwarfs", {}))
     # star-surface photographs go onto the star's own entry
     for F in files.values():

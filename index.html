@@ -1210,26 +1210,53 @@ function bodyMake(o){const b=o.body,m=new THREE.Mesh(bodyGeo,bodyMat(b));m.quate
   if(b.surf){const[ra,de]=raDecOf(o.p),R=b.R[0]*R_SUN_LY,w=2*R/b.surf.frac,sm=new THREE.Mesh(new THREE.PlaneGeometry(w,w*(b.surf.h||1)),new THREE.MeshBasicMaterial({transparent:true,depthTest:false,depthWrite:false,alphaMap:fadeTex(),visible:false,opacity:0}));
     lazyMap(sm.material,b.surf.f);sm.quaternion.setFromRotationMatrix(skyBasis(ra,de,b.surf.rot,o.p));sm.position.copy(t3(V.sub(o.p,V.mul(V.norm(o.p),R*1.02))));sm.renderOrder=5;sm.frustumCulled=false;L2.root.add(sm);o.surfMesh=sm;}
   L2.starMat.uniforms.uHideP.value.copy(t3(o.p));}
-function bodyDrop(){const o=bodyOn;if(!o)return;exoDrop(o);L2.root.remove(o.bodyMesh);o.bodyMesh.material.dispose();o.bodyMesh=null;
+function bodyDrop(){const o=bodyOn;if(!o)return;exoDrop(o);binDrop(o);L2.root.remove(o.bodyMesh);o.bodyMesh.material.dispose();o.bodyMesh=null;
   if(o.surfMesh){const m=o.surfMesh;L2.root.remove(m);m.geometry.dispose();if(m.material.map)m.material.map.dispose();m.material.dispose();o.surfMesh=null;}o.bodyPx=0;bodyOn=null;if(L2.starMat){L2.starMat.uniforms.uHideP.value.set(1e9,0,0);L2.starMat.uniforms.uHideK.value=1;}}
 function bodyTick(){const want=level!==2?null:fly&&fly.to.body?fly.to:sel&&sel.body?sel:null;if(bodyOn&&bodyOn!==want)bodyDrop();if(!want)return;if(!bodyOn)bodyMake(want);
   const o=bodyOn,d=Math.max(1e-30,camera.position.distanceTo(o.bodyMesh.getWorldPosition(_bw))),px=o.body.R[0]*R_SUN_LY/d*innerHeight/(2*Math.tan(camera.fov*D2R/2)),op=Math.max(0,Math.min(1,(px-1.5)/5));
   let sa=0;if(o.surfMesh){const cam=V.add(focus,[camera.position.x,-camera.position.z,camera.position.y]),c=V.dot(V.norm(o.p),V.norm(V.sub(o.p,cam)));   // the photograph is true only from Earth's side: the same 30°-55° fade as the nebula photographs
     sa=o.surfMesh.material.map?Math.max(0,Math.min(1,(c-Math.cos(55*D2R))/(Math.cos(30*D2R)-Math.cos(55*D2R)))):0;o.surfMesh.material.opacity=op*sa;o.surfMesh.visible=op*sa>.005;}
-  o.bodyPx=px;o.bodyMesh.material.uniforms.uOp.value=op*(1-.97*sa);o.bodyMesh.visible=op>0;if(o.exoG)exoTick(o);L2.starMat.uniforms.uHideK.value=1-op;
+  o.bodyPx=px;o.bodyMesh.material.uniforms.uOp.value=op*(1-.97*sa);o.bodyMesh.visible=op>0;if(o.exoG)exoTick(o);binTick(o,op);L2.starMat.uniforms.uHideK.value=1-op;
   if(px>3e4)bodyDrop();}   // far inside the star (never reached: the camera stops above the surface)
 const _bw=new THREE.Vector3();
+// Double stars: the companion drawn where its measured orbit (ORB6 elements, secondary relative to primary) puts it at the shown date, with that orbit as a faint line.
+function binRel(S,ms,role){const B=1900+(ms/864e5+2440587.5-2415020.31352)/365.242198781,M=2*Math.PI*(((B-S.T0)/S.P)%1),e=S.e;let E=M;for(let k=0;k<12;k++)E-=(E-e*Math.sin(E)-M)/(1-e*Math.cos(E));
+  const nu=2*Math.atan2(Math.sqrt(1+e)*Math.sin(E/2),Math.sqrt(1-e)*Math.cos(E/2)),r=S.a*(1-e*e)/(1+e*Math.cos(nu)),u=S.w*D2R+nu,O=S.O*D2R,ci=Math.cos(S.i*D2R),
+    x=r*(Math.sin(O)*Math.cos(u)+ci*Math.cos(O)*Math.sin(u)),y=r*(Math.cos(O)*Math.cos(u)-ci*Math.sin(O)*Math.sin(u)),z=r*Math.sin(u)*Math.sin(S.i*D2R);   // arcsec: east, north, away from us
+  return[x*role,y*role,z*role];}
+function binVec(o,a){const r=V.norm(o.p),Pn=galRD(0,90,1),e=V.norm(V.cross(Pn,r)),n=V.cross(r,e),k=3261.56/o.sys.plx/206264.806;return V.mul(V.add(V.add(V.mul(e,a[0]),V.mul(n,a[1])),V.mul(r,a[2])),k);}
+function binMake(o){const S=o.sys,c=S.c[o.sysRole>0?1:0],g=new THREE.Group(),m=new THREE.Mesh(bodyGeo,bodyMat({T:[c.T,c.T]}));m.scale.setScalar(c.R*R_SUN_LY);m.renderOrder=4;m.frustumCulled=false;g.add(m);
+  const col=bbCol(c.T),pg=new THREE.BufferGeometry();pg.setAttribute("position",new THREE.Float32BufferAttribute([0,0,0],3));
+  const pt=new THREE.Points(pg,new THREE.PointsMaterial({color:new THREE.Color(...col),size:5,sizeAttenuation:false,transparent:true,depthTest:false,depthWrite:false,opacity:0}));pt.frustumCulled=false;g.add(pt);
+  const pts=[];for(let k=0;k<=256;k++)pts.push(t3(V.add(o.p,binVec(o,binRel(S,Date.UTC(2000,0,1)+k/256*S.P*3.15576e10,o.sysRole)))));
+  const ln=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0xe8c27d,transparent:true,opacity:0,depthWrite:false}));ln.frustumCulled=false;g.add(ln);
+  L2.root.add(g);o.bin={g,m,pt,ln,R:c.R};}
+function binDrop(o){if(!o||!o.bin)return;L2.root.remove(o.bin.g);o.bin.m.material.dispose();o.bin.pt.geometry.dispose();o.bin.pt.material.dispose();o.bin.ln.geometry.dispose();o.bin.ln.material.dispose();o.bin=null;}
+function binTick(o,op){if(!o.sys)return;if(!o.bin)binMake(o);const B=o.bin,q=V.add(o.p,binVec(o,binRel(o.sys,simMs,o.sysRole)));B.m.position.copy(t3(q));B.pt.position.copy(t3(q));B.pt.geometry.attributes.position.needsUpdate=false;
+  const d=Math.max(1e-30,camera.position.distanceTo(B.m.getWorldPosition(_bw))),px=B.R*R_SUN_LY/d*innerHeight/(2*Math.tan(camera.fov*D2R/2)),o2=Math.max(0,Math.min(1,(px-1.5)/5));
+  const oa=o.sys.a*3261.56/o.sys.plx/206264.806/Math.max(1e-30,camera.position.distanceTo(o.bodyMesh.getWorldPosition(_bw)))*innerHeight/(2*Math.tan(camera.fov*D2R/2)),ob=Math.max(op,Math.max(0,Math.min(1,(oa-12)/30)));   // shown once the orbit is a few dozen pixels wide
+  B.m.material.uniforms.uOp.value=ob*o2;B.m.visible=ob*o2>0;B.pt.material.opacity=ob*(1-o2);B.ln.material.opacity=.35*ob;}
 const HOWR={interferometry:"Measured: its width on the sky, by interferometry, which with its distance gives its true size; and its surface temperature from its light.",
   SED:"Its size is worked out from its brightness, colour and distance (not measured directly), so it is less certain; the surface temperature comes from its light.",
-  "L+T":"Its size is worked out from its brightness and surface temperature (not measured directly), so it is less certain."};
+  "L+T":"Its size is worked out from its brightness and surface temperature (not measured directly), so it is less certain.",
+  MK:"Its size comes from a measured rule linking a red dwarf's brightness in infrared light to its size (Mann et al. 2015), not from a direct measurement.",
+  WD:"Its size comes from how much light it sends us, its temperature and its distance; a white dwarf this small cannot be measured directly.",
+  EB:"Its size comes from its eclipses: how long its companion takes to cross it, with the speed of the orbit.",
+  ARCH:"Its size comes from fitting models of stars to its light and distance, as listed in the NASA Exoplanet Archive; it was not measured directly.",
+  TD:"Its size comes from its planets' transits, which give the star's density, together with its mass.",
+  UD:"Measured: its width on the sky, by interferometry, which with its distance gives its true size. Stars this cool have fuzzy edges, so the width depends on the colour of light used."};
 const solR=r=>nf(r,r<.1?3:r<10?2:r<100?1:0)+" × the Sun";
-function starBodies(){STARBODY=VIS.stars||{};for(const o of L2.objs){const b=STARBODY[o.name];if(!b||o.body)continue;o.body=b;const R=b.R[0]*R_SUN_LY;o.near=R*1.7;o.view=R*7;o.fromHome=1;
+function starBodies(){STARBODY=VIS.stars||{};const SYS={};for(const S of VIS.orbits||[])S.c.forEach((c,j)=>{if(c.catalog_name&&!SYS[c.catalog_name])SYS[c.catalog_name]=[S,j?-1:1];});
+  for(const o of L2.objs){if(o.zone||o.sys)continue;const f=SYS[o.name]||(o.mk&&SYS[o.mk.slice(2)])||o.sysIn;if(!f)continue;o.sys=f[0];o.sysRole=f[1];const S=f[0],c=S.c[f[1]>0?1:0];
+    o.rows=(o.rows||[]).concat([["Companion",c.name+", "+solR(c.R)+", one orbit in "+nf(S.P,S.P<10?1:0)+" years"]]);
+    o.binHow=" Its companion is drawn where its measured orbit puts it at the date shown, and the gold line is that orbit around this star ("+S.src+")."+(S.node?"":" The orbit's tilt is measured, but not which side is nearer to us.");}
+  for(const o of L2.objs){if(o.zone||o.body)continue;const b=STARBODY[o.name]||(o.mk&&STARBODY[o.mk.slice(2)])||(o.aka||[]).map(a=>STARBODY[a]).find(Boolean);if(!b)continue;o.body=b;const R=b.R[0]*R_SUN_LY;o.near=R*1.7;o.view=R*7;o.fromHome=1;
   const spin=b.R[0]!==b.R[1];
   o.tag=b.surf?["photo",(b.surf.lab||"Photograph of the surface")+" ("+b.surf.fac+(b.surf.fc?", false colour":"")+"), true as seen from Earth; from other angles a model from measurements"]:["model","Model from measurements: "+(spin?"size, shape and temperature":"size and temperature")+" measured; shading from theory"];
   const rows=b.rows||(spin?[["Radius",solR(b.R[0])+" at the equator, "+solR(b.R[1]).replace(" × the Sun"," ×")+" at the poles"],["Surface temperature","about "+nf(Math.round(b.T[1]/10)*10,0)+" K at the poles, "+nf(Math.round(b.T[0]/10)*10,0)+" K at the equator"]]:
-    [["Radius",solR(b.R[0])+", "+fmtLy(2*R)+" across"],["Surface temperature","about "+nf(Math.round(b.T[0]/10)*10,0)+" K"]]);
+    [["Radius",(b.Rb?"about "+nf(Math.round(b.R[0]/10)*10,0)+" to "+solR(Math.round(b.Rb[0]/10)*10)+" (the distance is uncertain)":(b.unc?"about ":"")+solR(b.R[0])+(b.unc?" (uncertain by more than a fifth)":""))+", "+fmtLy(2*R)+" across"],["Surface temperature","about "+nf(Math.round(b.T[0]/10)*10,0)+" K"]]);
   o.rows=rows.concat(o.rows||[]);
-  o.how=(b.how||(HOWR[b.m]||HOWR.SED)+" Filled in by the model: the colour from that temperature and the darkening towards the edge, from theory. No surface detail is drawn, because none is known.")+(b.surf?" "+b.surf.how:"")+" Source: "+b.src+". Distance comes from parallax."+(o.exo&&o.exo.some(q=>q.R&&q.a)?" Its planets are drawn as plain grey spheres at their measured size and orbit size, an illustration: their colours, the tilt of their orbits and where each one is along its orbit are not known.":"");}}
+  o.how=(b.how||(HOWR[b.m]||HOWR.SED)+" Filled in by the model: the colour from that temperature and the darkening towards the edge, from theory. No surface detail is drawn, because none is known.")+(b.surf?" "+b.surf.how:"")+" Source: "+b.src+(b.Rb?". The larger size is "+b.Rb[1]:"")+". Distance comes from parallax."+(o.binHow||"")+(o.exo&&o.exo.some(q=>q.R&&q.a)?" Its planets are drawn as plain grey spheres at their measured size and orbit size, an illustration: their colours, the tilt of their orbits and where each one is along its orbit are not known.":"");}}
 {const t2=L2.tick;L2.tick=()=>{t2();bodyTick();photoTick(L2);};}
 
 /* ---------- level 3: the Milky Way ---------- */
@@ -1685,7 +1712,9 @@ function visDwarfs(L){const D=VIS.dwarfs||{};for(const o of L.objs){const s=o.k&
     o.photo={glow:o.mv==null?.08:Math.max(.05,Math.min(.45,.06+(-o.mv-6)*.035)),ra,dec,ly:ly*8*ax,h:1/ax,rot:pa||0};   // brighter galaxies glow brighter (absolute magnitude)o.rows=o.rows.concat([["Half its light within",fmtLy(ly)+" of the centre"]]);
     o.tag=["model","Measured position, size and shape; the smooth glow is a model, no detail drawn"];o.view=Math.max(o.view||0,ly*6/1e6);o.near=ly*.3/1e6;o.fromHome=1;}delete L.photos;}
 function visDeep(){for(const s of VIS.photos||[])if(s.lv>2)visPhoto(s);visDiscs(L5);visDwarfs(L4);}
-function visNear(){for(const x of VIS.xstars||[])addObj(L2,{name:x.name,aka:x.aka,cls:"star",prio:2.6,p:galRD(x.ra,x.dec,x.dist_ly),group:"Stars with a photographed surface",kind:x.kind,tag:MEAS,rows:[["Distance",fmtLy(x.dist_ly)]],how:"",unk:x.unk});
+function visNear(){for(const S of VIS.orbits||[])if(S.ra!=null){const c=S.c[0],nm=S.sys.split(" (")[0].replace(/ AB$/,""),ex=L2.objs.find(o=>!o.zone&&(o.name===nm||(o.aka||[]).includes(nm)));if(!VIS.stars[nm])VIS.stars[nm]={R:[c.R,c.R],T:[c.T,c.T],m:"L+T",unc:1,src:c.src};if(ex){ex.sysIn=[S,1];continue;}addObj(L2,{name:nm,cls:"star",prio:2.8,p:galRD(S.ra,S.dec,3261.56/S.plx),d:3261.56/S.plx,group:"Double stars",kind:"Double star",tag:MEAS,sysIn:[S,1],
+      rows:[["Distance",fmtLy(3261.56/S.plx)]],unk:"How the two stars formed together."});}
+  for(const x of VIS.xstars||[])addObj(L2,{name:x.name,aka:x.aka,cls:"star",prio:2.6,p:galRD(x.ra,x.dec,x.dist_ly),group:"Giant stars measured as discs",kind:x.kind,tag:MEAS,rows:[["Distance",fmtLy(x.dist_ly)]],how:"",unk:x.unk,note:x.note});
   starBodies();for(const s of VIS.photos||[])if(s.lv===2)visPhoto(s);}
 // Planets of other stars: plain grey spheres at their measured size and orbit size, lit by their star. Their colours, the tilt of their orbits on the sky
 // (except that transiting planets' orbits are edge-on to us) and where each one is along its orbit are not known, so the card calls this an illustration.
@@ -2120,7 +2149,7 @@ railSync();setRate();renderCard();loadMsg();
 {const touch=matchMedia("(pointer:coarse)").matches,how=touch?"Drag to turn · pinch to zoom in, all the way down to Earth · two fingers to move · the compass brings you back":"Drag to turn · scroll to zoom in, all the way down to Earth · Shift-drag to move · the compass or Home brings you back";
  if(!store.howto){store.howto=1;save();toast(how);say(how);}else toast(touch?"Drag to turn · pinch to zoom in, all the way down to Earth":"Drag to turn · scroll to zoom in, all the way down to Earth");}document.documentElement.lang="en";
 if(location.hash.length>1){const q=new URLSearchParams(location.hash.slice(1));(+q.get("l")>1)?ready.then(applyHash):applyHash();}
-window.__cosmos={get shapes5(){return{loaded:!!SHP,drawn:L5.gm?L5.gm.size:0,cap:SHAPE_CAP};},get gl(){const i=renderer.info;return{calls:i.render.calls,tris:i.render.triangles,points:i.render.points,lines:i.render.lines,tex:i.memory.textures,geo:i.memory.geometries};},B,byId,compute,select,goLevel,deep,deepSelect,cosmo,get level(){return level;},zoom,get state(){return{simMs,dist,compressed,rateIdx,paused,sel:sel&&(sel.id||sel.name),cardOpen};},set time(ms){simMs=ms;},
+window.__cosmos={get bin(){const o=bodyOn;if(!o||!o.bin)return null;const g=o.bin.ln.geometry;g.computeBoundingSphere();return{c:g.boundingSphere.center.toArray(),r:g.boundingSphere.radius,star:t3(o.p).toArray(),cmp:o.bin.m.position.toArray(),sys:o.sys.sys,dist:camera.position.distanceTo(o.bodyMesh.getWorldPosition(new THREE.Vector3()))};},get shapes5(){return{loaded:!!SHP,drawn:L5.gm?L5.gm.size:0,cap:SHAPE_CAP};},get gl(){const i=renderer.info;return{calls:i.render.calls,tris:i.render.triangles,points:i.render.points,lines:i.render.lines,tex:i.memory.textures,geo:i.memory.geometries};},B,byId,compute,select,goLevel,deep,deepSelect,cosmo,get level(){return level;},zoom,get state(){return{simMs,dist,compressed,rateIdx,paused,sel:sel&&(sel.id||sel.name),cardOpen};},set time(ms){simMs=ms;},
   ready,birthday,resolve,play:playStart,exit:playExit,next:()=>$("#capNext").click(),answer:j=>choose(j),hash:linkHere,moonNode,
   tour:async n=>{if(!P.on||P.key!=="tour")playStart("tour");await show(n);},
   get playState(){return{on:P.on,kind:P.kind,i:P.i,n:P.seq?P.seq.length:0,cap:$("#capT").textContent,ask:P.ask&&{opts:P.ask.opts,ok:P.ask.ok,done:P.ask.done},found:store.found||[]};},
