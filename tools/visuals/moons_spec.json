@@ -1,0 +1,540 @@
+{
+ "task": "moons",
+ "made": "2026-12-22",
+ "conventions": {
+  "tex_extension": "Body maps load through tex() (index.html line ~578), not lazyMap: tex() always appends '.jpg' (only 'saturn_ring' gets '.png'). So the maps are JPG and the B[] field is the bare name, tex:\"moon_tethys\". lazyMap (line ~1192) would accept an extension, but it is not used for planets and moons. If WebP is wanted, tex() must learn extensions first.",
+  "longitude": "SphereGeometry puts texture u=0.5 (image centre) on local +X; for lock:1 bodies mesh.rotation.y = th+PI turns local +X toward the parent, and u increases eastward (counter-clockwise about the pole). io.jpg and europa.jpg follow this: image centre = 0 deg longitude (sub-Jupiter point), east to the right (checked: Loki and Pele on Io, Europa's dark trailing side). All nine new maps are already centred on 0 deg with east to the right (USGS Saturnian maps: 'positive west, -180..180'; Uranian maps: checked on Arden/Elsinore/Inverness coronae on Miranda, Wunda on Umbriel, Ursula on Titania, Hamlet on Oberon). Offset to use: 0 for all.",
+  "uranian_P_sign": "P is negative for the five Uranian moons: they share Uranus's pole [257.31,-15.18] (the IAU north pole) and orbit retrograde about it, as Uranus spins (rotH:-17.24). Same convention as Triton.",
+  "uranian_unseen": "Unseen northern areas are black in the maps; the app's lighting will make them look like night. The tag says so.",
+  "shape_field": "New field shape:{axes_km:[a,b,c] full lengths (a longest, c polar), rings:[{r_km,w_km}]} plus pole:[ra,dec] on the entry. Suggested code: after mesh creation, if(b.shape){const s=b.shape.axes_km;m.scale.set(s[0]/2/b.r,s[2]/2/b.r,s[1]/2/b.r);} and for each ring add a RingGeometry((r-w/2)/b.r,(r+w/2)/b.r,256,1) rotated -PI/2 about X to the group g (like Saturn's), dim grey, DoubleSide, transparent. Do not combine with obl.",
+  "sources_dialog": "index.html line ~297 lists 'Ceres, Eris, Makemake, Haumea and Sedna' for SBDB elements and line ~304 says the IAU recognises five dwarf planets; add Quaoar, Gonggong and Orcus there (not IAU-recognised: no iau:1, like Sedna)."
+ },
+ "moons": [
+  {
+   "id": "tethys",
+   "file": "moon_tethys.jpg",
+   "px": [
+    2048,
+    1024
+   ],
+   "lon_offset_deg": 0,
+   "B": "{id:\"tethys\",name:\"Tethys\",kind:\"moon\",parent:\"saturn\",r:531.1,g:.146,a:295000,P:1.887802,lock:1,tex:\"moon_tethys\",tag:[PH,\"Photograph mosaic (Cassini)\"],how:\"Mapped from pictures by NASA's Cassini orbiter, which circled Saturn from 2004 to 2017. Odysseus, a crater about 445 km wide, covers a large part of one side. A valley, Ithaca Chasma, runs about 2,000 km across it.\",unk:\"How Ithaca Chasma formed. One idea is that an inner ocean froze, swelled and split the crust.\"}",
+   "src": {
+    "r": "JPL Solar System Dynamics, Planetary Satellite Physical Parameters (https://ssd.jpl.nasa.gov/sats/phys_par/sep.html), fetched 2026-12-22; g = GM / r^2 (mean radius 531.10 ± 0.60 km)",
+    "a_P": "JPL Solar System Dynamics, Planetary Satellite Mean Elements (https://ssd.jpl.nasa.gov/sats/elem/sep.html), fetched 2026-12-22 (a rounded to 100 km in that table)"
+   },
+   "credit": {
+    "title": "Tethys Cassini Global Mosaic 293m",
+    "author": "Roatsch, T., Kersten, E., Hoffmeister, A., Wählisch, M.",
+    "credit": "NASA/JPL-Caltech/Space Science Institute (Cassini imaging team); Voyager images NASA/JPL; mosaic Roatsch, T., Kersten, E., Hoffmeister, A., Wählisch, M.; published by USGS Astrogeology Science Center",
+    "licence": "Public domain (USGS 'Access constraints: Public domain'; 'Use constraints: Please cite authors')",
+    "page": "https://astrogeology.usgs.gov/search/map/tethys_cassini_global_mosaic_293m",
+    "url": "https://planetarymaps.usgs.gov/mosaic/Tethys_Cassini_mosaic_global_293m.tif",
+    "copied": "2026-12-22",
+    "edition": "June 2012",
+    "series": "PIA14931",
+    "processing": "Downsampled from 11520x5760 (293 m/px) to 2048x1024 (Lanczos), greyscale JPEG quality 88. No crop, no longitude shift, no retouching. Source: simple cylindrical, planetocentric, longitude positive west with domain -180..180, so the image centre is 0 deg and east is to the right."
+   },
+   "kb": 673
+  },
+  {
+   "id": "dione",
+   "file": "moon_dione.jpg",
+   "px": [
+    2048,
+    1024
+   ],
+   "lon_offset_deg": 0,
+   "B": "{id:\"dione\",name:\"Dione\",kind:\"moon\",parent:\"saturn\",r:561.4,g:.232,a:377700,P:2.736916,lock:1,tex:\"moon_dione\",tag:[PH,\"Photograph mosaic (Cassini, gaps filled by Voyager)\"],how:\"Mapped from Cassini pictures, with Voyager pictures filling a few gaps. The bright streaks on its trailing side are ice cliffs hundreds of metres high, not frost.\",unk:\"Whether an ocean still lies under its ice. Cassini's gravity measurements suggest one about 100 km down (Beuthe et al. 2016).\"}",
+   "src": {
+    "r": "JPL Solar System Dynamics, Planetary Satellite Physical Parameters (https://ssd.jpl.nasa.gov/sats/phys_par/sep.html), fetched 2026-12-22; g = GM / r^2 (561.40 ± 0.40 km)",
+    "a_P": "JPL Solar System Dynamics, Planetary Satellite Mean Elements (https://ssd.jpl.nasa.gov/sats/elem/sep.html), fetched 2026-12-22"
+   },
+   "credit": {
+    "title": "Dione Cassini - Voyager Global Mosaic 154m",
+    "author": "Roatsch, T., Kersten, E., Matz, K.-D., Scholten, F., Porco, C. C. (DLR / Cassini ISS team; Roatsch et al. 2016)",
+    "credit": "NASA/JPL-Caltech/Space Science Institute (Cassini imaging team); Voyager images NASA/JPL; mosaic Roatsch, T., Kersten, E., Matz, K.-D., Scholten, F., Porco, C. C. (DLR / Cassini ISS team; Roatsch et al. 2016); published by USGS Astrogeology Science Center",
+    "licence": "Public domain (USGS 'Access constraints: Public domain'; 'Use constraints: Please cite authors')",
+    "page": "https://astrogeology.usgs.gov/search/map/dione_cassini_voyager_global_mosaic_154m",
+    "url": "https://planetarymaps.usgs.gov/mosaic/Dione_Cassini_Voyager_mosaic_global_154m.tif",
+    "copied": "2026-12-22",
+    "edition": "USGS edition (map shifted 0.6 deg west to the IAU system, as PIA08413)",
+    "series": null,
+    "processing": "Downsampled from 23040x11520 (154 m/px) to 2048x1024 (Lanczos), greyscale JPEG quality 88. No crop, no longitude shift, no retouching. Source: simple cylindrical, planetocentric, longitude positive west with domain -180..180, so the image centre is 0 deg and east is to the right."
+   },
+   "kb": 763
+  },
+  {
+   "id": "rhea",
+   "file": "moon_rhea.jpg",
+   "px": [
+    2048,
+    1024
+   ],
+   "lon_offset_deg": 0,
+   "B": "{id:\"rhea\",name:\"Rhea\",kind:\"moon\",parent:\"saturn\",r:763.5,g:.264,a:527200,P:4.517503,lock:1,tex:\"moon_rhea\",tag:[PH,\"Photograph mosaic (Cassini, gaps near the north pole filled by Voyager)\"],how:\"Mapped by Cassini; six Voyager pictures fill gaps near the north pole. Saturn's second largest moon is mostly water ice and covered in craters.\",unk:\"Whether it ever had faint rings. Cassini saw hints in 2008, but later searches found none.\"}",
+   "src": {
+    "r": "JPL Solar System Dynamics, Planetary Satellite Physical Parameters (https://ssd.jpl.nasa.gov/sats/phys_par/sep.html), fetched 2026-12-22; g = GM / r^2 (763.50 ± 0.60 km)",
+    "a_P": "JPL Solar System Dynamics, Planetary Satellite Mean Elements (https://ssd.jpl.nasa.gov/sats/elem/sep.html), fetched 2026-12-22"
+   },
+   "credit": {
+    "title": "Rhea Cassini - Voyager Global Mosaic 417m",
+    "author": "T. Roatsch, E. Kersten, A. Hoffmeister, M. Wählisch",
+    "credit": "NASA/JPL-Caltech/Space Science Institute (Cassini imaging team); Voyager images NASA/JPL; mosaic T. Roatsch, E. Kersten, A. Hoffmeister, M. Wählisch; published by USGS Astrogeology Science Center",
+    "licence": "Public domain (USGS 'Access constraints: Public domain'; 'Use constraints: Please cite authors')",
+    "page": "https://astrogeology.usgs.gov/search/map/rhea_cassini_voyager_global_mosaic_417m",
+    "url": "https://planetarymaps.usgs.gov/mosaic/Rhea_Cassini_Voyager_mosaic_global_417m.tif",
+    "copied": "2026-12-22",
+    "edition": "August 2016",
+    "series": "update of PIA12821",
+    "processing": "Downsampled from 11520x5760 (417 m/px) to 2048x1024 (Lanczos), greyscale JPEG quality 88. No crop, no longitude shift, no retouching. Source: simple cylindrical, planetocentric, longitude positive west with domain -180..180, so the image centre is 0 deg and east is to the right."
+   },
+   "kb": 507
+  },
+  {
+   "id": "iapetus",
+   "file": "moon_iapetus.jpg",
+   "px": [
+    2048,
+    1024
+   ],
+   "lon_offset_deg": 0,
+   "B": "{id:\"iapetus\",name:\"Iapetus\",kind:\"moon\",parent:\"saturn\",r:734.3,g:.224,a:3561700,P:79.331002,lock:1,approx:1,tex:\"moon_iapetus\",tag:[PH,\"Photograph mosaic (Cassini, poles filled by Voyager)\"],how:\"Mapped by Cassini, with Voyager pictures filling the poles. One half is as dark as coal and the other as bright as snow. Its real orbit tilts about 15° from Saturn's equator; here it is drawn in the equator's plane.\",unk:\"How the ridge along its equator formed, up to about 20 km high. A fallen ring and a fast early spin are both proposed.\"}",
+   "src": {
+    "r": "JPL Solar System Dynamics, Planetary Satellite Physical Parameters (https://ssd.jpl.nasa.gov/sats/phys_par/sep.html), fetched 2026-12-22; g = GM / r^2 (734.30 ± 2.80 km)",
+    "a_P": "JPL Solar System Dynamics, Planetary Satellite Mean Elements (https://ssd.jpl.nasa.gov/sats/elem/sep.html), fetched 2026-12-22 (Laplace-plane tilt 14.8 deg, inclination 7.6 deg to it)"
+   },
+   "credit": {
+    "title": "Iapetus Cassini - Voyager Global Mosaic 803m",
+    "author": "Space Science Institute, Cassini Team, Jet Propulsion Laboratory (originators; map shifted 4.5 deg west to the IAU system, update of PIA08406)",
+    "credit": "NASA/JPL-Caltech/Space Science Institute (Cassini imaging team); Voyager images NASA/JPL; mosaic Space Science Institute, Cassini Team, Jet Propulsion Laboratory (originators; map shifted 4.5 deg west to the IAU system, update of PIA08406); published by USGS Astrogeology Science Center",
+    "licence": "Public domain (USGS 'Access constraints: Public domain'; 'Use constraints: Please cite authors')",
+    "page": "https://astrogeology.usgs.gov/search/map/iapetus_cassini_voyager_global_mosaic_803m",
+    "url": "https://planetarymaps.usgs.gov/mosaic/Iapetus_Cassini_Voyager_mosaic_global_783m.tif",
+    "copied": "2026-12-22",
+    "edition": "May (year not shown on page)",
+    "series": null,
+    "processing": "Downsampled from 5760x2880 (803 m/px) to 2048x1024 (Lanczos), greyscale JPEG quality 88. No crop, no longitude shift, no retouching. Source: simple cylindrical, planetocentric, longitude positive west with domain -180..180, so the image centre is 0 deg and east is to the right."
+   },
+   "kb": 573
+  },
+  {
+   "id": "miranda",
+   "file": "moon_miranda.jpg",
+   "px": [
+    1440,
+    720
+   ],
+   "lon_offset_deg": 0,
+   "seen_fraction": 0.4,
+   "seen_fraction_note": "area-weighted (cos latitude) share of the map with image data, measured on this file; unseen = pixel value 0",
+   "B": "{id:\"miranda\",name:\"Miranda\",kind:\"moon\",parent:\"uranus\",r:235.8,g:0.077,a:129846,P:-1.413479,lock:1,tex:\"moon_miranda\",tag:[PH,\"About 40% imaged by Voyager 2 (1986); the rest is unseen and left black\"],how:\"Voyager 2 flew past on 24 January 1986, when only the southern half was sunlit. Its patchwork surface has huge oval belts of ridges, called coronae, and Verona Rupes, one of the tallest cliffs known.\",unk:\"What its unseen northern half looks like, and how its patchwork surface formed.\"}",
+   "src": {
+    "r": "JPL Solar System Dynamics, Planetary Satellite Physical Parameters (https://ssd.jpl.nasa.gov/sats/phys_par/sep.html), fetched 2026-12-22; g = GM / r^2 (mean radius 235.8 ± 0.7 km)",
+    "a_P": "JPL Solar System Dynamics, Planetary Satellite Mean Elements (https://ssd.jpl.nasa.gov/sats/elem/sep.html), fetched 2026-12-22 (URA111). P is negative because the app's Uranus pole is the IAU north pole and the moons orbit retrograde about it, like Uranus's own spin (rotH:-17.24); same convention as Triton."
+   },
+   "credit": {
+    "title": "Uranus – Miranda",
+    "author": "Tammy Becker (USGS)",
+    "credit": "USGS/Tammy Becker & JPL/Caltech",
+    "description_at_source": "Image texture for 3D models. From the USGS; a mosaic using Voyager imagery. From the JPL database of generated planetary maps.",
+    "licence": "NASA 3D Resources, no copyright stated (NASA media usage guidelines: credit NASA; the GitHub mirror lists the NASA Open Source Agreement 1.3)",
+    "page": "https://science.nasa.gov/3d-resources/uranus-miranda/",
+    "also": "https://space.jpl.nasa.gov/tmaps/uranus.html (JPL texture maps: 'From the USGS, mosaicked with Voyager imagery. Grayscale. (Much thanks to Tammy Becker at the USGS.)', 1440x720, 4 px/deg)",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/Images%20and%20Textures/Uranus%20-%20Miranda/Uranus%20-%20Miranda.tif",
+    "copied": "2026-12-22",
+    "processing": "TIF converted to greyscale JPEG quality 90 at the source size, 1440x720 (not enlarged). Unseen areas are pure black (pixel value 0) in the source and were kept black: nothing filled, nothing masked or retouched. Image centre is 0 deg longitude, east to the right (checked against named features)."
+   },
+   "kb": 108
+  },
+  {
+   "id": "ariel",
+   "file": "moon_ariel.jpg",
+   "px": [
+    1440,
+    720
+   ],
+   "lon_offset_deg": 0,
+   "seen_fraction": 0.34,
+   "seen_fraction_note": "area-weighted (cos latitude) share of the map with image data, measured on this file; unseen = pixel value 0",
+   "B": "{id:\"ariel\",name:\"Ariel\",kind:\"moon\",parent:\"uranus\",r:578.9,g:0.249,a:190929,P:-2.520379,lock:1,tex:\"moon_ariel\",tag:[PH,\"About 34% imaged by Voyager 2 (1986); the rest is unseen and left black\"],how:\"Voyager 2 photographed only its southern half, in January 1986. It looks the youngest of Uranus's large moons, crossed by long valleys with smooth floors.\",unk:\"Whether a thin ocean still hides inside it, and what its unseen northern half looks like.\"}",
+   "src": {
+    "r": "JPL Solar System Dynamics, Planetary Satellite Physical Parameters (https://ssd.jpl.nasa.gov/sats/phys_par/sep.html), fetched 2026-12-22; g = GM / r^2 (mean radius 578.9 ± 0.6 km)",
+    "a_P": "JPL Solar System Dynamics, Planetary Satellite Mean Elements (https://ssd.jpl.nasa.gov/sats/elem/sep.html), fetched 2026-12-22 (URA111). P is negative because the app's Uranus pole is the IAU north pole and the moons orbit retrograde about it, like Uranus's own spin (rotH:-17.24); same convention as Triton."
+   },
+   "credit": {
+    "title": "Uranus – Ariel",
+    "author": "Tammy Becker (USGS)",
+    "credit": "USGS/Tammy Becker & JPL/Caltech",
+    "description_at_source": "Image texture for 3D models. From the USGS; a mosaic using Voyager imagery. From the JPL database of generated planetary maps.",
+    "licence": "NASA 3D Resources, no copyright stated (NASA media usage guidelines: credit NASA; the GitHub mirror lists the NASA Open Source Agreement 1.3)",
+    "page": "https://science.nasa.gov/3d-resources/uranus-ariel/",
+    "also": "https://space.jpl.nasa.gov/tmaps/uranus.html (JPL texture maps: 'From the USGS, mosaicked with Voyager imagery. Grayscale. (Much thanks to Tammy Becker at the USGS.)', 1440x720, 4 px/deg)",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/Images%20and%20Textures/Uranus%20-%20Ariel/Uranus%20-%20Ariel.tif",
+    "copied": "2026-12-22",
+    "processing": "TIF converted to greyscale JPEG quality 90 at the source size, 1440x720 (not enlarged). Unseen areas are pure black (pixel value 0) in the source and were kept black: nothing filled, nothing masked or retouched. Image centre is 0 deg longitude, east to the right (checked against named features)."
+   },
+   "kb": 74
+  },
+  {
+   "id": "umbriel",
+   "file": "moon_umbriel.jpg",
+   "px": [
+    1440,
+    720
+   ],
+   "lon_offset_deg": 0,
+   "seen_fraction": 0.37,
+   "seen_fraction_note": "area-weighted (cos latitude) share of the map with image data, measured on this file; unseen = pixel value 0",
+   "B": "{id:\"umbriel\",name:\"Umbriel\",kind:\"moon\",parent:\"uranus\",r:584.7,g:0.249,a:265986,P:-4.144177,lock:1,tex:\"moon_umbriel\",tag:[PH,\"About 37% imaged by Voyager 2 (1986); the rest is unseen and left black\"],how:\"Voyager 2 photographed only its southern half, in January 1986. The darkest of Uranus's large moons. A bright ring about 130 km wide, Wunda, sits near its equator.\",unk:\"What the bright ring Wunda is made of, and what the unseen northern half looks like.\"}",
+   "src": {
+    "r": "JPL Solar System Dynamics, Planetary Satellite Physical Parameters (https://ssd.jpl.nasa.gov/sats/phys_par/sep.html), fetched 2026-12-22; g = GM / r^2 (mean radius 584.7 ± 2.8 km)",
+    "a_P": "JPL Solar System Dynamics, Planetary Satellite Mean Elements (https://ssd.jpl.nasa.gov/sats/elem/sep.html), fetched 2026-12-22 (URA111). P is negative because the app's Uranus pole is the IAU north pole and the moons orbit retrograde about it, like Uranus's own spin (rotH:-17.24); same convention as Triton."
+   },
+   "credit": {
+    "title": "Uranus – Umbriel",
+    "author": "Tammy Becker (USGS)",
+    "credit": "USGS/Tammy Becker & JPL/Caltech",
+    "description_at_source": "Image texture for 3D models. From the USGS; a mosaic using Voyager imagery. From the JPL database of generated planetary maps.",
+    "licence": "NASA 3D Resources, no copyright stated (NASA media usage guidelines: credit NASA; the GitHub mirror lists the NASA Open Source Agreement 1.3)",
+    "page": "https://science.nasa.gov/3d-resources/uranus-umbriel/",
+    "also": "https://space.jpl.nasa.gov/tmaps/uranus.html (JPL texture maps: 'From the USGS, mosaicked with Voyager imagery. Grayscale. (Much thanks to Tammy Becker at the USGS.)', 1440x720, 4 px/deg)",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/Images%20and%20Textures/Uranus%20-%20Umbriel/Uranus%20-%20Umbriel.tif",
+    "copied": "2026-12-22",
+    "processing": "TIF converted to greyscale JPEG quality 90 at the source size, 1440x720 (not enlarged). Unseen areas are pure black (pixel value 0) in the source and were kept black: nothing filled, nothing masked or retouched. Image centre is 0 deg longitude, east to the right (checked against named features)."
+   },
+   "kb": 53
+  },
+  {
+   "id": "titania",
+   "file": "moon_titania.jpg",
+   "px": [
+    1440,
+    720
+   ],
+   "lon_offset_deg": 0,
+   "seen_fraction": 0.32,
+   "seen_fraction_note": "area-weighted (cos latitude) share of the map with image data, measured on this file; unseen = pixel value 0",
+   "B": "{id:\"titania\",name:\"Titania\",kind:\"moon\",parent:\"uranus\",r:788.9,g:0.365,a:436298,P:-8.705869,lock:1,tex:\"moon_titania\",tag:[PH,\"About 32% imaged by Voyager 2 (1986); the rest is unseen and left black\"],how:\"Voyager 2 photographed only its southern half, in January 1986. The largest moon of Uranus, cut by canyons up to about 1,500 km long.\",unk:\"Whether an ocean lies between its rocky core and its icy crust.\"}",
+   "src": {
+    "r": "JPL Solar System Dynamics, Planetary Satellite Physical Parameters (https://ssd.jpl.nasa.gov/sats/phys_par/sep.html), fetched 2026-12-22; g = GM / r^2 (mean radius 788.9 ± 1.8 km)",
+    "a_P": "JPL Solar System Dynamics, Planetary Satellite Mean Elements (https://ssd.jpl.nasa.gov/sats/elem/sep.html), fetched 2026-12-22 (URA111). P is negative because the app's Uranus pole is the IAU north pole and the moons orbit retrograde about it, like Uranus's own spin (rotH:-17.24); same convention as Triton."
+   },
+   "credit": {
+    "title": "Uranus – Titania",
+    "author": "Tammy Becker (USGS)",
+    "credit": "USGS/Tammy Becker & JPL/Caltech",
+    "description_at_source": "Image texture for 3D models. From the USGS; a mosaic using Voyager imagery. From the JPL database of generated planetary maps.",
+    "licence": "NASA 3D Resources, no copyright stated (NASA media usage guidelines: credit NASA; the GitHub mirror lists the NASA Open Source Agreement 1.3)",
+    "page": "https://science.nasa.gov/3d-resources/uranus-titania/",
+    "also": "https://space.jpl.nasa.gov/tmaps/uranus.html (JPL texture maps: 'From the USGS, mosaicked with Voyager imagery. Grayscale. (Much thanks to Tammy Becker at the USGS.)', 1440x720, 4 px/deg)",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/Images%20and%20Textures/Uranus%20-%20Titania/Uranus%20-%20Titania.tif",
+    "copied": "2026-12-22",
+    "processing": "TIF converted to greyscale JPEG quality 90 at the source size, 1440x720 (not enlarged). Unseen areas are pure black (pixel value 0) in the source and were kept black: nothing filled, nothing masked or retouched. Image centre is 0 deg longitude, east to the right (checked against named features)."
+   },
+   "kb": 90
+  },
+  {
+   "id": "oberon",
+   "file": "moon_oberon.jpg",
+   "px": [
+    1440,
+    720
+   ],
+   "lon_offset_deg": 0,
+   "seen_fraction": 0.34,
+   "seen_fraction_note": "area-weighted (cos latitude) share of the map with image data, measured on this file; unseen = pixel value 0",
+   "B": "{id:\"oberon\",name:\"Oberon\",kind:\"moon\",parent:\"uranus\",r:761.4,g:0.354,a:583511,P:-13.463237,lock:1,tex:\"moon_oberon\",tag:[PH,\"About 34% imaged by Voyager 2 (1986); the rest is unseen and left black\"],how:\"Voyager 2 photographed its southern half in January 1986, but only blurrily. The sharpest pictures show about 6 km per pixel. Dark-floored craters and a mountain about 11 km high stand out.\",unk:\"What the dark material on its crater floors is, and what the unseen northern half looks like.\"}",
+   "src": {
+    "r": "JPL Solar System Dynamics, Planetary Satellite Physical Parameters (https://ssd.jpl.nasa.gov/sats/phys_par/sep.html), fetched 2026-12-22; g = GM / r^2 (mean radius 761.4 ± 2.6 km)",
+    "a_P": "JPL Solar System Dynamics, Planetary Satellite Mean Elements (https://ssd.jpl.nasa.gov/sats/elem/sep.html), fetched 2026-12-22 (URA111). P is negative because the app's Uranus pole is the IAU north pole and the moons orbit retrograde about it, like Uranus's own spin (rotH:-17.24); same convention as Triton."
+   },
+   "credit": {
+    "title": "Uranus – Oberon",
+    "author": "Tammy Becker (USGS)",
+    "credit": "USGS/Tammy Becker & JPL/Caltech",
+    "description_at_source": "Image texture for 3D models. From the USGS; a mosaic using Voyager imagery. From the JPL database of generated planetary maps.",
+    "licence": "NASA 3D Resources, no copyright stated (NASA media usage guidelines: credit NASA; the GitHub mirror lists the NASA Open Source Agreement 1.3)",
+    "page": "https://science.nasa.gov/3d-resources/uranus-oberon/",
+    "also": "https://space.jpl.nasa.gov/tmaps/uranus.html (JPL texture maps: 'From the USGS, mosaicked with Voyager imagery. Grayscale. (Much thanks to Tammy Becker at the USGS.)', 1440x720, 4 px/deg)",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/Images%20and%20Textures/Uranus%20-%20Oberon/Uranus%20-%20Oberon.tif",
+    "copied": "2026-12-22",
+    "processing": "TIF converted to greyscale JPEG quality 90 at the source size, 1440x720 (not enlarged). Unseen areas are pure black (pixel value 0) in the source and were kept black: nothing filled, nothing masked or retouched. Image centre is 0 deg longitude, east to the right (checked against named features)."
+   },
+   "kb": 72
+  }
+ ],
+ "craft": [
+  {
+   "id": "europaclipper",
+   "file": "craft_europa_clipper.glb",
+   "kb": 1262,
+   "B_add": "model:{f:\"craft_europa_clipper\",m:30.5,ax:[0,-1,0]},mtag:\"3D model from engineering drawings\"",
+   "measured_m": [
+    30.5,
+    11.25,
+    18.0
+   ],
+   "m_note": "largest size = solar-array span, 30.5 m (NASA: 30.5 m). Units metres, so no k.",
+   "ax_note": "High-gain antenna (3 m dish) boresight is -Y (concave face seen from -Y; NASA's Eyes also aims -Y). Solar-array faces are along ±Z in this model (wings drawn in one fixed rotation).",
+   "credit": {
+    "title": "Europa Clipper 3D Model",
+    "credit": "NASA Visualization Technology Applications and Development (VTAD)",
+    "licence": "NASA 3D Resources, no copyright stated (NASA media usage guidelines)",
+    "page": "https://science.nasa.gov/resource/europa-clipper-3d-model/",
+    "url": "https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/c/clipper_spacecraft.glb",
+    "copied": "2026-12-22",
+    "processing": "gltf-transform 4.5: dedup, prune, textures resized to max 512 px and converted to WebP q80 (EXT_texture_webp), weld, simplify (ratio 0.3, error 0.0005: 203,662 -> 186,374 triangles), Draco. 35.7 MB -> 1.29 MB. Looks unchanged in side-by-side renders."
+   }
+  },
+  {
+   "id": "juice",
+   "file": "craft_juice.glb",
+   "kb": 541,
+   "B_add": "model:{f:\"craft_juice\",m:27,ax:[-1,0,0]},mtag:\"Simplified 3D model\"",
+   "measured_m": [
+    14.9,
+    11.9,
+    27.0
+   ],
+   "m_note": "largest size = solar-array span, 27.0 m (ESA: about 27 m). Metres.",
+   "ax_note": "High-gain antenna (dish ~2.2 m in model) on the -X face, boresight -X; the arrays face ±X too. NASA's Eyes aims -X at the Sun (the HGA doubles as a sunshade near the Sun).",
+   "credit": {
+    "title": "JUICE spacecraft model (NASA's Eyes on the Solar System)",
+    "credit": "NASA/JPL-Caltech (NASA's Eyes on the Solar System); spacecraft: ESA",
+    "licence": "No licence statement on the model; NASA/JPL content, credit-only use accepted by the owner. FLAG: not ESA's own model.",
+    "page": "https://eyes.nasa.gov/apps/solar-system/#/sc_juice",
+    "url": "https://eyes.nasa.gov/assets/static/models/sc_juice/juice.gltf (+ juice.bin and 3 textures)",
+    "copied": "2026-12-22",
+    "processing": "glTF + bin packed to GLB, dedup, prune, textures max 1024 px WebP q82, Draco. 4.2 MB -> 0.55 MB. Geometry not simplified.",
+    "alternative": "ESA's official model is the JUICE SOC simplified CAD (from Airbus's 2022 CAD), multi-part OBJ in the SPICE kernels (https://spiftp.esac.esa.int/data/SPICE/JUICE/misc/models/, about 200 MB, parts must be placed with the offsets on https://juicesoc.esac.esa.int/help/82_spacecraft_model.html, and ESA says it has no material information). ESA's SciFleet PR model is marked out of date by ESA. Not used."
+   }
+  },
+  {
+   "id": "lucy",
+   "file": "craft_lucy.glb",
+   "kb": 785,
+   "B_add": "model:{f:\"craft_lucy\",m:15.6,ax:[0,0,1]},mtag:\"Simplified 3D model\"",
+   "measured_m": [
+    15.6,
+    7.07,
+    3.21
+   ],
+   "m_note": "largest size = span across both round solar arrays, 15.6 m (NASA: each array about 7.3 m across). Metres.",
+   "ax_note": "High-gain antenna (2 m dish) boresight +Z; array faces also ±Z. NASA's Eyes aims this axis at Earth.",
+   "nasa_model_exists": "No Lucy model on NASA 3D Resources (science.nasa.gov/3d-resources or the NASA-3D-Resources GitHub). Goddard SVS 20318 has instrument models only; SwRI offers a paper model. The only full NASA model found is the one in NASA's Eyes on the Solar System, used here.",
+   "credit": {
+    "title": "Lucy spacecraft model (NASA's Eyes on the Solar System)",
+    "credit": "NASA/JPL-Caltech (NASA's Eyes on the Solar System)",
+    "licence": "No licence statement on the model; NASA/JPL content, credit-only.",
+    "page": "https://eyes.nasa.gov/apps/solar-system/#/sc_lucy",
+    "url": "https://eyes.nasa.gov/assets/static/models/sc_lucy/lucy.gltf (+ lucy.bin and 7 textures)",
+    "copied": "2026-12-22",
+    "processing": "glTF + bin packed to GLB, dedup, prune, textures max 1024 px WebP q82, Draco. 9.5 MB -> 0.80 MB. Geometry not simplified."
+   }
+  },
+  {
+   "id": "psychecraft",
+   "file": "craft_psyche.glb",
+   "kb": 260,
+   "B_add": "model:{f:\"craft_psyche\",m:24.7,ax:[0,1,0]},mtag:\"Simplified 3D model\"",
+   "measured_m": [
+    24.74,
+    4.94,
+    7.34
+   ],
+   "m_note": "largest size = solar-array span 24.7 m; arrays 7.3 m wide (NASA: about the size of a singles tennis court). Metres.",
+   "ax_note": "High-gain antenna (2 m dish) on top, boresight +Y; thruster on -Y. Array faces ±Y.",
+   "nasa_model_search": "The Psyche mission site links a 'Detailed Engineering 3D Model' at nasa3d.arc.nasa.gov/detail/psyche-5-panel; that page now redirects to science.nasa.gov/3d-resources/ and the model is not there. The Wayback Machine was offline on 22 Dec 2026 (Internet Archive 'Temporarily Offline'), so the old copy could not be checked. Other options: Thingiverse 4815064 (3D-print model, CC BY), TurboSquid (commercial, editorial only). Used NASA's Eyes model instead.",
+   "credit": {
+    "title": "Psyche spacecraft model (NASA's Eyes on the Solar System)",
+    "credit": "NASA/JPL-Caltech (NASA's Eyes on the Solar System)",
+    "licence": "No licence statement on the model; NASA/JPL content, credit-only.",
+    "page": "https://eyes.nasa.gov/apps/solar-system/#/sc_psyche",
+    "url": "https://eyes.nasa.gov/assets/static/models/sc_psyche/psyche.gltf (+ psyche.bin and 6 textures)",
+    "copied": "2026-12-22",
+    "processing": "glTF + bin packed to GLB, dedup, prune, textures max 1024 px WebP q82, Draco. 3.4 MB -> 0.27 MB. Geometry not simplified. Uses KHR_texture_transform (supported by the vendored r128 GLTFLoader)."
+   }
+  }
+ ],
+ "dwarfs": [
+  {
+   "id": "haumea",
+   "change": "replace entry",
+   "B": "{id:\"haumea\",name:\"Haumea\",kind:\"dwarf\",iau:1,r:798,g:.42,rotH:3.915341,year:\"283 years\",moons:2,pole:[285.1,-10.6],color:0xcfd3da,tag:[IL,\"Measured shape and ring; surface never imaged\"],\n orb:{a:43.06029,e:.19444,i:28.208,O:121.786,w:240.691,M:223.21,jd:2461200.5},approx:1,shape:{axes_km:[2322,1704,1026],rings:[{r_km:2287,w_km:70}]},how:\"Never seen as more than a point of light. Its shape and ring were measured as it passed in front of a star in January 2017. It is about 2,300 km long but only about 1,000 km from pole to pole. Its fast spin, under 4 hours, stretches it.\",unk:\"Its surface. Nobody has seen it.\"}",
+   "shape": {
+    "axes_km": [
+     2322,
+     1704,
+     1026
+    ],
+    "semi_axes_km": [
+     1161,
+     852,
+     513
+    ],
+    "axes_unc_km": [
+     60,
+     8,
+     32
+    ],
+    "r_equiv_km": 797.6,
+    "rings": [
+     {
+      "r_km": 2287,
+      "r_unc_km": "+75/-45",
+      "w_km": 70,
+      "plane": "equatorial (coplanar with Hi'iaka's orbit to 2 ± 1.5 deg)",
+      "src": "Ortiz et al. 2017, Nature 550, 219"
+     }
+    ],
+    "pole": [
+     285.1,
+     -10.6
+    ],
+    "pole_unc_deg": [
+     0.5,
+     1.2
+    ],
+    "pole_src": "Ortiz et al. 2017 ring pole (equatorial, J2000), assumed = spin pole; quoted in Sicardy et al. 2024 occultation review, arXiv:2411.07026, Table 3"
+   },
+   "src": {
+    "shape": "Ortiz et al. 2017, Nature 550, 219 (a = 1161 ± 30, b = 852 ± 4, c = 513 ± 16 km)",
+    "rotH": "3.915341 ± 0.000005 h (Lellouch et al. 2010 / Ortiz 2017, via arXiv:2411.07026 Table 4)",
+    "mass_g": "mass 4.006e21 kg (Ragozzine & Brown 2009); g at the volume-equivalent radius",
+    "orb": "JPL Small-Body Database (https://ssd-api.jpl.nasa.gov/sbdb.api, full precision), epoch JD 2461200.5 (2026 June 30), fetched 2026-12-22",
+    "year": "SBDB period 103,210 d = 282.6 yr"
+   },
+   "obl_note": "Current entry has obl:.55 with r:780. index.html line 583 does `if(b.obl)m.scale.y=b.obl` on the unit sphere, i.e. a squashed sphere of 1,560 x 1,560 x 858 km with no long axis. Drop obl for Haumea and use shape: set mesh.scale to (a/2r, c/2r, b/2r) = (1.456, 0.643, 1.068) in three.js local (x, y = pole, z), with r = 798. The long axis then spins with mesh.rotation.y (rotH). Add the ring to the group g (not the mesh, so it does not spin) as Saturn's is: RingGeometry(inner, outer) in units of r, rotated -PI/2 about X: inner = (2287-35)/798 = 2.822, outer = (2287+35)/798 = 2.910. The ring is faint (normal optical depth about 0.5, I/F about 0.1): draw it dim grey. Also update the how text: old '2,100 km long' is replaced by Ortiz's 2,322 km."
+  },
+  {
+   "id": "quaoar",
+   "change": "new entry",
+   "B": "{id:\"quaoar\",name:\"Quaoar\",kind:\"dwarf\",r:555,g:.26,rotH:17.6788,year:\"284 years\",moons:1,pole:[259.82,53.45],color:0xa77a63,tag:[IL,\"Measured size and rings; surface never imaged\"],\n orb:{a:43.15618,e:.0352,i:7.9916,O:188.919,w:163.209,M:292.849,jd:2461200.5},approx:1,shape:{axes_km:[1110,1110,1110],rings:[{r_km:4057,w_km:6},{r_km:2520,w_km:12}]},how:\"A point of light in every telescope. Stars passing behind it between 2018 and 2022 revealed two thin rings. They lie far beyond the distance where rings were thought able to last.\",unk:\"Why its rings have not clumped together into a moon.\"}",
+   "shape": {
+    "axes_km": [
+     1110,
+     1110,
+     1110
+    ],
+    "note_axes": "sphere of the area-equivalent radius 555 km (Braga-Ribas et al. 2013, ApJ 773, 26). A rough triaxial estimate of about 1160 x 1026 x 942 km (Pereira et al. 2023, quoted with '~') is too uncertain to draw.",
+    "rings": [
+     {
+      "name": "Q1R",
+      "r_km": 4057,
+      "r_unc_km": 6,
+      "w_km": 6,
+      "w_note": "dense part 5-6 km; a faint part elsewhere spreads to 40-300 km. Draw as narrow.",
+      "src": "Morgado et al. 2023, Nature 614, 239"
+     },
+     {
+      "name": "Q2R",
+      "r_km": 2520,
+      "r_unc_km": 20,
+      "w_km": 12,
+      "w_note": "10-15 km; seen in one chord, assumed circular and coplanar with Q1R",
+      "src": "Pereira et al. 2023, A&A 673, L4"
+     }
+    ],
+    "pole": [
+     259.82,
+     53.45
+    ],
+    "pole_unc_deg": [
+     0.23,
+     0.3
+    ],
+    "pole_src": "Q1R ring pole (J2000), Morgado et al. 2023, assumed = spin pole (equatorial ring); quoted in arXiv:2411.07026 Table 3"
+   },
+   "src": {
+    "r": "Braga-Ribas et al. 2013, ApJ 773, 26 (area-equivalent radius 555 ± 2.5 km)",
+    "rotH": "17.6788 ± 0.0004 h (Ortiz et al. 2003 preferred double-peaked period; arXiv:2411.07026 Table 4). SBDB lists the single-peaked 8.84 h.",
+    "mass_g": "mass (1.2 ± 0.5)e21 kg (Vachier et al. 2012 / Morgado et al. 2023)",
+    "orb": "JPL Small-Body Database (https://ssd-api.jpl.nasa.gov/sbdb.api, full precision), epoch JD 2461200.5 (2026 June 30), fetched 2026-12-22",
+    "moons": "Weywot (SBDB satellite list)",
+    "year": "SBDB period 103,553 d = 283.5 yr"
+   },
+   "ring_draw": "inner/outer in units of r=555: Q1R 7.305-7.315, Q2R 4.530-4.551 (very thin; a line may read better)."
+  },
+  {
+   "id": "gonggong",
+   "change": "new entry",
+   "B": "{id:\"gonggong\",name:\"Gonggong\",kind:\"dwarf\",r:615,g:.31,rotH:22.4,year:\"547 years\",moons:1,color:0xa65a45,tag:[IL,\"Illustration: never imaged\"],\n orb:{a:66.86667,e:.50425,i:30.899,O:336.838,w:206.623,M:111.665,jd:2461200.5},approx:1,shape:{axes_km:[1230,1230,1230],rings:[]},how:\"A point of light, one of the reddest bodies known. Its size, about 1,230 km across, comes from the heat it gives off. Its mass comes from the orbit of its small moon, Xiangliu.\",unk:\"Its surface. Nobody has seen it.\"}",
+   "shape": {
+    "axes_km": [
+     1230,
+     1230,
+     1230
+    ],
+    "rings": [],
+    "pole": null
+   },
+   "src": {
+    "r": "Kiss et al. 2019, Icarus 334, 3 (diameter 1230 ± 50 km, mass (1.75 ± 0.07)e21 kg)",
+    "rotH": "22.4 h (Pál et al. 2016, SBDB/LCDB; a 44.8 h double period is also possible)",
+    "orb": "JPL Small-Body Database (https://ssd-api.jpl.nasa.gov/sbdb.api, full precision), epoch JD 2461200.5 (2026 June 30), fetched 2026-12-22",
+    "moons": "Xiangliu (SBDB satellite list; Kiss et al. 2017, ApJL 838)",
+    "year": "SBDB period 199,715 d = 546.8 yr"
+   }
+  },
+  {
+   "id": "orcus",
+   "change": "new entry",
+   "B": "{id:\"orcus\",name:\"Orcus\",kind:\"dwarf\",r:455,g:.18,rotH:13.188,year:\"247 years\",moons:1,color:0xa9a7a4,tag:[IL,\"Illustration: never imaged\"],\n orb:{a:39.37687,e:.22052,i:20.557,O:268.405,w:73.568,M:189.097,jd:2461200.5},approx:1,shape:{axes_km:[910,910,910],rings:[]},how:\"A point of light. It circles the Sun in step with Neptune, as Pluto does. It always stays on the opposite side of its orbit from Pluto. Its moon Vanth is about half its width.\",unk:\"Whether Orcus and Vanth always show each other the same face, as Pluto and Charon do.\"}",
+   "shape": {
+    "axes_km": [
+     910,
+     910,
+     910
+    ],
+    "rings": [],
+    "pole": null
+   },
+   "src": {
+    "r": "Brown & Butler 2017, AJ 154, 19 (ALMA; diameter 910 +50/-40 km; Vanth 443 ± 10 km)",
+    "rotH": "13.188 h (SBDB/LCDB, Warner et al. 2009; uncertain)",
+    "mass_g": "Orcus mass about 5.5e20 kg (system 6.35e20 kg, Vanth/Orcus mass ratio 0.16, Brown & Butler 2023)",
+    "orb": "JPL Small-Body Database (https://ssd-api.jpl.nasa.gov/sbdb.api, full precision), epoch JD 2461200.5 (2026 June 30), fetched 2026-12-22",
+    "moons": "Vanth (SBDB satellite list)",
+    "year": "SBDB period 90,253 d = 247.1 yr"
+   }
+  },
+  {
+   "id": "makemake",
+   "change": "keep entry (r already 715); add shape",
+   "B_add": "shape:{axes_km:[1430,1430,1430],rings:[]}",
+   "shape": {
+    "axes_km": [
+     1430,
+     1430,
+     1430
+    ],
+    "rings": [],
+    "pole": null,
+    "note": "Ortiz et al. 2012 (Nature 491, 566) projected axes 1430 ± 9 x 1502 ± 45 km; mean radius about 715 km. Pole unknown."
+   },
+   "src": {
+    "r": "Ortiz et al. 2012, Nature 491, 566",
+    "moons": "S/2015 (136472) 1 'MK2' (SBDB satellite list)"
+   }
+  },
+  {
+   "id": "eris",
+   "change": "keep entry (r already 1163); add shape",
+   "B_add": "shape:{axes_km:[2326,2326,2326],rings:[]}",
+   "shape": {
+    "axes_km": [
+     2326,
+     2326,
+     2326
+    ],
+    "rings": [],
+    "pole": null,
+    "note": "Sicardy et al. 2011 (Nature 478, 493) radius 1163 ± 6 km. rotH 378.9 h already matches its spin locked to Dysnomia's 15.79-day orbit (Szakáts et al. 2023, Bernstein et al. 2023). Pole not taken."
+   },
+   "src": {
+    "r": "Sicardy et al. 2011, Nature 478, 493"
+   }
+  }
+ ]
+}

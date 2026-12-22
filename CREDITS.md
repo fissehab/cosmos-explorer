@@ -21,11 +21,13 @@ Constellation illustrations by Johan Meuris, from the Stellarium western sky cul
 - Ring Nebula: ESA/Webb, NASA, CSA, M. Barlow, N. Cox, R. Wesson, CC BY 4.0.
 - Helix Nebula: ESO/VISTA/J. Emerson, acknowledgement Cambridge Astronomical Survey Unit, CC BY 4.0.
 - Psyche shape model: CC BY 4.0.
+- Carina Nebula: ESO, acknowledgement VPHAS+ Consortium/Cambridge Astronomical Survey Unit, "The Carina Nebula captured by the VLT Survey Telescope" (eso1250a, 2012), CC BY 4.0, https://www.eso.org/public/images/eso1250a/, copied 22 December 2026, resized to 2048 px WebP.
+- NGC 300: ESO, "Wide Field Imager view of the southern spiral NGC 300" (eso1037a, 2010), CC BY 4.0, https://www.eso.org/public/images/eso1037a/, copied 22 December 2026, turned face-on onto the disc's measured tilt (Westmeier et al. 2011) with `tools/deproject_galaxy.py`.
 - Constellation boundaries for the zodiac crossings: d3-celestial by Olaf Frohn, BSD licence.
 
 ## Public domain and open data
 
-- NASA imagery and 3D models: Sun (SDO/STEREO), Moon (LRO), Earth at night, WMAP, spacecraft, asteroid and nebula models (NASA 3D Resources, NASA VTAD, Chandra/CXC).
+- NASA imagery and 3D models: Sun (SDO/STEREO), Moon (LRO), Earth at night, WMAP, spacecraft, asteroid and nebula models (NASA 3D Resources, NASA VTAD, Chandra/CXC). Lutetia shape: Farnham, T. L., "Plate shape model of asteroid Lutetia V1.0" (RO-A-OSINAC/OSIWAC-5-LUTETIA-SHAPE-V1.0, 2013, NASA Planetary Data System, Small Bodies Node, `lutetia_098k_cart.wrl`), copied 22 December 2026, converted with `tools/build_shape.py`.
 - JPL Horizons and Small-Body Database. NASA Exoplanet Archive: this research has made use of the NASA Exoplanet Archive, which is operated by the California Institute of Technology under contract with NASA.
 - Local Volume Database (CC0). Radcliffe Wave model: Konietzka et al. 2024 (CC0).
 - 2MASS Redshift Survey, Cosmicflows-4, SDSS DR16Q.

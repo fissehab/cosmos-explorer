@@ -1,0 +1,221 @@
+{
+ "note": "3D shape models of small bodies (task 'small'); the B[] entries are in index.html. Full spec with sources: see git history of this file's companion small_spec.json.",
+ "credits": [
+  {
+   "what": "Šteins 3D shape",
+   "title": "Shape Model of Asteroid 2867 Steins V1.0",
+   "credit": "Farnham, T.L., Jorda, L. (2013)",
+   "licence": "Public domain (NASA PDS); cite the data set",
+   "page": "https://pdssbn.astro.umd.edu/holdings/ro-a-osinac_osiwac-5-steins-shape-v1.0/dataset.shtml",
+   "note": "RO-A-OSINAC/OSIWAC-5-STEINS-SHAPE-V1.0",
+   "copied": "2026-12-22"
+  },
+  {
+   "what": "Ida 3D shape",
+   "title": "Small Body Shape Models V2.1",
+   "credit": "Thomas, P.C., et al.",
+   "licence": "Public domain (NASA PDS); cite the data set",
+   "page": "https://sbn.psi.edu/pds/resource/oshape.html",
+   "note": "EAR-A-5-DDR-SHAPE-MODELS-V2.1; 2° latitude/longitude radius grid, triangulated; longitudes east, +Z = IAU north pole",
+   "copied": "2026-12-22"
+  },
+  {
+   "what": "Gaspra 3D shape",
+   "title": "Small Body Shape Models V2.1",
+   "credit": "Thomas, P.C., et al.",
+   "licence": "Public domain (NASA PDS); cite the data set",
+   "page": "https://sbn.psi.edu/pds/resource/oshape.html",
+   "note": "EAR-A-5-DDR-SHAPE-MODELS-V2.1; 2° radius grid, triangulated; longitudes west (converted to east)",
+   "copied": "2026-12-22"
+  },
+  {
+   "what": "Toutatis 3D shape",
+   "title": "Asteroid Radar Shape Models V2.0",
+   "credit": "Hudson, R.S., Ostro, S.J., et al. (compiled by Neese, C.)",
+   "licence": "Public domain (NASA PDS); cite the data set",
+   "page": "https://sbn.psi.edu/pds/resource/rshape.html",
+   "note": "EAR-A-5-DDR-RADARSHAPE-MODELS-V2.0; High-resolution version (20,000 vertices). Rotated so the long axis is +X and the maximum-inertia axis is +Z (original +Z was the long axis).",
+   "copied": "2026-12-22"
+  },
+  {
+   "what": "Kleopatra 3D shape",
+   "title": "Asteroid Radar Shape Models V2.0",
+   "credit": "Hudson, R.S., Ostro, S.J., et al. (compiled by Neese, C.)",
+   "licence": "Public domain (NASA PDS); cite the data set",
+   "page": "https://sbn.psi.edu/pds/resource/rshape.html",
+   "note": "EAR-A-5-DDR-RADARSHAPE-MODELS-V2.0; Principal-axis frame, +Z max inertia; used as is",
+   "copied": "2026-12-22"
+  },
+  {
+   "what": "9P/Tempel 1 3D shape",
+   "title": "Plate Shape Model of Comet 9P/Tempel 1 V2.0",
+   "credit": "Farnham, T.L., Thomas, P.C. (2013)",
+   "licence": "Public domain (NASA PDS); cite the data set",
+   "page": "https://pdssbn.astro.umd.edu/holdings/dif-c-hriv_its_mri-5-tempel1-shape-v2.0/dataset.shtml",
+   "note": "DIF-C-HRIV/ITS/MRI-5-TEMPEL1-SHAPE-V2.0",
+   "copied": "2026-12-22"
+  },
+  {
+   "what": "103P/Hartley 2 3D shape",
+   "title": "Plate Shape Model of Comet 103P/Hartley 2 V1.0",
+   "credit": "Farnham, T.L., Thomas, P.C. (2013)",
+   "licence": "Public domain (NASA PDS); cite the data set",
+   "page": "https://pdssbn.astro.umd.edu/holdings/dif-c-hriv_mri-5-hartley2-shape-v1.0/dataset.shtml",
+   "note": "DIF-C-HRIV/MRI-5-HARTLEY2-SHAPE-V1.0; The model's +Z is the LONG axis (no spin pole, by design). Rotated so the long axis is +X and the max-inertia axis (C: lat 0.25°, lon 16.14°E, matches the label) is +Z.",
+   "copied": "2026-12-22"
+  },
+  {
+   "what": "81P/Wild 2 3D shape",
+   "title": "Shape Models of Comet Wild 2 V2.1",
+   "credit": "Farnham, T.L., Duxbury, T., Li, J.-Y. (2005)",
+   "licence": "Public domain (NASA PDS); cite the data set",
+   "page": "https://pdssbn.astro.umd.edu/holdings/sdu-c-navcam-5-wild2-shape-model-v2.1/dataset.shtml",
+   "note": "SDU-C-NAVCAM-5-WILD2-SHAPE-MODEL-V2.1; 'full' version: hidden half = best-fit ellipsoid 1.350 × 2.002 × 2.607 km (semi-axes). Converted from metres to km.",
+   "copied": "2026-12-22"
+  },
+  {
+   "what": "1P/Halley 3D shape",
+   "title": "Stooke Small Body Shape Models V2.0",
+   "credit": "Stooke, P. (2016)",
+   "licence": "Public domain (NASA PDS); cite the data set",
+   "page": "https://sbn.psi.edu/pds/resource/stkshape.html",
+   "note": "EAR-A-5-DDR-STOOKE-SHAPE-MODELS-V2.0; 5° radius grid (5,040 triangles: native resolution, not decimated). Model origin offset ~0.46 km from the volume centroid: recentred. Model +Z was the long axis; rotated so the long axis is +X and the max-inertia axis +Z.",
+   "copied": "2026-12-22"
+  },
+  {
+   "what": "Pan 3D shape",
+   "title": "Saturn Small Moon Shape Models V1.0",
+   "credit": "Thomas, P.C. (2018)",
+   "licence": "Public domain (NASA PDS); cite the data set",
+   "page": "https://sbn.psi.edu/pds/resource/saturnsatshapes.html",
+   "note": "urn:nasa:pds:saturn_satellite_shape_models (PDS4 bundle, V1.0)",
+   "copied": "2026-12-22"
+  },
+  {
+   "what": "Daphnis 3D shape",
+   "title": "Saturn Small Moon Shape Models V1.0",
+   "credit": "Thomas, P.C. (2018)",
+   "licence": "Public domain (NASA PDS); cite the data set",
+   "page": "https://sbn.psi.edu/pds/resource/saturnsatshapes.html",
+   "note": "urn:nasa:pds:saturn_satellite_shape_models (PDS4 bundle, V1.0)",
+   "copied": "2026-12-22"
+  },
+  {
+   "what": "Atlas 3D shape",
+   "title": "Saturn Small Moon Shape Models V1.0",
+   "credit": "Thomas, P.C. (2018)",
+   "licence": "Public domain (NASA PDS); cite the data set",
+   "page": "https://sbn.psi.edu/pds/resource/saturnsatshapes.html",
+   "note": "urn:nasa:pds:saturn_satellite_shape_models (PDS4 bundle, V1.0)",
+   "copied": "2026-12-22"
+  },
+  {
+   "what": "Prometheus 3D shape",
+   "title": "Saturn Small Moon Shape Models V1.0",
+   "credit": "Thomas, P.C. (2018)",
+   "licence": "Public domain (NASA PDS); cite the data set",
+   "page": "https://sbn.psi.edu/pds/resource/saturnsatshapes.html",
+   "note": "urn:nasa:pds:saturn_satellite_shape_models (PDS4 bundle, V1.0)",
+   "copied": "2026-12-22"
+  },
+  {
+   "what": "Pandora 3D shape",
+   "title": "Saturn Small Moon Shape Models V1.0",
+   "credit": "Thomas, P.C. (2018)",
+   "licence": "Public domain (NASA PDS); cite the data set",
+   "page": "https://sbn.psi.edu/pds/resource/saturnsatshapes.html",
+   "note": "urn:nasa:pds:saturn_satellite_shape_models (PDS4 bundle, V1.0)",
+   "copied": "2026-12-22"
+  },
+  {
+   "what": "Janus 3D shape",
+   "title": "Saturn Small Moon Shape Models V1.0",
+   "credit": "Thomas, P.C. (2018)",
+   "licence": "Public domain (NASA PDS); cite the data set",
+   "page": "https://sbn.psi.edu/pds/resource/saturnsatshapes.html",
+   "note": "urn:nasa:pds:saturn_satellite_shape_models (PDS4 bundle, V1.0)",
+   "copied": "2026-12-22"
+  },
+  {
+   "what": "Epimetheus 3D shape",
+   "title": "Saturn Small Moon Shape Models V1.0",
+   "credit": "Thomas, P.C. (2018)",
+   "licence": "Public domain (NASA PDS); cite the data set",
+   "page": "https://sbn.psi.edu/pds/resource/saturnsatshapes.html",
+   "note": "urn:nasa:pds:saturn_satellite_shape_models (PDS4 bundle, V1.0)",
+   "copied": "2026-12-22"
+  },
+  {
+   "what": "Telesto 3D shape",
+   "title": "Saturn Small Moon Shape Models V1.0",
+   "credit": "Thomas, P.C. (2018)",
+   "licence": "Public domain (NASA PDS); cite the data set",
+   "page": "https://sbn.psi.edu/pds/resource/saturnsatshapes.html",
+   "note": "urn:nasa:pds:saturn_satellite_shape_models (PDS4 bundle, V1.0)",
+   "copied": "2026-12-22"
+  },
+  {
+   "what": "Calypso 3D shape",
+   "title": "Saturn Small Moon Shape Models V1.0",
+   "credit": "Thomas, P.C. (2018)",
+   "licence": "Public domain (NASA PDS); cite the data set",
+   "page": "https://sbn.psi.edu/pds/resource/saturnsatshapes.html",
+   "note": "urn:nasa:pds:saturn_satellite_shape_models (PDS4 bundle, V1.0)",
+   "copied": "2026-12-22"
+  },
+  {
+   "what": "Helene 3D shape",
+   "title": "Saturn Small Moon Shape Models V1.0",
+   "credit": "Thomas, P.C. (2018)",
+   "licence": "Public domain (NASA PDS); cite the data set",
+   "page": "https://sbn.psi.edu/pds/resource/saturnsatshapes.html",
+   "note": "urn:nasa:pds:saturn_satellite_shape_models (PDS4 bundle, V1.0)",
+   "copied": "2026-12-22"
+  },
+  {
+   "what": "Phoebe 3D shape",
+   "title": "Phoebe SPC Shape Model and Assessment Products V1.0",
+   "credit": "Weirich, J.R., Gaskell, R., Palmer, E.E., Domingue, D.L., Hare, T.M. (2023)",
+   "licence": "Public domain (NASA PDS); cite the data set",
+   "page": "https://sbn.psi.edu/pds/resource/weirichphoebeshape.html",
+   "note": "urn:nasa:pds:satellite-phoebe.cassini.shape-models-maps (doi:10.26033/3k3c-5713); 3,145,728 facets decimated to 100,000 with fast-simplification (quadric error); heights near the poles are less reliable (bundle description)",
+   "copied": "2026-12-22"
+  },
+  {
+   "what": "Amalthea 3D shape",
+   "title": "Stooke Small Body Shape Models V2.0",
+   "credit": "Stooke, P. (2016)",
+   "licence": "Public domain (NASA PDS); cite the data set",
+   "page": "https://sbn.psi.edu/pds/resource/stkshape.html",
+   "note": "EAR-A-5-DDR-STOOKE-SHAPE-MODELS-V2.0; 5° grid, native 5,040 triangles; west longitudes converted to east",
+   "copied": "2026-12-22"
+  },
+  {
+   "what": "Thebe 3D shape",
+   "title": "Stooke Small Body Shape Models V2.0",
+   "credit": "Stooke, P. (2016)",
+   "licence": "Public domain (NASA PDS); cite the data set",
+   "page": "https://sbn.psi.edu/pds/resource/stkshape.html",
+   "note": "EAR-A-5-DDR-STOOKE-SHAPE-MODELS-V2.0; 5° grid, native 5,040 triangles; prime meridian faces Jupiter (label)",
+   "copied": "2026-12-22"
+  },
+  {
+   "what": "Proteus 3D shape",
+   "title": "Stooke Small Body Shape Models V2.0",
+   "credit": "Stooke, P. (2016)",
+   "licence": "Public domain (NASA PDS); cite the data set",
+   "page": "https://sbn.psi.edu/pds/resource/stkshape.html",
+   "note": "EAR-A-5-DDR-STOOKE-SHAPE-MODELS-V2.0; 5° grid, native 5,040 triangles",
+   "copied": "2026-12-22"
+  },
+  {
+   "what": "Larissa 3D shape",
+   "title": "Stooke Small Body Shape Models V2.0",
+   "credit": "Stooke, P. (2016)",
+   "licence": "Public domain (NASA PDS); cite the data set",
+   "page": "https://sbn.psi.edu/pds/resource/stkshape.html",
+   "note": "EAR-A-5-DDR-STOOKE-SHAPE-MODELS-V2.0; 5° grid, native 5,040 triangles; label: 'very poorly constrained, fit to only one image'",
+   "copied": "2026-12-22"
+  }
+ ]
+}

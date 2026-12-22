@@ -1,0 +1,122 @@
+{
+ "note": "Moon maps and spacecraft models (task 'moons'); B[] entries are in index.html. Full spec: moons_spec.json.",
+ "credits": [
+  {
+   "what": "Tethys map",
+   "title": "Tethys Cassini Global Mosaic 293m",
+   "credit": "NASA/JPL-Caltech/Space Science Institute (Cassini imaging team); Voyager images NASA/JPL; mosaic Roatsch, T., Kersten, E., Hoffmeister, A., Wählisch, M.; published by USGS Astrogeology Science Center",
+   "licence": "Public domain (USGS 'Access constraints: Public domain'; 'Use constraints: Please cite authors')",
+   "page": "https://astrogeology.usgs.gov/search/map/tethys_cassini_global_mosaic_293m",
+   "note": "Downsampled from 11520x5760 (293 m/px) to 2048x1024 (Lanczos), greyscale JPEG quality 88. No crop, no longitude shift, no retouching. Source: simple cylindrical, planetocentric, longitude positive west with domain -180..180, so the image centre is 0 deg and east is to the right.",
+   "copied": "2026-12-22"
+  },
+  {
+   "what": "Dione map",
+   "title": "Dione Cassini - Voyager Global Mosaic 154m",
+   "credit": "NASA/JPL-Caltech/Space Science Institute (Cassini imaging team); Voyager images NASA/JPL; mosaic Roatsch, T., Kersten, E., Matz, K.-D., Scholten, F., Porco, C. C. (DLR / Cassini ISS team; Roatsch et al. 2016); published by USGS Astrogeology Science Center",
+   "licence": "Public domain (USGS 'Access constraints: Public domain'; 'Use constraints: Please cite authors')",
+   "page": "https://astrogeology.usgs.gov/search/map/dione_cassini_voyager_global_mosaic_154m",
+   "note": "Downsampled from 23040x11520 (154 m/px) to 2048x1024 (Lanczos), greyscale JPEG quality 88. No crop, no longitude shift, no retouching. Source: simple cylindrical, planetocentric, longitude positive west with domain -180..180, so the image centre is 0 deg and east is to the right.",
+   "copied": "2026-12-22"
+  },
+  {
+   "what": "Rhea map",
+   "title": "Rhea Cassini - Voyager Global Mosaic 417m",
+   "credit": "NASA/JPL-Caltech/Space Science Institute (Cassini imaging team); Voyager images NASA/JPL; mosaic T. Roatsch, E. Kersten, A. Hoffmeister, M. Wählisch; published by USGS Astrogeology Science Center",
+   "licence": "Public domain (USGS 'Access constraints: Public domain'; 'Use constraints: Please cite authors')",
+   "page": "https://astrogeology.usgs.gov/search/map/rhea_cassini_voyager_global_mosaic_417m",
+   "note": "Downsampled from 11520x5760 (417 m/px) to 2048x1024 (Lanczos), greyscale JPEG quality 88. No crop, no longitude shift, no retouching. Source: simple cylindrical, planetocentric, longitude positive west with domain -180..180, so the image centre is 0 deg and east is to the right.",
+   "copied": "2026-12-22"
+  },
+  {
+   "what": "Iapetus map",
+   "title": "Iapetus Cassini - Voyager Global Mosaic 803m",
+   "credit": "NASA/JPL-Caltech/Space Science Institute (Cassini imaging team); Voyager images NASA/JPL; mosaic Space Science Institute, Cassini Team, Jet Propulsion Laboratory (originators; map shifted 4.5 deg west to the IAU system, update of PIA08406); published by USGS Astrogeology Science Center",
+   "licence": "Public domain (USGS 'Access constraints: Public domain'; 'Use constraints: Please cite authors')",
+   "page": "https://astrogeology.usgs.gov/search/map/iapetus_cassini_voyager_global_mosaic_803m",
+   "note": "Downsampled from 5760x2880 (803 m/px) to 2048x1024 (Lanczos), greyscale JPEG quality 88. No crop, no longitude shift, no retouching. Source: simple cylindrical, planetocentric, longitude positive west with domain -180..180, so the image centre is 0 deg and east is to the right.",
+   "copied": "2026-12-22"
+  },
+  {
+   "what": "Miranda map",
+   "title": "Uranus – Miranda",
+   "credit": "USGS/Tammy Becker & JPL/Caltech",
+   "licence": "NASA 3D Resources, no copyright stated (NASA media usage guidelines: credit NASA; the GitHub mirror lists the NASA Open Source Agreement 1.3)",
+   "page": "https://science.nasa.gov/3d-resources/uranus-miranda/",
+   "note": "TIF converted to greyscale JPEG quality 90 at the source size, 1440x720 (not enlarged). Unseen areas are pure black (pixel value 0) in the source and were kept black: nothing filled, nothing masked or retouched. Image centre is 0 deg longitude, east to the right (checked against named features).",
+   "copied": "2026-12-22"
+  },
+  {
+   "what": "Ariel map",
+   "title": "Uranus – Ariel",
+   "credit": "USGS/Tammy Becker & JPL/Caltech",
+   "licence": "NASA 3D Resources, no copyright stated (NASA media usage guidelines: credit NASA; the GitHub mirror lists the NASA Open Source Agreement 1.3)",
+   "page": "https://science.nasa.gov/3d-resources/uranus-ariel/",
+   "note": "TIF converted to greyscale JPEG quality 90 at the source size, 1440x720 (not enlarged). Unseen areas are pure black (pixel value 0) in the source and were kept black: nothing filled, nothing masked or retouched. Image centre is 0 deg longitude, east to the right (checked against named features).",
+   "copied": "2026-12-22"
+  },
+  {
+   "what": "Umbriel map",
+   "title": "Uranus – Umbriel",
+   "credit": "USGS/Tammy Becker & JPL/Caltech",
+   "licence": "NASA 3D Resources, no copyright stated (NASA media usage guidelines: credit NASA; the GitHub mirror lists the NASA Open Source Agreement 1.3)",
+   "page": "https://science.nasa.gov/3d-resources/uranus-umbriel/",
+   "note": "TIF converted to greyscale JPEG quality 90 at the source size, 1440x720 (not enlarged). Unseen areas are pure black (pixel value 0) in the source and were kept black: nothing filled, nothing masked or retouched. Image centre is 0 deg longitude, east to the right (checked against named features).",
+   "copied": "2026-12-22"
+  },
+  {
+   "what": "Titania map",
+   "title": "Uranus – Titania",
+   "credit": "USGS/Tammy Becker & JPL/Caltech",
+   "licence": "NASA 3D Resources, no copyright stated (NASA media usage guidelines: credit NASA; the GitHub mirror lists the NASA Open Source Agreement 1.3)",
+   "page": "https://science.nasa.gov/3d-resources/uranus-titania/",
+   "note": "TIF converted to greyscale JPEG quality 90 at the source size, 1440x720 (not enlarged). Unseen areas are pure black (pixel value 0) in the source and were kept black: nothing filled, nothing masked or retouched. Image centre is 0 deg longitude, east to the right (checked against named features).",
+   "copied": "2026-12-22"
+  },
+  {
+   "what": "Oberon map",
+   "title": "Uranus – Oberon",
+   "credit": "USGS/Tammy Becker & JPL/Caltech",
+   "licence": "NASA 3D Resources, no copyright stated (NASA media usage guidelines: credit NASA; the GitHub mirror lists the NASA Open Source Agreement 1.3)",
+   "page": "https://science.nasa.gov/3d-resources/uranus-oberon/",
+   "note": "TIF converted to greyscale JPEG quality 90 at the source size, 1440x720 (not enlarged). Unseen areas are pure black (pixel value 0) in the source and were kept black: nothing filled, nothing masked or retouched. Image centre is 0 deg longitude, east to the right (checked against named features).",
+   "copied": "2026-12-22"
+  },
+  {
+   "what": "europaclipper 3D model",
+   "title": "Europa Clipper 3D Model",
+   "credit": "NASA Visualization Technology Applications and Development (VTAD)",
+   "licence": "NASA 3D Resources, no copyright stated (NASA media usage guidelines)",
+   "page": "https://science.nasa.gov/resource/europa-clipper-3d-model/",
+   "note": "gltf-transform 4.5: dedup, prune, textures resized to max 512 px and converted to WebP q80 (EXT_texture_webp), weld, simplify (ratio 0.3, error 0.0005: 203,662 -> 186,374 triangles), Draco. 35.7 MB -> 1.29 MB. Looks unchanged in side-by-side renders.",
+   "copied": "2026-12-22"
+  },
+  {
+   "what": "juice 3D model",
+   "title": "JUICE spacecraft model (NASA's Eyes on the Solar System)",
+   "credit": "NASA/JPL-Caltech (NASA's Eyes on the Solar System); spacecraft: ESA",
+   "licence": "No licence statement on the model; NASA/JPL content, credit-only use accepted by the owner. FLAG: not ESA's own model.",
+   "page": "https://eyes.nasa.gov/apps/solar-system/#/sc_juice",
+   "note": "glTF + bin packed to GLB, dedup, prune, textures max 1024 px WebP q82, Draco. 4.2 MB -> 0.55 MB. Geometry not simplified.",
+   "copied": "2026-12-22"
+  },
+  {
+   "what": "lucy 3D model",
+   "title": "Lucy spacecraft model (NASA's Eyes on the Solar System)",
+   "credit": "NASA/JPL-Caltech (NASA's Eyes on the Solar System)",
+   "licence": "No licence statement on the model; NASA/JPL content, credit-only.",
+   "page": "https://eyes.nasa.gov/apps/solar-system/#/sc_lucy",
+   "note": "glTF + bin packed to GLB, dedup, prune, textures max 1024 px WebP q82, Draco. 9.5 MB -> 0.80 MB. Geometry not simplified.",
+   "copied": "2026-12-22"
+  },
+  {
+   "what": "psychecraft 3D model",
+   "title": "Psyche spacecraft model (NASA's Eyes on the Solar System)",
+   "credit": "NASA/JPL-Caltech (NASA's Eyes on the Solar System)",
+   "licence": "No licence statement on the model; NASA/JPL content, credit-only.",
+   "page": "https://eyes.nasa.gov/apps/solar-system/#/sc_psyche",
+   "note": "glTF + bin packed to GLB, dedup, prune, textures max 1024 px WebP q82, Draco. 3.4 MB -> 0.27 MB. Geometry not simplified. Uses KHR_texture_transform (supported by the vendored r128 GLTFLoader).",
+   "copied": "2026-12-22"
+  }
+ ]
+}
