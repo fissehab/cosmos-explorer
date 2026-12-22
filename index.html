@@ -75,6 +75,8 @@ summary:hover{color:var(--ink)}
 button.lb::after{content:"";position:absolute;inset:-9px -4px}
 .lb::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:currentColor;margin-right:5px;vertical-align:middle;transform:translateX(-2.5px)}
 .lb.nodot::before{visibility:hidden}
+#labels .lb{touch-action:none} /* a pinch that starts on a name moves the scene, never the page */
+canvas#gl{cursor:grab} canvas#gl:active{cursor:grabbing}
 .lb.k-star{color:var(--sun)}.lb.k-moon{color:#b9bccb}.lb.k-dwarf{color:#d8c7f5}.lb.k-craft{color:var(--data)}.lb.k-small{color:#cbbfa8}.lb.k-zone{color:var(--dim);cursor:default;font-style:italic;opacity:.75}
 .lb.sel{font-weight:600;text-decoration:underline;text-underline-offset:3px}
 /* bottom: time pill (level 1), ruler + caveat chip, loading */
@@ -111,7 +113,13 @@ button:disabled,button[aria-disabled="true"]{opacity:.45;cursor:default}
 .pl{display:block;width:100%;text-align:left;margin:1px 0;background:transparent;border-color:transparent} .pl:hover{background:#151828} .pl small{display:block;color:var(--dim);font-size:11px}
 #pPlay p{margin:4px 0;font-size:12px}
 #cardSay{float:right;padding:2px 8px;line-height:1.2;margin-right:6px}
-#zoomer{pointer-events:auto;display:flex;gap:4px} #zoomer button{width:36px;height:34px;padding:0;font-size:18px;background:var(--panel)}
+#zoomer{pointer-events:auto;display:flex;gap:4px;position:relative} #zoomer button{width:36px;height:34px;padding:0;font-size:18px;background:var(--panel);touch-action:manipulation}
+#zoomer svg{display:block;margin:auto} #zHome.away{border-color:var(--sun);color:var(--sun)}
+#pad{position:absolute;right:0;bottom:calc(100% + 6px);display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px;backdrop-filter:blur(6px)}
+#foot:has(#pad:not([hidden])){z-index:6} /* the open pad sits over the time pill */
+#pad .pm{display:flex;gap:2px} #zoomer #pad .pm button{width:auto;padding:0 10px;font-size:13px}
+#pad .pg{display:grid;grid-template-columns:repeat(3,auto);grid-template-areas:". u ." "l . r" ". d .";gap:4px}
+#pad [data-d=u]{grid-area:u} #pad [data-d=l]{grid-area:l} #pad [data-d=r]{grid-area:r} #pad [data-d=d]{grid-area:d}
 #time #date{padding:0 2px;border:0;background:none;font:500 12px var(--mono);color:var(--sun)} #time #date.warn{color:var(--radar)}
 body.playing #toast{display:none}
 /* touch screens: 40-44 px targets */
@@ -158,6 +166,7 @@ body.playing #toast{display:none}
   body.playing #time{display:none}
   #cap{left:var(--sl);right:calc(var(--sr) + 296px);bottom:calc(var(--sb) + 62px);padding:8px 12px;font-size:14px}
   #capAsk{margin-top:6px}
+  #pad{flex-direction:row} #pad .pg{grid-template-columns:repeat(4,auto);grid-template-areas:"l u d r"}
   #toast{top:auto;left:var(--sl);transform:none;bottom:calc(var(--sb) + 112px);max-width:calc(100% - var(--sl) - 330px);font-size:13px}
 }
 /* narrow screens: a slimmer time pill and level pill so the top and bottom rows fit in 360 px */
@@ -167,8 +176,13 @@ body.playing #toast{display:none}
 @media (max-width:420px){
   #railNum{display:none} #tools{gap:4px}
   #railPill{max-width:calc(100vw - var(--sl) - var(--sr) - 206px);white-space:normal;line-height:1.1;font-size:12px;text-align:left;padding:3px 8px}
-  #foot{gap:8px;padding-left:10px;padding-right:10px} #ruler{max-width:100px;font-size:11px} #chip{font-size:10px;padding:3px 7px;white-space:nowrap}
+  #foot{gap:8px;padding-left:10px;padding-right:10px} #ruler{max-width:100px;font-size:11px}
+  #zoomer{display:grid;grid-template-columns:auto auto} #chip{font-size:10px;padding:3px 7px;white-space:nowrap}
 }
+/* narrow portrait phones: the view buttons are a 2×2 block, so the time pill and the caption sit above it */
+@media (max-width:420px) and (min-height:501px){#time{bottom:calc(var(--sheet) + var(--sb) + 108px)} body.playing #cap{bottom:calc(var(--sheet) + var(--sb) + 110px)}
+  #card:has(details.more[open]){max-height:calc(100dvh - var(--st) - 244px)}
+  body.playing #card,body.playing #card:has(details.more[open]){max-height:min(42dvh,calc(100dvh - var(--st) - 376px))}}
 @media (max-width:340px){#ruler{display:none}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto;transition:none!important}}
 </style>
@@ -199,7 +213,7 @@ body.playing #toast{display:none}
 <div id="pView" class="pop" hidden>
   <div class="l1"><h3>Solar system</h3><div class="row"><button id="scale" aria-pressed="true" title="Switch between true scale and an enlarged, compressed view">True scale</button><button id="tOrb" aria-pressed="true">Orbits</button></div></div>
   <div class="l2"><h3>Nearby stars</h3><div class="row"><button id="tCon" aria-pressed="false">Constellations</button><button id="tZod" aria-pressed="false">Zodiac band</button><button id="tExo" aria-pressed="false">Planet hosts</button><button id="tArt" aria-pressed="false" title="Classical figures drawn by Johan Meuris (Stellarium), fitted to the stars as seen from the Sun">Constellation art</button></div></div>
-  <div class="l6"><h3>Observable universe</h3><div class="row"><button id="tCmb" aria-pressed="true" title="WMAP's map of the oldest light, drawn on the edge in false colour">Background light map</button></div></div>
+  <div class="l6"><h3>Observable universe</h3><div class="row"><button id="tCmb" aria-pressed="false" title="WMAP's map of the oldest light, drawn on the edge in false colour">Background light map</button></div></div>
   <div class="l3"><h3>Milky Way</h3><div class="row"><button id="tArms" aria-pressed="true" title="Spiral arms where masers have measured them (Reid et al. 2019)">Measured arms</button></div></div>
   <h3>Labels</h3><div class="row" role="group" aria-label="Labels"><button data-lab="0" aria-pressed="true">Key</button><button data-lab="1" aria-pressed="false">All</button><button data-lab="2" aria-pressed="false">None</button></div>
 </div>
@@ -248,13 +262,20 @@ body.playing #toast{display:none}
   <button id="chip" aria-expanded="false" aria-controls="note"></button>
   <div id="note" hidden></div>
   <span class="sp"></span>
-  <div id="zoomer" role="group" aria-label="Zoom"><button id="zOut" aria-label="Zoom out" title="Zoom out ( - )">−</button><button id="zIn" aria-label="Zoom in" title="Zoom in ( + )">+</button></div>
+  <div id="zoomer" role="group" aria-label="View controls"><button id="zHome" aria-label="Back to centre" title="Back to centre (Home)"><svg width="20" height="20" viewBox="-10 -10 20 20" aria-hidden="true"><circle r="8.5" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".6"/><g id="needle"><path d="M0-7 2.6 0H-2.6z" style="fill:var(--sun)"/><path d="M0 7 2.6 0H-2.6z" fill="currentColor" opacity=".5"/></g></svg></button><button id="zPad" aria-expanded="false" aria-controls="pad" aria-label="Turn and move buttons" title="Turn and move buttons"><svg width="20" height="20" viewBox="-10 -10 20 20" aria-hidden="true" fill="currentColor"><path d="M0-9 3.2-5.2H-3.2zM0 9 3.2 5.2H-3.2zM-9 0-5.2 3.2V-3.2zM9 0 5.2 3.2V-3.2z"/><circle r="1.7"/></svg></button><button id="zOut" aria-label="Zoom out" title="Zoom out ( - )">−</button><button id="zIn" aria-label="Zoom in" title="Zoom in ( + )">+</button><div id="pad" role="group" aria-label="Turn and move" hidden><div class="pm"><button id="pmT" aria-pressed="true">Turn</button><button id="pmM" aria-pressed="false">Move</button></div><div class="pg"><button data-d="u" data-n="up" aria-label="Turn up">↑</button><button data-d="l" data-n="left" aria-label="Turn left">←</button><button data-d="r" data-n="right" aria-label="Turn right">→</button><button data-d="d" data-n="down" aria-label="Turn down">↓</button></div></div></div>
   <div id="load">Loading imagery…</div>
 </footer>
 
 <dialog id="dlg">
   <h2>Sources, dates and what is real</h2>
   <p>Everything here is drawn at true size and true distance unless the bar says otherwise. Behind the solar system is the real sky as Gaia mapped it, kept dim; real stars in 3D arrive with level 2.</p>
+  <h3>How to move</h3>
+  <ul>
+    <li>Turn: drag with one finger or the mouse, the arrow keys, or the arrow buttons (open them with the four-arrow button beside zoom).</li>
+    <li>Zoom: pinch, scroll, the − and + buttons or keys, or double-tap. Zooming past the edge of a level takes you to the next one.</li>
+    <li>Move left, right, up and down: two fingers, Shift-drag or right-drag, Shift with the arrow keys, or the arrow buttons set to Move. You stay near the thing you picked; to go somewhere else, tap its name or search. While you look out from the Sun in Nearby stars, moving is off so the figures stay lined up.</li>
+    <li>Get back: the round compass button or the Home key. The first press undoes moving, the next returns to the view you arrived at. Its needle points to the Sun in the solar system, to the centre of the Galaxy in Nearby stars and the Milky Way, and home farther out.</li>
+  </ul>
   <h3>Positions</h3>
   <ul>
     <li>Planets and Pluto: JPL approximate Keplerian elements (Standish), J2000 ecliptic, valid 1800 to 2050. Accuracy is a fraction of a degree, good for viewing, not navigation.</li>
@@ -752,7 +773,7 @@ function buildNav(){const nav=$("#nav");nav.innerHTML="";const add=(par,text,fn,
   L.objs.forEach((o,i)=>{if(o.zone)return;(gs[o.group||"Objects"]=gs[o.group||"Objects"]||[]).push([o,i]);});
   Object.keys(gs).forEach(g=>{const items=gs[g],w=group(g+(items.length>8?" ("+items.length+")":""),items.length<=10);items.sort((x,y)=>x[0].prio-y[0].prio).forEach(it=>add(w,it[0].name.replace(" (you are here)",""),()=>deepSelect(it[0]),["k",String(it[1])]));});}
 const fit=()=>4.2/Math.min(1,camera.aspect*.9);
-function select(id,over){hush();if(level!==1)goLevel(1,"jump");if(beam)stopBeam(true);const b=byId[id];sel=b;cmp=null;
+function select(id,over){hush();padOpen(false);if(level!==1)goLevel(1,"jump");if(beam)stopBeam(true);const b=byId[id];sel=b;cmp=null;
   const R=radAU(b),target=over||(b.r?Math.max(R*fit(),b.model?1e-12:1e-7):b.model?b.model.m*2.6/AU_M:(compressed?6:3));
   fly={from:focus.slice(),fromDist:dist,to:b,toDist:target,t:0,dur:RM.matches?.6:2.2};
   // small bodies with a 3D shape: swing round to see them half lit, the Sun over the viewer's shoulder
@@ -768,31 +789,101 @@ function startBeam(){const t=499,e=byId.earth,o=elemsAt(e,simMs+t*1000),ep=keple
 function stopBeam(quiet){if(!beam)return;beam=null;if(beamLabel){beamLabel.e.remove();L1labels.splice(L1labels.indexOf(beamLabel),1);beamLabel=null;}
   if(!quiet)select("earth");}
 
-/* ---------- controls ---------- */
-const ptrs=new Map();let pinch0=0;
-let tap0=null;
-function ptrDown(e){closePops();tap0=ptrs.size?null:[e.clientX,e.clientY,performance.now()];canvas.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);if(ptrs.size===2){const p=[...ptrs.values()];pinch0=Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1]);}}
-canvas.addEventListener("pointerdown",ptrDown);
+/* ---------- controls: turn (drag, arrows, pad), zoom (wheel, pinch, buttons, double-tap), move (two fingers, Shift- or right-drag, Shift+arrows, pad) ---------- */
+// Moving shifts the point the camera circles (panOff, in level units) while the selection stays the subject: it is capped near the selection,
+// shrinks as you zoom in, and clears on every trip, level change and Reset, so the level hops and the card always refer to what is on screen.
+const ptrs=new Map();let pinch0=0,twoF=null,tap0=null,lastTap=null,dragPan=false,lastMv=0,vAz=0,vEl=0,panOff=[0,0,0],recentre=false,wheelT=0,panWarn=0;
+let homeV={dist:80,az:.6,el:.62};const padQ={a:0,e:0,x:0,y:0};
+const _pr=new THREE.Vector3(),_pu=new THREE.Vector3(),_pv=new THREE.Vector3();
+function orbitBy(da,de){az-=da;el=Math.max(-1.5,Math.min(1.5,el+de));}
+function panOK(){return!(level===2&&(sel&&sel.fromSun||camera.position.distanceTo(L2.root.position)<.08));}   // from the Sun the figures fit only if the eye stays put
+function panCap(){return Math.max(0,level===1?Math.min(.8*dist,dist-minDist()):.8*dist);}                        // never into a planet, never far from the selection
+function pan(dx,dy){if(fly)return;if(!panOK()){orbitBy(dx*.006,dy*.006);if(!panWarn++)toast("Moving is off while you look out from the Sun: the figures line up only from here. Turning instead.");return;}
+  recentre=false;const s=2*dist*Math.tan(camera.fov*D2R/2)/innerHeight;
+  _pr.setFromMatrixColumn(camera.matrixWorld,0).multiplyScalar(-dx*s);_pu.setFromMatrixColumn(camera.matrixWorld,1).multiplyScalar(dy*s);_pr.add(_pu);
+  panOff=V.add(panOff,[_pr.x,-_pr.z,_pr.y]);const m=V.len(panOff),c=panCap();if(m>c)panOff=m&&c?V.mul(panOff,c/m):[0,0,0];}
+function homeMark(){homeV={dist,az,el};}
+function ptrDown(e){closePops();vAz=vEl=0;recentre=false;lastMv=e.timeStamp;tap0=ptrs.size||e.button?null:[e.clientX,e.clientY,performance.now()];
+  dragPan=e.pointerType==="mouse"&&(e.button===2||e.shiftKey||e.ctrlKey);
+  canvas.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+  if(ptrs.size===2){const p=[...ptrs.values()];pinch0=Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1]);twoF={mid:[(p[0][0]+p[1][0])/2,(p[0][1]+p[1][1])/2],d0:pinch0,mode:null};tap0=null;}}
+canvas.addEventListener("pointerdown",ptrDown);canvas.addEventListener("contextmenu",e=>e.preventDefault());
 // a touch that starts on a label still turns, pinches and taps the scene (a tap picks that label via pick()); mouse clicks on labels work as before
 labRoot.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"&&e.target.closest(".lb"))ptrDown(e);});
 canvas.addEventListener("pointermove",e=>{const p=ptrs.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];ptrs.set(e.pointerId,[e.clientX,e.clientY]);
-  if(ptrs.size===1){az-=dx*.006;el=Math.max(-1.5,Math.min(1.5,el+dy*.006));}
-  else if(ptrs.size===2){const q=[...ptrs.values()],d=Math.hypot(q[0][0]-q[1][0],q[0][1]-q[1][1]);if(pinch0>0)zoom(pinch0/d);pinch0=d;}});
-["pointerup","pointercancel"].forEach(n=>canvas.addEventListener(n,e=>{ptrs.delete(e.pointerId);pinch0=0;
-  if(n==="pointerup"&&tap0&&!ptrs.size&&Math.hypot(e.clientX-tap0[0],e.clientY-tap0[1])<6&&performance.now()-tap0[2]<500)pick(e.clientX,e.clientY);tap0=null;}));
+  if(ptrs.size===1){if(dragPan)return pan(dx,dy);orbitBy(dx*.006,dy*.006);const dt=Math.max(.004,(e.timeStamp-lastMv)/1000);lastMv=e.timeStamp;
+    vAz=vAz*.5-dx*.003/dt;vEl=vEl*.5+dy*.003/dt;}   // smoothed turn speed, for the short coast after release
+  else if(ptrs.size===2&&twoF){const q=[...ptrs.values()],d=Math.hypot(q[0][0]-q[1][0],q[0][1]-q[1][1]),m=[(q[0][0]+q[1][0])/2,(q[0][1]+q[1][1])/2];
+    // two fingers either pinch or move, decided once after 12 px by whichever is larger, so a sloppy pinch never drifts
+    if(!twoF.mode){const tr=Math.hypot(m[0]-twoF.mid[0],m[1]-twoF.mid[1]),sp=Math.abs(d-twoF.d0);if(Math.max(tr,sp)>12){twoF.mode=tr>sp?"pan":"pinch";pinch0=d;twoF.last=m;}return;}
+    if(twoF.mode==="pinch"){if(pinch0>0)zoom(pinch0/d);pinch0=d;}else{pan(m[0]-twoF.last[0],m[1]-twoF.last[1]);twoF.last=m;}}});
+["pointerup","pointercancel"].forEach(n=>canvas.addEventListener(n,e=>{const was=ptrs.size;ptrs.delete(e.pointerId);pinch0=0;if(ptrs.size<2)twoF=null;
+  if(!(was===1&&!dragPan&&n==="pointerup"&&!RM.matches&&e.timeStamp-lastMv<80))vAz=vEl=0;else{const v=Math.hypot(vAz,vEl);if(v>3){vAz*=3/v;vEl*=3/v;}}
+  if(n==="pointerup"&&tap0&&!ptrs.size&&Math.hypot(e.clientX-tap0[0],e.clientY-tap0[1])<6&&performance.now()-tap0[2]<500){const t=performance.now();
+    if(lastTap&&t-lastTap[2]<300&&Math.hypot(e.clientX-lastTap[0],e.clientY-lastTap[1])<24){lastTap=null;zoom(.5);}   // double-tap: the first tap already picked, the second goes closer
+    else{lastTap=[e.clientX,e.clientY,t];pick(e.clientX,e.clientY);}}
+  tap0=null;if(!ptrs.size)dragPan=false;}));
 function pick(x,y){let best=null,bd=24;for(const L of labels){if(!L.on||L.e.tagName!=="BUTTON")continue;const d=Math.max(0,Math.hypot(x-L.sx,y-L.sy)-(L.rp||0));if(d<bd){bd=d;best=L;}}
   if(best){const o=best.obj;o.deep?deepSelect(o):select(o.id);}}
-const onWheel=e=>{e.preventDefault();zoom(Math.exp(e.deltaY*.0014));};canvas.addEventListener("wheel",onWheel,{passive:false});labRoot.addEventListener("wheel",onWheel,{passive:false});
+const onWheel=e=>{e.preventDefault();if(performance.now()-wheelT<400)return;   // a coasting trackpad scroll stops at a level edge
+  let d=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?innerHeight:1);if(e.ctrlKey)d*=6;     // a trackpad pinch arrives as ctrl+wheel in small steps
+  zoom(Math.max(.8,Math.min(1.25,Math.exp(d*.0014))));};
+canvas.addEventListener("wheel",onWheel,{passive:false});labRoot.addEventListener("wheel",onWheel,{passive:false});
+let gScale=1;const onGest=e=>{e.preventDefault();if(e.type==="gesturestart")gScale=1;else if(!ptrs.size){zoom(gScale/e.scale);gScale=e.scale;}};  // Safari trackpad pinch; on iOS the pointers handle it
+["gesturestart","gesturechange"].forEach(t=>{canvas.addEventListener(t,onGest,{passive:false});labRoot.addEventListener(t,onGest,{passive:false});});
 function minDist(){const o=fly?fly.to:sel;return o&&o.r?radAU(o)*1.25:o&&o.model?o.model.m*.7/AU_M:1e-6;}
-function zoom(k){
-  if(level===1){if(fly){fly.toDist=Math.max(minDist(),Math.min(3000,fly.toDist*k));return;}const nd=dist*k;if(nd>3000)return goLevel(2,"up");dist=Math.max(minDist(),nd);return;}
+function zoom(k){if(!fly&&k<1&&V.len(panOff))panOff=V.mul(panOff,k*k);   // zooming in closes back in on the selection
+  if(level===1){if(fly){fly.toDist=Math.max(minDist(),Math.min(3000,fly.toDist*k));return;}const nd=dist*k;if(nd>3000)return goLevel(2,"up");dist=Math.max(minDist()+V.len(panOff),nd);return;}
   const L=deep[level],F=sel&&sel.near||L.min*.2;if(fly){fly.toDist=Math.max(fly.to&&fly.to.near||L.min*.2,Math.min(L.max,fly.toDist*k));return;}const nd=dist*k;
   if(nd>L.max){if(level<6)return goLevel(level+1,"up");dist=L.max;return;}
   if(nd<L.min&&sel===L.home)return goLevel(level-1,"down");
   if(nd<F&&sel!==L.home){deepSelect(L.home,false,true);fly.toDist=L.min*1.05;fly.dur=1.6;return;}dist=Math.max(F,nd);}
-addEventListener("keydown",e=>{if(e.key==="Escape"){if(openPop())closePops();else if(P.on)playExit();else if(cardOpen){cardOpen=false;$("#card").hidden=true;}return;}
+/* turn and move buttons (the single-pointer way to turn and move), and Reset, whose needle is a compass */
+let padMode="turn",padTO=0,padRep=0,padSaid=0,padAcc={};
+const DIRS={l:[-1,0],r:[1,0],u:[0,1],d:[0,-1]};
+function moveBy(d,mode){const A=DIRS[d],h=innerHeight*.1;vAz=vEl=0;
+  if(mode==="move"&&panOK()){padQ.x-=A[0]*h;padQ.y+=A[1]*h;}else{if(mode==="move"&&!panWarn++)toast("Moving is off while you look out from the Sun: the figures line up only from here. Turning instead.");padQ.a+=A[0]*.2618;padQ.e+=A[1]*.2618;}
+  const k=(mode==="move"&&panOK()?"Moved ":"Turned ")+DIRS_N[d];padAcc[k]=(padAcc[k]||0)+1;clearTimeout(padSaid);
+  padSaid=setTimeout(()=>{say(Object.entries(padAcc).map(([t,n])=>t.startsWith("Turned")?t.replace(/ (\w+)$/," "+n*15+"° $1"):t+(n>1?" "+n+" steps":"")).join(", "));padAcc={};},1000);}
+const DIRS_N={l:"left",r:"right",u:"up",d:"down"};
+function padStep(){const q=padQ;if(!q.a&&!q.e&&!q.x&&!q.y)return;const k=RM.matches?1:Math.min(1,dt0*12),a=q.a*k,e=q.e*k,x=q.x*k,y=q.y*k;
+  q.a-=a;q.e-=e;q.x-=x;q.y-=y;if(a||e)orbitBy(a,e);if(x||y)pan(x,y);if(Math.abs(q.a)+Math.abs(q.e)<1e-4&&Math.abs(q.x)+Math.abs(q.y)<.05)q.a=q.e=q.x=q.y=0;}
+let dt0=0;
+function padStop(){clearTimeout(padTO);clearInterval(padRep);padTO=padRep=0;}
+function padSync(){$("#pmT").setAttribute("aria-pressed",String(padMode==="turn"));$("#pmM").setAttribute("aria-pressed",String(padMode==="move"));
+  document.querySelectorAll("#pad [data-d]").forEach(b=>b.setAttribute("aria-label",(padMode==="move"?"Move ":"Turn ")+b.dataset.n));}
+function padOpen(v){const p=$("#pad");if(!p)return;if(v){padMode="turn";padSync();}else padStop();p.hidden=!v;$("#zPad").setAttribute("aria-expanded",String(v));}
+$("#zPad").onclick=()=>padOpen($("#pad").hidden);
+$("#pmT").onclick=()=>{padMode="turn";padSync();};$("#pmM").onclick=()=>{padMode="move";padSync();};
+document.querySelectorAll("#pad [data-d]").forEach(b=>{const go=()=>moveBy(b.dataset.d,padMode);
+  b.addEventListener("pointerdown",e=>{if(e.button)return;e.preventDefault();padStop();go();padTO=setTimeout(()=>{padRep=setInterval(go,120);},400);});   // hold to repeat
+  ["pointerup","pointerleave","pointercancel"].forEach(t=>b.addEventListener(t,padStop));
+  b.addEventListener("click",e=>{if(e.detail===0)go();});});   // keyboard and switch access
+function selName(){return(sel&&(sel.name||sel.id)||"").replace(" (you are here)","");}
+function awayNow(){const da=Math.abs(((az-homeV.az+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI);
+  return V.len(panOff)>.02*dist||da>.26||Math.abs(el-homeV.el)>.26||Math.abs(Math.log(dist/homeV.dist))>.7;}
+function resetView(){vAz=vEl=0;padQ.a=padQ.e=padQ.x=padQ.y=0;if(fly)return;
+  if(V.len(panOff)>.002*dist){if(RM.matches)panOff=[0,0,0];else recentre=true;say("Centred on "+selName());return;}   // first press: undo the moving
+  if(!awayNow()){say("Already centred on "+selName());return;}
+  const ta=az+((homeV.az-az+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;                                    // next press: the view the last trip arrived at
+  fly={from:focus.slice(),fromDist:dist,to:sel,toDist:homeV.dist,t:0,dur:RM.matches?.4:1,fromAz:az,toAz:ta,fromEl:el,toEl:homeV.el};say("View reset: "+selName());}
+$("#zHome").onclick=resetView;
+let needleA=1e9,needleAway=null,needleL=0;
+function compassTick(){const n=$("#needle");if(!n)return;
+  const tg=level===1?byId.sun.dpos:level===2?[RSUN*1e3*PC_LY,0,0]:level===3?[RSUN*PC_LY,0,0]:deep[level].home.dpos;   // the Sun; the Galaxy's centre; home
+  _pv.copy(t3(V.sub(tg,focus))).applyMatrix4(camera.matrixWorldInverse);const h=Math.hypot(_pv.x,_pv.y),a=h>1e-4*dist?Math.atan2(_pv.x,_pv.y)/D2R:0;
+  if(Math.abs(a-needleA)>.5){needleA=a;n.setAttribute("transform","rotate("+a.toFixed(1)+")");}
+  const w=awayNow();if(w!==needleAway){needleAway=w;$("#zHome").classList.toggle("away",w);}
+  if(needleL!==level){needleL=level;const t="Back to centre (Home). The needle points to "+(level===1?"the Sun":level<4?"the centre of the Galaxy":"home");$("#zHome").title=t;$("#zHome").setAttribute("aria-label",t.replace(" (Home)",""));}}
+function camTick(dt){dt0=dt;   // the camera's own motion when nothing is flying: coast, ease back to centre, pad steps
+  if(ptrs.size){}else if(vAz||vEl){az+=vAz*dt;el=Math.max(-1.5,Math.min(1.5,el+vEl*dt));const f=Math.exp(-10*dt);vAz*=f;vEl*=f;if(Math.hypot(vAz,vEl)<.02)vAz=vEl=0;}
+  if(recentre){panOff=V.mul(panOff,Math.exp(-dt*6));if(V.len(panOff)<.002*dist){panOff=[0,0,0];recentre=false;}}
+  padStep();}
+addEventListener("keydown",e=>{if(e.key==="Escape"){if(openPop())closePops();else if(!$("#pad").hidden){padOpen(false);$("#zPad").focus({preventScroll:true});}else if(P.on)playExit();else if(cardOpen){cardOpen=false;$("#card").hidden=true;}return;}
   if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key==="/"){e.preventDefault();togglePop("pSearch",true);return;}if(e.key==="+"||e.key==="=")zoom(.8);if(e.key==="-")zoom(1.25);
-  if(e.key==="ArrowLeft")az+=.08;if(e.key==="ArrowRight")az-=.08;if(e.key==="ArrowUp")el=Math.min(1.5,el+.06);if(e.key==="ArrowDown")el=Math.max(-1.5,el-.06);});
+  if(e.key==="Home"){e.preventDefault();resetView();return;}
+  const d={ArrowLeft:"l",ArrowRight:"r",ArrowUp:"u",ArrowDown:"d"}[e.key];if(!d||e.altKey||e.metaKey||e.ctrlKey)return;vAz=vEl=0;
+  if(e.shiftKey){e.preventDefault();moveBy(d,"move");}else{const A=DIRS[d];orbitBy(A[0]*.08,A[1]*.06);}});
 /* rail, tools, time */
 const LNAME=["","Solar system","Nearby stars","Milky Way","Local Group","Local universe","Observable universe"];
 document.querySelectorAll(".rung").forEach(r=>r.onclick=()=>{$("#rail").classList.remove("open");$("#railPill").setAttribute("aria-expanded","false");const n=+r.dataset.l;
@@ -841,7 +932,7 @@ $("#tArms").onclick=e=>{showArms=!showArms;e.target.setAttribute("aria-pressed",
 $("#q").oninput=runSearch;
 $("#q").onkeydown=e=>{if(e.key==="Enter"){const f=$("#results button");if(f)f.click();}};
 function setCompressed(v){compressed=v;const b=$("#scale");b.setAttribute("aria-pressed",String(!compressed));b.textContent=compressed?"Enlarged view":"True scale";
-  compute(simMs);buildOrbits();if(level===1){const o=sel;focus=(fly?fly.to:o).dpos.slice();fly=null;dist=o===byId.sun?(compressed?34:80):o.r?radAU(o)*fit():(compressed?6:3);}note();}
+  compute(simMs);buildOrbits();if(level===1){const o=sel;focus=(fly?fly.to:o).dpos.slice();fly=null;dist=o===byId.sun?(compressed?34:80):o.r?radAU(o)*fit():(compressed?6:3);panOff=[0,0,0];homeMark();}note();}
 $("#scale").onclick=()=>setCompressed(!compressed);
 $("#zOut").onclick=()=>zoom(2);$("#zIn").onclick=()=>zoom(.5);
 function focusCard(){requestAnimationFrame(()=>{const h=$("#card h2"),c=$("#card");if(h&&!c.hidden){h.tabIndex=-1;h.focus({preventScroll:true});}});}
@@ -882,9 +973,9 @@ function frame(now){requestAnimationFrame(frame);try{step(now);}catch(err){if(!f
 function step(now){const dt=Math.max(0,Math.min(.1,(now-last)/1000));last=now;
   if(level===1){if(beam){beam.s+=dt*beam.speed;simMs+=dt*beam.speed*1000;}else simMs+=dt*rate*1000;
     compute(simMs);if(Math.abs(simMs-orbBuiltMs)>20*365.25*864e5){buildOrbits();orbBuiltMs=simMs;}}
-  if(fly){fly.t+=dt/fly.dur;const t=Math.min(1,fly.t),s=t*t*(3-2*t),sep=V.len(V.sub(fly.to.dpos,fly.from));
-    focus=V.lerp(fly.from,fly.to.dpos,s);if(fly.toAz!=null){az=fly.fromAz+(fly.toAz-fly.fromAz)*s;el=fly.fromEl+(fly.toEl-fly.fromEl)*s;}dist=Math.exp(Math.log(fly.fromDist)+(Math.log(fly.toDist)-Math.log(fly.fromDist))*s)+(RM.matches?0:sep*.9*Math.sin(Math.PI*s));if(t>=1)fly=null;}
-  else focus=sel.dpos.slice();
+  if(fly){fly.t+=dt/fly.dur;if(panOff[0]||panOff[1]||panOff[2])panOff=[0,0,0];recentre=false;vAz=vEl=0;const t=Math.min(1,fly.t),s=t*t*(3-2*t),sep=V.len(V.sub(fly.to.dpos,fly.from));
+    focus=V.lerp(fly.from,fly.to.dpos,s);if(fly.toAz!=null){az=fly.fromAz+(fly.toAz-fly.fromAz)*s;el=fly.fromEl+(fly.toEl-fly.fromEl)*s;}dist=Math.exp(Math.log(fly.fromDist)+(Math.log(fly.toDist)-Math.log(fly.fromDist))*s)+(RM.matches?0:sep*.9*Math.sin(Math.PI*s));if(t>=1){fly=null;homeMark();}}
+  else{camTick(dt);focus=V.add(sel.dpos,panOff);}
   const ce=Math.cos(el);camera.position.set(dist*ce*Math.sin(az),dist*Math.sin(el),dist*ce*Math.cos(az));camera.lookAt(0,0,0);camera.near=dist*1e-3;camera.far=dist*1e3+1e4;camera.updateProjectionMatrix();camera.updateMatrixWorld();
   const perPx=2*dist*Math.tan(camera.fov*D2R/2)/innerHeight,len=perPx*96;
   if(level===1){
@@ -909,7 +1000,7 @@ function step(now){const dt=Math.max(0,Math.min(.1,(now-last)/1000));last=now;
     if(now-lastLive>500){lastLive=now;updateLive();}
   }else{const L=deep[level];L.root.position.copy(t3(V.mul(focus,-1)));if(L.tick)L.tick();renderer.render(L.scene,camera);
     $("#ruler").hidden=false;const ly=len*L.unitLy;$("#rulerT").textContent=fmtLy(ly)+(level===6&&innerWidth>420?" (today)":"");$("#ruler").title=(level===6?"Distance today. ":"")+"Light crosses this bar in "+fmtYears(ly);}
-  railProgress();placeLabels();}
+  railProgress();placeLabels();compassTick();}
 
 /* =====================  LEVELS 2 to 6  (galactic coordinates: x to the galactic centre, z to the north galactic pole)  ===================== */
 const LY_PER_AU=1/63241.077, PC_LY=3.26156, deep={};
@@ -1188,7 +1279,7 @@ function cosmo(z,H0){const OL=1-OM-ORAD,E=a=>Math.sqrt(ORAD/(a*a*a*a)+OM/(a*a*a)
   const integ=(a0,a1,f)=>{const n=4000,l0=Math.log(a0),h=(Math.log(a1)-l0)/n;let s=0;for(let i=0;i<=n;i++){const a=Math.exp(l0+i*h),w=i===0||i===n?1:i%2?4:2;s+=w*f(a)*a;}return s*h/3;};
   const a=1/(1+z);return{dc:DH*integ(a,1,x=>1/(x*x*E(x))),look:DH*integ(a,1,x=>1/(x*E(x))),age:DH*integ(1e-9,a,x=>1/(x*E(x))),DH,eh:DH*integ(1,1e5,x=>1/(x*x*E(x)))};}
 const L6=mkLevel(6,{name:"The observable universe",unit:"Gly",unitLy:1e9,min:1.5,max:160,start:105,view:9,H0:67.4,
-  note:"Objects are placed where they are <strong>today</strong>, but each is seen as it was when its light left. The faint blue web is a statistical illustration of how galaxies cluster, not real galaxies. The warmer wedges are 60,000 real quasars from the Sloan survey; their shapes are where that survey looked, not structures in space. The edge shows the real cosmic microwave background (WMAP), with colours exaggerating differences of 0.0003 degrees. The outer sphere is not a wall: it is the farthest light that has had time to reach us, and every observer anywhere has one centred on themselves."});
+  note:"Objects are placed where they are <strong>today</strong>, but each is seen as it was when its light left. The faint blue web is a statistical illustration of how galaxies cluster, not real galaxies. The warmer wedges are 60,000 real quasars from the Sloan survey; their shapes are where that survey looked, not structures in space. View → Background light map paints the real cosmic microwave background (WMAP) on the edge, with colours exaggerating differences of 0.0003 degrees. The outer sphere is not a wall: it is the farthest light that has had time to reach us, and every observer anywhere has one centred on themselves."});
 const DEEP6=[ // name, ra, dec, z, kind, tag, how, unk, prio
  ["MoM-z14",150.0933,2.2732,14.44,"Galaxy, the most distant confirmed",["data","Confirmed by spectrum (Webb, 2025)"],"The current record holder, confirmed by its spectrum (Naidu et al. 2025).","Why galaxies this early are so bright. Models did not predict them.",1],
  ["JADES-GS-z14-0",53.083,-27.856,14.18,"Galaxy",["data","Confirmed by spectrum (Webb and ALMA)"],"The previous record holder. Oxygen was detected in it, so stars had already lived and died.","How it built so many stars in under 300 million years.",1.6],
@@ -1241,12 +1332,12 @@ function loadQSO(){if(qsoReq)return;qsoReq=true;fetch("data/quasars.json").then(
   for(let i=0;i<n;i++){p[i*3]=q[i*3]*j.q;p[i*3+1]=q[i*3+1]*j.q;p[i*3+2]=q[i*3+2]*j.q;const t=Math.min(1,z[i]/36/4);c.set([.55+.45*t,.75-.2*t,1-.6*t],i*3);}
   L6.qso=new THREE.Group();L6.root.add(L6.qso);addPoints(L6,p,c,1.1,.16,L6.qso);L6.qso.scale.setScalar(67.4/L6.H0);L6.qso.visible=L6.showQ;}).catch(err=>{failed.push("quasars");loadMsg();console.warn(err);});}
 L6.showQ=true;
-L6.tick=()=>{loadQSO();if(showCmb)lazyMap(L6.cmbMat,"cmb_wmap");const home=L6.obs===L6.home;L6.cmb.visible=home&&showCmb;L6.wire.visible=!home;
+L6.tick=()=>{loadQSO();if(showCmb)lazyMap(L6.cmbMat,"cmb_wmap");const home=L6.obs===L6.home;L6.cmb.visible=home&&showCmb;L6.wire.visible=!home||!showCmb;
   const r=camera.position.distanceTo(L6.root.position),dc=L6.cm.dc;L6.cmbMat.opacity=.17*Math.max(0,Math.min(1,Math.abs(dc-r)/(.35*dc)));};   // fades as the camera nears the edge, where the map would only blur
 
 /* ---------- the sky's figures and their stories (data/figures.json, data/myths.json; stories are culture, not science) ---------- */
 // Constellations are patterns seen from Earth, not groups in space. The lines join real stars at their measured distances, so flying sideways pulls a figure apart.
-let showCmb=true,FIG=null,MYTH=null,mythP=null,showCon=false,showZod=false,showExo=false,showArms=true,figSel=null;
+let showCmb=false,FIG=null,MYTH=null,mythP=null,showCon=false,showZod=false,showExo=false,showArms=true,figSel=null;
 const esc=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 const fetchJ=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+" (HTTP "+r.status+")");return r.json();});
 function loadMyths(){return mythP||(mythP=fetchJ("data/myths.json").then(j=>{MYTH=j;if(cardOpen)renderCard();if(!$("#pSearch").hidden)runSearch();return j;}).catch(e=>{console.warn("myths",e);}));}
@@ -1414,19 +1505,19 @@ function setArt(on){showArt=!!on;if(!showArt)artOne=null;$("#tArt").setAttribute
   return artNeed().then(()=>{if(showArt&&ART&&level===2){const rc=camera.position.distanceTo(L2.root.position);if(rc>.6&&!fly)toast("The figures fit the stars only from the Sun. Pick a constellation, or zoom in to the Sun.");}if(level===2)renderCard();});}
 function artShow(k){k=artKey(k);if(artOn(k)){if(showArt)setArt(false);else{artOne=null;artNeed();}}else{artOne=k;artNeed().then(()=>{if(level===2)renderCard();});}}
 /* ---------- level engine ---------- */
-function deepSelect(o,jump,quiet){hush();sel=o;if(!quiet)cardOpen=true;const L=deep[level],target=o===L.home?L.start:o.fromSun?V.len(o.p):Math.max(o.view||L.view,o.near||L.min*.2);if(o.model)attachDeep(o);if(o.photo)attachPhoto(o);
+function deepSelect(o,jump,quiet){hush();sel=o;if(!quiet){cardOpen=true;padOpen(false);}const L=deep[level],target=o===L.home?L.start:o.fromSun?V.len(o.p):Math.max(o.view||L.view,o.near||L.min*.2);if(o.model)attachDeep(o);if(o.photo)attachPhoto(o);
   figSel=o.ids?o:null;o.side=false;if(FIG&&level===2)figHighlight();
-  if(jump){focus=o.dpos.slice();dist=target;fly=null;}else fly={from:focus.slice(),fromDist:dist,to:o,toDist:target,t:0,dur:RM.matches?.6:2};
+  if(jump){focus=o.dpos.slice();dist=target;fly=null;panOff=[0,0,0];}else fly={from:focus.slice(),fromDist:dist,to:o,toDist:target,t:0,dur:RM.matches?.6:2};
   if(o.fromHome||o.fromSun){const d=t3(V.mul(o.p,-1)).normalize(),k=o.fromSun?0:1,te=Math.asin(d.y)+.12*k;let ta=Math.atan2(d.x,d.z)+.1*k;ta=az+((ta-az+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;
-    if(fly){fly.fromAz=az;fly.fromEl=el;fly.toEl=te;fly.toAz=ta;}else{az=ta;el=te;}}  // galaxies and nebulae seen from our side first, as telescopes see them; constellations from the Sun itself
+    if(fly){fly.fromAz=az;fly.fromEl=el;fly.toEl=te;fly.toAz=ta;}else{az=ta;el=te;}}if(!fly)homeMark();  // galaxies and nebulae seen from our side first, as telescopes see them; constellations from the Sun itself
   document.querySelectorAll("#nav button[data-k]").forEach(x=>x.setAttribute("aria-current",String(x.dataset.k===String(L.objs.indexOf(o)))));renderCard();say(o.name.replace(" (you are here)","")+" selected");if(!quiet)onPick(o);}
 function goLevel(n,dir){if(n<1||n>6||n===level)return;hush();if(beam)stopBeam(true);cardOpen=false;labels.forEach(L=>L.e.hidden=true);
-  const physLy=dist*(level===1?LY_PER_AU:deep[level].unitLy);level=n;fly=null;railF=-1;
+  const physLy=dist*(level===1?LY_PER_AU:deep[level].unitLy);level=n;fly=null;railF=-1;panOff=[0,0,0];recentre=false;vAz=vEl=0;wheelT=performance.now();padOpen(false);
   document.querySelectorAll(".l1").forEach(e=>e.hidden=n!==1);document.querySelectorAll(".l2").forEach(e=>e.hidden=n!==2);document.querySelectorAll(".l3").forEach(e=>e.hidden=n!==3);document.querySelectorAll(".l6").forEach(e=>e.hidden=n!==6);
   figSel=null;if(FIG)figHighlight();if(artOne&&n!==2){artOne=null;artNeed();}
   if(n===1){labels=L1labels;sel=byId.sun;cmp=null;compute(simMs);focus=sel.dpos.slice();dist=dir==="down"?2900:compressed?34:80;}
   else{const L=deep[n];labels=L.labels;sel=L.home;focus=[0,0,0];dist=dir==="up"?L.min*1.04:dir==="down"?L.max*.96:L.start;if(n===6){L6.obs=L6.home;L6.hor.position.set(0,0,0);}}
-  buildNav();renderCard();note();resize();railSync();if(!driving)toast(HEAD[n]);say(HEAD[n]+" Level "+n+": "+LNAME[n]);
+  homeMark();buildNav();renderCard();note();resize();railSync();if(!driving)toast(HEAD[n]);say(HEAD[n]+" Level "+n+": "+LNAME[n]);
   if(!RM.matches){canvas.style.transition="none";canvas.style.opacity="0";requestAnimationFrame(()=>requestAnimationFrame(()=>{canvas.style.transition="opacity .45s";canvas.style.opacity="1";}));}
   canvas.setAttribute("aria-label","3D view: "+(n===1?"the solar system":deep[n].name));}
 function renderDeepCard(){const c=$("#card"),o=sel,L=deep[level];
@@ -1444,8 +1535,30 @@ const store=(()=>{try{return JSON.parse(localStorage.getItem("cosmos.v1"))||{};}
 const save=()=>{try{localStorage.setItem("cosmos.v1",JSON.stringify(store));}catch(e){}};
 const DF=new Intl.DateTimeFormat("en-GB",{timeZone:"UTC",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
 const SPK_SVG='<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="vertical-align:-2px"><path d="M2 6h3l4-3v10l-4-3H2z" fill="currentColor"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.5 3.5a6 6 0 0 1 0 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
-function speakNow(t,end){if(!window.speechSynthesis)return;hush();const u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g," "));
-  u.lang="en-GB";u.rate=.95;const v=speechSynthesis.getVoices().find(v=>/^en/i.test(v.lang)&&v.localService);if(v)u.voice=v;if(end)u.onend=u.onerror=end;speechSynthesis.speak(u);}
+/* read-aloud: the best voice this device offers (neural "Natural", "Online", "Premium", "Enhanced", Siri and Google voices first, novelty voices never),
+   text tidied for the ear, and spoken a few sentences at a time so long cards never stop halfway (Chrome cuts single utterances off after about 15 s) */
+let voiceBest=null;
+const VBAD=/\b(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Ralph|Fred|Junior|Kathy|Princess|Grandma|Grandpa|Eddy|Flo|Reed|Rocko|Sandy|Shelley|eSpeak)\b/i;
+function voiceScore(v){const n=v.name;let s=VBAD.test(n)?-100:0;
+  if(/Natural|Neural/i.test(n))s+=60;if(/Premium/i.test(n))s+=55;if(/Enhanced/i.test(n))s+=45;if(/Siri/i.test(n))s+=40;if(/^Google/i.test(n))s+=35;if(/Online/i.test(n))s+=20;
+  if(/^(Samantha|Daniel|Karen|Moira|Serena|Tessa|Arthur|Martha|Catherine|Aaron|Nicky|Libby|Sonia|Ryan|Aria|Jenny|Guy)\b/i.test(n))s+=15;
+  if(/^en[-_]GB/i.test(v.lang))s+=4;else if(/^en[-_](US|AU|IE|CA|NZ)/i.test(v.lang))s+=3;else if(/^en[-_](IN|ZA)/i.test(v.lang))s+=2;
+  return s+(v.default?1:0);}
+function pickVoice(){const vs=speechSynthesis.getVoices().filter(v=>/^en([-_]|$)/i.test(v.lang));voiceBest=vs.length?vs.sort((a,b)=>voiceScore(b)-voiceScore(a))[0]:null;}
+if(window.speechSynthesis){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}   // Chrome lists its voices a moment after load
+const forEar=t=>(" "+t+" ").replace(/<[^>]+>/g," ").replace(/[✓✕⚠↑↓←→▾⌖●○]/g," ").replace(/\s*·\s*/g,", ").replace(/\s*\/\s*(?=[A-Z])/g,", ")
+  .replace(/(\d)\s*–\s*(\d)/g,"$1 to $2").replace(/±/g," plus or minus ").replace(/×/g," times ").replace(/(\d)\s*°/g,"$1 degrees").replace(/~\s*/g,"about ")
+  .replace(/\bc\.\s*(?=\d)/g,"about ").replace(/\bkm\/s\b/g,"kilometres per second").replace(/(\d)\s*km\b/g,"$1 kilometres").replace(/(\d)\s*AU\b/g,"$1 astronomical units")
+  .replace(/(\d)\s*ly\b/g,"$1 light-years").replace(/(\d)\s*kly\b/g,"$1 thousand light-years").replace(/(\d)\s*Mly\b/g,"$1 million light-years").replace(/(\d)\s*Gly\b/g,"$1 billion light-years")
+  .replace(/(\d)\s*Mpc\b/g,"$1 megaparsecs").replace(/(\d)\s*kpc\b/g,"$1 kiloparsecs").replace(/(\d)\s*pc\b/g,"$1 parsecs").replace(/(\d) min\b/g,"$1 minutes").replace(/(\d) s\b/g,"$1 seconds")
+  .replace(/\bUTC\b/g,"U T C").replace(/\s+([,.;:!?])/g,"$1").replace(/\s+/g," ").trim();
+function earChunks(t){const out=[];let cur="";   // whole sentences, about 200 characters at a time
+  for(const p of forEar(t).replace(/([.!?])\s+(?=[A-Z"'(])/g,"$1\u0001").split("\u0001")){if(cur&&cur.length+p.length>200){out.push(cur);cur=p;}else cur=cur?cur+" "+p:p;}
+  if(cur)out.push(cur);return out;}
+function speakNow(t,end){if(!window.speechSynthesis)return;hush();if(!voiceBest)pickVoice();const v=voiceBest,nat=v&&/Natural|Neural|Premium|Enhanced|Siri|Google/i.test(v.name),parts=earChunks(t);
+  if(!parts.length){if(end)end();return;}
+  parts.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p);if(v){u.voice=v;u.lang=v.lang;}else u.lang="en-GB";u.rate=nat?1:.92;u.pitch=1;u.volume=1;
+    if(end){if(i===parts.length-1)u.onend=end;u.onerror=e=>{if(e.error!=="interrupted"&&e.error!=="canceled"||i===parts.length-1)end();};}speechSynthesis.speak(u);});}
 const speak=t=>{if(store.say)speakNow(t);};
 function cardText(){const c=$("#card"),h=c.querySelector("h2"),k=c.querySelector(".kind"),pairs=dl=>dl?[...dl.querySelectorAll("dt")].map(d=>d.textContent+": "+d.nextElementSibling.textContent+".").join(" "):"";
   const dls=[...c.querySelectorAll(":scope > dl")];return[h&&h.textContent+".",k&&k.textContent+".",pairs(dls[0]),dls[1]?"You here. "+pairs(dls[1]):""].filter(Boolean).join(" ");}
@@ -1571,7 +1684,7 @@ async function goTo(ref,o,tok){o=o||{};const n=+ref[0];
     await flyDone();if(tok!==P.tok)return;}
   driving=true;
   try{if(n===1)select(ref.slice(2),o.dist);
-    else{if(level!==n)goLevel(n,(n===level+1&&!RM.matches)?"up":"jump");deepSelect(resolve(ref)||deep[n].home,RM.matches);if(o.dist){if(fly)fly.toDist=o.dist;else dist=o.dist;}}}
+    else{if(level!==n)goLevel(n,(n===level+1&&!RM.matches)?"up":"jump");deepSelect(resolve(ref)||deep[n].home,RM.matches);if(o.dist){if(fly)fly.toDist=o.dist;else{dist=o.dist;homeMark();}}}}
   finally{driving=false;}
   if(COMPACT.matches&&!o.card){cardOpen=false;$("#card").hidden=true;}}
 function setDay(md){const y=new Date(simMs).getUTCFullYear();simMs=Date.UTC(y,md[0],md[1],12);paused=true;setRate();compute(simMs);buildOrbits();P.timeTouched=true;}
@@ -1580,7 +1693,7 @@ function playStart(key){if(P.on)playExit();closePops();if(beam){stopBeam(true);s
   if(f){Object.assign(P,{on:true,kind:"find",key,seq:null,i:0,m:+f[1]%FIND.length,found:false,saved:null,ask:null});setBusy(false);$("#cap").hidden=false;document.body.classList.add("playing");showFind();return;}
   const A=ACT[key];if(!A)return;
   Object.assign(P,{on:true,kind:A.kind,key,seq:A.steps(),i:0,timeTouched:false,ask:null,found:false,busy:false,
-    saved:{showArt,artOne,showCon,showZod,level,sel,cardOpen,moreOpen,cmp,compressed,rateIdx,paused,simMs,wall:Date.now(),focus:focus.slice(),dist,az,el}});
+    saved:{showArt,artOne,showCon,showZod,level,sel,cardOpen,moreOpen,cmp,compressed,rateIdx,paused,simMs,wall:Date.now(),focus:focus.slice(),dist,az,el,panOff:panOff.slice(),homeV:{...homeV}}});
   if(compressed)setCompressed(false);rateIdx=4;paused=false;setRate();$("#cap").hidden=false;document.body.classList.add("playing");return show(0);}
 function setBusy(v){P.busy=v;for(const id of["#capNext","#capBack"])v?$(id).setAttribute("aria-disabled","true"):$(id).removeAttribute("aria-disabled");}
 async function show(i){const s=P.seq&&P.seq[i];if(!s)return playExit(true);P.i=i;const tok=++P.tok;P.ask=null;setBusy(false);
@@ -1619,7 +1732,7 @@ function playExit(keep){if(!P.on)return;const S=P.saved;P.tok++;P.on=false;setBu
       if(!keep){setFig(S.showCon,S.showZod);if(S.showArt!==showArt||S.artOne!==artOne){artOne=S.artOne;setArt(S.showArt);artOne=S.artOne;artNeed();}}
       rateIdx=S.rateIdx;paused=S.paused;setRate();
       if(P.timeTouched&&!(keep&&beam)){simMs=S.simMs+(Date.now()-S.wall)*(S.paused?0:RATES[S.rateIdx]);compute(simMs);buildOrbits();}
-      if(!keep){sel=S.sel;cmp=S.cmp;moreOpen=S.moreOpen;cardOpen=S.cardOpen;fly=null;focus=S.focus;dist=S.dist;az=S.az;el=S.el;if(level===1)compute(simMs);buildNav();renderCard();}}
+      if(!keep){sel=S.sel;cmp=S.cmp;moreOpen=S.moreOpen;cardOpen=S.cardOpen;fly=null;focus=S.focus;dist=S.dist;az=S.az;el=S.el;panOff=S.panOff||[0,0,0];homeV=S.homeV||homeV;vAz=vEl=0;if(level===1)compute(simMs);buildNav();renderCard();}}
     finally{driving=false;}}
   P.saved=null;P.ask=null;$("#bPlay").focus({preventScroll:true});}
 $("#capNext").onclick=()=>{if(P.busy)return;P.kind==="find"?nextFind():show(P.i+1);};
@@ -1665,13 +1778,18 @@ $("#dateIn").onblur=e=>{e.target.classList.add("vh");e.target.tabIndex=-1;};
    .catch(err=>{e.textContent="Could not load the star and galaxy catalogues: "+err.message;readyRes();});})();
 buildNav();compute(simMs);buildOrbits();resize();note();
 // opening view: the whole observable universe; zooming in walks down the six levels to Earth. Narrow (portrait) screens start farther out so the edge fits.
-goLevel(6,"jump");dist=Math.min(150,L6.start/Math.min(1,camera.aspect*1.1));
-railSync();setRate();renderCard();loadMsg();toast("Drag to turn · scroll or pinch to zoom in, all the way down to Earth");document.documentElement.lang="en";
+goLevel(6,"jump");dist=Math.min(150,L6.start/Math.min(1,camera.aspect*1.1));homeMark();
+railSync();setRate();renderCard();loadMsg();
+// first visit: how to move, for this kind of device (also in the Sources dialog); later visits get the short line
+{const touch=matchMedia("(pointer:coarse)").matches,how=touch?"Drag to turn · pinch to zoom in, all the way down to Earth · two fingers to move · the compass brings you back":"Drag to turn · scroll to zoom in, all the way down to Earth · Shift-drag to move · the compass or Home brings you back";
+ if(!store.howto){store.howto=1;save();toast(how);say(how);}else toast(touch?"Drag to turn · pinch to zoom in, all the way down to Earth":"Drag to turn · scroll to zoom in, all the way down to Earth");}document.documentElement.lang="en";
 if(location.hash.length>1){const q=new URLSearchParams(location.hash.slice(1));(+q.get("l")>1)?ready.then(applyHash):applyHash();}
 window.__cosmos={B,byId,compute,select,goLevel,deep,deepSelect,cosmo,get level(){return level;},zoom,get state(){return{simMs,dist,compressed,rateIdx,paused,sel:sel&&(sel.id||sel.name),cardOpen};},set time(ms){simMs=ms;},
   ready,birthday,resolve,play:playStart,exit:playExit,next:()=>$("#capNext").click(),answer:j=>choose(j),hash:linkHere,moonNode,
   tour:async n=>{if(!P.on||P.key!=="tour")playStart("tour");await show(n);},
   get playState(){return{on:P.on,kind:P.kind,i:P.i,n:P.seq?P.seq.length:0,cap:$("#capT").textContent,ask:P.ask&&{opts:P.ask.opts,ok:P.ask.ok,done:P.ask.done},found:store.found||[]};},
+  ear:t=>({voice:voiceBest&&voiceBest.name,chunks:earChunks(t)}),voices:()=>window.speechSynthesis?speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)).sort((a,b)=>voiceScore(b)-voiceScore(a)).map(v=>v.name+" "+voiceScore(v)):[],
+  get nav(){return{panOff:panOff.slice(),az,el,dist,homeV:{...homeV},away:awayNow(),recentre,coast:Math.hypot(vAz,vEl),pad:!$("#pad").hidden,padMode,fly:!!fly,panOK:panOK()};},resetView,
   setArt,artShow,get showCmb(){return showCmb;},set showCmb(v){if(!!v!==showCmb)$("#tCmb").click();},get art(){return ART&&ART.figs?Object.fromEntries(Object.entries(ART.figs).map(([k,f])=>[k,{op:+f.op.toFixed(3),shown:f.mesh.visible,loaded:!!f.tex}])):null;},artData:()=>ART&&ART.data,figures:()=>FIG,myths:()=>MYTH,sunLon,loadMyths,setFig,flySide,sunCon,zodDates,get figSel(){return figSel&&figSel.name;},
   copy:()=>[...TOUR,...STORIES,G_SUN,...G_JUP,...G_SEA,...G_MARS].flatMap(s=>s.ask?[val(s.ask.q),s.ask.reveal()]:[val(s.cap)])
     .concat(FIND.flatMap(M=>{const t=resolve(val(M.show));return t?[M.q,M.reveal(t)]:[M.q];}))

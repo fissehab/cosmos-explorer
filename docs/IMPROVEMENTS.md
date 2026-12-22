@@ -124,4 +124,38 @@ Built from the mythology brief and its addendum:
 - Available but not added:
   - The 37 pictures for modern constellations (they need the modern stick figures first). Camelopardalis could not be placed: its anchor α Cam has no measured distance in HYG.
   - The repository's 38 other sky cultures (as of 3 November 2026), each with its own figures and lines, and some with art. Among them: Egyptian, Arabic (al-Sufi, ancient, lunar stations), Chinese, Korean, Indian, Norse, Sami, Maori, Hawaiian, Tongan, Aztec, Navajo, Blackfoot, Inuit, Boorong, Kamilaroi, Tupi and Tukano, plus H.A. Rey's and other variants of the western figures. Check each one's licence in its description.md before use.
-- The observable universe: the WMAP background map is dimmer, and View → "Background light map" switches it off. It is on by default until the owner picks a default.
+- The observable universe: the WMAP background map is dimmer, and View → "Background light map" switches it on. It is off by default (owner's choice, 2026-12-22).
+
+## Moving around: three engineers and a principal (2026-12-22)
+
+Three senior engineers (UX, 3D camera, accessibility and education) argued over two rounds. The principal then ruled, after checking their claims against the code.
+- Already there: drag to turn, pinch, scroll and −/+ to zoom, and arrow and +/− keys.
+- Added:
+  - **Moving left, right, up and down.** Two fingers on touch (two fingers pinch *or* move, decided after 12 px by whichever is larger, so a sloppy pinch never drifts), Shift-drag or right-drag with a mouse, Shift with the arrow keys, and Move on the arrow pad. Moving stays near the selection: it is capped at 0.8 × the viewing distance, shrinks as you zoom in, and clears on every trip and level change. It is off while you look out from the Sun in Nearby stars, where the art only fits from the Sun.
+  - **⌖ Reset, always visible, which is also a compass.** The first press undoes moving, the next returns to the view the last trip arrived at. The Home key does the same. The needle points to the Sun at level 1, the Galaxy's centre at levels 2-3, and home farther out. The button turns gold when you are away from that view.
+  - **An arrow pad behind one button,** closed by default. It turns 15° per tap and repeats when held, has a Turn/Move switch that resets to Turn, and announces once after you stop. It is the single-pointer alternative WCAG 2.2 asks for (2.5.7 Dragging, 2.5.1 Pointer Gestures).
+  - **Double-tap or double-click to zoom in.** The first tap still picks at once.
+  - **A short coast after a fast drag** (about 0.3 s), never with reduced motion.
+  - **Device fixes.** Labels no longer let a pinch zoom the page. Buttons no longer double-tap-zoom on iOS. Safari trackpad pinch works. Chrome and Firefox trackpad pinch is faster and clamped. The wheel pauses for 0.4 s after a level change, so a coasting scroll stops at the edge. Line-mode wheels are normalised.
+  - **A first-visit hint** for the kind of device, read aloud to screen readers, and a "How to move" section in the Sources dialog.
+- Not doing:
+  - Roll and free-fly: they get people lost.
+  - Zoom-to-cursor: it fights the level hops.
+  - Rotation lock.
+  - Continuous auto-spin or a kiosk mode: motion sickness, and WCAG 2.2.2.
+  - Spring-back after moving.
+  - Two-finger tap to zoom out.
+  - Pan or zoom inertia.
+  - Letter or digit shortcuts, and Alt+arrows (Alt+← is the browser's Back).
+  - Camera moves in browser history.
+- Later: a "See the depth" rock (a slow ±15° sway, started by the user) on constellation cards and in the Stories tour, to show by parallax that a figure's stars lie at different distances.
+
+## Read-aloud voice (2026-12-22)
+
+- The app speaks with the best English voice the device has. In order: neural "Natural" or "Neural" voices (Edge on Windows and macOS), Apple "Premium", "Enhanced" and Siri voices, Google voices (Chrome), then clear standard voices (Samantha, Daniel and others). Novelty voices are never chosen. Natural voices speak at normal speed, others slightly slower.
+- The text is tidied for the ear: "AU" becomes "astronomical units", "km/s" becomes "kilometres per second", and "×", "°", "·" and "c." are read as words. It is spoken a few sentences at a time, so Chrome no longer stops long cards after about 15 seconds.
+- How good it sounds depends on the device. On iPhone and iPad, a Premium or Enhanced English voice downloaded in Settings → Accessibility → Spoken Content → Voices is picked up automatically.
+- Not done: the same neural voice on every device. That needs one of three things:
+  - audio files generated in advance, which only works for fixed text, and most captions include live numbers;
+  - a neural voice model run in the browser (for example Kokoro-82M, Apache 2.0), which is a download of about 80 to 300 MB and slow on phones;
+  - a paid cloud voice service, which a static site cannot call without exposing its key.
