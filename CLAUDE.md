@@ -8,26 +8,32 @@ A static, zero-build 3D explorer of space in six levels: (1) the solar system at
 
 ## Layout
 - `index.html` — everything: CSS, DOM, and all JS in one `"use strict"` IIFE. Line ranges (approximate; grep for the `/* ---------- ... ---------- */` section markers):
-  - CSS 6-170 (layout blocks: touch targets, compact chrome, portrait phones, tablets in portrait, short screens, narrow screens), DOM 172-282 (`#brand`, scale rail `#rail`, tools `#tools` with the Play, Search and View popovers, time pill `#time` with the date-picker button, `#card`, caption bar `#cap`, `#foot` with ruler, caveat chip and −/+ zoom, Sources `<dialog>`), three.js `<script>` 284-285
-  - Vector helpers and orbit maths 296-318 (`kepler`, `orbitPoint`, `elemsAt`); level-1 body catalogue `B[]` 319-385
-  - State, `gst`, Moon theory `moonPos` (Meeus ch.47) and `moonNode` (tilted orbit ring), `compute` 386-423
-  - three.js scene, textures, orbits, belts 424-478; labels (`placeLabels`, Key/All/None) 479-502; formatting 503-510
-  - Card (compact rows, "You here", "More" with "Getting there") 511-566, navigation and sunbeam 567-588
-  - Controls 589-669: pointer and tap-to-pick, keyboard, rail, popovers (`POPS`), search, View menu and `setCompressed`, time pill, `--sheet` sync (`SHEET`/`COMPACT` media queries), level headlines `HEAD` and caveat chips `CHIP`
-  - Frame loop 670-698; levels 2-6 699-902; level engine 903-921 (`deepSelect`, `goLevel`, `renderDeepCard`)
-  - Play 922-1125: `ready` promise, `store` (one localStorage key `cosmos.v1`), speech, card rows `youRows`/`travelRows`, `birthday()`, the scripts `TOUR`/`G_*`/`FIND`/`ACT`, the step engine (`goTo`, `playStart`, `show`, `playExit`, `onPick`), Play popover, deep links (`linkHere`/`applyHash`), date picker
-  - Catalogue loading and startup 1126-1147
+  - CSS 6-174 (layout blocks: touch targets, compact chrome, portrait phones, tablets in portrait, short screens, narrow screens), DOM 175-312 (`#brand`, scale rail `#rail`, tools `#tools` with the Play, Search and View popovers, time pill `#time` with the date-picker button, `#card`, caption bar `#cap`, `#foot` with ruler, caveat chip and −/+ zoom, Sources `<dialog>`), three.js `<script>` 314-315
+  - Vector helpers and orbit maths 326-348 (`kepler`, `orbitPoint`, `elemsAt`); level-1 body catalogue `B[]` 349-467 (planets, moons, dwarf planets, `kind:"small"` asteroids and the comet, spacecraft)
+  - State, `gst`, Moon theory `moonPos` (Meeus ch.47) and `moonNode`, `compute`, `craftPos` (Horizons table and orbital elements) 468-527
+  - three.js scene, textures, night lights 528-561; models (`loadModel`/`attachModel`/`craftPose`) 562-600; orbits, heliosphere, spacecraft trails, belts to 650; labels 651-675; formatting 676-685
+  - Card 686-741, navigation and sunbeam 742-768; controls 769-868 (pointer, keyboard, rail, popovers, search with aliases and the Myths list, View menu, time pill, `HEAD`, `CHIP`); frame loop 869-927
+  - Levels 2-4 928-1028; imagery, nebula photos and 3D models for levels 1-4 (Gaia sky, `attachDeep` with `cutBase`, `attachPhoto`, Milky Way map, galaxy discs, Radcliffe Wave) 1029-1123; level 5 with 2MRS galaxies 1124-1176; level 6 with the CMB map and quasars 1177-1238
+  - Figures and stories 1239-1359 (`buildFigures`, zodiac `sunLon`/`zodAt`/`zodDates`, `mythHtml`, `loadMyths`, `buildExo`/`loadExo`, `buildArms`); level engine 1360-1383
+  - Play 1384-1598 (`TOUR`, `STORIES`, `ACT`); catalogue loading and startup 1599-end
 - `vendor/three.min.js` — three.js **r128** (UMD, global `THREE`). The page loads r128 from cdnjs first and falls back to this copy.
 - `data/catalog.json` — `{stars:[129 named], galaxies:[713], globulars:[155]}`. Star fields: `n` name, `p` galactic xyz (ly), `d` distance (ly), `m` apparent mag, `M` abs mag, `sp` spectral type, `con` constellation, `lum` (visual luminosity, Sun=1), `bv` B−V.
-- `data/stars.json` — `{pos, col}` base64-packed binary: float32 x,y,z,absmag per star + uint8 RGB. Decoded in `buildStars()`. There is no generator script yet (source: HYG v4.1, stars within 1,000 pc with measured distance).
-- `tex/` — planet/moon textures (see Sources dialog for credits and licences).
+- `data/stars.json` — `{pos, col}` base64-packed binary: float32 x,y,z,absmag per star + uint8 RGB. Decoded in `buildStars()`. Built by `tools/build_catalog.py` from HYG v4.1 (stars within 1,000 pc with measured distance, HYG order; colour = blackbody colour from B−V via `tools/star_color_lut.json`, Sun white).
+- `tex/` — textures (see Sources dialog for credits and licences): planets and moons, `sun.jpg` (SDO/STEREO 30.4 nm, real data), `moon.jpg` + `moon_bump.jpg` (LRO, no baked shading), `earth_night.jpg`, `sky_gaia_4k/2k.jpg` (Gaia sky, galactic equirectangular, l increasing to the left), `milky_way_gaia.jpg` (face-on, an illustration), `m31.jpg`/`m33.jpg`/`lmc.jpg` (deprojected onto each disc), `smc.jpg`, `cmb_wmap.jpg` (galactic, l increasing to the right; drops onto a SphereGeometry with no rotation). Deep-level textures load the first time their level is shown (`lazyMap`).
+- `models/` — glTF models, loaded on demand (`loadModel`, `attachModel` for level 1, `attachDeep` for levels 2-3). Level-1 small-body models are in km with +Y the spin pole and +X the prime meridian (they go inside the unit sphere `b.mesh`, scaled by `1/b.r`). Spacecraft models are in metres (`model:{f,m,ax}`: file, size in m, the axis aimed at Earth, or `sun:1` for away from the Sun). The NASA spacecraft GLBs need Draco: `vendor/GLTFLoader.js`, `vendor/DRACOLoader.js` and `vendor/draco/` (all three.js r128), injected the first time a model is needed.
+- `data/craft_paths.json` — JPL Horizons heliocentric ecliptic positions (AU) every 30 days per craft; `craftPos()` interpolates, and extrapolates from each craft's 21 Dec 2026 state vector outside the table. `data/galaxies_2mrs.json` (level 5) and `data/quasars.json` (level 6) are base64 Int16 xyz × `q`, loaded when their level is first shown.
+- `data/craft_orbits.json` — Horizons osculating elements, thinned, per craft (`craft.orb`); `orbRow`/`orbRel` propagate the nearest earlier row. Built by `tools/build_craft_orbits.py`. Craft patterns in `B[]`: `craft.orb` (elements; `cen` for Juno around Jupiter), `craft.leo` (Earth orbit: height, tilt, node, period), `craft.moon` (fixed site on the Moon, model mounted on the Moon's mesh with `model.on`).
+- `data/figures.json` — constellation (`con`, Ptolemy's 48 with Argo whole, plus Crux) and asterism (`ast`) stick figures as index pairs into `stars` (`[name,x,y,z,d,m]`, galactic ly), clusters (`clu`), and the ecliptic's constellation crossings (`zod`, J2000 longitudes). Each figure's `rel` sentence says whether its stars move together, computed in `tools/build_figures.py` (plus a short list of published memberships in `KNOWN`).
+- `data/myths.json` — name origins and stories: `b` (level-1 bodies by id), `s` (stars by name), `c` (constellations, asterisms, clusters by key). Each entry has `culture`, `story`/`nameOrigin`, `sources` and `confidence`; loaded on first need (`loadMyths`). Objects find theirs through `mk` ("s:Name"/"c:Key") or the body id.
+- `data/exo_notable.json` (systems with planet tables, merged into level-2 stars) and `data/exo_hosts.json` (3,922 host points, loaded when "Planet hosts" is first switched on): NASA Exoplanet Archive, 21 Dec 2026.
+- `tools/` — the builders above. Their inputs (HYG CSV, Stellarium index.json, d3-celestial bounds, Horizons element files) are downloaded by hand; each script's docstring says from where.
 
 ## Invariants
 - Level 1 is heliocentric **ecliptic** coordinates in AU (x,y in the plane, z north). Levels 2-6 are **galactic** (x toward the Galactic centre, z to the north galactic pole) in each level's `unitLy` (1, 1e3, 1e6, 1e6, 1e9).
 - `t3(v)` is the only conversion to three.js's y-up frame: `(x, z, -y)`.
 - Level 1 renders relative to `focus` (floating origin) in doubles before handing float32 to the GPU. Keep it that way, or true-scale views jitter.
 - `pos` is the true position; `dpos` is the display position (differs when the "True scale" toggle is off).
-- `window.__cosmos` is a debug/test seam (`compute`, `select`, `goLevel`, `cosmo`, `time` setter, and for Play: `ready`, `play`, `tour(n)`, `answer(j)`, `next`, `exit`, `playState`, `birthday(age)`, `hash`, `moonNode`, `copy()`). Don't remove it.
+- `window.__cosmos` is a debug/test seam (`compute`, `select`, `goLevel`, `cosmo`, `time` setter, and for Play: `ready`, `play`, `tour(n)`, `answer(j)`, `next`, `exit`, `playState`, `birthday(age)`, `hash`, `moonNode`, `copy()`; for the figures: `figures()`, `myths()`, `loadMyths`, `setFig(con,zod)`, `flySide`, `sunCon`, `sunLon`, `zodDates(year)`, `figSel`). Don't remove it.
 - Line 1 (light `color-scheme` preamble) and the `claude:*` meta tags come from the original artifact host. Leave them alone.
 
 ## Content rules (the point of the project is honesty)
@@ -35,6 +41,8 @@ A static, zero-build 3D explorer of space in six levels: (1) the solar system at
 - Mark anything approximate as approximate. Dated facts (moon counts, records, spacecraft distances) carry their date.
 - When data or sources change, update the **Sources** dialog in the same change.
 - Don't hard-code the current year; derive it from `simMs` / `Date`.
+- Stories are culture, not science. Myths sit under More in "The name and the story" with the `story` tag, never in the science rows. No myth from memory: each entry in `data/myths.json` carries its sources; say "in one version" where versions differ, and give dates for modern names. Constellation and asterism cards say plainly which stars are related (computed) and which only line up.
+- Figure outlines (drawn pictures of the hunter, the bull…) are left out: no openly licensed line art was found. Only the lines between real stars are drawn, and they are off by default (View → Constellations / Zodiac band).
 
 ## UI principles (agreed in the 2026-12 design review)
 - Opening view: the whole observable universe (level 6, no card), with a hint to zoom in. Zooming in walks down the six levels to Earth. Links (`#l=…`, `#play=…`) open their own view instead.
@@ -60,7 +68,8 @@ A static, zero-build 3D explorer of space in six levels: (1) the solar system at
 - Match the existing dense style. No frameworks, no bundler, no new network dependencies.
 - Don't upgrade three.js past r128 casually: r160+ drops the UMD build, and `outputEncoding`/`sRGBEncoding` and the legacy light units change.
 - Free GPU resources (`geometry.dispose()`, `material.dispose()`) when rebuilding scene objects.
-- Pluto/Charon textures are CC BY-NC-SA (non-commercial). HYG-derived `stars.json` is CC BY-SA.
+- Pluto/Charon textures are CC BY-NC-SA (non-commercial). HYG-derived `stars.json` is CC BY-SA. Gaia/ESA images and the 67P model are CC BY-SA 3.0 IGO. The sharper Planck CMB map was rejected because it is non-commercial (CC BY-NC); WMAP is used instead.
+- New 3D models: keep each under about 3 MB, put real sizes and orientation notes in the object, tag what is real (spacecraft shape data, simulations fitted to data, models from engineering drawings), and lazy-load. Deep-level objects with a model set `near` (closest zoom, level units) and `view`; galaxies with a disc set `fromHome` so the camera first shows them as seen from Earth.
 
 ## Testing
 No automated tests yet. Manual checklist before pushing:

@@ -22,3 +22,10 @@ Full sources are listed in the app's **Sources** dialog. In short:
 - Galaxies and globular clusters come from the Local Volume Database (CC0).
 - Planet textures come from Solar System Scope (CC BY 4.0) and Celestia contributors.
 - The Pluto and Charon textures are CC BY-NC-SA 3.0, **non-commercial use only**.
+- The Sun (SDO/STEREO), Moon (LRO), Earth at night (Black Marble) and the cosmic background (WMAP) maps come from NASA and are public domain.
+- 3D shapes of asteroids, the comet 67P, Phobos and Deimos come from spacecraft data (NASA, JAXA, ESA; 67P is CC BY-SA 3.0 IGO, Psyche CC BY 4.0). Spacecraft and nebula models come from NASA 3D Resources and Chandra (public domain).
+- The Gaia sky, face-on Milky Way and Magellanic Cloud maps are ESA/Gaia/DPAC, CC BY-SA 3.0 IGO. The Andromeda and Triangulum photos are NOIRLab, CC BY 4.0.
+- Level 5 galaxies come from the 2MASS Redshift Survey and Cosmicflows-4; level 6 quasars from SDSS DR16Q. Spacecraft paths come from JPL Horizons.
+- Nebula photos: Orion (NASA/ESA/Hubble Orion Treasury), Ring (ESA/Webb) and Helix (ESO/VISTA), all CC BY 4.0. Exoplanets come from the NASA Exoplanet Archive.
+- Constellation lines come from Stellarium's western sky culture (CC BY-SA). The zodiac crossings use IAU boundaries via d3-celestial (BSD). Name stories come from the sources listed on each card. The Radcliffe Wave is from Konietzka et al. 2024 (CC0) and the measured arms from Reid et al. 2019.
+- `tools/` rebuilds `data/stars.json`, `data/figures.json` and `data/craft_orbits.json` from their public sources.
