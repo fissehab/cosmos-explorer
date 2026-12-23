@@ -104,6 +104,29 @@ def rsv_verses(ref):
     p = parse_ref(ref)
     return {(p[0], p[1], v) for v in range(p[2], p[3] + 1)} if p else set()
 
+def check_quotes(p):
+    """Compare every <blockquote>/<q> of a parsed page (class P) with its stored source. Also used by course_check."""
+    E, rsv_used = [], set()
+    for q in p.quotes:
+        s, t = q["src"], q["text"]
+        if not s: E.append(f"<{q['tag']}> without data-src: “{norm(t)[:60]}…”"); continue
+        if s.startswith("rsv:"):
+            ref = s[4:]; txt = rsv_text(ref)
+            if txt is None: E.append(f"RSV {ref} not stored (python3 tools/glory_fetch.py rsv \"{ref}\")"); continue
+            if not matches(t, txt, q["tag"] == "q"): E.append(f"RSV {ref} differs from the source:\n        page:   {strip_q(norm(t))[:160]}\n        source: {norm(txt)[:160]}")
+            rsv_used |= rsv_verses(ref)
+        elif s.startswith(("lxx:", "asv:")):
+            t0, ref = s.split(":", 1); e = PD.get(ref)
+            if not e or e["translation"] != t0: E.append(f"{t0} {ref} not stored (python3 tools/glory_verses.py)"); continue
+            txt = " ".join(v for _, v in sorted(e["verses"].items(), key=lambda kv: int(kv[0])))
+            if not matches(t, txt): E.append(f"{t0} {ref} differs from the stored text")
+        elif s.startswith("q:"):
+            k = s[2:]
+            if k not in QUOTES: E.append(f"quotation {k} not stored (tools/glory_fetch.py text …)"); continue
+            if not matches(t, QUOTES[k]["text"], q["tag"] == "q"): E.append(f"quotation {k} differs from the source:\n        page:   {strip_q(norm(t))[:160]}")
+        else: E.append("unknown data-src " + s)
+    return E, rsv_used
+
 def lint(path):
     src = open(path, encoding="utf-8").read(); slug = os.path.basename(path)[:-5]
     E, W = [], []
@@ -124,25 +147,7 @@ def lint(path):
     nchk = src.count("<details", src.find('class="co check"')) if 'class="co check"' in src else 0
     if not 2 <= nchk <= 4: E.append(f"{nchk} check questions (want 2-4)")
     # quotations
-    rsv_used = set()
-    for q in p.quotes:
-        s, t = q["src"], q["text"]
-        if not s: E.append(f"<{q['tag']}> without data-src: “{norm(t)[:60]}…”"); continue
-        if s.startswith("rsv:"):
-            ref = s[4:]; txt = rsv_text(ref)
-            if txt is None: E.append(f"RSV {ref} not stored (python3 tools/glory_fetch.py rsv \"{ref}\")"); continue
-            if not matches(t, txt, q["tag"] == "q"): E.append(f"RSV {ref} differs from the source:\n        page:   {strip_q(norm(t))[:160]}\n        source: {norm(txt)[:160]}")
-            rsv_used |= rsv_verses(ref)
-        elif s.startswith(("lxx:", "asv:")):
-            t0, ref = s.split(":", 1); e = PD.get(ref)
-            if not e or e["translation"] != t0: E.append(f"{t0} {ref} not stored (python3 tools/glory_verses.py)"); continue
-            txt = " ".join(v for _, v in sorted(e["verses"].items(), key=lambda kv: int(kv[0])))
-            if not matches(t, txt): E.append(f"{t0} {ref} differs from the stored text")
-        elif s.startswith("q:"):
-            k = s[2:]
-            if k not in QUOTES: E.append(f"quotation {k} not stored (tools/glory_fetch.py text …)"); continue
-            if not matches(t, QUOTES[k]["text"], q["tag"] == "q"): E.append(f"quotation {k} differs from the source:\n        page:   {strip_q(norm(t))[:160]}")
-        else: E.append("unknown data-src " + s)
+    qe, rsv_used = check_quotes(p); E += qe
     # references
     for href, cls, txt in p.links:
         if "sref" in cls:
@@ -195,8 +200,10 @@ def main(argv):
         print(f"== {os.path.basename(f)}: {len(e)} error(s), {len(w)} warning(s)")
         for x in e: print("   ERROR", x)
         for x in w: print("   WARN ", x)
+    for cf in glob.glob(os.path.join(ROOT, "course", "*.html")):   # the course quotes the RSV too: one limit for the site
+        for ref in re.findall(r'data-src="rsv:([^"]+)"', open(cf, encoding="utf-8").read()): rsv |= rsv_verses(ref)
     if "--count" in argv or not [a for a in argv if a.endswith(".html")]:
-        print(f"RSV verses quoted across the section: {len(rsv)} (limit without written permission: 500)")
+        print(f"RSV verses quoted across the site (Natural Contemplation and the course): {len(rsv)} (limit without written permission: 500)")
         if len(rsv) > 500: print("   ERROR over the RSV limit"); tot += 1
     bad = 0
     if "--links" in argv:

@@ -1,0 +1,26 @@
+[
+ {
+  "id": "providence",
+  "term": "Providence",
+  "def": "In Christian teaching, God's loving care for everything he has made, guiding all things without taking away human freedom.",
+  "lesson": "sf-l9-church"
+ },
+ {
+  "id": "church-fathers",
+  "term": "Fathers of the Church",
+  "def": "Early Christian bishops and teachers, such as Basil, Augustine and John Chrysostom, whose writings the Church treasures as witnesses to its faith.",
+  "lesson": "sf-l9-church"
+ },
+ {
+  "id": "church-canon",
+  "term": "Canon (Church rule)",
+  "def": "A rule of Church life agreed by bishops meeting in council. Canons set out discipline, such as what clergy may not do and what penance a sin needs.",
+  "lesson": "sf-l9-church"
+ },
+ {
+  "id": "computus",
+  "term": "Computus",
+  "def": "The method of calculating the calendar of church feasts, above all the date of Pascha (Easter), from tables of the sun and moon.",
+  "lesson": "sf-l9-church"
+ }
+]

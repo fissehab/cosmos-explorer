@@ -1,0 +1,20 @@
+[
+ {
+  "id": "mazzaroth",
+  "term": "Mazzaroth",
+  "def": "A Hebrew word found only in Job 38:32, for something in the sky that God leads out in its season. Its meaning is uncertain: perhaps the constellations or zodiac signs, or one particular star or group.",
+  "lesson": "sf-l8-scripture"
+ },
+ {
+  "id": "magi",
+  "term": "Magi",
+  "def": "From the Greek magoi, the learned class of Babylonians, Medes and Persians: priests, teachers and star-watchers. In Matthew 2 they come from the East to worship the newborn Christ.",
+  "lesson": "sf-l8-scripture"
+ },
+ {
+  "id": "gospel-in-the-stars",
+  "term": "Gospel in the stars",
+  "def": "A 19th-century theory that the constellations and star names were a gospel given before the Bible. It rests on claimed meanings of star names that do not hold.",
+  "lesson": "sf-l10-gospel-stars"
+ }
+]

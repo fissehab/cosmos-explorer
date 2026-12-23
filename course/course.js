@@ -1,7 +1,7 @@
 /* How We Know the Cosmos: contents, progress ("Mark as read") and the contents button. Progress stays on this device (localStorage "cosmos.course.v1"). */
 (function(){"use strict";
-const MODULES={1:"Home: Earth, Moon and Sun",2:"The solar system",3:"Stars and the sky",4:"Gravity and orbits",5:"Starlight decoded",6:"Galaxies and dark matter",7:"The expanding universe",8:"Capstone"};
-const TRACKS={B:"Beginner",I:"Intermediate",A:"Advanced",C:"Capstone"};
+const MODULES={1:"Home: Earth, Moon and Sun",2:"The solar system",3:"Stars and the sky",4:"Gravity and orbits",5:"Starlight decoded",6:"Galaxies and dark matter",7:"The expanding universe",8:"Capstone",9:"Stars, omens and fate"};
+const TRACKS={B:"Beginner",S:"Side module",I:"Intermediate",A:"Advanced",C:"Capstone"};
 const LESSONS=[
  ["m1-l1-six-zooms","Six zooms, and what's real","B",1,15],
  ["m1-l2-true-scale","Earth, Moon and empty space","B",1,15],
@@ -14,6 +14,17 @@ const LESSONS=[
  ["m3-l1-light-year","The light-year","B",3,20],
  ["m3-l2-constellations","Constellations are a viewpoint","B",3,20],
  ["m3-l3-zodiac","The Sun's path and the zodiac","B",3,20],
+ ["sf-l1-same-stars","Pictures on the same stars","S",9,20],
+ ["sf-l2-planets-gods","Wanderers become gods","S",9,20],
+ ["sf-l3-omens-kings","Omens for kings","S",9,20],
+ ["sf-l4-omens-to-fate","From omens to fate","S",9,20],
+ ["sf-l5-birth-chart","How a birthday chart is made","S",9,20],
+ ["sf-l6-reasoning-sky","Do the stars rule us? The sky itself","S",9,35],
+ ["sf-l7-tests-freedom","Why it feels true, and what the tests show","S",9,35],
+ ["sf-l8-scripture","What Scripture says","S",9,30],
+ ["sf-l9-church","What the Church teaches","S",9,40],
+ ["sf-l10-gospel-stars","A gospel in the stars?","S",9,15],
+ ["sf-l11-friend","Talking with a friend who reads horoscopes","S",9,15],
  ["m4-l1-kepler","Kepler's laws, live","I",4,30],
  ["m4-l2-weighing-worlds","Newton: weighing worlds","I",4,30],
  ["m4-l3-exoplanets","Other suns' planets","I",4,30],

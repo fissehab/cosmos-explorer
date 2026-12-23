@@ -39,7 +39,16 @@ def lint(path):
     src = open(path, encoding="utf-8").read(); errs, warns = [], []
     slug = os.path.basename(path)[:-5]
     E = errs.append; W = warns.append
-    p = P(); p.feed(src)
+    # quotations are the source's words, not ours: verified against the stored source, and left out of the style lint
+    import glory_check as gc
+    gp = gc.P(); gp.feed(src)
+    qe, _ = gc.check_quotes(gp); errs += qe
+    if re.search(r'<(blockquote|q)\b(?![^>]*data-src)', src): E("quotation without data-src (store it first: tools/glory_fetch.py)")
+    plain = re.sub(r"(?s)<(blockquote|q)\b.*?</\1>|<[^>]+>", " ", src.split('class="sources"')[0])
+    runs = re.findall(r"“([^”]+)”", plain) + [x for i, x in enumerate(plain.split('"')) if i % 2 and len(x) < 300]
+    for x in runs:
+        if len(x.split()) >= 6 and slug.startswith("sf-"): W('quoted words outside <q data-src> (verify, or mark as a quotation): "' + x.strip()[:60] + '"')
+    p = P(); p.feed(re.sub(r"(?s)(<(blockquote|q)\b[^>]*>).*?(</\2>)", r"\1\3", src))
     m = re.search(r'<body data-lesson="([^"]+)"', src)
     if not m or m.group(1) != slug: E("body data-lesson must equal the file slug")
     if src.count("<h1") != 1: E("exactly one h1")
@@ -48,6 +57,12 @@ def lint(path):
                        ('class="know"', "How we know / What we don't know"), ('class="sources"', "Sources"), ('class="done-btn"', "Mark as read"),
                        ('class="pn"', "prev/next nav"), ('<nav id="toc"', "#toc"), ('href="course.css"', "course.css"), ('src="course.js"', "course.js")]:
         if need not in src and not (slug.startswith("glossary") and what not in ("#toc", "course.css", "course.js")): E("missing " + what)
+    # Stars, omens and fate (sf-*): voices labelled; the faith lessons say so at the top
+    if slug.startswith("sf-"):
+        if not re.search(r'class="tag (history|reason|story|scripture|church)"', src): E("no voice tag (History, Reasoning, Story, Scripture, Church teaching)")
+        faith = 'class="tag scripture"' in src or 'class="tag church"' in src
+        if faith and 'class="faith-note"' not in src: E("Scripture or Church teaching without the faith-perspective note at the top")
+        if re.search(r'class="tag church"', src) and not re.search(r'class="tag (scripture|church)"', src[:src.find('class="know"')]): pass
     if "What we don't know" not in src and "What we don’t know" not in src and not slug.startswith("glossary"): E("missing 'What we don't know' heading")
     km = re.search(r'class="kicker">([A-Za-z]+)', src); track = km.group(1) if km else "Beginner"
     mx = MAXW.get(track, 20)

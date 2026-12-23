@@ -18,7 +18,7 @@ FONTS = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=
 
 def lesson_titles():
     src = open(os.path.join(C, "course.js"), encoding="utf-8").read()
-    return {m.group(1): m.group(2) for m in re.finditer(r'\["([a-z0-9-]+)","((?:[^"\\]|\\.)*)","[BIAC]"', src)}
+    return {m.group(1): m.group(2) for m in re.finditer(r'\["([a-z0-9-]+)","((?:[^"\\]|\\.)*)","[BSIAC]"', src)}
 
 
 def key(term):

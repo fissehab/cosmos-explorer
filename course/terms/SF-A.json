@@ -1,0 +1,62 @@
+[
+ {
+  "id": "heliacal-rising",
+  "term": "Heliacal rising",
+  "def": "The first morning a star can be seen rising at dawn, after weeks hidden in the Sun's glare. Many peoples used it as a calendar mark.",
+  "lesson": "sf-l1-same-stars"
+ },
+ {
+  "id": "lunar-mansion",
+  "term": "Lunar mansion",
+  "def": "One of the 28 star groups Chinese astronomers used to divide the Moon's path. The Moon passes through about one each night.",
+  "lesson": "sf-l1-same-stars"
+ },
+ {
+  "id": "nakshatra",
+  "term": "Nakshatra",
+  "def": "One of the 27 lunar stations of Indian astronomy, star groups along the Moon's path. Krittika, the Pleiades, is one of them.",
+  "lesson": "sf-l1-same-stars"
+ },
+ {
+  "id": "catasterism",
+  "term": "Catasterism",
+  "def": "A Greek word for a placing among the stars: a myth telling how a figure was set in the sky. It is also the name of a Greek book of such myths.",
+  "lesson": "sf-l1-same-stars"
+ },
+ {
+  "id": "retrograde-motion",
+  "term": "Retrograde motion",
+  "def": "A planet's apparent backward drift against the stars for some weeks. It happens when Earth overtakes an outer planet, or an inner planet overtakes Earth.",
+  "lesson": "sf-l2-planets-gods"
+ },
+ {
+  "id": "stationary-point",
+  "term": "Stationary point",
+  "def": "The moment a planet seems to stop against the stars, as it turns from forward to backward motion or back again.",
+  "lesson": "sf-l2-planets-gods"
+ },
+ {
+  "id": "omen",
+  "term": "Omen",
+  "def": "A sign believed to announce a future event. In Mesopotamia, sky omens were written as \"if this happens in the sky, then that will happen on earth\".",
+  "lesson": "sf-l3-omens-kings"
+ },
+ {
+  "id": "enuma-anu-enlil",
+  "term": "Enūma Anu Enlil",
+  "def": "The great Mesopotamian handbook of sky omens, about 70 clay tablets holding thousands of omens. Its name comes from its first words.",
+  "lesson": "sf-l3-omens-kings"
+ },
+ {
+  "id": "mul-apin",
+  "term": "MUL.APIN",
+  "def": "A Babylonian star manual named after its first words, \"the Plough star\". It lists stars, their dawn risings and the star groups on the Moon's path.",
+  "lesson": "sf-l3-omens-kings"
+ },
+ {
+  "id": "zodiac-sign",
+  "term": "Zodiac sign",
+  "def": "One of twelve equal 30-degree parts of the Sun's path, first used by Babylonian astronomers in the 400s BC. A sign is named after a constellation but is not the same.",
+  "lesson": "sf-l3-omens-kings"
+ }
+]

@@ -37,6 +37,12 @@ Constellation illustrations by Johan Meuris, from the Stellarium western sky cul
 - Further passages on each page: the Septuagint in Sir Lancelot C. L. Brenton's translation (1851) and the American Standard Version (1901), both public domain, from eBible.org's USFM files.
 - The Church Fathers and liturgical texts: public-domain translations (Nicene and Post-Nicene Fathers, Ante-Nicene Fathers, 1885-1900, and others published before 1929), each named with its translator and edition on the page that quotes it.
 
+## Texts in the course side module "Stars, omens and fate" (`course/sf-*`)
+- Scripture: Revised Standard Version (notice above); the site's RSV quotations, course and Natural Contemplation together, stay under 500 verses (`python3 tools/glory_check.py --count`).
+- Translations of MUL.APIN, the Assyrian astrological reports (H. Hunger, State Archives of Assyria 8, 1992) and E. Robson's essay are quoted from Oracc (CAMS/GKAB and SAAo), licensed CC BY-SA 3.0; each quotation names its source on the page.
+- D. Greenbaum and A. Jones, ISAW Papers 12 (2017), NYU Ancient World Digital Library: quoted under its CC BY licence.
+- Public-domain translations: Cicero (C. D. Yonge, 1853), Aulus Gellius (J. C. Rolfe, Loeb 1927), Tacitus (Church and Brodribb), Hesiod (Evelyn-White, 1914), Homer, Aratus (Mair, 1921), the Epinomis (Lamb, 1927), Hippolytus and the Fathers (Ante-Nicene and Nicene and Post-Nicene Fathers, 1885–1900), Origen's Philocalia (G. Lewis, 1911), R. H. Charles's 1 Enoch and Jubilees (1913), Rolleston (1862), Seiss (1882), Bullinger (1893), Allen (1899). Short credited excerpts from modern studies (Carlson 1985, Ertel 2009, Forer 1949, Dean and Kelly 2003, Faulkner 2007) are quoted for comment.
+
 ## Code
 
 - three.js r128, MIT licence (`vendor/`), including its GLTF and Draco loaders.

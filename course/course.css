@@ -105,6 +105,9 @@ section.co.check h2{margin:0 0 .3em;font-size:inherit;font-family:inherit} secti
 @media (max-width:520px){.fig.pair{grid-template-columns:1fr}}
 .tag{display:inline-block;font:500 12px var(--mono);padding:1px 7px;border-radius:4px;border:1px solid currentColor;margin:0 4px 0 0;vertical-align:1px}
 .tag.photo{color:var(--photo)} .tag.data{color:var(--data)} .tag.illus{color:var(--illus)} .tag.radar{color:var(--radar)} .tag.story{color:var(--story)}
+/* voices in the module on stars, omens and fate: history, reasoning, and (faith perspective) Scripture and Church teaching */
+.tag.history{color:var(--data)} .tag.reason{color:var(--photo)} .tag.church{background:#b9c7de;border-color:#b9c7de;color:#121722}
+h2 .tag{font:500 12px var(--mono);letter-spacing:0;vertical-align:3px}
 .dg-text{margin:6px 6px 0;border:0} .dg-text summary{min-height:36px;font-size:var(--small);color:var(--dim)}
 
 /* SVG diagram system: classes only, so print can recolour */
@@ -167,7 +170,7 @@ caption{caption-side:bottom;text-align:left;color:var(--dim);font-size:14px;padd
 .hero{padding-top:8px} .hero .sub{font-size:var(--h3);color:var(--dim);font-family:var(--display);margin:-.2em 0 1em}
 .track{margin:2.2em 0 0} .track>h2{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
 .track>h2 .kicker{color:var(--c,var(--dim))}
-.track.beg{--c:var(--photo)} .track.int{--c:var(--data)} .track.adv{--c:var(--illus)}
+.track.beg{--c:var(--photo)} .track.side{--c:#b9c7de} .track.int{--c:var(--data)} .track.adv{--c:var(--illus)}
 .module{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:14px 16px;margin:12px 0}
 .module h3{margin:0 0 6px}
 .module ol{list-style:none;padding:0;margin:0}
@@ -237,10 +240,10 @@ blockquote.word .fnote{font:400 13px/1.5 var(--sans);color:var(--dim);margin-top
 blockquote.word.pd{font-size:var(--fs);line-height:1.65;border-left-width:2px;border-left-color:rgba(230,211,163,.45);margin:0}
 a.sref[href^="#"]{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}
 .nc-more a{white-space:normal}
-blockquote.father{border-left:3px solid var(--reflect);background:var(--surface);border-radius:0 8px 8px 0;padding:12px 16px;font-style:italic;color:var(--ink)}
-blockquote.father p{margin:0 0 .6em}
-blockquote.father footer,blockquote.word footer{font:400 13px/1.5 var(--sans);font-style:normal;color:var(--dim)}
-blockquote.father footer cite,blockquote.word footer cite{font-style:italic}
+blockquote.ancient,blockquote.father{border-left:3px solid var(--reflect);background:var(--surface);border-radius:0 8px 8px 0;padding:12px 16px;font-style:italic;color:var(--ink)}
+blockquote.ancient p,blockquote.father p{margin:0 0 .6em}
+blockquote.ancient footer,blockquote.father footer,blockquote.word footer{font:400 13px/1.5 var(--sans);font-style:normal;color:var(--dim)}
+blockquote.ancient footer cite,blockquote.father footer cite,blockquote.word footer cite{font-style:italic}
 div.nc-ponder{background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:14px 18px}
 .nc-ponder ul{list-style:none;padding:0;margin:0} .nc-ponder li{margin:.5em 0;font-family:var(--serif);font-size:calc(var(--fs) * 1.05);color:var(--ink)}
 .nc-prayer{text-align:center;margin:2.6em auto 1em;max-width:52ch}
@@ -262,7 +265,7 @@ body.quiet .nc-sec{margin-top:3.2em}
 body.quiet .co .co-k::first-letter{font-size:0}
 @media (min-width:1081px){body.quiet main{max-width:calc(62ch + 112px)}}
 .srefs{columns:2 18rem;font-size:var(--small)} .srefs li{break-inside:avoid}
-@media print{blockquote.father{background:none}}
+@media print{blockquote.ancient,blockquote.father{background:none}}
 
 .sources a{overflow-wrap:anywhere}
 .btn-3d{max-width:100%;text-align:left;white-space:normal}
@@ -275,3 +278,12 @@ body.quiet .co .co-k::first-letter{font-size:0}
   a{color:var(--link)} .fig{break-inside:avoid}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+/* Stars, omens and fate: the faith-perspective note at the top of lessons 8-11 */
+.faith-note{border:1px solid #b9c7de;border-radius:8px;padding:10px 14px;margin:0 0 1.4em;font-size:var(--small);color:var(--ink,#e8e8ee)}
+.faith-note strong{color:#b9c7de}
+/* Stars, omens and fate, lesson 5: the date tool (nothing is stored) */
+#sun-form input[type=date]{min-height:44px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--raised);color:var(--ink);font:400 16px var(--sans);color-scheme:dark}
+#sun-form .c-btn{background:var(--raised);color:var(--sun);border:1px solid var(--sun);margin-top:6px}
+#sun-form .c-btn:hover{background:var(--surface)}
+#sun-out{margin-top:8px}
+.sources li{overflow-wrap:anywhere}

@@ -1,0 +1,32 @@
+[
+ {
+  "id": "barnum-effect",
+  "term": "Barnum effect",
+  "def": "Accepting a vague statement that fits nearly everyone as a true description of yourself. Also called the Forer effect, after the psychologist who published a classroom demonstration of it in 1949.",
+  "lesson": "sf-l7-tests-freedom"
+ },
+ {
+  "id": "falsifiable",
+  "term": "Falsifiable",
+  "def": "Able to be shown false by some possible observation. A claim that fits every possible result tells us nothing about which result to expect.",
+  "lesson": "sf-l7-tests-freedom"
+ },
+ {
+  "id": "double-blind",
+  "term": "Double-blind",
+  "def": "A test in which neither the people being tested nor the people running it know which answer is the real one until the end. It stops anyone steering the result, even without meaning to.",
+  "lesson": "sf-l7-tests-freedom"
+ },
+ {
+  "id": "meta-analysis",
+  "term": "Meta-analysis",
+  "def": "Combining the results of many separate studies of the same question. It shows whether an effect holds up across studies, which one small study cannot.",
+  "lesson": "sf-l7-tests-freedom"
+ },
+ {
+  "id": "lazy-argument",
+  "term": "Lazy argument",
+  "def": "An ancient puzzle: if your recovery is fated, calling the doctor is pointless, and if it is not, calling is pointless too. Cicero reports it and the replies of Chrysippus and Carneades.",
+  "lesson": "sf-l7-tests-freedom"
+ }
+]

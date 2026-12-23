@@ -254,7 +254,7 @@ def build(path, store, report, write=True):
     # a page keeps the references of its block (they began as its "Further" list); delete an entry from the block to drop one
     old = re.search(r"(?s)<!-- scripture:begin.*?<!-- scripture:end -->", src)
     kept = [html.unescape(re.sub(r"<[^>]+>", "", x)) for x in re.findall(r'<p class="vref">(.*?)<span', old.group(0))] if old else []
-    body = src.replace(old.group(0), "") if old else src
+    body = re.sub(r"(?s)<!-- scripture:begin.*?<!-- scripture:end -->\s*", "", src, count=1) if old else src  # with the whitespace after it, so a rebuild changes nothing
     # the old "Further:" list and any BibleGateway links count as references too
     further = [html.unescape(re.sub(r"<[^>]+>", "", x)) for x in re.findall(r'<a class="sref"[^>]*>(.*?)</a>', body, flags=re.S)]
     refs = page_text_refs(body) + [r for f in further + kept for r in refs_in(f)]
@@ -352,7 +352,7 @@ def prune_rsv():
     The RSV notice allows 500 verses: verses fetched only to match the Septuagint's numbering must not be published."""
     import glob, glory_check as gc
     used = set()
-    for f in glob.glob(os.path.join(G, "nc-*.html")):
+    for f in glob.glob(os.path.join(G, "nc-*.html")) + glob.glob(os.path.join(ROOT, "course", "*.html")):   # the course quotes the RSV too
         for r in re.findall(r'data-src="rsv:([^"]+)"', open(f, encoding="utf-8").read()): used |= gc.rsv_verses(r)
     vf = os.path.join(G, "verses.json"); store = json.load(open(vf, encoding="utf-8"))
     cache = json.load(open(RSV_CACHE, encoding="utf-8")) if os.path.exists(RSV_CACHE) else {}

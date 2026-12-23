@@ -1,0 +1,50 @@
+[
+ {
+  "id": "birth-chart",
+  "term": "Birth chart (horoscope)",
+  "def": "A map of where the Sun, Moon and planets stood in the zodiac at the moment and place of a birth. It also marks the rising sign and the houses.",
+  "lesson": "sf-l4-omens-to-fate"
+ },
+ {
+  "id": "decan",
+  "term": "Decan",
+  "def": "One of 36 star groups the ancient Egyptians used to tell the hours of the night, each rising about ten days after the last. Later astrology made each a 10-degree slice of the zodiac.",
+  "lesson": "sf-l4-omens-to-fate"
+ },
+ {
+  "id": "fate-stoic",
+  "term": "Fate (Stoic)",
+  "def": "The Stoic belief that everything happens through an unbroken chain of causes. If the chain is fixed, they argued, signs in the sky could foretell it.",
+  "lesson": "sf-l4-omens-to-fate"
+ },
+ {
+  "id": "divination",
+  "term": "Divination",
+  "def": "Trying to learn hidden or future things from signs, such as dreams, birds, the organs of animals or the sky. Astrology is one kind.",
+  "lesson": "sf-l4-omens-to-fate"
+ },
+ {
+  "id": "tropical-zodiac",
+  "term": "Tropical zodiac",
+  "def": "Twelve equal 30-degree slices of the Sun's path, counted from the March equinox. It follows the seasons, so it slowly slides against the stars; Western astrology uses it.",
+  "lesson": "sf-l5-birth-chart"
+ },
+ {
+  "id": "sidereal-zodiac",
+  "term": "Sidereal zodiac",
+  "def": "Twelve equal slices of the Sun's path fixed to the stars instead of the equinox. Indian astrology uses it.",
+  "lesson": "sf-l5-birth-chart"
+ },
+ {
+  "id": "ascendant",
+  "term": "Ascendant (rising sign)",
+  "def": "The point of the zodiac crossing the eastern horizon at a given moment and place. It changes about every two hours, so a chart needs the time of birth.",
+  "lesson": "sf-l5-birth-chart"
+ },
+ {
+  "id": "astrological-house",
+  "term": "House (astrology)",
+  "def": "One of twelve parts of a chart counted from the rising point, fixed to the horizon rather than the stars. Astrologers give each a part of life.",
+  "lesson": "sf-l5-birth-chart"
+ }
+]
