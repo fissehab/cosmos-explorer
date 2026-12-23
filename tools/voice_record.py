@@ -10,6 +10,7 @@ until this tool is run again.
   python3 tools/voice_record.py collect                         # opens every page, writes audio/manifest.json (Python Playwright)
   <kokoro-python> tools/voice_record.py record                  # records every passage not yet in audio/ (about 2x faster than real time on an M-series Mac)
   python3 tools/voice_record.py prune                           # deletes recordings no page uses any more
+  python3 tools/voice_record.py redo [regex]                    # deletes recordings to make again: those matching the regex, or with none, those a FIX touches
   python3 tools/voice_record.py keys                            # rewrites audio/keys.json from the files present
   python3 tools/voice_record.py check                           # lists passages with no recording; exit 1 if any
 
@@ -91,6 +92,41 @@ def load():
     return m["clips"]
 
 
+# Words spelt alike but said two ways, where Kokoro guesses wrong in context (checked one by one, 2026-12-23: every "read", "lives",
+# "close", "use", "learned" and "blessed" in the recorded text). Each pattern's group 1 is the word; it is given its sounds with
+# Kokoro's [word](/phonemes/) markup. The keys do not change: after adding a fix, run "redo <regex>" and then "record".
+FIX = [
+    (r"\b(?:and|More,|card,|you|Specialists|churches|Churches also|NET Bible|people) (read)\b(?! on \d)", "ɹˈid"),   # "Open Mercury and read", "Guess before you read"
+    (r"\b[Ww]e (read) (?:it from|them all|the story)", "ɹˈid"),                                           # "we read it from many stars"
+    (r"\bfirst one (read)\b", "ɹˈɛd"),
+    (r"\b(Read) on \d{1,2} [A-Z][a-z]{2} \d{4}", "ɹˈɛd"),                                                # a card "Read on 22 Dec 2026"
+    (r"\bknown (lives)\b", "lˈɪvz"),                                                                       # "everyone you have ever known lives on this ball"
+    (r"\bin (close)\b", "klˈOs"),                                                                          # "its moons crowd in close"
+    (r"\ball (use)\b", "jˈuz"),                                                                            # "Basil and Origen all use"
+    (r"\b(?:were|their|and|the|of) (learned)\b(?! from| the| astronomy| the art)", "lˈɜɹnɪd"),           # "the Magi were learned men"
+    (r"(?:^|[“\"] ?|\. |called |the )([Bb]lessed)\b(?= are| be| Augustine| and only)", "blˈɛsɪd"),          # "Blessed are you"
+]
+
+
+def fixed(t):
+    for pat, ph in FIX:
+        t = re.sub(pat, lambda m: m.group(0)[:m.start(1) - m.start(0)] + f"[{m.group(1)}](/{ph}/)" + m.group(0)[m.end(1) - m.start(0):], t)
+    return t
+
+
+def redo():
+    """Deletes the recordings whose text matches a regex (or, with none, any FIX), so "record" makes them again."""
+    pat = sys.argv[2] if len(sys.argv) > 2 else None
+    n = 0
+    for k, c in load().items():
+        hit = re.search(pat, c["text"]) if pat else fixed(c["text"]) != c["text"]
+        f = os.path.join(AUDIO, k + ".mp3")
+        if hit and os.path.exists(f):
+            os.unlink(f)
+            n += 1
+    print(f"{n} recordings to make again: run record")
+
+
 def pieces(t, most=200):
     """Kokoro speeds up on long inputs (passages over about 400 characters came out 15-20% faster), so it gets a few sentences at a time."""
     out, cur = [], ""
@@ -126,7 +162,7 @@ def record():
     for k in todo:
         parts = []
         with torch.no_grad():
-            for _, _, a in pipe(pieces(clips[k]["text"]), voice=voice, speed=SPEED, split_pattern=r"\n+"):
+            for _, _, a in pipe(pieces(fixed(clips[k]["text"])), voice=voice, speed=SPEED, split_pattern=r"\n+"):
                 if a is not None:
                     parts += [a.numpy().astype(np.float32), gap]
         if not parts:
@@ -174,4 +210,4 @@ def check():
 
 
 if __name__ == "__main__":
-    {"collect": collect, "record": record, "prune": prune, "check": check, "keys": keys}[sys.argv[1] if len(sys.argv) > 1 else "check"]()
+    {"collect": collect, "record": record, "prune": prune, "check": check, "keys": keys, "redo": redo}[sys.argv[1] if len(sys.argv) > 1 else "check"]()
