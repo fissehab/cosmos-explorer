@@ -199,6 +199,16 @@ body.playing #toast{display:none}
   body.playing #card,body.playing #card:has(details.more[open]){max-height:min(42dvh,calc(100dvh - var(--st) - 376px))}}
 @media (max-width:340px){#ruler{display:none}}
 @media (max-width:760px){#retPill{top:calc(var(--st) + 58px);left:var(--sl);transform:none} body:has(#card details.more[open]) #retPill{display:none} body.ret #toast{top:calc(var(--st) + 106px)}}
+/* ⓘ window: About and Sources tabs; About is cards like LexiMaster's and the Neptic Fathers' */
+#dlg{max-width:min(820px,calc(100% - 32px));padding-top:0}
+#dlgTabs{position:sticky;top:0;z-index:1;display:flex;gap:4px;align-items:center;background:#0d0f1a;padding:12px 0 8px;border-bottom:1px solid var(--line);margin-bottom:4px}
+#dlgTabs [role=tab]{background:none;border-color:transparent} #dlgTabs [role=tab][aria-selected=true]{border-color:var(--sun);color:var(--sun)} #dlgX{margin-left:auto}
+#dlgTabs button:focus-visible,#dlg .abtn:focus-visible{outline:2px solid var(--sun);outline-offset:2px} #pAbout:focus-visible,#pSrc:focus-visible{outline:none}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px} .acard{border:1px solid var(--line);border-radius:10px;padding:4px 16px 8px;background:#11131f} .acard.wide{grid-column:1/-1}
+.acard h3{margin:10px 0 4px} .acard p{line-height:1.55} .about-cols{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+#dlg .abtn{display:inline-block;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:#151828;color:var(--ink);text-decoration:none} #dlg .abtn:hover{border-color:#4a4f70}
+@media (max-width:700px){.about-grid,.about-cols{grid-template-columns:1fr}}
+@media (pointer:coarse){#dlgTabs button,#dlg .abtn,#toSrc{min-height:44px}}
 /* bookmarks panel: a side panel on wide screens, a bottom sheet on phones */
 #bmDlg[open]{display:flex;flex-direction:column;position:fixed;inset:0 0 0 auto;margin:0;width:min(420px,100vw);height:100dvh;max-height:100dvh;max-width:100vw;box-sizing:border-box;border-radius:0;border-width:0 0 0 1px;padding:calc(var(--st) + 12px) 16px calc(var(--sb) + 12px)}
 #bmDlg::backdrop{background:rgba(0,0,0,.35)} .bmTop{display:flex;align-items:center;justify-content:space-between;gap:8px} .bmTop h2{margin:0 auto 0 0;font:600 18px var(--display)}
@@ -235,7 +245,7 @@ body.playing #toast{display:none}
   <a id="bCourse" target="_blank" rel="noopener" href="course/" aria-label="Course" title="Course: How We Know the Cosmos"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.6C6.5 2.4 4.3 2.1 2 2.4v10.4c2.3-.3 4.5 0 6 1.2 1.5-1.2 3.7-1.5 6-1.2V2.4C11.7 2.1 9.5 2.4 8 3.6zM8 3.6V14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="lbl">Course</span></a>
   <a id="bGlory" target="_blank" rel="noopener" href="glory/" aria-label="Natural Contemplation" title="Natural Contemplation: God's glory in creation"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2c1.5 1.8 1.9 2.9 1.9 3.8A1.9 1.9 0 0 1 8 6.9 1.9 1.9 0 0 1 6.1 5c0-.9.4-2 1.9-3.8z" fill="currentColor"/><rect x="5.6" y="8.2" width="4.8" height="6.6" rx=".8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="lbl">Contemplation</span></a>
   <button id="bLearn" aria-expanded="false" aria-controls="pLearn" aria-label="Course and Natural Contemplation" title="Course and Natural Contemplation"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.6C6.5 2.4 4.3 2.1 2 2.4v10.4c2.3-.3 4.5 0 6 1.2 1.5-1.2 3.7-1.5 6-1.2V2.4C11.7 2.1 9.5 2.4 8 3.6zM8 3.6V14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
-  <button id="about" aria-label="Sources, dates and what is real" title="Sources, dates and what is real">ⓘ</button>
+  <button id="about" aria-label="About, sources and what is real" title="About, sources and what is real">ⓘ</button>
 </div>
 <div id="pLearn" class="pop" hidden><a class="learn" href="course/" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.6C6.5 2.4 4.3 2.1 2 2.4v10.4c2.3-.3 4.5 0 6 1.2 1.5-1.2 3.7-1.5 6-1.2V2.4C11.7 2.1 9.5 2.4 8 3.6zM8 3.6V14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span><b>Course</b><br>How We Know the Cosmos</span></a><a class="learn" href="glory/" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2c1.5 1.8 1.9 2.9 1.9 3.8A1.9 1.9 0 0 1 8 6.9 1.9 1.9 0 0 1 6.1 5c0-.9.4-2 1.9-3.8z" fill="currentColor"/><rect x="5.6" y="8.2" width="4.8" height="6.6" rx=".8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span><b>Natural Contemplation</b><br>God's glory in creation</span></a></div>
 <div id="pSearch" class="pop" hidden>
@@ -317,7 +327,35 @@ body.playing #toast{display:none}
   <ul id="szList"></ul>
   <div class="row"><button id="szClose">Close</button></div>
 </dialog>
-<dialog id="dlg">
+<dialog id="dlg" aria-label="About Cosmos explorer">
+  <div id="dlgTabs" role="tablist" aria-label="About this app"><button role="tab" id="tAbout" aria-selected="true" aria-controls="pAbout">About</button><button role="tab" id="tSrc" aria-selected="false" aria-controls="pSrc" tabindex="-1">Sources and what is real</button><button id="dlgX" aria-label="Close">✕</button></div>
+  <div role="tabpanel" id="pAbout" aria-labelledby="tAbout" tabindex="0">
+  <h2>About Cosmos explorer</h2>
+  <div class="about-grid">
+    <section class="acard"><h3>Who I am</h3>
+      <p>I’m Fisseha. I work in data science and artificial intelligence. I studied civil engineering, then earned a master’s in environmental science at the University of Connecticut and a master’s and PhD in atmospheric physics at Johns Hopkins University. Theology has been a parallel path: I hold a master’s in theology from Agora University and am now pursuing a Doctor of Theology (ThD) there, with a particular love for Christian asceticism and mysticism.</p></section>
+    <section class="acard"><h3>Why I built it</h3>
+      <p>Pictures of space are everywhere, but they rarely show the two things hardest to grasp: how big things are, and how far apart. I wanted one place to travel from Earth to the edge of the observable universe at true scale, with every planet where it really is today, and to see at each step how we know what we know and what we still don’t.</p>
+      <p>As our understanding of the cosmos grows, our awe at God’s glory in creation grows with it.</p></section>
+    <section class="acard wide"><h3>What’s inside</h3><div class="about-cols">
+      <p>Six levels, one zoom apart: the solar system, with the planets, moons, dwarf planets and spacecraft where they are on any date from 1800 to 2050; about 109,000 real nearby stars in 3D; the Milky Way; the Local Group; the local universe of galaxies; and the observable universe, out to the oldest light.</p>
+      <p>Pick anything to open its card: its numbers, how we know them, what is still unknown, and its name and story where it has one. Play has a tour, guessing games and things to find. View → Bookmarks saves any view, so you can come back to it with one tap.</p></div></section>
+    <section class="acard"><h3>Honest by design</h3>
+      <p>Everything is drawn at true size and distance unless the bar at the bottom says otherwise. Every picture says what it is: a photo, radar, infrared, data, a model built from measurements, or an illustration. Anything approximate is marked as approximate, and facts that change carry their date.</p>
+      <p><button id="toSrc">Sources and what is real</button></p></section>
+    <section class="acard"><h3>Free for everyone</h3>
+      <p>Cosmos explorer is free for everyone, with no ads, no account and no tracking. Your age (if you enter it in Play), your course progress and your bookmarks stay in your own browser and are never uploaded.</p>
+      <p>You’re welcome to use all of it, and to share it with anyone who is curious, children and adults alike.</p></section>
+    <section class="acard wide"><h3>Learn more</h3><div class="about-cols">
+      <div><p><b>How We Know the Cosmos</b> is a free course of short lessons, from beginner to advanced: how astronomers measure distances, sizes and ages, and what the universe is made of. “Try it in 3D” buttons open each view here.</p>
+        <p><a class="abtn" href="course/" target="_blank" rel="noopener">Open the course<span class="vh"> (opens in a new tab)</span></a></p></div>
+      <div><p><b>Natural Contemplation</b> joins views of the explorer with Scripture and the Church Fathers, keeping science, Scripture and reflection apart.</p>
+        <p><a class="abtn" href="glory/" target="_blank" rel="noopener">Open Natural Contemplation<span class="vh"> (opens in a new tab)</span></a></p></div></div></section>
+    <section class="acard wide"><h3>The code</h3>
+      <p>All of the code is open on GitHub, so anyone can read it and see exactly how each part works. CREDITS.md there lists every picture and data set with its licence.</p>
+      <p><a class="abtn" href="https://github.com/fissehab/cosmos-explorer" target="_blank" rel="noopener noreferrer">See the code on GitHub<span class="vh"> (opens in a new tab)</span></a></p></section>
+  </div></div>
+  <div role="tabpanel" id="pSrc" aria-labelledby="tSrc" tabindex="0" hidden>
   <h2>Sources, dates and what is real</h2>
   <p>Everything here is drawn at true size and true distance unless the bar says otherwise. Behind the solar system is the real sky as Gaia mapped it, kept dim; real stars in 3D arrive with level 2.</p>
   <h3>How to move</h3>
@@ -389,6 +427,7 @@ body.playing #toast{display:none}
   <h3>Course and Natural Contemplation</h3>
   <ul><li>The course "How We Know the Cosmos" (course/) cites its sources at the end of each lesson; its pictures are screenshots of this explorer.</li>
     <li>Natural Contemplation (glory/): meditations that join views of the explorer with Scripture and the Church Fathers. Science, Scripture and reflection are tagged and kept apart; the science comes from this explorer. Scripture quotations are from the Revised Standard Version of the Bible, copyright © 1946, 1952, and 1971 the Division of Christian Education of the National Council of the Churches of Christ in the United States of America. Used by permission. All rights reserved. 1 Enoch and Jubilees: R. H. Charles (1917; 1913), public domain. The further passages shown on each page: Brenton's Septuagint (1851) and the American Standard Version (1901), public domain, from eBible.org. The Fathers and liturgical texts: public-domain translations (mainly the Nicene and Post-Nicene and Ante-Nicene Fathers, 1885-1900, as printed on ccel.org), named on each page. Every quotation is checked against its stored source by tools/glory_check.py.</li></ul>
+  </div>
   <div class="row"><button id="dlgClose">Close</button></div>
 </dialog>
 
@@ -1095,7 +1134,11 @@ $("#now").onclick=()=>{simMs=Date.now();buildOrbits();paused=false;rateIdx=4;set
 const SHEET=matchMedia("(max-width:760px) and (min-height:501px)"),COMPACT=matchMedia("(max-width:760px),(max-height:500px)");
 const sheetSync=()=>{const c=$("#card");document.documentElement.style.setProperty("--sheet",(SHEET.matches&&!c.hidden?c.offsetHeight:0)+"px");};
 new ResizeObserver(sheetSync).observe($("#card"));SHEET.addEventListener("change",sheetSync);
-$("#about").onclick=()=>$("#dlg").showModal();
+/* ⓘ: About and Sources, two tabs (arrow keys, Home and End move between them) */
+function dlgTab(id,focus){for(const[t,p]of[["tAbout","pAbout"],["tSrc","pSrc"]]){const on=t===id,b=$("#"+t);b.setAttribute("aria-selected",String(on));b.tabIndex=on?0:-1;$("#"+p).hidden=!on;}$("#dlg").scrollTop=0;if(focus)$("#"+id).focus();}
+$("#tAbout").onclick=()=>dlgTab("tAbout");$("#tSrc").onclick=()=>dlgTab("tSrc");$("#toSrc").onclick=()=>dlgTab("tSrc",true);$("#dlgX").onclick=()=>$("#dlg").close();
+$("#dlgTabs").onkeydown=e=>{if(!/^(ArrowLeft|ArrowRight|Home|End)$/.test(e.key)||e.target.getAttribute("role")!=="tab")return;e.preventDefault();dlgTab(e.key==="Home"?"tAbout":e.key==="End"?"tSrc":e.target.id==="tAbout"?"tSrc":"tAbout",true);};
+$("#about").onclick=()=>{dlgTab("tAbout");$("#dlg").showModal();$("#tAbout").focus();};
 $("#chip").onclick=()=>{const n=$("#note"),c=$("#chip");n.hidden=!n.hidden;c.setAttribute("aria-expanded",String(!n.hidden));};
 ["pointerdown","wheel","keydown"].forEach(t=>addEventListener(t,()=>{if(performance.now()>1500)hideToast();},{passive:true}));$("#dlgClose").onclick=()=>$("#dlg").close();
 const HEAD={1:"Almost all empty: sunlight needs hours to reach the outer planets.",2:"Our Sun is one ordinary star. The next is 4.2 light-years away.",3:"We live inside this disc and have never seen it from outside.",
