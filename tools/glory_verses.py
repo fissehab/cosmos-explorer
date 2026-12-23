@@ -3,28 +3,29 @@
 its former "Further" list) is shown on the page in full, so no reader has to open a Bible.
 
   python3 tools/glory_verses.py [glory/nc-…html …]   # rebuild the "More from Scripture" block of each page (default: all)
-  python3 tools/glory_verses.py --report             # list each page's references and where their text comes from; change nothing
+  python3 tools/glory_verses.py show "Psalm 19:1-6"  # print a passage, to quote it with <q data-src="web:Psalm 19:1-6">
+  python3 tools/glory_verses.py --report             # list each page's references; change nothing
 
-Translations (the user's choice, 2026-12-22): passages quoted in the meditation itself stay in the RSV (500-verse limit, counted by
-glory_check). Every other passage comes from public-domain texts: the Old Testament from Sir Lancelot Brenton's translation of the
-Septuagint (1851), the Greek Old Testament of the Orthodox Church (Wisdom, Sirach and Baruch: eBible's Brenton file has the King James
-Apocrypha that Bagster printed with it, so they are labelled so); the New Testament, and the few Old Testament verses the Septuagint lacks, from the American Standard Version (1901).
-1 Enoch and Jubilees: R. H. Charles (1917), stored in glory/quotes.json with glory_fetch.py (this tool lists any it still needs).
-Sources: eBible.org's USFM files (eng-Brenton, eng-asv), downloaded once into tools/.pd/ (git-ignored).
+Translation (the user's choice, 2026-12-23: simple modern English): every Bible verse on the site, in Natural Contemplation and in the
+course, is the World English Bible Updated with Deuterocanon (public domain; "LORD" for the divine name), word for word. Its name belongs
+to faithful copies only: never change a word of it. 1 Enoch and Jubilees: R. H. Charles (1917, 1913), stored in glory/quotes.json with
+glory_fetch.py (this tool lists any it still needs).
+Source: eBible.org's USFM file (engwebu), downloaded once into tools/.pd/ (git-ignored). The verses the pages quote or show are stored in
+glory/verses.json; glory_check.py and course_check.py compare every data-src="web:Book C:V-V" with it.
 
-The Septuagint numbers many passages differently (Psalm 19:1 is its Psalm 18:2; Jeremiah 31 is its chapter 38). Each passage is
-matched to Brenton's verses by comparing words with the RSV text of the same passage (fetched into glory/verses.json, never shown):
-the best chapter and verse offset over the passage and its neighbours wins, only in the places the Greek numbering allows (`places`), and
-weak matches are reported for a person to check. A passage whose Greek number differs is headed "Psalm 19:4–6 (Greek 18:5–7)".
-Shown texts are stored in glory/pd.json; glory_check.py verifies them (data-src="lxx:Book C:V-V" or "asv:Book C:V-V").
+Its Old Testament follows the Hebrew. The Septuagint, read in the Orthodox Church, numbers many passages differently (Psalm 19:1 is its
+Psalm 18:2; Jeremiah 31 is its chapter 38), so a passage whose Greek number differs is headed "Psalm 19:4–6 (Greek 18:5–7)". The number is
+found by comparing words with Brenton's translation of the Septuagint (eng-Brenton, used only for this and never shown): the best chapter
+and verse offset over the passage and its neighbours wins, only in the places the Greek numbering allows (`places`). Where the Greek says
+something different, NOTES puts a sentence under the passage.
 """
 import functools, html, json, os, re, subprocess, sys, zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 G = os.path.join(ROOT, "glory"); CACHE = os.path.join(ROOT, "tools", ".pd")
 sys.path.insert(0, os.path.join(ROOT, "tools"))
-PDF = os.path.join(G, "pd.json")
-SRC = {"lxx": ("eng-Brenton", "Septuagint, tr. L. C. L. Brenton (1851)"), "asv": ("eng-asv", "American Standard Version (1901)")}
+VF = os.path.join(G, "verses.json")
+SRC = {"web": "engwebu", "lxx": "eng-Brenton"}; NAME = "World English Bible Updated"
 CODES = {"Genesis": "GEN", "Exodus": "EXO", "Leviticus": "LEV", "Numbers": "NUM", "Deuteronomy": "DEU", "Joshua": "JOS", "Judges": "JDG",
          "Ruth": "RUT", "1 Samuel": "1SA", "2 Samuel": "2SA", "1 Kings": "1KI", "2 Kings": "2KI", "1 Chronicles": "1CH", "2 Chronicles": "2CH",
          "Ezra": "EZR", "Nehemiah": "NEH", "Esther": "EST", "Job": "JOB", "Psalm": "PSA", "Proverbs": "PRO", "Ecclesiastes": "ECC",
@@ -38,10 +39,8 @@ CODES = {"Genesis": "GEN", "Exodus": "EXO", "Leviticus": "LEV", "Numbers": "NUM"
          "1 Peter": "1PE", "2 Peter": "2PE", "1 John": "1JN", "2 John": "2JN", "3 John": "3JN", "Jude": "JUD", "Revelation": "REV"}
 NT = set(list(CODES)[list(CODES).index("Matthew"):])
 LXX_CODE = {"Daniel": "DAG", "Esther": "ESG", "Nehemiah": "EZR"}   # Brenton: Greek Daniel and Esther; Nehemiah is inside 2 Esdras (chapters 11-23)
-# In these books eBible's Brenton file carries the King James Apocrypha, not Brenton's own translation. Compared word by word with eBible's
-# KJV (2026-12-23), and seen in two scans of Bagster's edition of Brenton with the Apocrypha (archive.org).
-KJV_APOCRYPHA = ("Tobit", "Judith", "Wisdom", "Sirach", "Baruch", "1 Maccabees", "2 Maccabees", "Prayer of Manasseh", "Song of the Three Young Men")
-KJV_NAME = "King James Apocrypha, as printed with Brenton's Septuagint"
+# Numbered alike in Brenton's file and in English Bibles (Song of the Three apart: see greek_ref)
+DEUTERO = ("Tobit", "Judith", "Wisdom", "Sirach", "Baruch", "1 Maccabees", "2 Maccabees", "Prayer of Manasseh", "Song of the Three Young Men")
 ENOCH = ("1 Enoch", "Jubilees")
 BOOK_RE = "|".join(sorted([re.escape(b) for b in CODES if b not in ("Psalm",)] + ["Psalms?", "1 Enoch", "Enoch", "Jubilees"], key=len, reverse=True))
 # "Psalm 19 (18):1–6", "Romans 1:20", "Jubilees 2:9; 6:32–38", "Isaiah 40:12, 22, 26", "Sirach 43:1-5"
@@ -85,7 +84,7 @@ def key(vs):
 _bibles = {}
 def bible(t):
     if t in _bibles: return _bibles[t]
-    name = SRC[t][0]; os.makedirs(CACHE, exist_ok=True); z = os.path.join(CACHE, name + "_usfm.zip")
+    name = SRC[t]; os.makedirs(CACHE, exist_ok=True); z = os.path.join(CACHE, name + "_usfm.zip")
     if not os.path.exists(z):
         subprocess.run(["curl", "-sSfL", "-o", z, f"https://ebible.org/Scriptures/{name}_usfm.zip"], check=True)
     books = {}
@@ -97,6 +96,7 @@ def bible(t):
     _bibles[t] = books; return books
 
 def clean_usfm(t):
+    t = re.sub(r"(?m)^\\(?:s|ms|is|sp|d|r|mt|qa|cl|cp)\d* .*$", " ", t)                                 # headings and titles are not the verse
     t = re.sub(r"\\f .*?\\f\*", " ", t, flags=re.S); t = re.sub(r"\\x .*?\\x\*", " ", t, flags=re.S)   # footnotes, cross-references
     t = re.sub(r"\\\+?w ([^|\\]*)(?:\|[^\\]*)?\\\+?w\*", r"\1", t)                              # \w word|strong="…"\w*
     t = re.sub(r"\\\+?(add|nd|wj|qs|tl|sc|bd|it|em)\*?", "", t)                                 # character styles: keep the words
@@ -127,33 +127,26 @@ def sim(a, b):
     A, B = words(a), words(b)
     return len(A & B) / ((len(A) * len(B)) ** .5) if A and B else 0
 
-RSV_CACHE = os.path.join(CACHE, "rsv_match.json")   # RSV text used only for matching: never published
+def web(b, c, v):
+    """One verse of the World English Bible Updated. It numbers the Song of the Three as verses 24-90 of Greek Daniel 3, where the hymn
+    (Song 1:29 on) stands one verse later than in most Greek Bibles: "sun and moon" (Song 1:40, Greek 3:62) is its 3:63."""
+    if b.startswith("Song of the Three"): return bible("web")["DAG"].get(3, {}).get(v + 23, "")
+    return bible("web").get(CODES[b], {}).get(c, {}).get(v, "")
 
-def rsv_verse(b, c, v):
-    import glory_check as gc
-    cache = json.load(open(RSV_CACHE, encoding="utf-8")) if os.path.exists(RSV_CACHE) else {}
-    for k, e in list(gc.VERSES.items()) + list(cache.items()):
-        q = gc.parse_ref(k)
-        if q and q[0] == b and q[1] == c and q[2] <= v <= q[3]: return e["verses"].get(str(v))
-    return None
-
-def rsv_text(vs):
-    """RSV text of a contiguous passage, one string per verse (fetched for matching only; it is not shown)."""
-    import glory_check as gc
-    if any(rsv_verse(*v) is None for v in vs):
-        r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "glory_fetch.py"), "rsv", key(vs)], capture_output=True, text=True)
-        if r.returncode: return None
-        gc.VERSES.clear(); gc.VERSES.update(json.load(open(os.path.join(G, "verses.json"), encoding="utf-8")))
-    t = [rsv_verse(*v) for v in vs]
-    return t if all(t) else None
+def web_text(ref):
+    """{'4': '…', '5': '…'} for 'Psalm 19:4-5'; verses the translation leaves empty (Sirach 17:5, 17:9) are left out."""
+    b, c, a, z = re.match(r"(.+?) (\d+):(\d+)(?:-(\d+))?$", ref).groups()
+    vs = {str(v): web(b, int(c), v) for v in range(int(a), int(z or a) + 1)}
+    if not any(vs.values()): raise SystemExit(f"{ref}: not in the {NAME}")
+    return {k: t for k, t in vs.items() if t}
 
 def psalm_places(p):
-    """Where the Greek Psalter puts RSV Psalm p: [(chapter, allowed verse shifts)…]. The Greek joins 9-10 and 114-115 and divides 116 and
+    """Where the Greek Psalter puts Psalm p: [(chapter, allowed verse shifts)…]. The Greek joins 9-10 and 114-115 and divides 116 and
     147; psalms 11-113 and 117-146 are one lower; a title counted as its own verse (or two) moves the verse numbers up by 0 to 2."""
     title = range(0, 3)
     if p <= 8 or p >= 148: return [(p, title)]
     if p == 9: return [(9, title)]
-    if p == 10: return [(9, range(20, 23))]                       # Psalm 9 has 20 verses in the RSV
+    if p == 10: return [(9, range(20, 23))]                       # Psalm 9 has 20 verses in English Bibles
     if p == 114: return [(113, title)]
     if p == 115: return [(113, range(8, 9))]                      # after the 8 verses of Psalm 114
     if p == 116: return [(114, range(0, 1)), (115, range(-9, -8))]
@@ -161,13 +154,13 @@ def psalm_places(p):
     return [(p - 1, title)]
 
 def places(vs):
-    """Chapters and verse shifts of Brenton's Septuagint in which an RSV passage may be looked for. Near-duplicate verses elsewhere in a
+    """Chapters and verse shifts of Brenton's Septuagint in which a passage may be looked for. Near-duplicate verses elsewhere in a
     book (Psalm 8:4 and 144:3, Job 5:9 and 9:10) must never win, so psalms go only where the Greek Psalter puts them, and elsewhere a single
     verse stays in its own chapter unless the two divide the book differently (Joel, Malachi, Jeremiah)."""
     b, c, a = vs[0]
     chs = bible("lxx")[LXX_CODE.get(b, CODES[b])]
     if b == "Song of the Three Young Men": return [(3, range(-a, 100))]
-    if b in KJV_APOCRYPHA: return [(c, range(0, 1))]              # printed with the numbers the RSV uses
+    if b in DEUTERO: return [(c, range(0, 1))]              # the same numbers
     if b == "Psalm": return psalm_places(c)
     if b == "Nehemiah": return [(c + 10, range(-2, 3))]           # eBible's Brenton prints Ezra and Nehemiah as one book: 2 Esdras 11-23
     if b == "Joel" and c == 2 and a >= 28: return [(3, range(-27, -26))]
@@ -177,42 +170,35 @@ def places(vs):
     if b == "Jeremiah" or len(vs) > 1: return [(x, range(-12, 13)) for x in sorted(chs)]   # Jeremiah 25-51 stands in another order in the Greek
     return [(c, range(-12, 13))] if c in chs else []
 
-# Read by a person in Brenton's text: the Greek words differ too much from the RSV for the word count, but the verse is the same one.
+# Read by a person in Brenton's text: the Greek words differ too much from the Hebrew for the word count, but the verse is the same one.
 NOT_IN_GREEK = {("Jeremiah", 33, v) for v in range(14, 27)}   # Brenton's chapter 40, which is this one, ends at verse 13
-CONFIRMED = {"Job 38:7", "Malachi 3:6", "Joel 2:31", "Nehemiah 9:6", "Micah 5:2"}
+CONFIRMED = {"Job 38:7", "Malachi 3:6", "Joel 2:31", "Nehemiah 9:6", "Micah 5:2", "Micah 5:2-4"}
 
-def match_lxx(vs, own=None):
-    """Best Brenton (chapter, first verse, last verse) for an RSV passage, with per-verse scores. own: the passage's words in the RSV's
-    numbering, one string a verse (default: the RSV itself, fetched if need be)."""
+def match_lxx(vs):
+    """Best Brenton (chapter, first verse, last verse) for a passage in the usual English numbering, with per-verse scores."""
     b = vs[0][0]; book = bible("lxx").get(LXX_CODE.get(b, CODES[b]))
-    if not book: return None
-    rsv = own or rsv_text(vs)
-    if not rsv:   # e.g. the RSV omits Sirach 17:5 and 17:9: take the Septuagint's own numbering, flagged for checking
-        c, a = vs[0][1], vs[0][2]; z = vs[-1][2]
-        if c in book and any(v in book[c] for v in range(a, z + 1)): return (0, c, a, z, [0.0] * len(vs), "same-numbering")
-        return None
-    # The place is decided by the passage with its neighbours (six verses each side, from the ASV, which is numbered like the RSV),
-    # so a similar verse elsewhere cannot win; the books the ASV lacks are placed by the RSV words of the passage alone.
+    own = [web(*v) for v in vs]
+    if not book or not all(own): return None
+    # The place is decided by the passage with its neighbours (six verses each side), so a similar verse elsewhere cannot win.
     n = len(vs); c0 = vs[0][1]; first = vs[0][2]
-    asv = bible("asv").get(CODES[b], {}).get(c0)
-    near = {v: t for v, t in asv.items() if first - 6 <= v <= first + n + 5} if asv else {first + i: t for i, t in enumerate(rsv)}
+    near = {v: web(b, c0, v) for v in range(first - 6, first + n + 6) if web(b, c0, v)}
     best = None
     for c, shifts in places(vs):
         for d in shifts:
             if first + d not in book.get(c, {}): continue
             tot = (sum(sim(t, book[c].get(v + d, "")) for v, t in near.items())
-                   + 2 * sum(sim(t, book[c].get(first + i + d, "")) for i, t in enumerate(rsv))   # the passage itself counts most
+                   + 2 * sum(sim(t, book[c].get(first + i + d, "")) for i, t in enumerate(own))   # the passage itself counts most
                    + (0.05 if c == c0 else 0) + (0.05 if d == 0 else 0))
             if best is None or tot > best[0]: best = (tot, c, first + d, first + d + n - 1)
     if not best: return None
     tot, c, a, z = best
-    return tot, c, a, z, [sim(rsv[i], book[c].get(a + i, "")) for i in range(n)]
+    return tot, c, a, z, [sim(own[i], book[c].get(a + i, "")) for i in range(n)]
 
 GREEK_BOOK = {"1 Samuel": "1 Kingdoms", "2 Samuel": "2 Kingdoms", "1 Kings": "3 Kingdoms", "2 Kings": "4 Kingdoms",   # Brenton's titles: Kings I-IV
               "Nehemiah": "2 Esdras", "Song of the Three Young Men": "Daniel"}
 
 def greek_num(vs, place):
-    """'18:5–7' (or '3 Kingdoms 8:27') when the Greek numbers a passage otherwise than the RSV, else ''. place: (chapter, first, last)."""
+    """'18:5–7' (or '3 Kingdoms 8:27') when the Greek numbers a passage otherwise, else ''. place: (chapter, first, last)."""
     b, c, a = vs[0]; z = vs[-1][2]; g = GREEK_BOOK.get(b)
     if not place or (not g and tuple(place) == (c, a, z)): return ""
     gc_, ga, gz = place
@@ -220,19 +206,18 @@ def greek_num(vs, place):
 
 @functools.lru_cache(None)
 def greek_ref(ref):
-    """What stands in brackets after an RSV reference: 'Greek 18:5–7', 'Greek 3 Kingdoms 8:27', 'not in the Greek' or '' (the same number,
+    """What stands in brackets after a reference: 'Greek 18:5–7', 'Greek 3 Kingdoms 8:27', 'not in the Greek' or '' (the same number,
     or a New Testament, Enoch or Jubilees passage). Computed from Brenton's text, one run of verses at a time."""
     out = []
     for _, vs in refs_in(ref):
         if vs[0][0] in NT or vs[0][0] in ENOCH: return ""
-        if vs[0][0] in KJV_APOCRYPHA and not vs[0][0].startswith("Song"): continue   # the same numbers
+        if vs[0][0] in DEUTERO and not vs[0][0].startswith("Song"): continue   # the same numbers
         runs = []
         for v in vs:
             if runs and v[1] == runs[-1][-1][1] and v[2] == runs[-1][-1][2] + 1: runs[-1].append(v)
             else: runs.append([v])
         for r in runs:
-            asv = [bible("asv").get(CODES[r[0][0]], {}).get(c, {}).get(v) for _, c, v in r]   # so that this needs no RSV download
-            m = match_lxx(r, asv if all(asv) else None)
+            m = match_lxx(r)
             out.append(greek_num(r, m[1:4]) if m and trusted(r, m) else None)
     if not any(x is None or x for x in out): return ""
     if None in out: return "not in the Greek" if set(vs) <= NOT_IN_GREEK else ""
@@ -246,42 +231,14 @@ def trusted(vs, m):
     """Is a match strong enough to print?"""
     b = vs[0][0]; avg = sum(m[4]) / len(m[4])
     same = m[1] == vs[0][1] and m[2] == vs[0][2]                          # the Septuagint numbers it the same way
-    if key(vs) in CONFIRMED or b == "Psalm" or b in KJV_APOCRYPHA: return True   # psalms: the place is fixed by the Greek Psalter's own order
+    if key(vs) in CONFIRMED or b == "Psalm" or b in DEUTERO: return True   # psalms: the place is fixed by the Greek Psalter's own order
     if not same and b not in ("Psalm", "Joel", "Malachi", "Nehemiah", "Song of the Three Young Men") and avg < 0.45: return False   # e.g. Jeremiah 33:14-26 is not in the Greek
     return avg >= 0.25 or (same and avg >= 0.1)                           # weak single verses are reported below for a person to check
 
 # ---------- texts for a page ----------
-def pd_entry(vs, store, report):
-    """Text to show for an RSV-numbered passage that is not quoted in the RSV on the page: (data-src, display label, note, text)."""
-    b = vs[0][0]; k = key(vs)
-    if k in store: e = store[k]; return e
-    if b in NT:
-        t = "asv"; c, a, z = vs[0][1], vs[0][2], vs[-1][2]; sc = None
-    else:
-        m = match_lxx(vs)
-        if m and trusted(vs, m):
-            t = "lxx"; _, c, a, z, sc = m[:5]
-        else:
-            t = "asv"; c, a, z = vs[0][1], vs[0][2], vs[-1][2]; sc = m[4] if m else None
-            report.append(f"   {k}: no clear Septuagint match (scores {[round(x, 2) for x in sc] if sc else '-'}): ASV used")
-    code = (LXX_CODE.get(b, CODES[b]) if t == "lxx" else CODES[b])
-    if t == "asv" and b == "Song of the Three Young Men": return None
-    if code not in bible(t) or c not in bible(t)[code]:
-        report.append(f"   {k}: no text found ({t} {code} {c}; RSV fetch or Septuagint match failed)"); return None
-    chap = bible(t)[code][c]
-    nums = [x[2] for x in vs] if (t == "asv") else [v for v in range(a, z + 1) if v in chap]   # the Greek may lack a verse (Sirach 17:5, 9)
-    if t == "lxx" and len(nums) < z - a + 1: report.append(f"   {k}: the Septuagint has no verse {sorted(set(range(a, z + 1)) - set(nums))}; shown without it")
-    verses = {str(v): chap.get(v, "") for v in nums}
-    if not all(verses.values()): report.append(f"   {k}: missing verse in {t}"); return None
-    src_ref = f"{ {'Song of the Three Young Men': 'Daniel', 'Nehemiah': '2 Esdras'}.get(b, b)} {c}:{a}" + (f"-{z}" if z != a else "") if t == "lxx" else k
-    if t == "asv": src_ref = k
-    e = {"translation": t, "ref": k, "src": src_ref, "verses": verses, "scores": [round(x, 2) for x in sc] if sc else None,
-         "source": f"https://ebible.org/{SRC[t][0]}/"}
-    if t == "lxx" and greek_num(vs, (c, a, z)): e["greek"] = greek_num(vs, (c, a, z))
-    if t == "lxx" and b in KJV_APOCRYPHA: e["wording"] = KJV_NAME
-    store[k] = e
-    if t == "lxx" and sc and (min(sc) < 0.2 or sum(sc) / len(sc) < 0.35): report.append(f"   {k} → Septuagint {src_ref}: check (scores {e['scores']})")
-    return e
+def web_entry(vs):
+    """A passage to show in "More from Scripture"."""
+    return {"translation": "web", "ref": key(vs), "verses": web_text(key(vs))}
 
 def esc(t): return html.escape(t, quote=False)
 
@@ -321,11 +278,11 @@ def page_text_refs(src):
         out += refs_in(html.unescape(tok))
     return out
 
-def shown_on_page(src, store):
-    """Verses whose text the page already shows: RSV quotations, Charles quotations of 1 Enoch/Jubilees, and this tool's own block."""
+def shown_on_page(src):
+    """Verses whose text the page already shows: quotations, Charles's 1 Enoch and Jubilees, and this tool's own block."""
     import glory_check as gc
     shown = set()
-    for r in re.findall(r'data-src="rsv:([^"]+)"', src): shown |= gc.rsv_verses(r)
+    for r in re.findall(r'data-src="web:([^"]+)"', src): shown |= gc.ref_verses(r)
     q = json.load(open(os.path.join(G, "quotes.json"), encoding="utf-8"))
     for k in re.findall(r'data-src="q:([^"]+)"', src):
         x = q.get(k)
@@ -333,16 +290,16 @@ def shown_on_page(src, store):
             for _, vs in refs_in(f'{x["author"]} {x["section"]}'): shown |= set(vs)
     return shown
 
-def build(path, store, report, write=True):
+def build(path, report, write=True):
     src = open(path, encoding="utf-8").read()
     # a page keeps the references of its block (they began as its "Further" list); delete an entry from the block to drop one
     old = re.search(r"(?s)<!-- scripture:begin.*?<!-- scripture:end -->", src)
-    kept = [html.unescape(re.sub(r"<[^>]+>", "", x)) for x in re.findall(r'<p class="vref">(.*?)<span', old.group(0))] if old else []
+    kept = [html.unescape(re.sub(r"<[^>]+>", "", x)) for x in re.findall(r'<p class="vref">(.*?)(?:<span|</p>)', old.group(0))] if old else []
     body = re.sub(r"(?s)<!-- scripture:begin.*?<!-- scripture:end -->\s*", "", src, count=1) if old else src  # with the whitespace after it, so a rebuild changes nothing
     # the old "Further:" list and any BibleGateway links count as references too
     further = [html.unescape(re.sub(r"<[^>]+>", "", x)) for x in re.findall(r'<a class="sref"[^>]*>(.*?)</a>', body, flags=re.S)]
     refs = page_text_refs(body) + [r for f in further + kept for r in refs_in(f)]
-    shown = shown_on_page(body, store)
+    shown = shown_on_page(body)
     need, seen, charles = [], set(), []
     for lab, vs in refs:
         if vs[0][0] in ENOCH:
@@ -362,7 +319,7 @@ def build(path, store, report, write=True):
             run.append(v)
         if run: need.append(run)
         seen |= set(miss)
-    entries = [e for e in (pd_entry(vs, store, report) for vs in need) if e]
+    entries = [web_entry(vs) for vs in need]
     q = json.load(open(os.path.join(G, "quotes.json"), encoding="utf-8"))
     for qid, vs in charles:
         x = q[qid]; entries.append({"translation": "q", "qid": qid, "ref": f'{x["author"]} {x["section"]}', "text": x["text"],
@@ -374,13 +331,11 @@ def build(path, store, report, write=True):
         if t == "q":
             items.append(f'  <div class="vv" id="{vid(e["ref"])}"><p class="vref">{esc(lab)} <span class="tr">{esc(e["note"])}</span></p><blockquote class="word pd" data-src="q:{e["qid"]}"><p>{esc(e["text"])}</p></blockquote></div>')
             continue
-        b, vs = re.match(r"(.+?) \d", e["ref"]).group(1), refs_in(e["ref"])[0][1]
-        g = greek_ref(e["ref"]); gk = f' <span class="gk">({esc(g)})</span>' if g else ""
-        note = "ASV" if t == "asv" else "King James Apocrypha" if b in KJV_APOCRYPHA else "Septuagint, Brenton"
-        note = f'{gk} <span class="tr">{note}</span>'
+        vs = refs_in(e["ref"])[0][1]; g = greek_ref(e["ref"])
+        note = f' <span class="gk">({esc(g)})</span>' if g else ""
         after = "".join(NOTES[v] for v in vs if v in NOTES)
         vv = " ".join(f'<sup class="v">{n}</sup>{esc(x)}' for n, x in sorted(e["verses"].items(), key=lambda kv: int(kv[0])))
-        items.append(f'  <div class="vv" id="{vid(e["ref"])}"><p class="vref">{esc(lab)}{note}</p><blockquote class="word pd" data-src="{t}:{esc(e["ref"])}"><p>{vv}</p></blockquote>{after}</div>')
+        items.append(f'  <div class="vv" id="{vid(e["ref"])}"><p class="vref">{esc(lab)}{note}</p><blockquote class="word pd" data-src="web:{esc(e["ref"])}"><p>{vv}</p></blockquote>{after}</div>')
     block = ""
     if items:
         block = ('<!-- scripture:begin (built by tools/glory_verses.py: to drop a passage delete its entry and rebuild; never edit a text) -->\n'
@@ -402,29 +357,33 @@ def build(path, store, report, write=True):
     if body != src: open(path, "w", encoding="utf-8").write(body)
     return entries, refs
 
-# A few verses need a word of explanation under them (the owner's ruling, review of December 2026)
-NOTES = {("Proverbs", 8, 22): '<p>St Athanasius read "made me" of the humanity the Son took for us, <q data-src="q:athanasius-ca-2-45">not as signifying the Essence of His Godhead</q> (<cite>Against the Arians</cite> II.45) [7].</p>'}
+# A few verses need a word of explanation under them (the owner's ruling, review of December 2026), most often because the Greek Old
+# Testament says something else. Each was read in Brenton's translation (2026-12-23); keep to what the Greek says, in our own words.
+def _n(t): return f'<p class="nc-tr">{t}</p>'
+NOTES = {("Proverbs", 8, 22): _n('For "possessed me" the Greek Old Testament reads "made me". St Athanasius understood those words of the humanity the Son took for us, <q data-src="q:athanasius-ca-2-45">not as signifying the Essence of His Godhead</q> (<cite>Against the Arians</cite> II.45) [7].'),
+         ("Exodus", 3, 14): _n('In the Greek, God says that he is "the Being", the One who is.'),
+         ("Exodus", 33, 18): _n("In the Greek, Moses asks God to show him himself."),
+         ("Job", 38, 7): _n("The Greek says that when the stars were made, all God's angels praised him."),
+         ("Psalm", 8, 2): _n('For "established strength" the Greek reads "perfected praise".'),
+         ("Psalm", 90, 12): _n("The Greek differs here. It asks God to make his right hand known, and those whose hearts are taught wisdom."),
+         ("Psalm", 104, 4): _n('The Greek reads "angels" for "messengers" and "spirits" for "winds". The Letter to the Hebrews quotes it that way.'),
+         ("Psalm", 131, 2): _n("The Greek differs here. The singer says it would be a sin not to be humble, and to lift up his soul."),
+         ("Isaiah", 40, 13): _n('For "the LORD\'s Spirit" the Greek reads "the mind" of the Lord, as St Paul quotes it.')}
 
 def intro(entries):
     """What the passages of a page are and how they are numbered: only what is true of this page."""
     bk = [re.match(r"(.+?) \d", e["ref"]).group(1) for e in entries]
-    kj = [b for b in ("Wisdom", "Sirach", "Baruch") if any(x == b and e["translation"] == "lxx" for x, e in zip(bk, entries))]
-    tr = [e["translation"] for e in entries]
-    out = ["Every passage this meditation mentions, in full."]
-    if any(t == "lxx" and b not in KJV_APOCRYPHA for t, b in zip(tr, bk)):
-        out.append("Old Testament: the Septuagint, the Greek Old Testament read in the Orthodox Church, in Brenton's translation (1851).")
-    if kj:
-        names = kj[0] if len(kj) == 1 else ", ".join(kj[:-1]) + " and " + kj[-1]
-        out.append(f"{names}: the King James Apocrypha, as printed with Brenton's Septuagint. The Orthodox churches read {'this book' if len(kj) == 1 else 'these books'} as Scripture.")
-    lost = [e["ref"].replace("-", "–") for e, t in zip(entries, tr) if t == "asv" and re.match(r"(.+?) \d", e["ref"]).group(1) not in NT]
-    if lost: out.append(f"{' and '.join(lost)}: not in the Septuagint, so from the American Standard Version.")
-    if any(t == "asv" and b in NT for t, b in zip(tr, bk)): out.append("New Testament: the American Standard Version (1901).")
-    if "q" in tr: out.append("1 Enoch and Jubilees: R. H. Charles." if len({b for b, t in zip(bk, tr) if t == "q"}) > 1 else f"{next(b for b, t in zip(bk, tr) if t == 'q')}: R. H. Charles.")
+    out = [f"Every passage this meditation mentions, in full, from the {NAME}."]
+    dc = [b for b in DEUTERO if b in bk]
+    if dc: out.append(f"The Orthodox churches read {dc[0] if len(dc) == 1 else ', '.join(dc[:-1]) + ' and ' + dc[-1]} as Scripture.")
+    ch = [b for b in ENOCH if b in bk]
+    if ch: out.append(f"{' and '.join(ch)}: R. H. Charles.")
     out.append("All are in the public domain.")
+    if any(b not in NT and b not in ENOCH and b not in DEUTERO for b in bk): out.append("The Old Testament here follows the Hebrew. The Greek Old Testament, read in the Orthodox Church, sometimes differs; a note says so where it matters here.")
     if any(greek_ref(e["ref"]).startswith("Greek") for e in entries): out.append("</p>\n  <p class=\"nc-tr\">" + NUMBERS)
     return '<p class="nc-tr">' + " ".join(out).replace(" </p>", "</p>") + "</p>"
 
-NUMBERS = ("Numbers follow the RSV; the Greek numbers stand in brackets where they differ. "
+NUMBERS = ("Numbers follow the Hebrew; the Greek numbers stand in brackets where they differ. "
            "In the Greek, most psalms are one number lower, and verses are often one higher.")
 
 def link_refs(src, ids, entries):
@@ -455,39 +414,23 @@ def link_refs(src, ids, entries):
         out.append(REF.sub(rep, tok))
     return head + "".join(out)
 
-def prune_rsv():
-    """Keep in glory/verses.json (published with the site) only RSV passages some page quotes; move the rest to the private cache.
-    The RSV notice allows 500 verses: verses fetched only to match the Septuagint's numbering must not be published."""
-    import glob, glory_check as gc
-    used = set()
-    for f in glob.glob(os.path.join(G, "nc-*.html")) + glob.glob(os.path.join(ROOT, "course", "*.html")):   # the course quotes the RSV too
-        for r in re.findall(r'data-src="rsv:([^"]+)"', open(f, encoding="utf-8").read()): used |= gc.rsv_verses(r)
-    vf = os.path.join(G, "verses.json"); store = json.load(open(vf, encoding="utf-8"))
-    cache = json.load(open(RSV_CACHE, encoding="utf-8")) if os.path.exists(RSV_CACHE) else {}
-    keep = {}
-    for k, e in store.items():
-        q = gc.parse_ref(k)
-        if q and any((q[0], q[1], v) in used for v in range(q[2], q[3] + 1)): keep[k] = e
-        else: cache[k] = e
-    os.makedirs(CACHE, exist_ok=True)
-    json.dump(cache, open(RSV_CACHE, "w", encoding="utf-8"), indent=1, ensure_ascii=False, sort_keys=True)
-    json.dump(keep, open(vf, "w", encoding="utf-8"), indent=1, ensure_ascii=False, sort_keys=True)
-    n = sum(len(e["verses"]) for e in keep.values())
-    print(f"glory/verses.json: {len(keep)} RSV passages ({n} verses stored) kept for the pages' quotations; {len(cache)} match-only passages in tools/.pd/")
+def store():
+    """Write glory/verses.json: the exact text of every passage the pages and the course quote or show."""
+    import glob
+    refs = {html.unescape(r) for f in glob.glob(os.path.join(G, "nc-*.html")) + glob.glob(os.path.join(ROOT, "course", "*.html"))
+            for r in re.findall(r'data-src="web:([^"]+)"', open(f, encoding="utf-8").read())}
+    json.dump({r: {"translation": NAME, "verses": web_text(r)} for r in refs}, open(VF, "w", encoding="utf-8"), indent=1, ensure_ascii=False, sort_keys=True)
+    print(f"glory/verses.json: {len(refs)} passages from the {NAME}")
 
 def main(argv):
     import glob
+    if argv[:1] == ["show"]: return print("\n".join(f"{k} {t}" for k, t in web_text(argv[1]).items()))
     files = [a for a in argv if a.endswith(".html")] or sorted(glob.glob(os.path.join(G, "nc-*.html")))
-    store = json.load(open(PDF, encoding="utf-8")) if os.path.exists(PDF) else {}
     report = []
     for f in files:
-        entries, refs = build(f, store, report, write="--report" not in argv)
-        n = sum(len(e.get("verses", {})) for e in entries)
-        print(f"{os.path.basename(f)}: {len(refs)} references; {len(entries)} passages ({n} verses) shown from "
-              f"{sum(e['translation'] == 'lxx' for e in entries)} Septuagint, {sum(e['translation'] == 'asv' for e in entries)} ASV")
-    if "--report" not in argv:
-        json.dump(store, open(PDF, "w", encoding="utf-8"), indent=1, ensure_ascii=False, sort_keys=True)
-        prune_rsv()
+        entries, refs = build(f, report, write="--report" not in argv)
+        print(f"{os.path.basename(f)}: {len(refs)} references; {len(entries)} passages ({sum(len(e.get('verses', {})) for e in entries)} verses) shown")
+    if "--report" not in argv: store()
     print("\n".join(report) or "no problems")
 
 if __name__ == "__main__":

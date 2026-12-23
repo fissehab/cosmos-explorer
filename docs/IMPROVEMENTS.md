@@ -197,17 +197,17 @@ Open:
 - Phones: Saturn's view now draws about 60k triangles (13 more moons); shape models show only above 5 px.
 
 ## Natural Contemplation (2026-12-22)
-- `glory/`: 16 meditations (four parts, Earth to the Transfiguration), each joining a view of the explorer with RSV Scripture (incl. the Orthodox deuterocanon and the Ethiopian 1 Enoch and Jubilees), the Fathers and monastics, Ponder, unscored check questions and a prayer. Quiet reading mode (on by default) and read-aloud from `course.js`.
-- Verification: `tools/glory_fetch.py` stores every source text (RSV from BibleGateway; Fathers from CCEL's unrevised NPNF/ANF, since New Advent's copies are re-edited); `tools/glory_check.py` compares every quotation with its source and checks structure, links, style, theology phrases and the 500-verse RSV limit.
+- `glory/`: 16 meditations (four parts, Earth to the Transfiguration), each joining a view of the explorer with Scripture (incl. the Orthodox deuterocanon and the Ethiopian 1 Enoch and Jubilees), the Fathers and monastics, Ponder, unscored check questions and a prayer. Quiet reading mode (on by default) and read-aloud from `course.js`.
+- Verification: `tools/glory_fetch.py` stores every source text (Fathers from CCEL's unrevised NPNF/ANF, since New Advent's copies are re-edited); `tools/glory_check.py` compares every quotation with its source and checks structure, links, style, and theology phrases.
 - Theme (user): our awe at God's glory grows as our knowledge of the cosmos grows; no patristic quotation that rests on corrected science.
 - App: the `#bGlory` link after Course; on phones ≤ 480 px both fold into a Learn popover. `ret=nc-…` returns to `glory/` ("← Back to meditation"). The Back pill on portrait tablets (761-1080 px) moved left of the tools (it overlapped them at 768-820 px); Course and Contemplation are icon-only below 1281 px so the pill always fits.
-- Open: a reader's review by Orthodox clergy (Eastern and Oriental) before wider sharing; written permission from the NCC if the RSV quotations ever pass 500 verses.
-- Self-contained pages (user): every passage a meditation mentions is shown in full in its "More from Scripture" section (before the prayer), with RSV for the meditation's own quotations (159 verses, limit 500) and Brenton's Septuagint (1851) / ASV (1901) for the rest (`tools/glory_verses.py`, matched to RSV numbering by word comparison; the weak matches were checked by eye). References in the text link to their passage.
-- Reviews: two independent theology reviewers and one science/UX reviewer; their fixes are in the pages. Open for a human reader: the Septuagint renders some verses quite differently from the Hebrew-based RSV (e.g. Psalm 131:2, Job 38:7); that is the Greek text the Orthodox Church reads, shown as such.
+- Open: a reader's review by Orthodox clergy (Eastern and Oriental) before wider sharing.
+- Self-contained pages (user): every passage a meditation mentions is shown in full in its "More from Scripture" section (before the prayer) (`tools/glory_verses.py`). References in the text link to their passage.
+- Reviews: two independent theology reviewers and one science/UX reviewer; their fixes are in the pages.
 
 ## Course side module "Stars, omens and fate" (2026-12-22)
 - Eleven lessons (`course/sf-l1`…`sf-l11`): sky stories, planets as gods, Mesopotamian omens, the turn to fate and horoscopes, the birth chart (with a date tool, `course/sf-sun.js`, that stores nothing), reasoning with every number shown (lesson 6), the tests and the question of freedom (lesson 7), then Scripture, the Church Fathers and canons, the "gospel in the stars" theory, and a pastoral page, labelled as a faith perspective.
-- Quotations checked against stored sources by `tools/course_check.py` (shared stores with Natural Contemplation); the RSV limit counts both. Written by five writers from one brief, then an independent review.
+- Quotations checked against stored sources by `tools/course_check.py` (shared stores with Natural Contemplation). Written by five writers from one brief, then an independent review.
 - Open points for a human reader: the meaning of "genealogy" in Trullo 61; whether the Oriental Orthodox canon collections (Fetha Nagast) name astrology; the identification of Gregory of Nyssa's "metropolis of Bithynia"; Pingree's against Mak's date for the Yavanajātaka.
 
 ## Bookmarks (2026-12-22)
@@ -242,5 +242,5 @@ Limits and ideas:
 103 findings, all worked through; `docs/REVIEW-2026-12.md` keeps the list, the evidence and what was done. Still open, because they need the owner or new sources:
 - ⬜ A licence for the project's own code and text.
 - ⬜ A priest's or theologian's reading of the reworded meditation passages (nc-03, 04, 08, 09, 14, 16).
-- ⬜ A scan of the 1851 Brenton volume, to confirm the King James Apocrypha label.
+- ✅ Modern English (user, 2026-12-23): every Bible verse on the site is now the World English Bible Updated (public domain), replacing the RSV, Brenton's Septuagint, the King James Apocrypha and the ASV. Sentences and questions that leaned on the old wording were adjusted; notes mark where the Greek Old Testament differs.
 - ⬜ Published distances for the star-forming clouds still marked "estimated".

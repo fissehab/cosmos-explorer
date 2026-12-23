@@ -19,7 +19,7 @@
   const BOOK="(?:[1-4] )?(?:[A-Z][a-z]+)(?: of [A-Z][a-z]+)?";   // "Psalm 19:1–6 (Greek 18:2–7)" and the older "Psalm 19 (18):1–6" → "Psalm 19, verses 1 to 6"
   const refs=t=>t.replace(/ \(Greek \d+(?::\d+(?:\s*[–-]\s*\d+)?)?\)/g,"").replace(new RegExp("\\b("+BOOK+") (\\d+)(?: \\(\\d+\\))?:(\\d+)\\s*[–-]\\s*(\\d+)","g"),"$1 $2, verses $3 to $4")
     .replace(new RegExp("\\b(?!(?:At|From|To|By|Until|Before|After|About|Around)\\b)("+BOOK+") (\\d+)(?: \\(\\d+\\))?:(\\d+)(?!\\d| ?UTC)","g"),"$1 $2, verse $3").replace(/\b([1-4]) (Enoch|Kings|Samuel|Chronicles|Corinthians|Thessalonians|Timothy|Peter|John|Esdras|Maccabees)\b/g,(m,n,b)=>["","First","Second","Third","Fourth"][n]+" "+b);
-  const ear=t=>(" "+refs(String(t).replace(/<[^>]+>/g," "))+" ")
+  const ear=t=>(" "+refs(String(t).replace(/<[^>]+>/g," "))+" ").replace(/\bLORD\b/g,"Lord").replace(/\bGOD\b/g,"God")
     .replace(/([⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g,m=>{const n=[...m].map(c=>SUP[c]).join("");return n==="2"?" squared ":n==="3"?" cubed ":" to the power "+n+" ";})
     .replace(/[₀-₉]/g,c=>" "+(c.charCodeAt(0)-8320)).replace(/\bH\s?0\b/g,"H-nought")
     .replace(/[✓✕◇◆▶∑✦→←↑↓▾⚠⌖●○]/g," ").replace(/\s*·\s*/g,", ").replace(/\s\/\s*(?=[A-Z])/g,", ").replace(/≈/g," about ").replace(/~\s*/g,"about ").replace(/≤/g," at most ").replace(/≥/g," at least ").replace(/−/g,"-")

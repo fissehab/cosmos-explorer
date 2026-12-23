@@ -42,22 +42,22 @@ const LESSONS=[
 /* Natural Contemplation (glory/): the same pages, contents and progress, with their own list and store */
 const NC_PARTS={1:"Earth and its lights",2:"Order, distance and the stars",3:"Galaxies, the unseen and the edge",4:"Christ, the Word and the Light"};
 const NC=[
- ["nc-01-heavens","The heavens are telling",1,17],
- ["nc-02-earth-home","Earth, a home made to be lived in",1,26],
+ ["nc-01-heavens","The heavens declare",1,17],
+ ["nc-02-earth-home","Earth, a home made to be lived in",1,25],
  ["nc-03-lights-seasons","Lights for signs and seasons",1,26],
  ["nc-04-moon-times","The moon and the appointed times",1,31],
- ["nc-05-order-law","Order and law in the heavens",2,27],
- ["nc-06-scale-voyager","Emptiness and scale",2,28],
+ ["nc-05-order-law","Order and law in the heavens",2,26],
+ ["nc-06-scale-voyager","Emptiness and scale",2,27],
  ["nc-07-stars-by-name","He calls the stars by name",2,24],
  ["nc-08-pleiades-orion","The Pleiades and Orion",2,20],
- ["nc-09-light-time","Light and time: seeing the past",2,20],
+ ["nc-09-light-time","Light and time: seeing the past",2,19],
  ["nc-10-milky-way","The Milky Way and our smallness",3,24],
- ["nc-11-galaxies","Galaxies beyond counting",3,22],
+ ["nc-11-galaxies","Galaxies beyond counting",3,21],
  ["nc-12-unseen","What cannot be seen",3,23],
- ["nc-13-edge","The edge of what can be seen",3,29],
- ["nc-14-hold-together","All things hold together",4,25],
+ ["nc-13-edge","The edge of what can be seen",3,28],
+ ["nc-14-hold-together","All things hold together",4,24],
  ["nc-15-star-bethlehem","The star and the Sun of righteousness",4,23],
- ["nc-16-tabor-light","Created light and the light of Tabor",4,32]
+ ["nc-16-tabor-light","Created light and the light of Tabor",4,31]
 ].map(([slug,title,module,min])=>({slug,title,track:"N",module,min}));
 const isNC=document.body.dataset.series==="nc";
 const LIST=isNC?NC:LESSONS,MODS=isNC?NC_PARTS:MODULES,TRK=isNC?{N:"Meditations"}:TRACKS;

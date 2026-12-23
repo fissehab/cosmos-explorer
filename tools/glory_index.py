@@ -11,8 +11,8 @@ G = os.path.join(ROOT, "glory")
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 from glory_verses import with_greek
 FONT = "../fonts/fonts.css"   # served from this site; see fonts/README.md
-RSV = ("Scripture quotations are from the Revised Standard Version of the Bible, copyright © 1946, 1952, and 1971 the Division of Christian "
-       "Education of the National Council of the Churches of Christ in the United States of America. Used by permission. All rights reserved.")
+BIBLE = ('Scripture quotations are from the World English Bible Updated, a modern English translation in the public domain. '
+         'Text: <a href="https://ebible.org/engwebu/">ebible.org/engwebu</a>.')
 def nc_list():
     js = open(os.path.join(ROOT, "course", "course.js"), encoding="utf-8").read()
     parts = dict((int(k), v) for k, v in re.findall(r'(\d):"([^"]+)"', js[js.index("NC_PARTS"):js.index("const NC=")]))
@@ -42,7 +42,7 @@ def head(title, desc, slug):
 <nav id="toc" aria-label="Contents"></nav>
 '''
 
-FOOT = '<footer class="c-foot">Part of <a href="../">Cosmos explorer</a>. Scripture: Revised Standard Version (notice on the <a href="./#credits">home page</a>). Progress is kept only in this browser.</footer>\n</body></html>\n'
+FOOT = '<footer class="c-foot">Part of <a href="../">Cosmos explorer</a>. Scripture: World English Bible Updated (see the <a href="./#credits">home page</a>). Progress is kept only in this browser.</footer>\n</body></html>\n'
 
 def sync_minutes():
     """Set each meditation's minutes in course.js from its length: slow reading (130 words a minute) plus about 3 minutes to look."""
@@ -69,10 +69,10 @@ def main():
         f = os.path.join(G, s + ".html")
         if not os.path.exists(f): continue
         src = open(f, encoding="utf-8").read()
-        q = re.findall(r'data-src="rsv:([^"]+)"', src)
+        q = re.findall(r'data-src="web:([^"]+)"', src)
         enoch = re.findall(r'data-src="q:([^"]+)"', src)
-        # passages shown in full in the "More from Scripture" block (Septuagint, ASV, Charles), with their anchors
-        block = [(html.unescape(lab).replace("–", "-").strip(), "#" + i) for i, lab in re.findall(r'<div class="vv" id="([^"]+)"><p class="vref">(.*?) <span', src)]   # the span holds the Greek number or the translation
+        # passages shown in full in the "More from Scripture" block (Bible, Charles), with their anchors
+        block = [(html.unescape(lab).replace("–", "-").strip(), "#" + i) for i, lab in re.findall(r'<div class="vv" id="([^"]+)"><p class="vref">(.*?) ?(?:<span|</p>)', src)]   # a span holds the Greek number or the translator
         used[s] = (sorted(set(q), key=book_key), block, enoch)
     quotes = json.load(open(os.path.join(G, "quotes.json"), encoding="utf-8")) if os.path.exists(os.path.join(G, "quotes.json")) else {}
     tot = sum(m for *_, m in rows)
@@ -94,7 +94,7 @@ def main():
  </section>
  <section aria-labelledby="voices"><h2 id="voices">Three voices, kept apart</h2>
   <div class="nc-voices"><p><span class="tag data">Measured</span> <span class="tag photo">Photo</span> <span class="tag model">Model</span> Science: what has been measured, and how sure we are. The numbers come from the explorer.</p>
-  <p><span class="tag scripture">Scripture</span> The Word of God, quoted exactly from the Revised Standard Version (1 Enoch and Jubilees from R. H. Charles's translations; further passages from Brenton's Septuagint, the King James Apocrypha printed with it, and the American Standard Version).</p>
+  <p><span class="tag scripture">Scripture</span> The Word of God, quoted exactly from the World English Bible Updated, in modern English (1 Enoch and Jubilees from R. H. Charles's translations).</p>
   <p><span class="tag reflect">Reflection</span> Meditation: the Fathers, the monastics, the Church's prayers, and our own reflection.</p></div>
   <p>Science does not prove God, and these pages never read modern science back into a verse. The heavens do not compel faith; to those who believe, they declare the glory of the One who made them. Where Christians or scholars disagree, the page says so. The pages are written for all Christians, with respect for every visitor.</p>
  </section>''')
@@ -108,8 +108,7 @@ def main():
   <p>The meditations draw on the whole Bible as the Orthodox churches read it, Eastern and Oriental. That includes books such as Wisdom, Sirach, Baruch and the Song of the Three Young Men, which the Orthodox churches count as Scripture. It also includes 1 Enoch and Jubilees, which are in the canon of the Ethiopian and Eritrean Orthodox Tewahedo churches; the epistle of Jude quotes Enoch (Jude 14–15). Each page names the book it quotes. See the <a href="scripture.html">Scripture index</a>.</p>
  </section>
  <section class="sources" aria-labelledby="credits"><h2 id="credits">Credits</h2><ul class="small">
-  <li>{RSV}</li>
-  <li>“More from Scripture”, Old Testament: <i>The Septuagint Version of the Old Testament</i>, tr. Sir Lancelot C. L. Brenton (London: Samuel Bagster and Sons, 1851). Wisdom, Sirach and Baruch there are the King James Apocrypha, as printed with Brenton’s Septuagint, not Brenton’s own translation. New Testament, and the verses of Jeremiah 33 that the Septuagint lacks: American Standard Version (1901). Texts: <a href="https://ebible.org/eng-Brenton/">ebible.org/eng-Brenton</a> and <a href="https://ebible.org/eng-asv/">ebible.org/eng-asv</a>, public domain.</li>
+  <li>{BIBLE} Its Old Testament follows the Hebrew. The Greek Old Testament (the Septuagint), read in the Orthodox Church, sometimes differs; notes on the pages say so where it matters.</li>
   <li>1 Enoch and Jubilees: R. H. Charles, <i>The Book of Enoch</i> (London: SPCK, 1917) and <i>The Book of Jubilees</i>, in <i>The Apocrypha and Pseudepigrapha of the Old Testament</i> (Oxford: Clarendon Press, 1913), public domain.</li>
   <li>The Fathers: <i>Nicene and Post-Nicene Fathers</i> and <i>Ante-Nicene Fathers</i>, edited by Philip Schaff, Henry Wace and others (1885–1900), public domain; texts as given on each page.</li>
   <li>Further reading: St Maximus the Confessor, <i>On the Cosmic Mystery of Jesus Christ: Selected Writings</i>, tr. Paul M. Blowers and Robert Louis Wilken (St Vladimir’s Seminary Press, 2003), the classic statement of the theme of these pages: all things hold together in Christ.</li>
@@ -132,7 +131,7 @@ def main():
         by.append((s, t, q, r))
     def link(ref): return html.escape(with_greek(ref))
     o = [head("Scripture index · Natural Contemplation", "Every passage of Scripture quoted or cited in the Natural Contemplation meditations.", "scripture")]
-    o.append(' <main id="main" class="lesson">\n <p class="kicker">Reference</p>\n <h1>Scripture index</h1>\n <p>Every passage of Scripture given in the meditations, in the order of the Bible, with the meditations that give it. Passages in bold are quoted in a meditation itself (from the Revised Standard Version); the others are given in full in a meditation’s “More from Scripture” section. Those come from Brenton’s Septuagint (1851), the King James Apocrypha printed with it (Wisdom, Sirach and Baruch) and the American Standard Version (1901); 1 Enoch and Jubilees from R. H. Charles (1917 and 1913).</p>\n <p>Numbers follow the RSV; the Greek numbers stand in brackets where they differ. In the Greek, most psalms are one number lower, and verses are often one higher. The Greek calls 1 and 2 Kings the third and fourth books of Kingdoms.</p>')
+    o.append(' <main id="main" class="lesson">\n <p class="kicker">Reference</p>\n <h1>Scripture index</h1>\n <p>Every passage of Scripture given in the meditations, in the order of the Bible, with the meditations that give it. Passages in bold are quoted in a meditation itself; the others are given in full in a meditation’s “More from Scripture” section. All are from the World English Bible Updated; 1 Enoch and Jubilees from R. H. Charles (1917 and 1913).</p>\n <p>Numbers follow the Hebrew; the Greek numbers stand in brackets where they differ. In the Greek, most psalms are one number lower, and verses are often one higher. The Greek calls 1 and 2 Kings the third and fourth books of Kingdoms.</p>')
     allrefs = sorted(set(allq) | set(allr), key=book_key)
     cur = None
     for ref in allrefs:
@@ -145,7 +144,7 @@ def main():
         txt = f"<b>{link(ref)}</b>" if ref in allq else link(ref)
         o.append(f'   <li>{txt}: ' + ", ".join(f'<a href="{s}.html{a}">{html.escape(t)}</a>' for s, t, a in seen) + "</li>")
     if cur: o.append("  </ul>")
-    o.append(f' <section class="sources"><h2>Notice</h2><p class="small">{RSV}</p></section>\n </main>')
+    o.append(f' <section class="sources"><h2>Notice</h2><p class="small">{BIBLE}</p></section>\n </main>')
     o.append(FOOT)
     open(os.path.join(G, "scripture.html"), "w", encoding="utf-8").write("\n".join(o))
     print(f"glory/index.html ({len(rows)} meditations), glory/scripture.html ({len(allrefs)} passages from {len(used)} pages)")

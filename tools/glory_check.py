@@ -1,19 +1,18 @@
 #!/usr/bin/env python3
 """Check the Natural Contemplation pages (glory/): structure, every quotation against its stored source, every
-Scripture reference, the RSV quotation limit, the style and theology rules, and (with --links) every link into the app.
+Scripture reference, the style and theology rules, and (with --links) every link into the app.
 
   python3 tools/glory_check.py                 # every meditation in glory/
   python3 tools/glory_check.py glory/nc-01-heavens.html --links
-  python3 tools/glory_check.py --count         # RSV verses quoted across the section (permission limit: 500)
 
-Quotations: every <blockquote> and every <q> must carry data-src="rsv:Book C:V-V" or data-src="q:<id>" (an entry in
+Quotations: every <blockquote> and every <q> must carry data-src="web:Book C:V-V" (glory/verses.json) or data-src="q:<id>" (an entry in
 glory/quotes.json). Their text (verse numbers <sup class="v">, footnote marks <sup class="fn">, <footer> and
 .fnote removed) must equal the stored source; "…" marks an omission, and then each part must appear in the source, in order.
-References: every RSV quotation has its book, chapter and verse in the page's visible text (not only in data-src or under Sources), and every
+References: every Bible quotation has its book, chapter and verse in the page's visible text (not only in data-src or under Sources), and every
 visible reference the Greek numbers otherwise shows that number: "Psalm 19:4–6 (Greek 18:5–7)", inside brackets "(Psalm 74:17, Greek 73:17)".
 Questions: each option is a <span class="c-opt">; over all pages no letter is right more than 50% of the time, and the right option is the
 longest in at most 45%.
-Store sources with tools/glory_fetch.py. Exit code 1 on any ERROR.
+Store sources with tools/glory_verses.py (Bible) and tools/glory_fetch.py (the rest). Exit code 1 on any ERROR.
 """
 import glob, html, json, os, re, sys
 from html.parser import HTMLParser
@@ -22,7 +21,6 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 G = os.path.join(ROOT, "glory")
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 VERSES = json.load(open(os.path.join(G, "verses.json"), encoding="utf-8")) if os.path.exists(os.path.join(G, "verses.json")) else {}
-PD = json.load(open(os.path.join(G, "pd.json"), encoding="utf-8")) if os.path.exists(os.path.join(G, "pd.json")) else {}
 QUOTES = json.load(open(os.path.join(G, "quotes.json"), encoding="utf-8")) if os.path.exists(os.path.join(G, "quotes.json")) else {}
 MAXW = 20
 REF = re.compile(r"^(.+?) (\d+):(\d+)(?:-(\d+))?$")
@@ -45,15 +43,15 @@ def parse_ref(r):
     if not m: return None
     return m.group(1), int(m.group(2)), int(m.group(3)), int(m.group(4) or m.group(3))
 
-def rsv_text(ref):
-    """Joined RSV text for ref, from any stored range of the same chapter that contains it."""
+def bible_text(ref):
+    """Joined Bible text for ref, from any stored range of the same chapter that contains it."""
     p = parse_ref(ref)
     if not p: return None
     b, c, a, z = p
     for k, v in VERSES.items():
         q = parse_ref(k)
         if q and q[0] == b and q[1] == c and q[2] <= a and z <= q[3]:
-            return " ".join(v["verses"][str(n)] for n in range(a, z + 1))
+            return " ".join(v["verses"][str(n)] for n in range(a, z + 1) if str(n) in v["verses"])
     return None
 
 def matches(page, src, excerpt=False):
@@ -104,32 +102,26 @@ class P(HTMLParser):
         if tags & {"script", "style", "nav", "header", "footer", "title", "svg"} or flat & {"sources", "nc-more", "kicker", "tag", "srefs"}: return
         s.prose.append(d)
 
-def rsv_verses(ref):
+def ref_verses(ref):
     p = parse_ref(ref)
     return {(p[0], p[1], v) for v in range(p[2], p[3] + 1)} if p else set()
 
 def check_quotes(p):
     """Compare every <blockquote>/<q> of a parsed page (class P) with its stored source. Also used by course_check."""
-    E, rsv_used = [], set()
+    E = []
     for q in p.quotes:
         s, t = q["src"], q["text"]
         if not s: E.append(f"<{q['tag']}> without data-src: “{norm(t)[:60]}…”"); continue
-        if s.startswith("rsv:"):
-            ref = s[4:]; txt = rsv_text(ref)
-            if txt is None: E.append(f"RSV {ref} not stored (python3 tools/glory_fetch.py rsv \"{ref}\")"); continue
-            if not matches(t, txt, q["tag"] == "q"): E.append(f"RSV {ref} differs from the source:\n        page:   {strip_q(norm(t))[:160]}\n        source: {norm(txt)[:160]}")
-            rsv_used |= rsv_verses(ref)
-        elif s.startswith(("lxx:", "asv:")):
-            t0, ref = s.split(":", 1); e = PD.get(ref)
-            if not e or e["translation"] != t0: E.append(f"{t0} {ref} not stored (python3 tools/glory_verses.py)"); continue
-            txt = " ".join(v for _, v in sorted(e["verses"].items(), key=lambda kv: int(kv[0])))
-            if not matches(t, txt): E.append(f"{t0} {ref} differs from the stored text")
+        if s.startswith("web:"):
+            ref = s[4:]; txt = bible_text(ref)
+            if txt is None: E.append(f"{ref} not stored (python3 tools/glory_verses.py)"); continue
+            if not matches(t, txt, q["tag"] == "q"): E.append(f"{ref} differs from the source:\n        page:   {strip_q(norm(t))[:160]}\n        source: {norm(txt)[:160]}")
         elif s.startswith("q:"):
             k = s[2:]
             if k not in QUOTES: E.append(f"quotation {k} not stored (tools/glory_fetch.py text …)"); continue
             if not matches(t, QUOTES[k]["text"], q["tag"] == "q"): E.append(f"quotation {k} differs from the source:\n        page:   {strip_q(norm(t))[:160]}")
         else: E.append("unknown data-src " + s)
-    return E, rsv_used
+    return E
 
 MAX_LETTER, MAX_LONGEST = .50, .45
 
@@ -140,15 +132,15 @@ def visible_text(src):
     return m, norm(re.sub(r"\s+([,;:.?!)])", r"\1", html.unescape(re.sub(r"<[^>]+>", " ", m))))
 
 def check_refs(src):
-    """Every RSV quotation has a visible reference; every reference shows its Greek number where that differs."""
+    """Every Bible quotation has a visible reference; every reference shows its Greek number where that differs."""
     import glory_verses as gv
     E = []; m, t = visible_text(src)
     t = t.replace("Wisdom of Solomon", "Wisdom").replace("Song of the Three Young Men 1:", "Song 1:")
     seen = {v for _, vs in gv.refs_in(t) for v in vs}
     if "Song 1:" in t: seen |= {("Song of the Three Young Men", 1, int(v)) for v in re.findall(r"Song 1:(\d+)", t)}
-    for ref in dict.fromkeys(re.findall(r'<(?:q|blockquote)[^>]*data-src="rsv:([^"]+)"', m)):
-        if not rsv_verses(ref) & seen: E.append(f"RSV {ref} is quoted without a visible reference: add ({ref.replace('-', '–')}) after it")
-    if os.path.exists(os.path.join(gv.CACHE, gv.SRC["lxx"][0] + "_usfm.zip")):   # needs Brenton's text (tools/glory_verses.py downloads it)
+    for ref in dict.fromkeys(re.findall(r'<(?:q|blockquote)[^>]*data-src="web:([^"]+)"', m)):
+        if not ref_verses(ref) & seen: E.append(f"{ref} is quoted without a visible reference: add ({ref.replace('-', '–')}) after it")
+    if os.path.exists(os.path.join(gv.CACHE, gv.SRC["lxx"] + "_usfm.zip")):   # needs Brenton's text (tools/glory_verses.py downloads it)
         for mm in gv.REF.finditer(t):
             g = gv.greek_ref(mm.group(0).replace("–", "-"))
             if g and not re.match(r"(?:, | \()" + re.escape(g), t[mm.end():]): E.append(f"{mm.group(0)}: show the Greek number ({g})")
@@ -170,6 +162,16 @@ def check_quiz(src):
         Q.append((right, size[k] == max(size) and size.count(size[k]) == 1))
     return E, Q
 
+OLD = re.compile(r"\b(thee|thou|thy|thine|ye|hath|hast|doth|dost|saith|unto|shalt|wilt|begat)\b", re.I)
+
+def check_store():
+    """glory/verses.json is the translation word for word (when its file is in tools/.pd) and holds no old English."""
+    import glory_verses as gv
+    E = [f"{k}: old English in a Bible verse" for k, e in VERSES.items() if OLD.search(" ".join(e["verses"].values()))]
+    if os.path.exists(os.path.join(gv.CACHE, gv.SRC["web"] + "_usfm.zip")):
+        E += [f"{k}: glory/verses.json is not the {gv.NAME}'s text" for k, e in VERSES.items() if e["verses"] != gv.web_text(k)]
+    return E
+
 QUIZ = []
 
 def lint(path):
@@ -186,13 +188,13 @@ def lint(path):
         if c not in p.cls_seen: E.append("missing " + what)
     order = [src.find(f'class="nc-sec {c}') for c in ("nc-look", "nc-see", "nc-word", "nc-reflect", "nc-ponder")]
     if -1 not in order and order != sorted(order): E.append("sections out of order (Look, What we see, The Word, Reflection, Ponder)")
-    for need in ("How we know", "What we don't know", "Revised Standard Version of the Bible, copyright © 1946, 1952, and 1971",
+    for need in ("How we know", "What we don't know", "Scripture quotations are from the World English Bible Updated",
                  'class="tag scripture"', 'class="tag reflect"'):
         if need not in src.replace("’", "'"): E.append("missing: " + need)
     nchk = src.count("<details", src.find('class="co check"')) if 'class="co check"' in src else 0
     if not 2 <= nchk <= 4: E.append(f"{nchk} check questions (want 2-4)")
     # quotations
-    qe, rsv_used = check_quotes(p); E += qe
+    E += check_quotes(p)
     E += check_refs(src)
     ze, zq = check_quiz(src); E += ze; QUIZ.extend(zq)
     # references
@@ -201,17 +203,13 @@ def lint(path):
             label = norm("".join(txt))
             import glory_verses as gv
             if not gv.refs_in(label) and not re.match(r"^(.+?) (\d+)$", label): E.append("bad Scripture reference: " + label)
-            if "biblegateway.com" in href and "version=RSV" not in href: E.append("reference link not to the RSV: " + label)
             if href.startswith("#"):
                 if href[1:] not in p.ids: E.append("reference link to a missing passage: " + href)
-            elif not re.match(r"https://(www\.biblegateway\.com/passage/\?search=|www\.pseudepigrapha\.com/|archive\.org/)", href): E.append("reference link host: " + href[:70])
+            elif not re.match(r"https://(www\.pseudepigrapha\.com/|archive\.org/)", href): E.append("reference link host: " + href[:70])
         if href.startswith("../#") and "btn-3d" in cls and "ret=" not in href: E.append("Look link without ret=: " + href)
     # self-contained: every passage the page mentions shows its words on the page (the user's rule)
     import glory_verses as gv
-    shown = gv.shown_on_page(src, PD)
-    for e in PD.values():
-        if f'data-src="{e["translation"]}:{e["ref"]}"' in src:
-            for _, vs in gv.refs_in(e["ref"]): shown |= set(vs)
+    shown = gv.shown_on_page(src)
     for lab, vs in gv.page_text_refs(re.sub(r"(?s)<!-- scripture:begin.*?<!-- scripture:end -->", "", src)):
         miss = [v for v in vs if v not in shown]
         if miss: E.append(f"{lab}: its words are not on the page (python3 tools/glory_verses.py {os.path.basename(path)})")
@@ -236,23 +234,18 @@ def lint(path):
         if 'alt="' not in tag: E.append("img without alt")
         for u in re.findall(r'(?:src|srcset)="([^"\s,]+)', tag):
             if not os.path.exists(os.path.normpath(os.path.join(G, u))): E.append("missing image " + u)
-    return E, W, re.findall(r'href="(\.\./#[^"]+)"', src), rsv_used
+    return E, W, re.findall(r'href="(\.\./#[^"]+)"', src)
 
 def main(argv):
     files = [a for a in argv if a.endswith(".html")] or sorted(glob.glob(os.path.join(G, "nc-*.html")))
-    tot, urls, rsv = 0, set(), set()
+    tot, urls = 0, set()
     for f in files:
-        e, w, u, r = lint(f); tot += len(e); urls |= set(u); rsv |= r
-        if "--count" in argv: continue
+        e, w, u = lint(f); tot += len(e); urls |= set(u)
         print(f"== {os.path.basename(f)}: {len(e)} error(s), {len(w)} warning(s)")
         for x in e: print("   ERROR", x)
         for x in w: print("   WARN ", x)
-    for cf in glob.glob(os.path.join(ROOT, "course", "*.html")):   # the course quotes the RSV too: one limit for the site
-        for ref in re.findall(r'data-src="rsv:([^"]+)"', open(cf, encoding="utf-8").read()): rsv |= rsv_verses(ref)
-    if "--count" in argv or not [a for a in argv if a.endswith(".html")]:
-        print(f"RSV verses quoted across the site (Natural Contemplation and the course): {len(rsv)} (limit without written permission: 500)")
-        if len(rsv) > 500: print("   ERROR over the RSV limit"); tot += 1
-    if QUIZ and "--count" not in argv and len(files) > 3:
+    for x in check_store(): print("   ERROR", x); tot += 1
+    if QUIZ and len(files) > 3:
         n = len(QUIZ); by = {c: sum(q[0] == c for q in QUIZ) for c in sorted({q[0] for q in QUIZ} | set("abc"))}; lg = sum(q[1] for q in QUIZ)
         print(f"Questions: {n}. Right answer: " + ", ".join(f"({c}) {k}" for c, k in by.items()) + f"; the longest option in {lg} ({lg / n:.0%})")
         if max(by.values()) > MAX_LETTER * n: print(f"   ERROR one letter is right in more than {MAX_LETTER:.0%} of the questions"); tot += 1

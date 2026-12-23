@@ -105,7 +105,7 @@ def lint(path):
     # quotations are the source's words, not ours: verified against the stored source, and left out of the style lint
     import glory_check as gc
     gp = gc.P(); gp.feed(src)
-    qe, _ = gc.check_quotes(gp); errs += qe
+    errs += gc.check_quotes(gp)
     if re.search(r'<(blockquote|q)\b(?![^>]*data-src)', src): E("quotation without data-src (store it first: tools/glory_fetch.py)")
     plain = re.sub(r"(?s)<(blockquote|q)\b.*?</\1>|<[^>]+>", " ", src.split('class="sources"')[0])
     runs = re.findall(r"“([^”]+)”", plain) + [x for i, x in enumerate(plain.split('"')) if i % 2 and len(x) < 300]

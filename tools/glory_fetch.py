@@ -1,16 +1,14 @@
 #!/usr/bin/env python3
-"""Fetch and store the exact source text of every quotation used in glory/ (Natural Contemplation).
+"""Fetch and store the exact source text of the Fathers, liturgy, 1 Enoch and Jubilees quoted in glory/ and course/.
+Bible verses are not fetched here: tools/glory_verses.py takes them from the World English Bible Updated.
 
 Nothing is quoted from memory: a page may only quote what this tool fetched, and tools/glory_check.py
 compares every quotation on every page with the stored text, character for character (whitespace and
 quote marks normalised; "…" separates omitted parts, each part must appear in the stored text, in order).
 
-  python3 tools/glory_fetch.py rsv "Psalm 19:1-6"            # RSV from BibleGateway -> glory/verses.json
-  python3 tools/glory_fetch.py rsv "Sirach 43:1-10"
   python3 tools/glory_fetch.py text basil-hex-1-6 URL "START PHRASE" "END PHRASE" \\
         --meta "Basil the Great|Hexaemeron|Homily I.6|tr. Blomfield Jackson|NPNF series 2, vol. 8 (1895)" [--kind father|scripture|liturgy]
-  python3 tools/glory_fetch.py show basil-hex-1-6             # print a stored quotation or verse range
-  python3 tools/glory_fetch.py count                          # RSV verses quoted on the pages (limit 500)
+  python3 tools/glory_fetch.py show basil-hex-1-6             # print a stored quotation
 
 "text" stores everything from START to END inclusive (whitespace normalised) from any public page:
 the NPNF/ANF Fathers (New Advent, CCEL), R. H. Charles's 1 Enoch and Jubilees (sacred-texts.com),
@@ -21,7 +19,7 @@ from html.parser import HTMLParser
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 G = os.path.join(ROOT, "glory")
-VF, QF = os.path.join(G, "verses.json"), os.path.join(G, "quotes.json")
+QF = os.path.join(G, "quotes.json")
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36"
 
 def load(f):
@@ -56,48 +54,6 @@ def norm(t):
     t = re.sub(r"\s+", " ", t).strip()
     return re.sub(r" ([,;:.?!])", r"\1", t)
 
-REF = re.compile(r"^(.+?) (\d+):(\d+)(?:-(\d+))?$")
-
-class BG(HTMLParser):
-    """Collects verse text from a BibleGateway passage: spans with class 'text Book-ch-v', skipping headings,
-    verse/chapter numbers, footnote and cross-reference markers."""
-    def __init__(s):
-        super().__init__(); s.stack = []; s.v = {}; s.cur = []; s.fn = {}; s.infn = None; s.fnbuf = []
-    def handle_starttag(s, t, a):
-        a = dict(a); cls = a.get("class") or ""
-        m = re.match(r"text \S+-(\d+)-(\d+)", cls)
-        skip = t in ("h1", "h2", "h3", "h4") or (t == "sup" and re.search(r"versenum|footnote|crossreference", cls)) or "chapternum" in cls or "indent-1-breaks" in cls
-        s.stack.append((t, m.group(2) if m else None, skip))
-        if t == "li" and (a.get("id") or "").startswith("fen-"): s.infn = a["id"]; s.fnbuf = []
-    def handle_endtag(s, t):
-        while s.stack:
-            tt, _, _ = s.stack.pop()
-            if tt == t: break
-        if t == "li" and s.infn: s.fn[s.infn] = norm(" ".join(s.fnbuf)); s.infn = None
-    def handle_data(s, d):
-        if s.infn: s.fnbuf.append(d)
-        if any(x[2] for x in s.stack): return
-        vs = [x[1] for x in s.stack if x[1]]
-        if vs: s.v.setdefault(int(vs[-1]), []).append(d)
-
-def rsv(ref):
-    m = REF.match(ref.strip())
-    if not m: raise SystemExit("reference must look like 'Psalm 19:1-6' (one chapter)")
-    book, ch, a, b = m.group(1), int(m.group(2)), int(m.group(3)), int(m.group(4) or m.group(3))
-    url = "https://www.biblegateway.com/passage/?search=" + urllib.parse.quote(f"{book} {ch}:{a}-{b}" if b != a else f"{book} {ch}:{a}") + "&version=RSV"
-    page = get(url)
-    body = page[page.find('class="passage-text"'):]
-    body = body[:body.find('class="passage-other-trans"')] if 'class="passage-other-trans"' in body else body
-    p = BG(); p.feed(body)
-    verses = {str(k): norm(" ".join(v)) for k, v in sorted(p.v.items()) if a <= k <= b}
-    if len(verses) != b - a + 1: raise SystemExit(f"got verses {sorted(map(int, verses))}, wanted {a}-{b}: check the book name BibleGateway uses (e.g. 'Sirach', 'Wisdom', 'Baruch', 'Song of the Three Young Men', 'Prayer of Manasseh')")
-    notes = [x for x in p.fn.values() if x]
-    if "Revised Standard Version" not in page: raise SystemExit("page does not say Revised Standard Version")
-    d = load(VF); key = f"{book} {ch}:{a}" + (f"-{b}" if b != a else "")
-    d[key] = {"translation": "RSV", "verses": verses, "footnotes": notes, "url": url, "fetched": time.strftime("%Y-%m-%d")}
-    save(VF, d, key)
-    print(key, "(RSV)"); [print(f" {k} {t}") for k, t in verses.items()]; [print("  note:", n) for n in notes]
-
 def text(qid, url, start, end, meta, kind):
     page = get(url)
     plain = url.split("?")[0].endswith(".txt")                             # archive.org /download/…_djvu.txt: plain text, "<" is literal
@@ -120,20 +76,16 @@ def text(qid, url, start, end, meta, kind):
     save(QF, d, qid); print(qid, "|", " | ".join(x for x in f[:5] if x)); print(q)
 
 def show(k):
-    v, q = load(VF), load(QF)
-    if k in v: print(k, "(RSV)", v[k]["url"]); [print(f" {n} {t}") for n, t in v[k]["verses"].items()]; [print("  note:", n) for n in v[k]["footnotes"]]
-    elif k in q: print(k, q[k]["url"]); print(q[k]["text"])
+    q = load(QF)
+    if k in q: print(k, q[k]["url"]); print(q[k]["text"])
     else: print("not stored:", k)
 
 if __name__ == "__main__":
     a = sys.argv[1:]
     if not a: print(__doc__); sys.exit()
-    if a[0] == "rsv": rsv(a[1])
-    elif a[0] == "text":
+    if a[0] == "text":
         meta = a[a.index("--meta") + 1] if "--meta" in a else ""
         kind = a[a.index("--kind") + 1] if "--kind" in a else "father"
         text(a[1], a[2], a[3], a[4], meta, kind)
     elif a[0] == "show": show(a[1])
-    elif a[0] == "count":
-        import subprocess; subprocess.run([sys.executable, os.path.join(ROOT, "tools", "glory_check.py"), "--count"])
     else: print(__doc__)
