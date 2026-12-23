@@ -176,9 +176,9 @@ Three senior educators (a professor, a museum educator, an instructional designe
 
 ## Visual richness pass (2026-12-22)
 
-Done (approved plan: all three tiers; about 50 MB of new files, all lazy-loaded):
+Done (approved plan: all three tiers; about 45 MB of new files, all lazy-loaded):
 - **Pictures** at true size and sky orientation, one fade rule (`photoTick`): 31 nebulae, clusters and star-forming regions (Gaia-checked placements), 25 galaxies (16 turned face-on onto their measured discs, 9 facing Earth), the EHT black holes at true size (Sgr A* at level 3, M87* at level 5, each with its polarised picture as a second view), 4 galaxy clusters, 10 deep fields and lenses (level 6 by redshift and angle), 6 photographed planetary systems at their stars, 5 star-surface pictures (Betelgeuse, Antares, R Doradus, π1 Gruis, Mira).
-- **Models from measurements**: 158 stars as spheres at their measured size and temperature (7 fast rotators squashed and gravity-darkened), 12 double stars with the companion on its ORB6 orbit, 557 dwarf galaxies as glows at their LVDB size and shape, up to 110 nearby 2MRS galaxies as type illustrations at their measured size and tilt, the Milky Way's thick disc, halo, dust lanes and 2,000+ WISE H II regions.
+- **Models from measurements**: 158 stars as spheres at their measured size and temperature (7 fast rotators squashed and gravity-darkened), 12 double stars with the companion on its ORB6 orbit, 557 dwarf galaxies as glows at their LVDB size and shape, up to 110 nearby 2MRS galaxies as type illustrations at their measured size and tilt, the Milky Way's thick disc, halo, dust lanes and 1,433 WISE H II regions with measured distances.
 - **Solar system**: 24 small-body shape models, Lutetia, 9 moon maps (Cassini, Voyager 2: unseen parts left black), Haumea's measured ellipsoid and ring, Quaoar's two rings, Gonggong and Orcus, 4 spacecraft models (Europa Clipper, JUICE, Lucy, Psyche).
 - **Honesty**: new tags `model` and `ir`; radio pictures tagged as rebuilt from data; every file in `tools/visuals/*.json`, CREDITS.md and the Sources dialog.
 
