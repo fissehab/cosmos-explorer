@@ -199,6 +199,31 @@ body.playing #toast{display:none}
   body.playing #card,body.playing #card:has(details.more[open]){max-height:min(42dvh,calc(100dvh - var(--st) - 376px))}}
 @media (max-width:340px){#ruler{display:none}}
 @media (max-width:760px){#retPill{top:calc(var(--st) + 58px);left:var(--sl);transform:none} body:has(#card details.more[open]) #retPill{display:none} body.ret #toast{top:calc(var(--st) + 106px)}}
+/* ⓘ window: About and Sources tabs; About is cards like LexiMaster's and the Neptic Fathers' */
+#dlg{max-width:min(820px,calc(100% - 32px));padding-top:0}
+#dlgTabs{position:sticky;top:0;z-index:1;display:flex;gap:4px;align-items:center;background:#0d0f1a;padding:12px 0 8px;border-bottom:1px solid var(--line);margin-bottom:4px}
+#dlgTabs [role=tab]{background:none;border-color:transparent} #dlgTabs [role=tab][aria-selected=true]{border-color:var(--sun);color:var(--sun)} #dlgX{margin-left:auto}
+#dlgTabs button:focus-visible,#dlg .abtn:focus-visible{outline:2px solid var(--sun);outline-offset:2px} #pAbout:focus-visible,#pSrc:focus-visible{outline:none}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px} .acard{border:1px solid var(--line);border-radius:10px;padding:4px 16px 8px;background:#11131f} .acard.wide{grid-column:1/-1}
+.acard h3{margin:10px 0 4px} .acard p{line-height:1.55} .about-cols{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+#dlg .abtn{display:inline-block;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:#151828;color:var(--ink);text-decoration:none} #dlg .abtn:hover{border-color:#4a4f70}
+@media (max-width:700px){.about-grid,.about-cols{grid-template-columns:1fr}}
+@media (pointer:coarse){#dlgTabs button,#dlg .abtn,#toSrc{min-height:44px}}
+/* bookmarks panel: a side panel on wide screens, a bottom sheet on phones */
+#bmDlg[open]{display:flex;flex-direction:column;position:fixed;inset:0 0 0 auto;margin:0;width:min(420px,100vw);height:100dvh;max-height:100dvh;max-width:100vw;box-sizing:border-box;border-radius:0;border-width:0 0 0 1px;padding:calc(var(--st) + 12px) 16px calc(var(--sb) + 12px)}
+#bmDlg::backdrop{background:rgba(0,0,0,.35)} .bmTop{display:flex;align-items:center;justify-content:space-between;gap:8px} .bmTop h2{margin:0 auto 0 0;font:600 18px var(--display)}
+.bmPriv{font-size:13px;margin:8px 0 0} #bmWarn{margin:8px 0 0;font-size:13px;color:var(--sun)} #bmEmpty{font-size:14px} #bmEmpty:empty{display:none}
+#bmList{list-style:none;margin:8px 0 0;padding:0;overflow:auto;flex:1 1 auto;min-height:0}
+#bmList li{display:grid;grid-template-columns:96px 1fr;gap:6px 10px;padding:10px 2px;border-top:1px solid var(--line)}
+.bmTh{width:96px;height:60px;border-radius:6px;object-fit:cover;background:#151828;display:block} .bmMain{min-width:0}
+.bmName{background:none;border:0;padding:2px 0;text-align:left;font-weight:600;font-size:15px;line-height:1.3;color:var(--ink);overflow-wrap:anywhere;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.bmName:hover{text-decoration:underline} .bmName:focus-visible,.bmAct button:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+.bmMeta{font-size:12px;color:var(--dim)} .bmNote{margin:4px 0 0;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere} .bmIn{display:block;width:100%;box-sizing:border-box;cursor:text;margin-top:2px}
+.bmAct{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px} .bmAct button{font-size:12px;padding:3px 8px} .bmAct button:disabled{opacity:.35;cursor:default}
+#bmStat{min-height:1.3em;font-size:13px;margin:8px 0 0} #bmStat:empty{margin:0;min-height:0}
+@media (max-height:500px){#bmDlg[open]{padding-top:calc(var(--st) + 8px);padding-bottom:calc(var(--sb) + 6px)} .bmPriv{margin-top:4px} #bmList li{padding:6px 2px}} #bmStat input{width:100%;box-sizing:border-box;cursor:text;margin-top:4px} #bmStat button{font-size:13px;padding:2px 10px}
+@media (pointer:coarse){.bmAct button,#bmStat button,#bmClose,#bmSaveP{min-height:40px;min-width:40px}}
+@media (max-width:760px) and (min-height:501px){#bmDlg[open]{inset:auto 0 0 0;width:100vw;height:auto;max-height:88dvh;border-radius:12px 12px 0 0;border-width:1px 0 0;padding-top:12px}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto;transition:none!important} .lb.pulse{animation:none}}
 </style>
 
@@ -220,7 +245,7 @@ body.playing #toast{display:none}
   <a id="bCourse" target="_blank" rel="noopener" href="course/" aria-label="Course" title="Course: How We Know the Cosmos"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.6C6.5 2.4 4.3 2.1 2 2.4v10.4c2.3-.3 4.5 0 6 1.2 1.5-1.2 3.7-1.5 6-1.2V2.4C11.7 2.1 9.5 2.4 8 3.6zM8 3.6V14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="lbl">Course</span></a>
   <a id="bGlory" target="_blank" rel="noopener" href="glory/" aria-label="Natural Contemplation" title="Natural Contemplation: God's glory in creation"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2c1.5 1.8 1.9 2.9 1.9 3.8A1.9 1.9 0 0 1 8 6.9 1.9 1.9 0 0 1 6.1 5c0-.9.4-2 1.9-3.8z" fill="currentColor"/><rect x="5.6" y="8.2" width="4.8" height="6.6" rx=".8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="lbl">Contemplation</span></a>
   <button id="bLearn" aria-expanded="false" aria-controls="pLearn" aria-label="Course and Natural Contemplation" title="Course and Natural Contemplation"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.6C6.5 2.4 4.3 2.1 2 2.4v10.4c2.3-.3 4.5 0 6 1.2 1.5-1.2 3.7-1.5 6-1.2V2.4C11.7 2.1 9.5 2.4 8 3.6zM8 3.6V14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
-  <button id="about" aria-label="Sources, dates and what is real" title="Sources, dates and what is real">ⓘ</button>
+  <button id="about" aria-label="About, sources and what is real" title="About, sources and what is real">ⓘ</button>
 </div>
 <div id="pLearn" class="pop" hidden><a class="learn" href="course/" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.6C6.5 2.4 4.3 2.1 2 2.4v10.4c2.3-.3 4.5 0 6 1.2 1.5-1.2 3.7-1.5 6-1.2V2.4C11.7 2.1 9.5 2.4 8 3.6zM8 3.6V14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span><b>Course</b><br>How We Know the Cosmos</span></a><a class="learn" href="glory/" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2c1.5 1.8 1.9 2.9 1.9 3.8A1.9 1.9 0 0 1 8 6.9 1.9 1.9 0 0 1 6.1 5c0-.9.4-2 1.9-3.8z" fill="currentColor"/><rect x="5.6" y="8.2" width="4.8" height="6.6" rx=".8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span><b>Natural Contemplation</b><br>God's glory in creation</span></a></div>
 <div id="pSearch" class="pop" hidden>
@@ -235,6 +260,7 @@ body.playing #toast{display:none}
   <div class="l6"><h3>Observable universe</h3><div class="row"><button id="tCmb" aria-pressed="false" title="WMAP's map of the oldest light, drawn on the edge in false colour">Background light map</button></div></div>
   <div class="l3"><h3>Milky Way</h3><div class="row"><button id="tArms" aria-pressed="true" title="Spiral arms where masers have measured them (Reid et al. 2019)">Measured arms</button></div></div>
   <h3>Labels</h3><div class="row" role="group" aria-label="Labels"><button data-lab="0" aria-pressed="true">Key</button><button data-lab="1" aria-pressed="false">All</button><button data-lab="2" aria-pressed="false">None</button></div>
+  <h3>Bookmarks</h3><div class="row"><button id="bSaveV" title="Save exactly what you see, to come back to later">☆ Save this view</button><button id="bBm" aria-haspopup="dialog">Your bookmarks</button></div>
 </div>
 <div id="pPlay" class="pop" hidden>
   <h3>Tour</h3>
@@ -285,6 +311,13 @@ body.playing #toast{display:none}
   <div id="load">Loading imagery…</div>
 </footer>
 
+<dialog id="bmDlg" aria-labelledby="bmH">
+  <div class="bmTop"><h2 id="bmH">Your bookmarks</h2><button id="bmSaveP">☆ Save this view</button><button id="bmClose" aria-label="Close bookmarks">✕</button></div>
+  <p class="dim bmPriv">Saved on this device only. Nothing is sent anywhere.</p>
+  <p id="bmWarn" role="alert" hidden></p>
+  <ul id="bmList" aria-label="Saved views"></ul><p id="bmEmpty" class="dim"></p>
+  <p id="bmStat" role="status"></p><span id="bmHint" class="vh">Press F2 to rename.</span>
+</dialog>
 <dialog id="szDlg" aria-labelledby="szH">
   <h2 id="szH">How big are stars?</h2>
   <p><span class="tag model">Model from measurements</span> True relative sizes. Slide to zoom from the smallest to the largest.</p>
@@ -294,7 +327,35 @@ body.playing #toast{display:none}
   <ul id="szList"></ul>
   <div class="row"><button id="szClose">Close</button></div>
 </dialog>
-<dialog id="dlg">
+<dialog id="dlg" aria-label="About Cosmos explorer">
+  <div id="dlgTabs" role="tablist" aria-label="About this app"><button role="tab" id="tAbout" aria-selected="true" aria-controls="pAbout">About</button><button role="tab" id="tSrc" aria-selected="false" aria-controls="pSrc" tabindex="-1">Sources and what is real</button><button id="dlgX" aria-label="Close">✕</button></div>
+  <div role="tabpanel" id="pAbout" aria-labelledby="tAbout" tabindex="0">
+  <h2>About Cosmos explorer</h2>
+  <div class="about-grid">
+    <section class="acard"><h3>Who I am</h3>
+      <p>I’m Fisseha. I work in data science and artificial intelligence. I studied civil engineering, then earned a master’s in environmental science at the University of Connecticut and a master’s and PhD in atmospheric physics at Johns Hopkins University. Theology has been a parallel path: I hold a master’s in theology from Agora University and am now pursuing a Doctor of Theology (ThD) there, with a particular love for Christian asceticism and mysticism.</p></section>
+    <section class="acard"><h3>Why I built it</h3>
+      <p>Pictures of space are everywhere, but they rarely show the two things hardest to grasp: how big things are, and how far apart. I wanted one place to travel from Earth to the edge of the observable universe at true scale, with every planet where it really is today, and to see at each step how we know what we know and what we still don’t.</p>
+      <p>As our understanding of the cosmos grows, our awe at God’s glory in creation grows with it.</p></section>
+    <section class="acard wide"><h3>What’s inside</h3><div class="about-cols">
+      <p>Six levels, one zoom apart: the solar system, with the planets, moons, dwarf planets and spacecraft where they are on any date from 1800 to 2050; about 109,000 real nearby stars in 3D; the Milky Way; the Local Group; the local universe of galaxies; and the observable universe, out to the oldest light.</p>
+      <p>Pick anything to open its card: its numbers, how we know them, what is still unknown, and its name and story where it has one. Play has a tour, guessing games and things to find. View → Bookmarks saves any view, so you can come back to it with one tap.</p></div></section>
+    <section class="acard"><h3>Honest by design</h3>
+      <p>Everything is drawn at true size and distance unless the bar at the bottom says otherwise. Every picture says what it is: a photo, radar, infrared, data, a model built from measurements, or an illustration. Anything approximate is marked as approximate, and facts that change carry their date.</p>
+      <p><button id="toSrc">Sources and what is real</button></p></section>
+    <section class="acard"><h3>Free for everyone</h3>
+      <p>Cosmos explorer is free for everyone, with no ads, no account and no tracking. Your age (if you enter it in Play), your course progress and your bookmarks stay in your own browser and are never uploaded.</p>
+      <p>You’re welcome to use all of it, and to share it with anyone who is curious, children and adults alike.</p></section>
+    <section class="acard wide"><h3>Learn more</h3><div class="about-cols">
+      <div><p><b>How We Know the Cosmos</b> is a free course of short lessons, from beginner to advanced: how astronomers measure distances, sizes and ages, and what the universe is made of. “Try it in 3D” buttons open each view here.</p>
+        <p><a class="abtn" href="course/" target="_blank" rel="noopener">Open the course<span class="vh"> (opens in a new tab)</span></a></p></div>
+      <div><p><b>Natural Contemplation</b> joins views of the explorer with Scripture and the Church Fathers, keeping science, Scripture and reflection apart.</p>
+        <p><a class="abtn" href="glory/" target="_blank" rel="noopener">Open Natural Contemplation<span class="vh"> (opens in a new tab)</span></a></p></div></div></section>
+    <section class="acard wide"><h3>The code</h3>
+      <p>All of the code is open on GitHub, so anyone can read it and see exactly how each part works. CREDITS.md there lists every picture and data set with its licence.</p>
+      <p><a class="abtn" href="https://github.com/fissehab/cosmos-explorer" target="_blank" rel="noopener noreferrer">See the code on GitHub<span class="vh"> (opens in a new tab)</span></a></p></section>
+  </div></div>
+  <div role="tabpanel" id="pSrc" aria-labelledby="tSrc" tabindex="0" hidden>
   <h2>Sources, dates and what is real</h2>
   <p>Everything here is drawn at true size and true distance unless the bar says otherwise. Behind the solar system is the real sky as Gaia mapped it, kept dim; real stars in 3D arrive with level 2.</p>
   <h3>How to move</h3>
@@ -367,6 +428,7 @@ body.playing #toast{display:none}
   <ul><li>The course "How We Know the Cosmos" (course/) cites its sources at the end of each lesson; its pictures are screenshots of this explorer.</li>
     <li>Its side module "Stars, omens and fate" (course/sf-*) traces sky stories, omens and astrology, tests them by evidence and reasoning, and then gives Orthodox Christian teaching, labelled as a faith perspective. Its quotations (Scripture in the RSV, with the notice below; Cicero, Aulus Gellius, Hippolytus, the Fathers, the canons and the studies) are public-domain translations or short credited excerpts, each checked against its stored source by tools/course_check.py. Its pull and distance figures use NASA's planetary fact sheets and this explorer's star catalogue.</li>
     <li>Natural Contemplation (glory/): meditations that join views of the explorer with Scripture and the Church Fathers. Science, Scripture and reflection are tagged and kept apart; the science comes from this explorer. Scripture quotations are from the Revised Standard Version of the Bible, copyright © 1946, 1952, and 1971 the Division of Christian Education of the National Council of the Churches of Christ in the United States of America. Used by permission. All rights reserved. 1 Enoch and Jubilees: R. H. Charles (1917; 1913), public domain. The further passages shown on each page: Brenton's Septuagint (1851) and the American Standard Version (1901), public domain, from eBible.org. The Fathers and liturgical texts: public-domain translations (mainly the Nicene and Post-Nicene and Ante-Nicene Fathers, 1885-1900, as printed on ccel.org), named on each page. Every quotation is checked against its stored source by tools/glory_check.py.</li></ul>
+  </div>
   <div class="row"><button id="dlgClose">Close</button></div>
 </dialog>
 
@@ -866,7 +928,7 @@ function renderCard(){const c=$("#card");if(level!==1)return renderDeepCard();
   h+='<details class="more"'+(moreOpen?' open':'')+'><summary>More</summary>'+dlHtml(rows.filter(r=>!isKey(r)))+'<h3>Right now</h3><div id="liveMore"></div>'+(b.kind==="star"?'':'<h3>'+(b.id==="earth"?"Getting to the Sun":"Getting there from Earth")+'</h3><div id="travel"></div><p class="dim" style="font-size:12px">'+TRAVEL_NOTE+'</p>')+'<h3>How we know</h3><p>'+b.how+'</p><h3>Still unknown</h3><p>'+b.unk+'</p>'+mythHtml(b)+
     '<h3>Compare</h3><div class="row"><select id="cmpSel" aria-label="Compare with"><option value="">Compare with…</option>'+B.filter(x=>x.r&&x!==b).map(x=>'<option value="'+x.id+'"'+(cmp===x?" selected":"")+'>'+x.name+'</option>').join("")+'</select></div><div id="cmpOut"></div></details>';
   c.innerHTML=h;$("#cmpSel").onchange=e=>{cmp=byId[e.target.value]||null;renderCmp();};
-  if(b.alt)$("#vAlt").onclick=()=>{venusAlt=!venusAlt;b.mesh.material.map=tex(venusAlt?b.alt:b.tex);b.mesh.material.needsUpdate=true;renderCard();};
+  if(b.alt)$("#vAlt").onclick=()=>{setVenusAlt(!venusAlt);renderCard();};
   const bb=$("#bBeam");if(bb)bb.onclick=startBeam;
   renderCmp();updateLive();wireToggle();}
 function wireToggle(){const t=$("#cardToggle"),c=$("#card");c.hidden=!cardOpen;if(cardOpen)hideToast();t.textContent="✕";t.setAttribute("aria-label","Close");t.onclick=()=>{cardOpen=false;c.hidden=true;hush();};
@@ -1002,7 +1064,8 @@ function camTick(dt){dt0=dt;   // the camera's own motion when nothing is flying
   if(ptrs.size){}else if(vAz||vEl){az+=vAz*dt;el=Math.max(-1.5,Math.min(1.5,el+vEl*dt));const f=Math.exp(-10*dt);vAz*=f;vEl*=f;if(Math.hypot(vAz,vEl)<.02)vAz=vEl=0;}
   if(recentre){panOff=V.mul(panOff,Math.exp(-dt*6));if(V.len(panOff)<.002*dist){panOff=[0,0,0];recentre=false;}}
   padStep();}
-addEventListener("keydown",e=>{if(e.key==="Escape"){if(openPop())closePops();else if(!$("#pad").hidden){padOpen(false);$("#zPad").focus({preventScroll:true});}else if(P.on)playExit();else if(cardOpen){cardOpen=false;$("#card").hidden=true;}return;}
+addEventListener("keydown",e=>{if(document.querySelector("dialog[open]"))return;   // a dialog keeps its own keys
+  if(e.key==="Escape"){if(openPop())closePops();else if(!$("#pad").hidden){padOpen(false);$("#zPad").focus({preventScroll:true});}else if(P.on)playExit();else if(cardOpen){cardOpen=false;$("#card").hidden=true;}return;}
   if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key==="/"){e.preventDefault();togglePop("pSearch",true);return;}if(e.key==="+"||e.key==="=")zoom(.8);if(e.key==="-")zoom(1.25);
   if(e.key==="Home"){e.preventDefault();resetView();return;}
   const d={ArrowLeft:"l",ArrowRight:"r",ArrowUp:"u",ArrowDown:"d"}[e.key];if(!d||e.altKey||e.metaKey||e.ctrlKey)return;vAz=vEl=0;
@@ -1072,7 +1135,11 @@ $("#now").onclick=()=>{simMs=Date.now();buildOrbits();paused=false;rateIdx=4;set
 const SHEET=matchMedia("(max-width:760px) and (min-height:501px)"),COMPACT=matchMedia("(max-width:760px),(max-height:500px)");
 const sheetSync=()=>{const c=$("#card");document.documentElement.style.setProperty("--sheet",(SHEET.matches&&!c.hidden?c.offsetHeight:0)+"px");};
 new ResizeObserver(sheetSync).observe($("#card"));SHEET.addEventListener("change",sheetSync);
-$("#about").onclick=()=>$("#dlg").showModal();
+/* ⓘ: About and Sources, two tabs (arrow keys, Home and End move between them) */
+function dlgTab(id,focus){for(const[t,p]of[["tAbout","pAbout"],["tSrc","pSrc"]]){const on=t===id,b=$("#"+t);b.setAttribute("aria-selected",String(on));b.tabIndex=on?0:-1;$("#"+p).hidden=!on;}$("#dlg").scrollTop=0;if(focus)$("#"+id).focus();}
+$("#tAbout").onclick=()=>dlgTab("tAbout");$("#tSrc").onclick=()=>dlgTab("tSrc");$("#toSrc").onclick=()=>dlgTab("tSrc",true);$("#dlgX").onclick=()=>$("#dlg").close();
+$("#dlgTabs").onkeydown=e=>{if(!/^(ArrowLeft|ArrowRight|Home|End)$/.test(e.key)||e.target.getAttribute("role")!=="tab")return;e.preventDefault();dlgTab(e.key==="Home"?"tAbout":e.key==="End"?"tSrc":e.target.id==="tAbout"?"tSrc":"tAbout",true);};
+$("#about").onclick=()=>{dlgTab("tAbout");$("#dlg").showModal();$("#tAbout").focus();};
 $("#chip").onclick=()=>{const n=$("#note"),c=$("#chip");n.hidden=!n.hidden;c.setAttribute("aria-expanded",String(!n.hidden));};
 ["pointerdown","wheel","keydown"].forEach(t=>addEventListener(t,()=>{if(performance.now()>1500)hideToast();},{passive:true}));$("#dlgClose").onclick=()=>$("#dlg").close();
 const HEAD={1:"Almost all empty: sunlight needs hours to reach the outer planets.",2:"Our Sun is one ordinary star. The next is 4.2 light-years away.",3:"We live inside this disc and have never seen it from outside.",
@@ -1124,7 +1191,7 @@ function step(now){const dt=Math.max(0,Math.min(.1,(now-last)/1000));last=now;
     if(now-lastLive>500){lastLive=now;updateLive();}
   }else{const L=deep[level];L.root.position.copy(t3(V.mul(focus,-1)));if(L.tick)L.tick();renderer.render(L.scene,camera);
     $("#ruler").hidden=false;const ly=len*L.unitLy;$("#rulerT").textContent=fmtLy(ly)+(level===6&&innerWidth>420?" (today)":"");$("#ruler").title=(level===6?"Distance today. ":"")+"Light crosses this bar in "+fmtYears(ly);}
-  railProgress();placeLabels();compassTick();}
+  railProgress();placeLabels();compassTick();if(thumbWant)thumbGrab();}
 
 /* =====================  LEVELS 2 to 6  (galactic coordinates: x to the galactic centre, z to the north galactic pole)  ===================== */
 const LY_PER_AU=1/63241.077, PC_LY=3.26156, deep={};
@@ -2112,35 +2179,54 @@ $("#age").oninput=e=>{const v=e.target.value.trim(),n=Math.round(+v);if(v===""||
 $("#bBday").onclick=async()=>{await ready;playStart("bday");};
 $("#findReset").onclick=()=>{store.found=[];save();renderPlay();};
 /* links to a view (the age, the found list and the speech setting never go in the URL) */
-function linkHere(){const q=new URLSearchParams();q.set("l",level);const o=level===1?(sel===beam||!sel.id?byId.sun:sel):sel;
-  if(level===1){q.set("o",o.id);q.set("t",new Date(simMs).toISOString().slice(0,16));if(compressed)q.set("s","e");}
-  else if(o!==deep[level].home)q.set("o",o.name);
-  return location.origin+location.pathname+"#"+q;}
-function applyHash(){const q=new URLSearchParams(location.hash.slice(1)),l=+q.get("l")||1,o=q.get("o"),pl=q.get("play"),t=Date.parse((q.get("t")||"")+"Z");
-  // links from the course: l, o, t, s as before; v= view toggles, z= zone, d= distance, side=1, more=1, cmp=, alt=1, h0=, ret= (Back to lesson); see CLAUDE.md
+/* one view state for links and bookmarks: viewQ() captures it, applyView() restores it (see CLAUDE.md, Links) */
+function viewQ(){const q=new URLSearchParams();q.set("l",level);const o=level===1?(sel===beam||!sel.id?byId.sun:sel):sel;
+  if(level===1){q.set("o",o.id);q.set("t",new Date(simMs).toISOString().slice(0,16));q.set("s",compressed?"e":"t");q.set("run",paused?"0":String(RATES[rateIdx]));
+    if(cmp&&cmp!==o)q.set("cmp",cmp.id);if(venusAlt)q.set("alt","1");}
+  else{if(o!==deep[level].home)q.set("o",o.name);if(level===6)q.set("h0",L6.H0);}
+  const v=level===1?[["orb",showOrb]]:level===2?[["con",showCon],["zod",showZod],["art",showArt],["exo",showExo]]:level===3?[["arms",showArms]]:level===6?[["cmb",showCmb]]:[];
+  if(v.length)q.set("v",v.map(([k,on])=>(on?"":"-")+k).join(","));
+  q.set("lab",labMode);q.set("d",+dist.toPrecision(6));q.set("el",+(el/D2R).toFixed(2));q.set("az",+(((az/D2R)%360+360)%360).toFixed(2));
+  if(!cardOpen)q.set("card","0");else if(moreOpen)q.set("more","1");return q;}
+function linkHere(){return location.origin+location.pathname+"#"+viewQ();}
+function setVenusAlt(on){const b=byId.venus;if(!b||!!on===venusAlt)return;venusAlt=!!on;b.mesh.material.map=tex(venusAlt?b.alt:b.tex);b.mesh.material.needsUpdate=true;}
+function applyHash(){const q=new URLSearchParams(location.hash.slice(1)),pl=q.get("play");
   retPill(q.get("ret"));
   if(pl==="bday"){togglePop("pPlay",true);setTimeout(()=>$("#age").focus(),60);return;}   // the age itself never travels in a link
   if(pl&&(ACT[pl]||/^find:\d$/.test(pl)))return playStart(pl);
-  if(l===1){if(level!==1)goLevel(1,"jump");if(isFinite(t)){simMs=t;compute(simMs);buildOrbits();}if(q.get("s")==="e"&&!compressed)setCompressed(true);if(o&&byId[o]&&KIND[byId[o].kind])select(o);
-    const c=byId[q.get("cmp")];if(c&&c.r&&sel.r&&c!==sel){cmp=c;moreOpen=true;renderCard();}
-    if(q.get("alt")==="1"&&sel.alt&&!venusAlt){const va=$("#vAlt");if(va)va.click();}}
+  applyView(q);}
+/* restore a view. Links at load: what a link leaves out stays as it is. full (bookmarks): what is left out goes back to its default, and the trip is flown.
+   Returns the parts that could not be restored, in words; never throws on odd input. */
+function applyView(q,full){const miss=[],l=+q.get("l")||1,o=q.get("o"),t=Date.parse((q.get("t")||"")+"Z"),smooth=!!full;
+  if(l===1){if(level!==1)goLevel(1,"jump");if(isFinite(t)){simMs=t;compute(simMs);buildOrbits();}
+    const s=q.get("s");if(s==="e"&&!compressed||s==="t"&&compressed)setCompressed(s==="e");
+    const r=q.get("run");if(r==="0"){paused=true;setRate();}else if(r!==null){const k=RATES.indexOf(+r);if(k>=0){rateIdx=k;paused=false;setRate();}}
+    const b=o&&byId[o];if(b&&KIND[b.kind])select(o);else{if(o)miss.push("the object “"+o+"”");if(full)select("sun");}
+    const c=q.get("cmp")&&byId[q.get("cmp")];if(c&&c.r&&sel.r&&c!==sel){cmp=c;moreOpen=true;renderCard();}else if(q.get("cmp"))miss.push("the comparison");
+    if(q.get("alt")==="1")setVenusAlt(true);else if(full)setVenusAlt(false);if(cardOpen)renderCard();}
   else if(l>=2&&l<=6){goLevel(l,"jump");
     if(l===6){const h=+q.get("h0");if((h===73.5||h===67.4)&&L6.H0!==h){L6.H0=h;build6();}}
-    const x=o&&resolve(l+":"+o);if(x)deepSelect(x,true);else if(q.get("z"))zoneGo(l,q.get("z"));
+    const x=o&&resolve(l+":"+o);if(x)deepSelect(x,!smooth);
+    else{if(o)miss.push("“"+o+"”");if(q.get("z"))zoneGo(l,q.get("z"));else if(full)deepSelect(deep[l].home,!smooth);}
     if(q.get("side")==="1"&&level===2&&sel&&sel.fromSun)flySide(sel);}
-  hashViews(q.get("v"));
-  if(q.get("more")==="1"&&cardOpen){moreOpen=true;renderCard();}
-  const d=+q.get("d");if(d>0){const lo=level===1?minDist():deep[level].min*.2,hi=level===1?3000:deep[level].max,v=Math.max(lo,Math.min(hi,d));if(fly)fly.toDist=v;else{dist=v;homeMark();}}
-  const ea=q.get("el"),aa=q.get("az");   // camera tilt and turn in degrees, for course views (an orbit from above, a zone edge-on)
-  if(ea!==null&&isFinite(+ea)){const v=Math.max(-85,Math.min(85,+ea))*Math.PI/180;if(fly)fly.toEl=v;else{el=v;homeMark();}}
-  if(aa!==null&&isFinite(+aa)){const v=(+aa%360)*Math.PI/180;if(fly)fly.toAz=v;else{az=v;homeMark();}}}
-function hashViews(v){if(!v)return;let sky=false;
+  hashViews(q.get("v"),full);
+  const lab=q.get("lab");if(/^[012]$/.test(lab||"")){const b=document.querySelector('[data-lab="'+lab+'"]');if(b)b.click();}
+  if(cardOpen){const m=q.get("more")==="1";if(m||full&&moreOpen!==m){moreOpen=m;renderCard();}}
+  if(q.get("card")==="0"&&cardOpen){cardOpen=false;$("#card").hidden=true;}
+  // camera last: distance, tilt and turn in degrees (course views: an orbit from above, a zone edge-on; bookmarks: the exact view)
+  if(fly&&fly.toAz==null&&(q.get("el")!==null||q.get("az")!==null)){fly.fromAz=fly.toAz=az;fly.fromEl=fly.toEl=el;}
+  const d=+q.get("d");if(d>0){const to=fly?fly.to:sel,lo=level===1?minDist():to&&to.near||deep[level].min*.2,hi=level===1?3000:deep[level].max,v=Math.max(lo,Math.min(hi,d));if(fly)fly.toDist=v;else{dist=v;homeMark();}}
+  const ea=q.get("el"),aa=q.get("az");
+  if(ea!==null&&isFinite(+ea)){const v=Math.max(-85,Math.min(85,+ea))*D2R;if(fly)fly.toEl=v;else{el=v;homeMark();}}
+  if(aa!==null&&isFinite(+aa)){let v=(+aa%360)*D2R;const a0=fly?fly.fromAz:az;v=a0+((v-a0+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;if(fly)fly.toAz=v;else{az=v;homeMark();}}
+  return miss;}
+function hashViews(v,full){if(!v)return;let sky=false;
   for(let k of v.split(",")){const on=k[0]!=="-";k=k.replace(/^-/,"");
-    if(level===2&&k==="con"){setFig(on,null);sky=sky||on;}else if(level===2&&k==="zod"){setFig(null,on);sky=sky||on;}
-    else if(level===2&&k==="art"){if(on)setFig(true,null);setArt(on);sky=sky||on;}
+    if(level===2&&k==="con"){sky=sky||on&&!showCon;setFig(on,null);}else if(level===2&&k==="zod"){sky=sky||on&&!showZod;setFig(null,on);}
+    else if(level===2&&k==="art"){sky=sky||on&&!showArt;if(on)setFig(true,null);setArt(on);}
     else if(level===2&&k==="exo"){if(on!==showExo)$("#tExo").click();}else if(level===3&&k==="arms"){if(on!==showArms)$("#tArms").click();}
     else if(level===6&&k==="cmb"){if(on!==showCmb)$("#tCmb").click();}else if(level===1&&k==="orb"){if(on!==showOrb)$("#tOrb").click();}}
-  if(sky&&sel===L2.home)skyHere();}   // figures only line up from the Sun
+  if(sky&&!full&&sel===L2.home)skyHere();}   // figures only line up from the Sun; a bookmark keeps its own camera
 function zoneGo(l,name){const L=deep[l],nm=name.toLowerCase(),zs=L.objs.filter(o=>o.zone),z=zs.find(o=>o.name.toLowerCase()===nm)||zs.find(o=>o.name.toLowerCase().startsWith(nm));if(!z)return;
   deepSelect(L.home,true,true);   // a zone is a region, not a thing: no card; frame it so its label shows
   const lo=Math.max(L.min*.2,z.showMin||0),hi=Math.min(L.max,z.showMax||L.max);
@@ -2154,6 +2240,105 @@ function retPill(r){if(!r||!/^[a-z0-9-]{1,80}(\.f\d{1,2})?$/.test(r))return;cons
   a.querySelector("a").onclick=e=>{if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||history.length>1)return;e.preventDefault();const h=e.currentTarget.href;window.close();setTimeout(()=>{location.href=h;},250);};
   document.body.appendChild(a);document.body.classList.add("ret");}
 $("#bLink").onclick=()=>{const u=linkHere();(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{toast("Link copied");say("Link copied");},()=>{const i=$("#linkOut");i.value=u;i.hidden=false;i.select();});};
+/* ---------- bookmarks: saved views (localStorage "cosmos.bookmarks.v1"; never sent anywhere) ---------- */
+const BM_KEY="cosmos.bookmarks.v1",BM_VER=1,BM_MAX=500,BM_Q=/^(l|o|t|s|run|cmp|alt|v|lab|d|el|az|card|more|h0|z|side)$/,MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const dShort=ms=>{const d=new Date(ms);return d.getUTCDate()+" "+MON[d.getUTCMonth()]+" "+d.getUTCFullYear();};
+function bmClean(x){if(!x||typeof x!=="object")return null;const s=(v,n)=>typeof v==="string"?v.slice(0,n):"";   // every field checked; anything else dropped
+  const name=s(x.name,120).replace(/\s+/g," ").trim(),src=new URLSearchParams(s(x.q,2000)),q=new URLSearchParams();
+  for(const[k,v]of src)if(BM_Q.test(k)&&v.length<=200)q.set(k,v);const l=+q.get("l");if(!name||!(l>=1&&l<=6))return null;
+  const th=s(x.thumb,90000);return{id:/^[a-z0-9]{6,24}$/.test(x.id)?x.id:bmId(),name,note:s(x.note,1000).trim(),q:q.toString(),saved:isFinite(x.saved)&&x.saved>0?+x.saved:Date.now(),
+    thumb:/^data:image\/(jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(th)?th:""};}
+const bmId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+/* every older stored format is upgraded here, step by step, so a later change never loses a bookmark */
+function bmMigrate(d){if(Array.isArray(d))d={v:1,list:d};if(!d||typeof d!=="object"||!Array.isArray(d.list))return{v:BM_VER,list:[]};
+  /* future: if(d.v===1){…;d.v=2;} */
+  const seen=new Set(),list=[];for(const x of d.list.slice(0,BM_MAX)){const b=bmClean(x);if(b&&!seen.has(b.id)){seen.add(b.id);list.push(b);}}return{v:Math.max(BM_VER,+d.v||1),list};}
+let bmStore=true,bmMsg="";
+const BM=(()=>{let raw=null;try{raw=localStorage.getItem(BM_KEY);}catch(e){bmStore=false;bmMsg="This browser is blocking storage, so bookmarks last only until you close this page.";}
+  let d=null;if(raw){try{d=JSON.parse(raw);}catch(e){try{localStorage.setItem(BM_KEY+".unreadable",raw);}catch(e2){}bmMsg="The saved bookmarks could not be read. A copy was kept under "+BM_KEY+".unreadable.";}}
+  return bmMigrate(d);})();
+const bmNewer=BM.v>BM_VER;if(bmNewer)bmMsg="These bookmarks were saved by a newer version of the app. Reload the page to change them.";
+function bmWrite(){if(bmNewer||!bmStore)return false;let dropped=0;
+  for(;;){try{localStorage.setItem(BM_KEY,JSON.stringify(BM));break;}catch(e){
+    const full=e&&(e.name==="QuotaExceededError"||e.name==="NS_ERROR_DOM_QUOTA_REACHED"||e.code===22||e.code===1014);
+    const t=full&&BM.list.filter(b=>b.thumb).sort((a,b)=>a.saved-b.saved)[0];   // pictures go before bookmarks, oldest first
+    if(t){t.thumb="";dropped++;continue;}
+    bmMsg=full?"Storage on this device is full, so the last change lasts only until you close this page.":"This browser is blocking storage, so bookmarks last only until you close this page.";bmTell(bmMsg);return false;}}
+  if(dropped){bmMsg="Storage was full, so "+(dropped>1?"the pictures of "+dropped+" older bookmarks were":"the picture of 1 older bookmark was")+" removed. Every bookmark is kept.";bmTell(bmMsg);}
+  bmCount();return true;}
+function bmTell(t){say(t);const w=$("#bmWarn");if(w){w.textContent=t;w.hidden=!t;}if(!$("#bmDlg").open)toast(t);}
+function bmCount(){const b=$("#bBm");if(b)b.textContent="Your bookmarks"+(BM.list.length?" ("+BM.list.length+")":"");}
+function bmSuggest(){if(level===1){const n=sel===beam?"Riding a sunbeam":sel===byId.sun&&dist>20?"The solar system":selName();return n+", "+dShort(simMs);}
+  const nm=sel===deep[level].home?LNAME[level]:sel.name;
+  return level===2&&showArt?nm+", constellation art":level===2&&showCon?nm+", constellations":sel===deep[level].home?nm:nm+", "+LNAME[level].toLowerCase();}
+/* the thumbnail: copied right after a frame is drawn, so the buffer is still there; one 240×150 crop, no change to the canvas */
+let thumbWant=null;
+function thumbGrab(){const cb=thumbWant;thumbWant=null;let u="";
+  try{const W=canvas.width,H=canvas.height,a=1.6,sw=Math.min(W,H*a),sh=sw/a,c=document.createElement("canvas");c.width=240;c.height=150;
+    c.getContext("2d").drawImage(canvas,(W-sw)/2,(H-sh)/2,sw,sh,0,0,240,150);u=c.toDataURL("image/jpeg",.72);if(!/^data:image\/jpeg/.test(u))u="";}catch(e){u="";}
+  cb(u);}
+const thumbNext=()=>new Promise(r=>{let done=false;const f=u=>{if(!done){done=true;r(u);}};thumbWant=f;setTimeout(()=>{if(thumbWant===f)thumbWant=null;f("");},1500);});
+async function bmSave(name){if(BM.list.length>=BM_MAX){bmTell("You have "+BM_MAX+" bookmarks, the most this keeps. Delete one to save another.");return null;}
+  const b={id:bmId(),name:(name||bmSuggest()).replace(/\s+/g," ").trim().slice(0,120)||bmSuggest(),note:"",q:viewQ().toString(),saved:Date.now(),thumb:""};
+  const twin=BM.list.some(x=>x.name.toLowerCase()===b.name.toLowerCase());BM.list.unshift(b);bmWrite();
+  b.thumb=await thumbNext();if(b.thumb&&BM.list.includes(b))bmWrite();
+  const t="Saved “"+b.name+"”."+(twin?" Another bookmark has the same name; both are kept.":" Rename it in View → Your bookmarks.");toast(t);say(t);if($("#bmDlg").open)bmRender(b.id);return b;}
+function bmOpen(id,today){const b=BM.list.find(x=>x.id===id);if(!b)return null;const q=new URLSearchParams(b.q);
+  if(today&&q.get("l")==="1")q.set("t",new Date().toISOString().slice(0,16));
+  if($("#bmDlg").open)$("#bmDlg").close();closePops();if(P.on)playExit();let miss;
+  try{miss=applyView(q,true);}catch(e){miss=["part of the view"];console.warn(e);}
+  const t="Opened “"+b.name+"”"+(today?" at today's date":"")+"."+(miss.length?" Could not find "+miss.join(" or ")+", so this shows the same level from the saved camera.":"");
+  toast(t);say(t);return miss;}
+function bmRename(id,name){const b=BM.list.find(x=>x.id===id),n=String(name||"").replace(/\s+/g," ").trim().slice(0,120);if(!b||!n)return false;
+  const twin=BM.list.some(x=>x!==b&&x.name.toLowerCase()===n.toLowerCase());b.name=n;bmWrite();return twin?"twin":true;}
+let bmGone=null,bmGoneT=0;
+function bmDelete(id){const i=BM.list.findIndex(x=>x.id===id);if(i<0)return false;bmGone={b:BM.list.splice(i,1)[0],i};bmWrite();clearTimeout(bmGoneT);bmGoneT=setTimeout(()=>{bmGone=null;bmStatus("");},8000);return true;}
+function bmUndo(){if(!bmGone)return;BM.list.splice(Math.min(bmGone.i,BM.list.length),0,bmGone.b);const id=bmGone.b.id;bmGone=null;bmWrite();bmStatus("Restored “"+BM.list.find(x=>x.id===id).name+"”.");bmRender(id);}
+function bmStatus(t,undo){const s=$("#bmStat");s.textContent=t;if(undo){const u=document.createElement("button");u.textContent="Undo";u.onclick=bmUndo;s.append(" ",u);}}
+/* the panel: names and notes are only ever set as text, never as HTML */
+let bmEdit=null,bmClick=0;
+function bmRender(focusId,focusSel){const ul=$("#bmList");ul.textContent="";bmEdit=null;
+  $("#bmEmpty").textContent=BM.list.length?"":"No bookmarks yet. Press Save this view, here or in the View menu.";
+  for(const b of BM.list){const lv=+new URLSearchParams(b.q).get("l"),li=document.createElement("li");li.dataset.id=b.id;
+    const im=document.createElement(b.thumb?"img":"div");im.className="bmTh";if(b.thumb){im.src=b.thumb;im.alt="";}
+    const main=document.createElement("div");main.className="bmMain";
+    const nb=document.createElement("button");nb.className="bmName";nb.textContent=b.name;nb.title="Open. Double-click, long-press or F2 to rename";nb.setAttribute("aria-describedby","bmHint");
+    const meta=document.createElement("div");meta.className="bmMeta";meta.textContent="Level "+lv+" · "+LNAME[lv]+" · saved "+dShort(b.saved);
+    main.append(nb,meta);if(b.note){const p=document.createElement("p");p.className="bmNote";p.textContent=b.note;main.append(p);}
+    const act=document.createElement("div");act.className="bmAct";
+    const btn=(t,lab,fn,cls)=>{const x=document.createElement("button");x.textContent=t;x.setAttribute("aria-label",lab+" “"+b.name+"”");if(cls)x.className=cls;x.onclick=fn;act.append(x);return x;};
+    btn("✎ Rename","Rename",()=>bmStartRename(b.id),"bmRen");btn(b.note?"Edit note":"Add note",b.note?"Edit the note on":"Add a note to",()=>bmStartNote(b.id),"bmNoteB");
+    if(lv===1)btn("Open at today's date","Open at today's date:",()=>bmOpen(b.id,true));
+    btn("↑","Move up:",()=>bmMove(b.id,-1),"bmUp").disabled=BM.list[0]===b;btn("↓","Move down:",()=>bmMove(b.id,1),"bmDn").disabled=BM.list[BM.list.length-1]===b;
+    btn("Copy link","Copy a link to",()=>bmLink(b));btn("Delete","Delete",()=>{const nx=li.nextElementSibling||li.previousElementSibling;bmDelete(b.id);bmStatus("Deleted “"+b.name+"”.",true);bmRender(nx&&nx.dataset.id);},"bmDel");
+    li.append(im,main,act);ul.append(li);
+    /* one click opens, a double-click renames and never opens: the open waits out the double-click time */
+    nb.onclick=e=>{if(nb.dataset.lp){delete nb.dataset.lp;return;}if(e.detail===0)return bmOpen(b.id);if(e.detail>1)return;clearTimeout(bmClick);bmClick=setTimeout(()=>bmOpen(b.id),400);};
+    nb.ondblclick=e=>{e.preventDefault();clearTimeout(bmClick);bmStartRename(b.id);};
+    let lp=0,p0=null;nb.onpointerdown=e=>{if(e.pointerType==="mouse")return;p0=[e.clientX,e.clientY];lp=setTimeout(()=>{nb.dataset.lp=1;clearTimeout(bmClick);bmStartRename(b.id);},550);};
+    nb.onpointermove=e=>{if(p0&&Math.hypot(e.clientX-p0[0],e.clientY-p0[1])>8)clearTimeout(lp);};nb.onpointerup=nb.onpointercancel=()=>{clearTimeout(lp);p0=null;};nb.oncontextmenu=e=>e.preventDefault();
+    li.onkeydown=e=>{if(e.key==="F2"&&!bmEdit){e.preventDefault();bmStartRename(b.id);}};}
+  if(focusId){const li=ul.querySelector('[data-id="'+focusId+'"]');const x=li&&li.querySelector(focusSel||".bmName");if(x&&!x.disabled)x.focus();else if(li)li.querySelector(".bmName").focus();}}
+function bmMove(id,k){const i=BM.list.findIndex(x=>x.id===id),j=i+k;if(i<0||j<0||j>=BM.list.length)return;[BM.list[i],BM.list[j]]=[BM.list[j],BM.list[i]];bmWrite();bmRender(id,k<0?".bmUp":".bmDn");say("Moved "+(k<0?"up":"down"));}
+function bmLink(b){const u=location.origin+location.pathname+"#"+b.q;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{bmStatus("Link to “"+b.name+"” copied.");},()=>{
+  const s=$("#bmStat"),i=document.createElement("input");i.readOnly=true;i.value=u;i.setAttribute("aria-label","Link to "+b.name);s.textContent="Copy this link: ";s.append(i);i.select();});}
+function bmStartRename(id){const li=$("#bmList").querySelector('[data-id="'+id+'"]'),b=BM.list.find(x=>x.id===id);if(!li||!b||bmEdit)return;
+  const nb=li.querySelector(".bmName"),inp=document.createElement("input");inp.className="bmIn";inp.value=b.name;inp.maxLength=120;inp.setAttribute("aria-label","New name for “"+b.name+"”. Enter saves, Escape cancels");
+  bmEdit={id,inp};nb.replaceWith(inp);inp.focus();inp.select();let done=false;
+  const end=(keep,why)=>{if(done)return;done=true;const old=b.name;let r=true;if(keep){r=bmRename(id,inp.value);}
+    bmRender(id);const t=why||(keep&&r?("Renamed to “"+b.name+"”."+(r==="twin"?" Another bookmark has the same name; both are kept.":"")):"Kept the name “"+old+"”.");bmStatus(t);say(t);};
+  inp.onkeydown=e=>{e.stopPropagation();if(e.key==="Enter"){e.preventDefault();if(!inp.value.trim()){inp.setAttribute("aria-invalid","true");bmStatus("A bookmark needs a name. Type one, or press Escape to keep “"+b.name+"”.");return;}end(true);}
+    else if(e.key==="Escape"){e.preventDefault();end(false);}};
+  inp.onblur=()=>{if(done)return;if(!inp.value.trim())end(false,"A bookmark needs a name, so it keeps “"+b.name+"”.");else end(true);};}
+function bmStartNote(id){const li=$("#bmList").querySelector('[data-id="'+id+'"]'),b=BM.list.find(x=>x.id===id);if(!li||!b||bmEdit)return;
+  const ta=document.createElement("textarea");ta.className="bmIn";ta.value=b.note;ta.maxLength=1000;ta.rows=3;ta.setAttribute("aria-label","Note on “"+b.name+"”. Enter saves, Shift+Enter for a new line, Escape cancels");
+  const old=li.querySelector(".bmNote");if(old)old.replaceWith(ta);else li.querySelector(".bmMain").append(ta);bmEdit={id,inp:ta};ta.focus();let done=false;
+  const end=keep=>{if(done)return;done=true;if(keep){b.note=ta.value.trim().slice(0,1000);bmWrite();}bmRender(id,".bmNoteB");const t=keep?(b.note?"Note saved.":"Note removed."):"Note unchanged.";bmStatus(t);say(t);};
+  ta.onkeydown=e=>{e.stopPropagation();if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();end(true);}else if(e.key==="Escape"){e.preventDefault();end(false);}};ta.onblur=()=>end(true);}
+function bmPanel(){closePops();bmStatus("");const w=$("#bmWarn");w.textContent=bmMsg;w.hidden=!bmMsg;$("#bmDlg").showModal();bmRender();const f=$("#bmList .bmName");(f||$("#bmSaveP")).focus();}
+$("#bmDlg").addEventListener("cancel",e=>{if(bmEdit)e.preventDefault();});   // Escape while renaming cancels the rename, not the panel
+$("#bmClose").onclick=()=>$("#bmDlg").close();$("#bmSaveP").onclick=()=>bmSave();
+$("#bSaveV").onclick=()=>{closePops();bmSave();};$("#bBm").onclick=bmPanel;bmCount();
 /* go to a date */
 $("#date").onclick=()=>{const i=$("#dateIn");i.value=new Date(simMs).toISOString().slice(0,10);try{i.showPicker();}catch(e){i.classList.remove("vh");i.tabIndex=0;i.focus();}};
 $("#dateIn").onchange=e=>{const v=e.target.value;if(!v)return;const[y,m,d]=v.split("-").map(Number);simMs=Date.UTC(y,m-1,d,12);compute(simMs);buildOrbits();say("Date set to "+DF.format(new Date(simMs))+" UTC");};
@@ -2178,7 +2363,8 @@ railSync();setRate();renderCard();loadMsg();
  if(!store.howto){store.howto=1;save();toast(how);say(how);}else toast(touch?"Drag to turn · pinch to zoom in, all the way down to Earth":"Drag to turn · scroll to zoom in, all the way down to Earth");}document.documentElement.lang="en";
 if(location.hash.length>1){const q=new URLSearchParams(location.hash.slice(1));(+q.get("l")>1)?ready.then(applyHash):applyHash();}
 window.__cosmos={get bin(){const o=bodyOn;if(!o||!o.bin)return null;const g=o.bin.ln.geometry;g.computeBoundingSphere();return{c:g.boundingSphere.center.toArray(),r:g.boundingSphere.radius,star:t3(o.p).toArray(),cmp:o.bin.m.position.toArray(),sys:o.sys.sys,dist:camera.position.distanceTo(o.bodyMesh.getWorldPosition(new THREE.Vector3()))};},get shapes5(){return{loaded:!!SHP,drawn:L5.gm?L5.gm.size:0,cap:SHAPE_CAP};},get gl(){const i=renderer.info;return{calls:i.render.calls,tris:i.render.triangles,points:i.render.points,lines:i.render.lines,tex:i.memory.textures,geo:i.memory.geometries};},B,byId,compute,select,goLevel,deep,deepSelect,cosmo,get level(){return level;},zoom,get state(){return{simMs,dist,compressed,rateIdx,paused,sel:sel&&(sel.id||sel.name),cardOpen};},set time(ms){simMs=ms;},
-  ready,birthday,resolve,play:playStart,exit:playExit,next:()=>$("#capNext").click(),answer:j=>choose(j),hash:linkHere,moonNode,
+  ready,birthday,resolve,play:playStart,exit:playExit,next:()=>$("#capNext").click(),answer:j=>choose(j),hash:linkHere,moonNode,applyView,
+  marks:{save:bmSave,list:()=>BM.list.map(b=>({...b,thumb:b.thumb?b.thumb.length:0})),open:bmOpen,rename:bmRename,remove:bmDelete,undo:bmUndo,panel:bmPanel,suggest:bmSuggest,view:()=>viewQ().toString(),get msg(){return bmMsg;}},
   tour:async n=>{if(!P.on||P.key!=="tour")playStart("tour");await show(n);},
   get playState(){return{on:P.on,kind:P.kind,i:P.i,n:P.seq?P.seq.length:0,cap:$("#capT").textContent,ask:P.ask&&{opts:P.ask.opts,ok:P.ask.ok,done:P.ask.done},found:store.found||[]};},
   ear:t=>({voice:voiceBest&&voiceBest.name,chunks:earChunks(t)}),voices:()=>window.speechSynthesis?speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)).sort((a,b)=>voiceScore(b)-voiceScore(a)).map(v=>v.name+" "+voiceScore(v)):[],

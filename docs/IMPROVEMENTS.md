@@ -209,3 +209,13 @@ Open:
 - Eleven lessons (`course/sf-l1`…`sf-l11`): sky stories, planets as gods, Mesopotamian omens, the turn to fate and horoscopes, the birth chart (with a date tool, `course/sf-sun.js`, that stores nothing), reasoning with every number shown (lesson 6), the tests and the question of freedom (lesson 7), then Scripture, the Church Fathers and canons, the "gospel in the stars" theory, and a pastoral page, labelled as a faith perspective.
 - Quotations checked against stored sources by `tools/course_check.py` (shared stores with Natural Contemplation); the RSV limit counts both. Written by five writers from one brief, then an independent review.
 - Open points for a human reader: the meaning of "genealogy" in Trullo 61; whether the Oriental Orthodox canon collections (Fetha Nagast) name astrology; the identification of Gregory of Nyssa's "metropolis of Bithynia"; Pingree's against Mak's date for the Yavanajātaka.
+
+## Bookmarks (2026-12-22)
+Built (the user's brief, items 2 and 3 only, plus a plain Save button): the Bookmarks panel (thumbnail, name, level, date, note; open, rename, note, reorder, delete with Undo, copy link, Open at today's date on level 1) and rename in place (double-click, long press, Rename button, F2, screen-reader labels). Links and bookmarks now share one capture (`viewQ`) and one restore (`applyView`); links gained `run`, `lab`, `s=t`, `card=0`, and `alt` and the `d` floor were fixed. Round trip checked on all six levels.
+
+Not built yet (by the user's choice):
+- Item 1, the full Save control: an always-visible ☆ button with a name box (suggested name selected, Enter accepts). Today Save sits in the View menu and saves at once under the suggested name.
+- Item 4, the smooth flight across levels: within a level the trip is flown; a change of level still jumps.
+- Item 6 (search and filter in the panel); item 7 (Export and import between devices, with the panel line "Use Export to copy them to another device"); item 8 (bookmarks from course lessons).
+- Settings links still cannot restore: a move off the object (`panOff`), level 6 "See the observable universe from here" (`L6.obs`), the second picture of the EHT black holes and PDS 70, and a zone framed with `z=` (a bookmark of a zone view reopens the level home at the same camera).
+
