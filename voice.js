@@ -1,14 +1,17 @@
 /* Read aloud, shared by the explorer (index.html), the course and Natural Contemplation (course/course.js):
-   the best English voice this device offers (neural "Natural", "Online", "Premium", "Enhanced", Siri and Google voices first, novelty voices never),
+   a soft American woman's voice if this device has one, else its best English voice (neural "Natural", "Online", "Premium", "Enhanced", Siri and Google voices first, novelty voices never),
    the text tidied for the ear, and cut into a few sentences at a time, so nothing stops halfway (Chrome ends a single utterance after about 15 s). */
 (function(){
 "use strict";
   const SS=window.speechSynthesis;
   const VBAD=/\b(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Ralph|Fred|Junior|Kathy|Princess|Grandma|Grandpa|Eddy|Flo|Reed|Rocko|Sandy|Shelley|eSpeak)\b/i;
+  const SOFT=["Ava","Jenny","Aria","Allison","Zoe","Noelle","Joelle","Emma","Michelle","Samantha","Nicky","Susan","Ana","Zira"];
   const score=v=>{const n=v.name;let s=VBAD.test(n)?-100:0;
     if(/Natural|Neural/i.test(n))s+=60;if(/Premium/i.test(n))s+=55;if(/Enhanced/i.test(n))s+=45;if(/Siri/i.test(n))s+=40;if(/^Google/i.test(n))s+=35;if(/Online/i.test(n))s+=20;
-    if(/^(Samantha|Daniel|Karen|Moira|Serena|Tessa|Arthur|Martha|Catherine|Aaron|Nicky|Libby|Sonia|Ryan|Aria|Jenny|Guy)\b/i.test(n))s+=15;
-    if(/^en[-_]GB/i.test(v.lang))s+=4;else if(/^en[-_](US|AU|IE|CA|NZ)/i.test(v.lang))s+=3;else if(/^en[-_](IN|ZA)/i.test(v.lang))s+=2;return s+(v.default?1:0);};
+    // the user's choice (2026-12-23): a soft, young American woman's voice, whatever else the device has; after those, other women's voices
+    const us=/^en[-_]US/i.test(v.lang),k=SOFT.findIndex(w=>new RegExp("\\b"+w+"\\b","i").test(n));if(us&&k>=0)s+=100-k;else if(us&&/\bfemale\b|^Google US English/i.test(n))s+=45;
+    else if(/\bfemale\b|\b(Karen|Moira|Serena|Tessa|Martha|Catherine|Libby|Sonia|Kate|Stephanie|Matilda|Fiona|Natasha|Clara|Emily|Hazel|Susan)\b/i.test(n))s+=20;
+    if(us)s+=6;else if(/^en[-_](CA|GB|AU|IE|NZ)/i.test(v.lang))s+=3;else if(/^en[-_](IN|ZA)/i.test(v.lang))s+=2;return s+(v.default?1:0);};
   let voice=null;const english=()=>SS?SS.getVoices().filter(v=>/^en([-_]|$)/i.test(v.lang)):[];
   const pick=()=>{const vs=english();return voice=vs.length?vs.sort((a,b)=>score(b)-score(a))[0]:null;};
   if(SS){pick();SS.addEventListener?SS.addEventListener("voiceschanged",pick):(SS.onvoiceschanged=pick);}   // Chrome lists its voices a moment after load
@@ -30,7 +33,8 @@
     .replace(/\s=\s/g," equals ").replace(/\s?\(([a-d])\)\s/g,", $1: ").replace(/\bUTC\b/g,"U T C").replace(/\s+([,.;:!?])/g,"$1").replace(/([?.!:]),/g,"$1").replace(/\s+/g," ").trim();
   const chunks=t=>{const out=[];let cur="";for(const p of ear(t).replace(/([.!?])\s+(?=[A-Z"'(“])/g,"$1\u0001").split("\u0001")){if(cur&&cur.length+p.length>200){out.push(cur);cur=p;}else cur=cur?cur+" "+p:p;}if(cur)out.push(cur);return out;};
   /* one passage as an utterance in the chosen voice; plain voices are slowed a little */
-  const say=(p,rate)=>{const v=voice||pick(),u=new SpeechSynthesisUtterance(p);if(v){u.voice=v;u.lang=v.lang;}else u.lang="en-GB";
-    u.rate=(v&&/Natural|Neural|Premium|Enhanced|Siri|Google/i.test(v.name)?1:.92)*(rate||1);u.pitch=1;u.volume=1;return u;};
+  const say=(p,rate)=>{const v=voice||pick(),u=new SpeechSynthesisUtterance(p);if(v){u.voice=v;u.lang=v.lang;}else u.lang="en-US";
+    const nat=v&&/Natural|Neural|Premium|Enhanced|Siri|Google/i.test(v.name);u.rate=(nat?.94:.88)*(rate||1);u.pitch=nat?1:1.06;   // unhurried and gentle; recorded-quality voices keep their own pitch
+    u.volume=1;return u;};
   window.CosmosVoice={ear,chunks,say,score,english,get voice(){return voice||pick();}};
 })();
