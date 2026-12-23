@@ -437,7 +437,7 @@ body.playing #toast{display:none}
   <h3>Image credits</h3>
   <ul>
     <li>Mercury, Venus radar, Earth, Mars, Jupiter, Saturn and rings, Uranus, Neptune: Solar System Scope, based on NASA data, CC BY 4.0.</li>
-    <li>Sun: a full map of the Sun at 30.4 nm from SDO/AIA (near side) and STEREO-A/B EUVI (far side) at the same moment in 2012, NASA Scientific Visualization Studio #30362, public domain.</li>
+    <li>Sun: a map of the whole Sun at 171 Å on 12 April 2014, made for this site from three pictures taken within 36 minutes: SDO/AIA (Earth's side) and STEREO-A and STEREO-B SECCHI/EUVI (the far side), from Helioviewer.org (ESA and NASA); NASA data, public domain. Each is projected onto the Sun from its spacecraft's position and blended; the STEREO pictures are matched to SDO's brightness and all are coloured like the video. Poles are seen edge-on and blurred, and two small slivers there, seen by none, are filled with a blur of their surroundings. The map turns with the Sun's measured rotation, so its longitudes are right on any date (tools/build_sun_map.py).</li>
     <li>Sun close up: SDO/AIA 171 Å, 12 April 2014, 12 hours looped in 12 seconds, from "Fifty Days of Continuous Sun from Solar Dynamics Observatory", NASA's Goddard Space Flight Center Scientific Visualization Studio #4963 (visualiser Tom Bridgman), public domain. Shown on the side of the Sun that faced Earth, as SDO saw it.</li>
     <li>The Sun's sound: "Sounds of solar oscillations", Stanford Solar Center: SOHO/MDI data (ESA and NASA) processed by A. Kosovichev, 40 days of the Sun's 5-minute surface ripples sped up 42,000 times. Space carries no sound; this is the Sun's measured motion made audible.</li>
     <li>Moon: NASA Scientific Visualization Studio CGI Moon Kit, colour from LRO's wide-angle camera and relief from its laser altimeter (LOLA), public domain. Earth at night: NASA Earth Observatory Black Marble 2016 (Suomi NPP VIIRS), public domain.</li>
@@ -529,7 +529,7 @@ function elemsAt(b,ms){const d=(ms-J2000)/864e5;
 /* ---------- catalogue ---------- */
 const PH="photo",RA="radar",IL="illus",DA="data";
 const B=[
-{id:"sun",name:"Sun",kind:"star",r:695700,g:274,rotH:587.28,pole:[286.13,63.87],tex:"sun",unlit:1,tag:[PH,"Real images in extreme ultraviolet, false colour (SDO and STEREO, 2012); close up, SDO's 171 Å video of 12 April 2014"],
+{id:"sun",name:"Sun",kind:"star",r:695700,g:274,rotH:587.28,pole:[286.13,63.87],tex:"sun171",unlit:1,tag:[PH,"Real images in extreme ultraviolet at 171 Å, false colour: the whole Sun from SDO and both STEREO craft on 12 April 2014 (poles blurred); close up, SDO's video of that day"],
  how:"Watched continuously by solar observatories. The map shows a layer just above the visible surface, in ultraviolet light our eyes cannot see, on one day.",unk:"Why the outer atmosphere is hundreds of times hotter than the surface.",
  extra:[["Share of the solar system's mass","99.86%"],["Surface temperature","5,772 K"],["Rotation near the poles","about 34 days"]]},
 {id:"mercury",name:"Mercury",kind:"planet",r:2439.7,g:3.70,rotH:1407.6,year:"88.0 days",tilt:.03,moons:0,pole:[281.01,61.41],tex:"mercury",tag:[PH,"Photograph mosaic"],
@@ -847,7 +847,7 @@ function sunVidMake(){const v=document.createElement("video");SUNV.vid=v;v.muted
     sh.vertexShader=sh.vertexShader.replace("#include <common>","#include <common>\nvarying vec3 vNw;").replace("#include <begin_vertex>","#include <begin_vertex>\nvNw=mat3(modelMatrix)*normal;");
     sh.fragmentShader=sh.fragmentShader.replace("#include <common>","#include <common>\nuniform sampler2D vmap;uniform vec3 ve,vup,vrt;uniform float vk,va;varying vec3 vNw;")
       .replace("#include <map_fragment>","#include <map_fragment>\n{vec3 n=normalize(vNw);float f=dot(n,ve);if(f>0.&&vk>0.){vec4 c=texture2D(vmap,vec2(.5+"+SUN_R+"*dot(n,vrt),.5+"+SUN_R+"*dot(n,vup)));"+
-        "diffuseColor.rgb=mix(diffuseColor.rgb,pow(c.rgb,vec3(2.2)),vk*mix(smoothstep(0.,.4,f),smoothstep(0.,.06,f),va));}}");};   // seen from the side, the stretched edge of the picture gives way to the map
+        "diffuseColor.rgb=mix(diffuseColor.rgb,pow(c.rgb,vec3(2.2)),vk*smoothstep(.04,.3,f));}}");};   // near its edge the picture is stretched and gives way to the map, which shows the same gold
   m.needsUpdate=true;
   SUNV.limb=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
     vertexShader:"varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
@@ -1015,6 +1015,11 @@ const fmtFar=au=>{const km=au*AU_KM;return km<1e7?fmtDist(au):n3(km/(km<1e9?1e6:
 function fmtDist(au){const km=au*AU_KM;return km<.95?nf(km*1000,km<.01?1:0)+" m":km<10?nf(km,1)+" km":km<1e6?nf(km,0)+" km":km<1e7?nf(km/1e6,2)+" million km":au<10?nf(au,3)+" AU":nf(au,2)+" AU";}
 function fmtLight(s){if(s<1)return nf(s*1000,0)+" ms";if(s<59.95)return nf(s,1)+" s";const t=Math.round(s),m=Math.round(s/60);if(t<3600)return Math.floor(t/60)+" min "+t%60+" s";if(s<86400*2)return Math.floor(m/60)+" h "+m%60+" min";return nf(s/86400,1)+" days";}
 const spinH=b=>b.retro?-Math.abs(b.rotH):b.rotH;
+/* the Sun turns by the IAU prime meridian W = 84.176° + 14.1844°·d, so its Carrington map (u = longitude/360, tools/build_sun_map.py)
+   shows the right longitudes on any date: W is counted from the node of the Sun's equator on the Earth's equator, the mesh from bs.ex,
+   and the sphere's u = 0 sits half a turn from its +x */
+let sunD0=null;const sunSpin=(b,d)=>{if(sunD0===null){const p=b.bs.p,Q=poleFromRaDec(b.pole[0]+90,0);sunD0=Math.atan2(V.dot(V.cross(p,Q),b.bs.ex),V.dot(Q,b.bs.ex));}
+  return (84.176+14.1844*d)*D2R-sunD0-Math.PI;};
 function fmtRot(h){const a=Math.abs(h),t=a<48?nf(a,1)+" hours":nf(a/24,1)+" days";return t+(h<0?", backwards":"");}
 
 /* ---------- card ---------- */
@@ -1343,7 +1348,7 @@ function step(now){const el0=Math.max(0,(now-last)/1000),dt=Math.min(.1,el0),dtT
         if(!b.r){b.grp.visible=!b.pre&&px>.3;if(b.grp.visible)craftPose(b);continue;}}
       b.grp.scale.setScalar(radAU(b));if(b.id==="moon")b.mesh.material.bumpScale=.017*radAU(b);   // the relief is in scene units, so it follows the drawn size
       if(b.maps){const go=fly&&fly.to===b,rp=radAU(b)/Math.max(1e-30,go?Math.min(dist,fly.toDist):camera.position.distanceTo(b.grp.position))*pxs;if(rp>1.5)bodyMaps(b);}
-      b.mesh.rotation.y=b.id==="earth"?gst(simMs):b.lockTo?byId[b.lockTo].th:b.lock?b.th+Math.PI:b.rotH?2*Math.PI*d/(b.rotH/24):0;
+      b.mesh.rotation.y=b.id==="earth"?gst(simMs):b.id==="sun"?sunSpin(b,d):b.lockTo?byId[b.lockTo].th:b.lock?b.th+Math.PI:b.rotH?2*Math.PI*d/(b.rotH/24):0;
       if(b.orbLine){b.orbLine.position.copy(t3(V.sub(byId[b.parent].dpos,focus)));b.orbLine.scale.setScalar(b.dOrb);b.orbLine.visible=showOrb;
         if(b.id==="moon"){const m=moonNode(simMs);b.orbLine.quaternion.copy(_mq.setFromRotationMatrix(_mm.makeBasis(t3(m.ex),t3(m.n),t3(V.cross(m.ex,m.n)))));}}}
     for(const b of B)if(b.orbL)b.orbL.visible=b.kind!=="small"||b===sel||!!(fly&&fly.to===b);
@@ -2674,7 +2679,7 @@ requestAnimationFrame(frame);
 try{let st=history.state;const kept=SS0();if(st&&st.cosmos&&typeof st.k==="string"){hk=st.k;if(kept&&kept.k===hk)st={cosmos:1,q:kept.q};}else step1("");
   if(st&&st.cosmos&&st.q&&(LINKQ||store.howto)){if(LINKQ)retPill(LINKQ.get("ret"));openLink(new URLSearchParams(st.q),0);}   // a reload: back to where you were
   else if(LINKQ)openLink(LINKQ,!LINK0);else hello();}catch(e){console.warn("link",e);}
-window.__cosmos={get sun(){const v=SUNV.vid,a=SUNV.snd;return{k:SUNV.k,video:v?{src:v.src.split("/").pop(),playing:!v.paused,t:v.currentTime}:null,sound:a?{playing:!a.paused,volume:a.volume}:null,want:SUNV.want,live:SUNV.live};},get scene(){return{scene:level===1?scene:deep[level].scene,camera};},get bin(){const o=bodyOn;if(!o||!o.bin)return null;const g=o.bin.ln.geometry;g.computeBoundingSphere();return{c:g.boundingSphere.center.toArray(),r:g.boundingSphere.radius,star:t3(o.p).toArray(),cmp:o.bin.m.position.toArray(),sys:o.sys.sys,dist:camera.position.distanceTo(o.bodyMesh.getWorldPosition(new THREE.Vector3()))};},get shapes5(){return{loaded:!!SHP,drawn:L5.gm?L5.gm.size:0,cap:SHAPE_CAP};},get gl(){const i=renderer.info;return{calls:i.render.calls,tris:i.render.triangles,points:i.render.points,lines:i.render.lines,tex:i.memory.textures,geo:i.memory.geometries};},B,byId,compute,select,goLevel,deep,deepSelect,cosmo,get level(){return level;},zoom,get state(){return{simMs,dist,compressed,rateIdx,paused,sel:sel&&(sel.id||sel.name),cardOpen};},set time(ms){simMs=ms;},
+window.__cosmos={get sun(){const v=SUNV.vid,a=SUNV.snd;return{k:SUNV.k,video:v?{src:v.src.split("/").pop(),playing:!v.paused,t:v.currentTime}:null,sound:a?{playing:!a.paused,volume:a.volume}:null,want:SUNV.want,live:SUNV.live,cl:(()=>{const m=byId.sun.mesh;m.updateMatrixWorld(true);const e=m.worldToLocal(byId.earth.grp.position.clone());return((Math.atan2(e.z,-e.x)/(2*Math.PI)%1+1)%1)*360;})()};},get scene(){return{scene:level===1?scene:deep[level].scene,camera};},get bin(){const o=bodyOn;if(!o||!o.bin)return null;const g=o.bin.ln.geometry;g.computeBoundingSphere();return{c:g.boundingSphere.center.toArray(),r:g.boundingSphere.radius,star:t3(o.p).toArray(),cmp:o.bin.m.position.toArray(),sys:o.sys.sys,dist:camera.position.distanceTo(o.bodyMesh.getWorldPosition(new THREE.Vector3()))};},get shapes5(){return{loaded:!!SHP,drawn:L5.gm?L5.gm.size:0,cap:SHAPE_CAP};},get gl(){const i=renderer.info;return{calls:i.render.calls,tris:i.render.triangles,points:i.render.points,lines:i.render.lines,tex:i.memory.textures,geo:i.memory.geometries};},B,byId,compute,select,goLevel,deep,deepSelect,cosmo,get level(){return level;},zoom,get state(){return{simMs,dist,compressed,rateIdx,paused,sel:sel&&(sel.id||sel.name),cardOpen};},set time(ms){simMs=ms;},
   ready,birthday,resolve,play:playStart,exit:playExit,next:()=>$("#capNext").click(),answer:j=>choose(j),hash:linkHere,moonNode,applyView,share:{link:q=>shareUrl(q),q:q=>qText(shareQ(q)),open:shareOpenUrl,panel:q=>shareOpen(q),pic:()=>sharePic("test").then(b=>b&&{size:b.size,type:b.type}),pages:()=>SHARE_PAGES},
   marks:{save:bmSave,list:()=>BM.list.map(b=>({...b,thumb:b.thumb?b.thumb.length:0})),open:bmOpen,rename:bmRename,remove:bmDelete,undo:bmUndo,panel:bmPanel,suggest:bmSuggest,view:()=>viewQ().toString(),get msg(){return bmMsg;}},
   tour:async n=>{if(!P.on||P.key!=="tour")playStart("tour");await show(n);},
