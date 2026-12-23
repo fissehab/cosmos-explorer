@@ -179,6 +179,11 @@ The preview pictures in `share/img/` and `share/og-cosmos.jpg` are screenshots o
 - D. Greenbaum and A. Jones, ISAW Papers 12 (2017), NYU Ancient World Digital Library: quoted under its CC BY licence.
 - Public-domain translations: Cicero (C. D. Yonge, 1853), Aulus Gellius (J. C. Rolfe, Loeb 1927), Tacitus (Church and Brodribb), Hesiod (Evelyn-White, 1914), Homer, Aratus (Mair, 1921), the Epinomis (Lamb, 1927), Hippolytus and the Fathers (Ante-Nicene and Nicene and Post-Nicene Fathers, 1885–1900), Origen's Philocalia (G. Lewis, 1911), R. H. Charles's 1 Enoch and Jubilees (1913), Rolleston (1862), Seiss (1882), Bullinger (1893), Allen (1899). Short credited excerpts from modern studies (Carlson 1985, Ertel 2009, Forer 1949, Dean and Kelly 2003, Faulkner 2007) are quoted for comment.
 
+## The Sun close up (`tex/sun_sdo171_*.mp4`, `tex/sun_sounds.mp3`, built by `tools/build_sun_video.py`)
+
+- Video: SDO/AIA 171 Å, 12 April 2014, from "Fifty Days of Continuous Sun from Solar Dynamics Observatory (171A filter)", NASA's Goddard Space Flight Center Scientific Visualization Studio, visualization #4963 (visualiser Tom Bridgman; https://svs.gsfc.nasa.gov/4963). NASA material, public domain; credit NASA's Goddard Space Flight Center / SDO. Cut to 12 hours and looped with a 2-second blend.
+- Sound: "Sounds of solar oscillations", Stanford Solar Center (https://solar-center.stanford.edu/singing/SOUNDS/), all low-degree modes, generated from SOHO/MDI data (SOHO is a mission of ESA and NASA) and processed by A. Kosovichev; 40 days sped up 42,000 times. Made mono and quieter, with a 1.5-second blend at the loop point.
+
 ## Code
 
 - three.js r128, MIT licence (`vendor/`), including its GLTF and Draco loaders.

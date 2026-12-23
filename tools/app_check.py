@@ -8,7 +8,7 @@
 
 COSMOS_BASE sets the address (default http://localhost:8000). Needs Python Playwright.
 Parts run side by side, each in its own browser: sky (planet positions against JPL Horizons), levels, search, play,
-marks (bookmarks), links (shared links there and back, odd links), back (Back, reload, Continue), listen (the read-aloud player), storage (damaged and blocked), failures (missing files,
+marks (bookmarks), links (shared links there and back, odd links), back (Back, reload, Continue), listen (the read-aloud player), sun (the Sun's video and sound), storage (damaged and blocked), failures (missing files,
 no 3D), phone (sizes and overlaps). Any page error or request to another server is a failure.
 """
 import json, os, sys, time
@@ -263,6 +263,24 @@ def listen(t):
         t.ck(f"{page}: Play goes on from there", st()["i"] == k and (st()["voice"] == "recorded" or g.evaluate("__s.length") > 0), st())
 
 
+def sun(t):
+    """The Sun close up: SDO's video on Earth's side when the Sun is picked, the card's sound button, both stopped away from level 1."""
+    c = t.ctx()
+    g = t.open(c, "#l=1&o=earth", 500)
+    g.evaluate("__cosmos.select('sun')")
+    g.wait_for_timeout(3500)
+    s = g.evaluate("__cosmos.sun")
+    t.ck("picking the Sun shows SDO's video, playing", s["k"] > .9 and bool(s["video"]) and s["video"]["playing"], s)
+    g.click("#bSunSnd")
+    g.wait_for_timeout(300)
+    t.ck("the Sun card's button switches its sound off", g.evaluate("__cosmos.sun.want") == 0 and g.get_attribute("#bSunSnd", "aria-pressed") == "false")
+    g.evaluate("__cosmos.goLevel(2)")
+    g.wait_for_timeout(1500)
+    s = g.evaluate("__cosmos.sun")
+    t.ck("video and sound stop at level 2", not s["video"]["playing"] and not (s["sound"] and s["sound"]["playing"]), s)
+    c.close()
+
+
 def storage(t):
     for k, v in (("cosmos.v1", "[1]"), ("cosmos.v1", "{bad"), ("cosmos.v1", '{"found":5,"age":"x"}'), ("cosmos.last.v1", "7"), ("cosmos.bookmarks.v1", "{bad"), ("cosmos.bookmarks.v1", '{"v":99,"list":[]}'), ("cosmos.bookmarks.v1", "5")):
         c = t.ctx(init=f"localStorage.setItem({json.dumps(k)},{json.dumps(v)})")
@@ -318,7 +336,7 @@ def phone(t):
         c.close()
 
 
-PARTS = {f.__name__: f for f in (sky, levels, search, play, marks, links, back, listen, storage, failures, phone)}
+PARTS = {f.__name__: f for f in (sky, levels, search, play, marks, links, back, listen, sun, storage, failures, phone)}
 
 
 def run(job):

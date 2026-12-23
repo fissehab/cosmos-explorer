@@ -438,6 +438,8 @@ body.playing #toast{display:none}
   <ul>
     <li>Mercury, Venus radar, Earth, Mars, Jupiter, Saturn and rings, Uranus, Neptune: Solar System Scope, based on NASA data, CC BY 4.0.</li>
     <li>Sun: a full map of the Sun at 30.4 nm from SDO/AIA (near side) and STEREO-A/B EUVI (far side) at the same moment in 2012, NASA Scientific Visualization Studio #30362, public domain.</li>
+    <li>Sun close up: SDO/AIA 171 Å, 12 April 2014, 12 hours looped in 12 seconds, from "Fifty Days of Continuous Sun from Solar Dynamics Observatory", NASA's Goddard Space Flight Center Scientific Visualization Studio #4963 (visualiser Tom Bridgman), public domain. Shown on the side of the Sun that faced Earth, as SDO saw it.</li>
+    <li>The Sun's sound: "Sounds of solar oscillations", Stanford Solar Center: SOHO/MDI data (ESA and NASA) processed by A. Kosovichev, 40 days of the Sun's 5-minute surface ripples sped up 42,000 times. Space carries no sound; this is the Sun's measured motion made audible.</li>
     <li>Moon: NASA Scientific Visualization Studio CGI Moon Kit, colour from LRO's wide-angle camera and relief from its laser altimeter (LOLA), public domain. Earth at night: NASA Earth Observatory Black Marble 2016 (Suomi NPP VIIRS), public domain.</li>
     <li>3D shapes from spacecraft data. Bennu: NASA VTAD (OSIRIS-REx). Ryugu: ISAS/JAXA, Hayabusa2 (Watanabe et al. 2019). Didymos and Dimorphos: NASA/Johns Hopkins APL, DART (PDS). Arrokoth: NASA/JHUAPL/SwRI New Horizons (Porter et al. 2024, PDS). Comet 67P: ESA/Rosetta/NAVCAM, CC BY-SA 3.0 IGO. Psyche: Shepard et al. 2021, spherical-harmonic fit by M. Wieczorek (Zenodo, CC BY 4.0). Phobos and Deimos: NASA/JPL-Caltech, shape approximate. All converted to glTF for this site.</li>
     <li>Spacecraft models (Voyager, New Horizons, Pioneer, Webb): NASA 3D Resources, public domain. They are built from engineering drawings, not photographs.</li>
@@ -527,7 +529,7 @@ function elemsAt(b,ms){const d=(ms-J2000)/864e5;
 /* ---------- catalogue ---------- */
 const PH="photo",RA="radar",IL="illus",DA="data";
 const B=[
-{id:"sun",name:"Sun",kind:"star",r:695700,g:274,rotH:587.28,pole:[286.13,63.87],tex:"sun",unlit:1,tag:[PH,"Real images in extreme ultraviolet, false colour (SDO and STEREO, 2012)"],
+{id:"sun",name:"Sun",kind:"star",r:695700,g:274,rotH:587.28,pole:[286.13,63.87],tex:"sun",unlit:1,tag:[PH,"Real images in extreme ultraviolet, false colour (SDO and STEREO, 2012); close up, SDO's 171 Å video of 12 April 2014"],
  how:"Watched continuously by solar observatories. The map shows a layer just above the visible surface, in ultraviolet light our eyes cannot see, on one day.",unk:"Why the outer atmosphere is hundreds of times hotter than the surface.",
  extra:[["Share of the solar system's mass","99.86%"],["Surface temperature","5,772 K"],["Rotation near the poles","about 34 days"]]},
 {id:"mercury",name:"Mercury",kind:"planet",r:2439.7,g:3.70,rotH:1407.6,year:"88.0 days",tilt:.03,moons:0,pole:[281.01,61.41],tex:"mercury",tag:[PH,"Photograph mosaic"],
@@ -828,6 +830,50 @@ for(const b of B){ if(!b.r)continue;
   scene.add(g);}
 // spacecraft carry no sphere: an empty group that receives the 3D model once it is near enough to see
 for(const b of B)if(b.model&&b.model.f){b.grp=new THREE.Group();b.grp.visible=false;scene.add(b.grp);}
+/* The Sun close up (user, 2026-12-23). Video: SDO's 171 Å time-lapse (NASA SVS 4963, 12 April 2014, 12 hours in 12 s, looped by
+   tools/build_sun_video.py), mapped onto the Earth-facing half as SDO saw it (solar north up; seen from the side its stretched edge gives
+   way to the map), with the loops past the edge on a sheet across the Sun facing Earth, which fades like the photographs (full within
+   30° of Earth's line of sight, gone by 55°). Both fade in as the disc's radius grows from 40 to 100 px; the video plays only while shown. Sound: SOHO's measured surface ripples made audible (Stanford,
+   A. Kosovichev, 40 days sped up 42,000 times), louder as the Sun fills the screen, quieter under read-aloud; the Sun card's button
+   switches it off (store.sunSnd). Browsers that start sound only after a tap start it at the next tap. Each loads when first needed. */
+const SUN_R=.392,SUNV={vid:null,limb:null,U:null,snd:null,k:0,vol:0,want:0,live:false,bad:false,sbad:false};
+function sunVidMake(){const v=document.createElement("video");SUNV.vid=v;v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute("playsinline","");v.preload="auto";
+  v.src="tex/sun_sdo171_"+(Math.min(screen.width,screen.height)<800||(navigator.connection&&navigator.connection.saveData)?512:1024)+".mp4";
+  v.onerror=()=>{SUNV.bad=true;fail("the Sun's video");};
+  const t=new THREE.VideoTexture(v);t.minFilter=THREE.LinearFilter;t.generateMipmaps=false;   // shown as recorded: no colour conversion in these shaders
+  const U=SUNV.U={map:{value:t},e:{value:new THREE.Vector3()},up:{value:new THREE.Vector3()},rt:{value:new THREE.Vector3()},k:{value:0},a:{value:0}};
+  // drawn inside the Sun's own material (a second sphere just above it is lost to depth precision at these distances)
+  const m=byId.sun.mesh.material;m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,{vmap:U.map,ve:U.e,vup:U.up,vrt:U.rt,vk:U.k,va:U.a});
+    sh.vertexShader=sh.vertexShader.replace("#include <common>","#include <common>\nvarying vec3 vNw;").replace("#include <begin_vertex>","#include <begin_vertex>\nvNw=mat3(modelMatrix)*normal;");
+    sh.fragmentShader=sh.fragmentShader.replace("#include <common>","#include <common>\nuniform sampler2D vmap;uniform vec3 ve,vup,vrt;uniform float vk,va;varying vec3 vNw;")
+      .replace("#include <map_fragment>","#include <map_fragment>\n{vec3 n=normalize(vNw);float f=dot(n,ve);if(f>0.&&vk>0.){vec4 c=texture2D(vmap,vec2(.5+"+SUN_R+"*dot(n,vrt),.5+"+SUN_R+"*dot(n,vup)));"+
+        "diffuseColor.rgb=mix(diffuseColor.rgb,pow(c.rgb,vec3(2.2)),vk*mix(smoothstep(0.,.4,f),smoothstep(0.,.06,f),va));}}");};   // seen from the side, the stretched edge of the picture gives way to the map
+  m.needsUpdate=true;
+  SUNV.limb=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+    vertexShader:"varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
+    fragmentShader:"uniform sampler2D map;uniform float k,a;varying vec2 vU;void main(){vec2 d=abs(vU-.5);float m=smoothstep(.5,.4,max(d.x,d.y));"+
+      "gl_FragColor=vec4(texture2D(map,vU).rgb*k*a*m,1.);}"}));
+  SUNV.limb.renderOrder=1;scene.add(SUNV.limb);}
+function sunSndMake(){const a=new Audio("tex/sun_sounds.mp3");a.loop=true;a.volume=0;a.onerror=()=>{SUNV.sbad=true;fail("the Sun's sound");};return SUNV.snd=a;}
+function sunTick(dt,pxs){const s=byId.sun,g=s&&s.grp,on1=level===1&&g;
+  const px=on1?radAU(s)/Math.max(1e-30,camera.position.distanceTo(g.position))*pxs:0;
+  if(px>40&&!SUNV.vid&&!SUNV.bad)sunVidMake();
+  if(SUNV.vid){let k=0;
+    if(px>40){const e=t3(V.sub(byId.earth.dpos,s.dpos)).normalize(),N=t3(s.bs.p),up=N.sub(e.clone().multiplyScalar(N.dot(e))).normalize(),rt=up.clone().cross(e).normalize();
+      const c=camera.position.clone().sub(g.position).normalize().dot(e),ang=Math.max(0,Math.min(1,(c-Math.cos(55*D2R))/(Math.cos(30*D2R)-Math.cos(55*D2R))));
+      k=Math.max(0,Math.min(1,(px-40)/60));SUNV.U.a.value=ang;SUNV.U.e.value.copy(e);SUNV.U.up.value.copy(up);SUNV.U.rt.value.copy(rt);
+      SUNV.limb.position.copy(g.position);SUNV.limb.quaternion.setFromRotationMatrix(_mm.makeBasis(rt,up,e));SUNV.limb.scale.setScalar(radAU(s)*.5/SUN_R);}
+    SUNV.k=k;SUNV.U.k.value=k;SUNV.limb.visible=k>.005&&SUNV.U.a.value>.005;const v=SUNV.vid;
+    if(k>.005){if(RM.matches){if(!v.paused)v.pause();}else if(v.paused)v.play().catch(()=>{});}   // reduced motion: its first frame, still
+    else if(!v.paused)v.pause();
+    SUNV.live=k>.005&&!v.paused;}
+  const fill=2*px/innerHeight,talk=(window.speechSynthesis&&speechSynthesis.speaking)||(sayAu&&!sayAu.paused&&!sayAu.ended);
+  SUNV.want=store.sunSnd===false||SUNV.sbad?0:Math.max(0,Math.min(1,(fill-.25)/.5))*(talk?.15:.6);
+  if(SUNV.want>0&&!SUNV.snd)sunSndMake();const a=SUNV.snd;if(!a)return;
+  SUNV.vol+=(SUNV.want-SUNV.vol)*Math.min(1,dt*2.5);if(SUNV.vol<.004&&SUNV.want===0)SUNV.vol=0;
+  a.volume=Math.max(0,Math.min(1,SUNV.vol));if(SUNV.want>0){if(a.paused&&!SUNV.tried){SUNV.tried=true;a.play().catch(()=>{});}}else if(SUNV.vol===0&&!a.paused)a.pause();}
+// a tap or key press lets a browser that waits for one start the Sun's sound (and lets a refused start be tried again)
+for(const ev of["pointerdown","keydown"])addEventListener(ev,()=>{SUNV.tried=false;const a=SUNV.snd;if(a&&SUNV.want>0&&a.paused){SUNV.tried=true;a.play().catch(()=>{});}},true);
 // Earth's night side: city lights (NASA Black Marble) fade in where the Sun has set
 const sunDirV=new THREE.Vector3(1,0,0);
 function nightLights(mat){const nt=tex("earth_night");
@@ -1006,12 +1052,15 @@ function renderCard(){const c=$("#card");if(level!==1)return renderDeepCard();
   const rows=rowsFor(b),isKey=r=>/^(Width|One orbit|Speed)/.test(r[0]);
   h+=dlHtml(rows.filter(isKey))+'<div id="live"></div>';const you=youRows(b);
   if(you.length)h+='<h3>You here</h3>'+dlHtml(you)+'<p class="dim" style="font-size:12px">'+YOU_NOTE+'</p>';
-  if(b.id==="sun"||b.id==="earth")h+='<div class="row"><button id="bBeam">Ride a sunbeam to Earth</button></div>';
+  if(b.id==="sun"||b.id==="earth")h+='<div class="row"><button id="bBeam">Ride a sunbeam to Earth</button>'+(b.id==="sun"?'<button id="bSunSnd" aria-pressed="'+(store.sunSnd!==false)+'" title="The Sun\'s surface ripples, made audible">'+SPK_SVG+' The Sun\'s sound</button>':'')+'</div>';
+  if(b.id==="sun")h+='<p class="dim" style="font-size:12px">Zoom in for SDO\'s video of 12 April 2014: 12 hours in 12 seconds, in extreme ultraviolet (gold is false colour). The sound is the Sun\'s surface rising and falling, measured by SOHO over 40 days and sped up 42,000 times. Space itself carries no sound.</p>';
   h+='<details class="more"'+(moreOpen?' open':'')+'>'+moreLab(b,"compare")+dlHtml(rows.filter(r=>!isKey(r)))+'<h3>Right now</h3><div id="liveMore"></div><p class="dim">1 AU is the average distance from Earth to the Sun, about 150 million km.</p>'+(b.kind==="star"?'':'<h3>'+(b.id==="earth"?"Getting to the Sun":"Getting there from Earth")+'</h3><div id="travel"></div><p class="dim" style="font-size:12px">'+TRAVEL_NOTE+'</p>')+'<h3>How we know</h3><p>'+b.how+'</p><h3>Still unknown</h3><p>'+b.unk+'</p>'+mythHtml(b)+
     '<h3>Compare</h3><div class="row"><select id="cmpSel" aria-label="Compare with"><option value="">Compare with…</option>'+B.filter(x=>x.r&&x!==b).map(x=>'<option value="'+x.id+'"'+(cmp===x?" selected":"")+'>'+x.name+'</option>').join("")+'</select></div><div id="cmpOut"></div></details>';
   cardSet(h);$("#cmpSel").onchange=e=>{cmp=byId[e.target.value]||null;renderCmp();};
   if(b.alt)$("#vAlt").onclick=()=>{setVenusAlt(!venusAlt);renderCard();};
   const bb=$("#bBeam");if(bb)bb.onclick=startBeam;
+  const ss=$("#bSunSnd");if(ss)ss.onclick=()=>{store.sunSnd=store.sunSnd===false;save();ss.setAttribute("aria-pressed",String(store.sunSnd));
+    if(store.sunSnd){const a=SUNV.snd||sunSndMake();a.play().then(()=>{if(!SUNV.want)a.pause();},()=>{});}else if(SUNV.snd){SUNV.snd.pause();SUNV.vol=SUNV.want=0;}say(store.sunSnd?"The Sun's sound is on. Zoom in to hear it.":"The Sun's sound is off.");};
   renderCmp();updateLive();wireToggle();}
 let cardFor=null;
 function cardSet(h){const c=$("#card"),a=document.activeElement,k=c.contains(a)&&a!==c?(a.id?"#"+a.id:a.dataset.act!=null?'[data-act="'+a.dataset.act+'"]':a.tagName==="SUMMARY"?"summary":"h2"):"",same=cardFor===sel,y=c.scrollTop;
@@ -1051,6 +1100,8 @@ function select(id,over){hush();userMove();padOpen(false);if(SHEET.matches&&byId
   // small bodies with a 3D shape: swing round to see them half lit, the Sun over the viewer's shoulder
   if(b.model&&b.r&&!over){const d=t3(V.mul(b.pos,-1)).normalize();fly.fromAz=az;fly.fromEl=el;fly.toEl=Math.max(-1.2,Math.min(1.2,Math.asin(d.y)+.3));
     let ta=Math.atan2(d.x,d.z)+.75;ta=az+((ta-az+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;fly.toAz=ta;}
+  // the Sun: arrive on Earth's side, where SDO's video of it lies (its far side has no picture)
+  if(b.id==="sun"&&!over){const d=t3(V.sub(byId.earth.pos,b.pos)).normalize();fly.fromAz=az;fly.fromEl=el;fly.toEl=Math.asin(Math.max(-1,Math.min(1,d.y)))+.12;fly.toAz=wrapA(Math.atan2(d.x,d.z)+.25,az);}
   if(b.craft&&b.craft.moon&&!over&&b.up){const u=b.up,sd=V.norm(V.sub(byId.sun.pos,b.pos)),t=V.sub(sd,V.mul(u,V.dot(sd,u))),d=t3(V.add(u,V.mul(V.norm(t),.75))).normalize();
     fly.fromAz=az;fly.fromEl=el;fly.toEl=Math.asin(d.y);let ta=Math.atan2(d.x,d.z);ta=az+((ta-az+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;fly.toAz=ta;}
   document.querySelectorAll("#nav button").forEach(x=>x.setAttribute("aria-current",x.dataset.id===id));cardOpen=true;renderCard();say(b.name+" selected");onPick(b);}
@@ -1269,7 +1320,7 @@ let wakeT=0,held=0,drawT=0;
 const wake=()=>{wakeT=performance.now();};
 for(const ev of["pointerdown","pointermove","wheel","keydown","keyup","touchstart","touchmove","click","input","focusin","gesturechange","resize"])addEventListener(ev,wake,{passive:true,capture:true});
 addEventListener("pointerdown",()=>{held=1;},true);for(const ev of["pointerup","pointercancel","blur"])addEventListener(ev,()=>{held=0;wake();},true);
-const resting=now=>now-wakeT>2000&&!held&&!fly&&!beam&&!vAz&&!vEl&&!recentre&&!picWant&&!thumbWant&&(level!==1||paused||Math.abs(rate)<=60);
+const resting=now=>now-wakeT>2000&&!SUNV.live&&!held&&!fly&&!beam&&!vAz&&!vEl&&!recentre&&!picWant&&!thumbWant&&(level!==1||paused||Math.abs(rate)<=60);
 function frame(now){requestAnimationFrame(frame);if(fly||beam)wakeT=now;else if(now-drawT<95&&resting(now))return;drawT=now;try{step(now);}catch(err){if(!frameErr){frameErr=true;console.error(err);loadNote="Display error: "+err.message;loadMsg();}}}
 function step(now){const el0=Math.max(0,(now-last)/1000),dt=Math.min(.1,el0),dtT=Math.min(1,el0);last=now;
   if(level===1){if(beam){beam.s+=dt*beam.speed;simMs+=dt*beam.speed*1000;}else simMs+=dtT*rate*1000;
@@ -1281,6 +1332,7 @@ function step(now){const el0=Math.max(0,(now-last)/1000),dt=Math.min(.1,el0),dtT
   chromeLook(now);viewShift(dt);
   const ce=Math.cos(el);camera.position.set(dist*ce*Math.sin(az),dist*Math.sin(el),dist*ce*Math.cos(az));camera.lookAt(0,0,0);camera.near=dist*1e-3;camera.far=dist*1e3+1e4;camera.updateProjectionMatrix();camera.updateMatrixWorld();
   const perPx=2*dist*Math.tan(camera.fov*D2R/2)/innerHeight,len=perPx*96;
+  if(level!==1)sunTick(dt,0);   // stops the Sun's video and sound away from level 1
   if(level===1){
     sunLight.position.copy(t3(V.sub(byId.sun.dpos,focus)));const d=(simMs-J2000)/864e5;
     const pxs=innerHeight/(2*Math.tan(camera.fov*D2R/2));
@@ -1297,7 +1349,7 @@ function step(now){const el0=Math.max(0,(now-last)/1000),dt=Math.min(.1,el0),dtT
     for(const b of B)if(b.orbL)b.orbL.visible=b.kind!=="small"||b===sel||!!(fly&&fly.to===b);
     updateTrails();updateOrbTrails();hemi.intensity=sel&&sel.craft&&dist<1e-6?.55:0;
     sunDirV.copy(t3(V.sub(byId.sun.dpos,byId.earth.dpos))).normalize().transformDirection(camera.matrixWorldInverse);
-    orbGroup.position.copy(t3(V.mul(focus,-1)));orbGroup.visible=showOrb&&dist>(compressed?.5:.02);
+    sunTick(dt,pxs);orbGroup.position.copy(t3(V.mul(focus,-1)));orbGroup.visible=showOrb&&dist>(compressed?.5:.02);
     belt.pts.material.opacity=dist<.2?.25:.8;updateBelt();skyFollow(sky1,.2);renderer.render(scene,camera);
     const ds=new Date(simMs),yr=ds.getUTCFullYear(),out=!(yr>=1800&&yr<=2050),de=$("#date");de.textContent=isFinite(ds)?DF.format(ds)+(innerWidth>340?" UTC":"")+(out?" ⚠":""):"";
     if(de.classList.contains("warn")!==out){de.classList.toggle("warn",out);if(out)toast("Outside 1800–2050 the planet positions drift: the orbit data is only valid in that range.");de.title=out?"Planet positions use JPL elements valid from 1800 to 2050. Choose a date":"Date shown (UTC). Choose a date";}
@@ -2622,7 +2674,7 @@ requestAnimationFrame(frame);
 try{let st=history.state;const kept=SS0();if(st&&st.cosmos&&typeof st.k==="string"){hk=st.k;if(kept&&kept.k===hk)st={cosmos:1,q:kept.q};}else step1("");
   if(st&&st.cosmos&&st.q&&(LINKQ||store.howto)){if(LINKQ)retPill(LINKQ.get("ret"));openLink(new URLSearchParams(st.q),0);}   // a reload: back to where you were
   else if(LINKQ)openLink(LINKQ,!LINK0);else hello();}catch(e){console.warn("link",e);}
-window.__cosmos={get scene(){return{scene:level===1?scene:deep[level].scene,camera};},get bin(){const o=bodyOn;if(!o||!o.bin)return null;const g=o.bin.ln.geometry;g.computeBoundingSphere();return{c:g.boundingSphere.center.toArray(),r:g.boundingSphere.radius,star:t3(o.p).toArray(),cmp:o.bin.m.position.toArray(),sys:o.sys.sys,dist:camera.position.distanceTo(o.bodyMesh.getWorldPosition(new THREE.Vector3()))};},get shapes5(){return{loaded:!!SHP,drawn:L5.gm?L5.gm.size:0,cap:SHAPE_CAP};},get gl(){const i=renderer.info;return{calls:i.render.calls,tris:i.render.triangles,points:i.render.points,lines:i.render.lines,tex:i.memory.textures,geo:i.memory.geometries};},B,byId,compute,select,goLevel,deep,deepSelect,cosmo,get level(){return level;},zoom,get state(){return{simMs,dist,compressed,rateIdx,paused,sel:sel&&(sel.id||sel.name),cardOpen};},set time(ms){simMs=ms;},
+window.__cosmos={get sun(){const v=SUNV.vid,a=SUNV.snd;return{k:SUNV.k,video:v?{src:v.src.split("/").pop(),playing:!v.paused,t:v.currentTime}:null,sound:a?{playing:!a.paused,volume:a.volume}:null,want:SUNV.want,live:SUNV.live};},get scene(){return{scene:level===1?scene:deep[level].scene,camera};},get bin(){const o=bodyOn;if(!o||!o.bin)return null;const g=o.bin.ln.geometry;g.computeBoundingSphere();return{c:g.boundingSphere.center.toArray(),r:g.boundingSphere.radius,star:t3(o.p).toArray(),cmp:o.bin.m.position.toArray(),sys:o.sys.sys,dist:camera.position.distanceTo(o.bodyMesh.getWorldPosition(new THREE.Vector3()))};},get shapes5(){return{loaded:!!SHP,drawn:L5.gm?L5.gm.size:0,cap:SHAPE_CAP};},get gl(){const i=renderer.info;return{calls:i.render.calls,tris:i.render.triangles,points:i.render.points,lines:i.render.lines,tex:i.memory.textures,geo:i.memory.geometries};},B,byId,compute,select,goLevel,deep,deepSelect,cosmo,get level(){return level;},zoom,get state(){return{simMs,dist,compressed,rateIdx,paused,sel:sel&&(sel.id||sel.name),cardOpen};},set time(ms){simMs=ms;},
   ready,birthday,resolve,play:playStart,exit:playExit,next:()=>$("#capNext").click(),answer:j=>choose(j),hash:linkHere,moonNode,applyView,share:{link:q=>shareUrl(q),q:q=>qText(shareQ(q)),open:shareOpenUrl,panel:q=>shareOpen(q),pic:()=>sharePic("test").then(b=>b&&{size:b.size,type:b.type}),pages:()=>SHARE_PAGES},
   marks:{save:bmSave,list:()=>BM.list.map(b=>({...b,thumb:b.thumb?b.thumb.length:0})),open:bmOpen,rename:bmRename,remove:bmDelete,undo:bmUndo,panel:bmPanel,suggest:bmSuggest,view:()=>viewQ().toString(),get msg(){return bmMsg;}},
   tour:async n=>{if(!P.on||P.key!=="tour")playStart("tour");await show(n);},
