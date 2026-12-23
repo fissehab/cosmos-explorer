@@ -1,0 +1,2117 @@
+{
+ "note": "Nebula, cluster and star-surface photographs (task 'nebulae'); placements checked against Gaia DR3 (placement_check). Entries with skip say why they are not shown.",
+ "photos": [
+  {
+   "name": "Eagle Nebula (M16)",
+   "aliases": [
+    "M16",
+    "Messier 16",
+    "NGC 6611",
+    "Eagle Nebula",
+    "Star Queen"
+   ],
+   "file": "neb_m16.webp",
+   "ra": 274.7059,
+   "dec": -13.7639,
+   "obj_ra": 274.688,
+   "obj_dec": -13.792,
+   "obj_src": "SIMBAD (via CDS Sesame), 22 Dec 2026",
+   "dist_ly": 5540,
+   "dist_text": "about 5,500 light-years",
+   "dist_src": "Hunt & Reffert 2023, A&A 673, A114 (Gaia DR3 members of NGC 6611): 1698 pc. Kuhn et al. 2019 (Gaia DR2): 1740 pc.",
+   "ly": 51.7,
+   "h": 1.0,
+   "rot": 0.0,
+   "fov_arcmin": [
+    32.08,
+    32.08
+   ],
+   "level": 3,
+   "kind": "Star-forming cloud with the Pillars of Creation",
+   "facility": "ESO MPG/ESO 2.2-metre telescope (WFI), visible light",
+   "false_colour": false,
+   "colours": "Close to natural colour, from blue, green and red filters. Pink-red is glowing hydrogen gas.",
+   "title": "The Eagle Nebula",
+   "credit": "ESO",
+   "licence": "CC BY 4.0",
+   "page": "https://www.eso.org/public/images/eso0926a/",
+   "url": "https://cdn.eso.org/images/publicationjpg/eso0926a.jpg",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 5,500 light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 52 light-years"
+    ],
+    [
+     "Star cluster inside",
+     "NGC 6611, a few million years old"
+    ]
+   ],
+   "how": "ESO's 2.2-metre telescope at La Silla in Chile took this picture with its Wide Field Imager. It joins blue, green and red filters. The Pillars of Creation sit near the middle. The bright stars at the upper right are the young cluster NGC 6611.",
+   "unk": "How many new stars are still forming inside the pillars is not known. Their dust hides most of them.",
+   "kb": 328,
+   "placement_check": "Gaia DR3 star match: strong at the AVM placement (score 114 vs 19 random; mirrored or rotated fits fail).",
+   "processing": "Downloaded eso0926a.jpg (publicationjpg), resized to 2048x2048 px, WebP quality 82; no crop, no rotation."
+  },
+  {
+   "name": "Pillars of Creation (in M16)",
+   "aliases": [
+    "Pillars of Creation",
+    "M16 pillars",
+    "Eagle pillars"
+   ],
+   "file": "neb_pillars.webp",
+   "ra": 274.7302,
+   "dec": -13.8518,
+   "obj_ra": 274.7196,
+   "obj_dec": -13.8394,
+   "obj_src": "SIMBAD (via CDS Sesame), 22 Dec 2026",
+   "dist_ly": 5540,
+   "dist_text": "about 5,500 light-years",
+   "dist_src": "Same as the Eagle Nebula: Hunt & Reffert 2023 (Gaia DR3, NGC 6611) 1698 pc.",
+   "ly": 6.78,
+   "h": 1.734,
+   "rot": 2.6,
+   "fov_arcmin": [
+    4.21,
+    7.3
+   ],
+   "level": 3,
+   "kind": "Close-up of dusty pillars where stars form",
+   "facility": "Webb (NIRCam), near-infrared",
+   "false_colour": true,
+   "colours": "False colour: near-infrared light, invisible to the eye, is shown as visible colours. Shorter wavelengths are blue, longer ones red. Orange-brown is dust; red edges are glowing gas from newborn stars.",
+   "title": "Webb Takes a Stunning, Star-Filled Portrait of the Pillars of Creation (Full View)",
+   "credit": "NASA, ESA, CSA, STScI; J. DePasquale, A. Koekemoer, A. Pagan (STScI)",
+   "licence": "CC BY 4.0",
+   "page": "https://esawebb.org/images/weic2216b/",
+   "url": "https://cdn.esawebb.org/archives/images/publicationjpg/weic2216b.jpg",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 5,500 light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 6.8 light-years"
+    ],
+    [
+     "Taken",
+     "2022"
+    ]
+   ],
+   "how": "The James Webb Space Telescope took this in 2022 with its NIRCam camera. Infrared light passes through much of the dust. So we see many young stars that visible light cannot show.",
+   "unk": "Nobody knows how long the pillars will last. Light from nearby hot stars is slowly boiling them away.",
+   "kb": 671,
+   "placement_check": "Gaia DR3 star match: strong at the AVM placement (score 177 vs 64 random).",
+   "processing": "Downloaded weic2216b.jpg (publicationjpg), resized to 1182x2048 px, WebP quality 82; no crop, no rotation.",
+   "obj_note": "No SIMBAD entry; object centre taken from the Hubble image heic1501a, which is centred on the pillars."
+  },
+  {
+   "name": "Lagoon Nebula (M8)",
+   "aliases": [
+    "M8",
+    "Messier 8",
+    "NGC 6523",
+    "NGC 6530",
+    "Lagoon Nebula"
+   ],
+   "file": "neb_m8.webp",
+   "ra": 271.0263,
+   "dec": -24.2698,
+   "obj_ra": 270.9042,
+   "obj_dec": -24.3867,
+   "obj_src": "SIMBAD (via CDS Sesame), 22 Dec 2026",
+   "dist_ly": 4010,
+   "dist_text": "about 4,000 light-years",
+   "dist_src": "Hunt & Reffert 2023, A&A 673, A114 (Gaia DR3 members of NGC 6530): 1230 pc. Kuhn et al. 2019: 1336 pc.",
+   "ly": 67.8,
+   "h": 0.684,
+   "rot": 0.1,
+   "fov_arcmin": [
+    58.12,
+    39.74
+   ],
+   "level": 3,
+   "kind": "Star-forming cloud",
+   "facility": "ESO VLT Survey Telescope (OmegaCAM), visible light",
+   "false_colour": false,
+   "colours": "Roughly natural colour. Pink is glowing hydrogen; dark threads are dust clouds in front.",
+   "title": "VST images the Lagoon Nebula",
+   "credit": "ESO/VPHAS+ team",
+   "licence": "CC BY 4.0",
+   "page": "https://www.eso.org/public/images/eso1403a/",
+   "url": "https://cdn.eso.org/images/publicationjpg/eso1403a.jpg",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 4,000 light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 68 light-years"
+    ],
+    [
+     "Star cluster inside",
+     "NGC 6530"
+    ]
+   ],
+   "how": "ESO's VLT Survey Telescope in Chile took this for the VPHAS+ survey. It joins several filters from ultraviolet to near-infrared. The young cluster NGC 6530 lights the cloud from inside.",
+   "unk": "Astronomers are still working out how fast the cloud is turning into stars. The dust hides the youngest ones.",
+   "kb": 508,
+   "placement_check": "Gaia DR3 star match: strong at the AVM placement (score 124 vs 45 random).",
+   "processing": "Downloaded eso1403a.jpg (publicationjpg), resized to 2048x1400 px, WebP quality 82; no crop, no rotation."
+  },
+  {
+   "name": "Cosmic Cliffs (NGC 3324)",
+   "aliases": [
+    "Cosmic Cliffs",
+    "NGC 3324",
+    "Gabriela Mistral Nebula"
+   ],
+   "file": "neb_ngc3324.webp",
+   "ra": 159.213,
+   "dec": -58.6202,
+   "obj_ra": 159.3175,
+   "obj_dec": -58.6196,
+   "obj_src": "SIMBAD (via CDS Sesame), 22 Dec 2026",
+   "dist_ly": 7890,
+   "dist_text": "about 7,900 light-years",
+   "dist_src": "Hunt & Reffert 2023, A&A 673, A114 (Gaia DR3 members of NGC 3324): 2419 pc. ESA/Webb quotes about 7,600 ly.",
+   "ly": 16.7,
+   "h": 0.579,
+   "rot": 103.0,
+   "fov_arcmin": [
+    7.29,
+    4.22
+   ],
+   "level": 3,
+   "kind": "Edge of a star-forming cloud",
+   "facility": "Webb (NIRCam), near-infrared",
+   "false_colour": true,
+   "colours": "False colour: near-infrared light is shown as visible colours. Orange-brown is dusty gas; blue is hot, thin gas and the sky above the ridge.",
+   "title": "NIRCam Image of the “Cosmic Cliffs” in Carina",
+   "credit": "NASA, ESA, CSA, and STScI",
+   "licence": "CC BY 4.0",
+   "page": "https://esawebb.org/images/weic2205a/",
+   "url": "https://cdn.esawebb.org/archives/images/publicationjpg/weic2205a.jpg",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 7,900 light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 17 light-years"
+    ],
+    [
+     "Taken",
+     "2022, one of Webb's first images"
+    ]
+   ],
+   "how": "This was one of the James Webb Space Telescope's first images, released in 2022. It shows the top edge of a gas cavity carved by hot young stars. These stars lie above the frame.",
+   "unk": "Webb sees jets from stars only a few thousand years old. How many such baby stars the cliffs hide is still uncertain.",
+   "kb": 320,
+   "placement_check": "Gaia DR3 star match: strong at the AVM placement (score 150 vs 30 random).",
+   "processing": "Downloaded weic2205a.jpg (publicationjpg), resized to 2048x1186 px, WebP quality 82; no crop, no rotation."
+  },
+  {
+   "name": "Tarantula Nebula (30 Doradus)",
+   "aliases": [
+    "Tarantula Nebula",
+    "30 Doradus",
+    "NGC 2070",
+    "30 Dor"
+   ],
+   "file": "neb_tarantula.webp",
+   "ra": 84.7516,
+   "dec": -69.4417,
+   "obj_ra": 84.6767,
+   "obj_dec": -69.1009,
+   "obj_src": "SIMBAD (via CDS Sesame), 22 Dec 2026",
+   "dist_ly": 161740,
+   "dist_text": "about 160,000 light-years",
+   "dist_src": "Large Magellanic Cloud: Pietrzynski et al. 2019, Nature 567, 200 (eclipsing binaries), 49.59 kpc.",
+   "ly": 2800.0,
+   "h": 1.004,
+   "rot": 0.0,
+   "fov_arcmin": [
+    59.41,
+    59.64
+   ],
+   "level": "LMC",
+   "kind": "Giant star-forming region in the Large Magellanic Cloud",
+   "facility": "ESO VLT Survey Telescope (OmegaCAM), visible light",
+   "false_colour": false,
+   "colours": "Roughly natural colour, from several visible filters. Red and pink is glowing hydrogen.",
+   "title": "The rich region around the Tarantula Nebula in the Large Magellanic Cloud",
+   "credit": "ESO",
+   "licence": "CC BY 4.0",
+   "page": "https://www.eso.org/public/images/eso1816a/",
+   "url": "https://cdn.eso.org/images/publicationjpg/eso1816a.jpg",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 160,000 light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 2,795 light-years"
+    ],
+    [
+     "Galaxy",
+     "Large Magellanic Cloud, not the Milky Way"
+    ]
+   ],
+   "how": "ESO's VLT Survey Telescope in Chile took this. The Tarantula is the bright tangle at the top. The rest is the busy region around it, with clusters and old supernova remains.",
+   "unk": "The cluster R136 at its heart holds some of the heaviest stars known. How such huge stars form is still debated.",
+   "kb": 735,
+   "placement_check": "Gaia DR3 star match: strong at the AVM placement (score 165 vs 85 random). Image centre is about 20 arcmin south of 30 Dor by design: the frame shows the wider region.",
+   "processing": "Downloaded eso1816a.jpg (publicationjpg), resized to 1594x1600 px, WebP quality 64; no crop, no rotation. Longest side reduced to 1600 px so the file fits under 800 KB."
+  },
+  {
+   "name": "Omega Nebula (M17)",
+   "aliases": [
+    "M17",
+    "Messier 17",
+    "Omega Nebula",
+    "Swan Nebula",
+    "NGC 6618"
+   ],
+   "file": "neb_m17.webp",
+   "ra": 275.2444,
+   "dec": -16.1477,
+   "obj_ra": 275.1958,
+   "obj_dec": -16.1717,
+   "obj_src": "SIMBAD (via CDS Sesame), 22 Dec 2026",
+   "dist_ly": 5480,
+   "dist_text": "about 5,500 light-years",
+   "dist_src": "Kuhn et al. 2019, ApJ 870, 32 (Gaia DR2 parallaxes of members): 1680 (+130/-110) pc. Consistent with Gaia DR3 group OC 0026, 1671 pc (Hunt & Reffert 2023).",
+   "ly": 85.1,
+   "h": 1.0,
+   "rot": 0.1,
+   "fov_arcmin": [
+    53.4,
+    53.4
+   ],
+   "level": 3,
+   "kind": "Star-forming cloud",
+   "facility": "ESO VLT Survey Telescope (OmegaCAM), visible light",
+   "false_colour": false,
+   "colours": "Roughly natural colour, from visible and near-infrared filters. Pink-red is glowing hydrogen.",
+   "title": "VST image of the star-forming region Messier 17",
+   "credit": "ESO/INAF-VST/OmegaCAM. Acknowledgement: OmegaCen/Astro-WISE/Kapteyn Institute",
+   "licence": "CC BY 4.0",
+   "page": "https://www.eso.org/public/images/eso1119a/",
+   "url": "https://cdn.eso.org/images/publicationjpg/eso1119a.jpg",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 5,500 light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 85 light-years"
+    ],
+    [
+     "Taken",
+     "2011, the VST's first released image"
+    ]
+   ],
+   "how": "This was the first image released from ESO's VLT Survey Telescope, in 2011. The wide camera catches the whole cloud and its faint outer parts.",
+   "unk": "Its young stars are partly hidden by dust. The exact number of massive stars inside is still uncertain.",
+   "kb": 713,
+   "placement_check": "Gaia DR3 star match: strong at the AVM placement (score 150 vs 49 random).",
+   "processing": "Downloaded eso1119a.jpg (publicationjpg), resized to 2048x2048 px, WebP quality 76; no crop, no rotation."
+  },
+  {
+   "name": "Rosette Nebula (NGC 2237)",
+   "aliases": [
+    "Rosette Nebula",
+    "NGC 2237",
+    "NGC 2244",
+    "Caldwell 49"
+   ],
+   "file": "neb_rosette.webp",
+   "ra": 98.0457,
+   "dec": 4.9177,
+   "obj_ra": 98.1115,
+   "obj_dec": 4.7936,
+   "obj_src": "SIMBAD (via CDS Sesame), 22 Dec 2026",
+   "dist_ly": 4620,
+   "dist_text": "about 4,600 light-years",
+   "dist_src": "Hunt & Reffert 2023, A&A 673, A114 (Gaia DR3 members of NGC 2244): 1415 pc. Kuhn et al. 2019: 1550 pc.",
+   "ly": 127.0,
+   "h": 0.851,
+   "rot": 0.0,
+   "fov_arcmin": [
+    94.75,
+    80.62
+   ],
+   "level": 3,
+   "kind": "Star-forming cloud around a young cluster",
+   "facility": "Blanco 4-metre telescope (DECam), narrow-band visible light",
+   "false_colour": true,
+   "colours": "False colour from narrow filters. Each colour marks a different gas: hydrogen, oxygen and sulphur glow.",
+   "title": "Rosette Nebula Captured with DECam",
+   "credit": "CTIO/NOIRLab/DOE/NSF/AURA. Image Processing: T.A. Rector (University of Alaska Anchorage/NSF NOIRLab), D. de Martin & M. Zamani (NSF NOIRLab)",
+   "licence": "CC BY 4.0",
+   "page": "https://noirlab.edu/public/images/noirlab2424a/",
+   "url": "https://noirlab.edu/public/media/archives/images/publicationjpg/noirlab2424a.jpg",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 4,600 light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 127 light-years"
+    ],
+    [
+     "Star cluster inside",
+     "NGC 2244"
+    ]
+   ],
+   "how": "The Dark Energy Camera on the 4-metre Blanco telescope in Chile took this. Filters let through light from single gases. The hot stars of NGC 2244 blew the hole in the middle.",
+   "unk": "Did the cluster's stars trigger new stars in the shell around them? The evidence is still argued over.",
+   "kb": 412,
+   "placement_check": "Gaia DR3 star match: strong at the AVM placement (score 142 vs 26 random).",
+   "processing": "Downloaded noirlab2424a.jpg (publicationjpg), resized to 2048x1742 px, WebP quality 82; no crop, no rotation."
+  },
+  {
+   "name": "Crab Nebula (M1)",
+   "aliases": [
+    "Crab Nebula",
+    "M1",
+    "Messier 1",
+    "NGC 1952",
+    "SN 1054"
+   ],
+   "file": "neb_crab.webp",
+   "ra": 83.6355,
+   "dec": 22.0152,
+   "obj_ra": 83.6324,
+   "obj_dec": 22.0174,
+   "obj_src": "SIMBAD (via CDS Sesame), 22 Dec 2026",
+   "dist_ly": 6200,
+   "dist_text": "about 6,200 light-years",
+   "dist_src": "Lin et al. 2023, ApJ 952, 161 (VLBI parallax of the Crab pulsar): 1.90 (+0.22/-0.18) kpc; Gaia DR3 parallax 0.51 +/- 0.08 mas agrees.",
+   "ly": 11.6,
+   "h": 1.0,
+   "rot": 0.0,
+   "fov_arcmin": [
+    6.41,
+    6.41
+   ],
+   "level": 3,
+   "kind": "Supernova remnant from the explosion seen in 1054",
+   "facility": "Hubble (WFPC2), visible light",
+   "false_colour": true,
+   "colours": "False colour from narrow filters. Blue in the outer threads is neutral oxygen, green is sulphur and red is doubly ionised oxygen (ESA/Hubble caption).",
+   "title": "Most detailed image of the Crab Nebula",
+   "credit": "NASA, ESA and Allison Loll/Jeff Hester (Arizona State University). Acknowledgement: Davide De Martin (ESA/Hubble)",
+   "licence": "CC BY 4.0",
+   "page": "https://esahubble.org/images/heic0515a/",
+   "url": "https://cdn.esahubble.org/archives/images/large/heic0515a.jpg",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 6,200 light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 12 light-years"
+    ],
+    [
+     "Explosion seen",
+     "1054, recorded by Chinese astronomers"
+    ]
+   ],
+   "how": "The Hubble Space Telescope made this mosaic from 24 pictures, released in 2005. The threads are gas from the star that exploded. A spinning neutron star in the middle powers the blue glow.",
+   "unk": "Why the nebula holds less mass than the star should have thrown off is still unclear. Some of it may be unseen.",
+   "kb": 562,
+   "placement_check": "Gaia DR3 star match: strong at the AVM placement (4 stars; score 125 vs 19 random).",
+   "processing": "Downloaded heic0515a.jpg (large), resized to 2048x2048 px, WebP quality 82; no crop, no rotation."
+  },
+  {
+   "name": "Horsehead Nebula (Barnard 33)",
+   "aliases": [
+    "Horsehead Nebula",
+    "Barnard 33",
+    "B33",
+    "IC 434"
+   ],
+   "file": "neb_horsehead.webp",
+   "ra": 85.2397,
+   "dec": -2.4819,
+   "obj_ra": 85.2458,
+   "obj_dec": -2.4583,
+   "obj_src": "SIMBAD (via CDS Sesame), 22 Dec 2026",
+   "dist_ly": 1290,
+   "dist_text": "about 1,300 light-years",
+   "dist_src": "Hunt & Reffert 2023, A&A 673, A114 (Gaia DR3 members of the sigma Orionis cluster that lights IC 434): 396 pc.",
+   "ly": 21.3,
+   "h": 1.017,
+   "rot": -89.7,
+   "fov_arcmin": [
+    56.58,
+    57.53
+   ],
+   "level": 2,
+   "kind": "Dark dust cloud in front of glowing gas",
+   "facility": "WIYN 0.9-metre telescope (Mosaic camera), narrow-band visible light",
+   "false_colour": true,
+   "colours": "False colour from narrow filters: red is hydrogen, green is oxygen and blue is sulphur.",
+   "title": "The Horsehead Nebula/IC434",
+   "credit": "T.A. Rector (NOIRLab/NSF/AURA) and Hubble Heritage Team (STScI/AURA/NASA)",
+   "licence": "CC BY 4.0",
+   "page": "https://noirlab.edu/public/images/noao0126a/",
+   "url": "https://noirlab.edu/public/media/archives/images/publicationjpg/noao0126a.jpg",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 1,300 light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 21 light-years"
+    ],
+    [
+     "Lit by",
+     "the star sigma Orionis, just above the frame"
+    ]
+   ],
+   "how": "The 0.9-metre telescope on Kitt Peak, Arizona, took this. The horse's head is cold dust blocking the glowing gas behind it. North is to the left in this picture.",
+   "unk": "The head is slowly being worn away by starlight. How long it will keep its shape is uncertain.",
+   "kb": 147,
+   "placement_check": "Gaia DR3 star match: strong at the AVM placement (score 183 vs 9 random; a 5 degree turn already fails).",
+   "processing": "Downloaded noao0126a.jpg (publicationjpg), resized to 2014x2048 px, WebP quality 82; no crop, no rotation."
+  },
+  {
+   "name": "Trifid Nebula (M20)",
+   "aliases": [
+    "Trifid Nebula",
+    "M20",
+    "Messier 20",
+    "NGC 6514"
+   ],
+   "file": "neb_m20.webp",
+   "ra": 270.5996,
+   "dec": -23.0251,
+   "obj_ra": 270.675,
+   "obj_dec": -22.9717,
+   "obj_src": "SIMBAD (via CDS Sesame), 22 Dec 2026",
+   "dist_ly": 4120,
+   "dist_text": "about 4,100 light-years",
+   "dist_src": "Kuhn et al. 2019, ApJ 870, 32 (Gaia DR2 parallaxes of members): 1264 (+76) pc; the text gives 1270 +/- 70 pc.",
+   "ly": 29.9,
+   "h": 1.0,
+   "rot": 12.4,
+   "fov_arcmin": [
+    24.9,
+    24.9
+   ],
+   "level": 3,
+   "kind": "Star-forming cloud with glowing and dusty parts",
+   "facility": "Vera C. Rubin Observatory (LSSTCam), visible light",
+   "false_colour": false,
+   "colours": "Roughly natural colour from u, g, r and i filters. Pink is glowing hydrogen; blue is starlight reflected by dust.",
+   "title": "Trifid Nebula",
+   "credit": "NSF–DOE Vera C. Rubin Observatory/NOIRLab/SLAC/AURA",
+   "licence": "CC BY 4.0",
+   "page": "https://noirlab.edu/public/images/noirlab2521ah/",
+   "url": "https://noirlab.edu/public/media/archives/images/publicationjpg/noirlab2521ah.jpg",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 4,100 light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 30 light-years"
+    ],
+    [
+     "Taken",
+     "2025, one of Rubin Observatory's first images"
+    ]
+   ],
+   "how": "The new Vera C. Rubin Observatory in Chile took this in 2025. Dark dust lanes split the pink cloud into three parts. That gives the Trifid its name.",
+   "unk": "The cloud is very young, perhaps a few hundred thousand years. Its exact age is still uncertain.",
+   "kb": 561,
+   "placement_check": "Gaia DR3 star match: strong at the AVM placement (score 82 vs 22 random). Frame is centred on the central star HD 164492, about 5 arcmin from SIMBAD's rough centre.",
+   "processing": "Downloaded noirlab2521ah.jpg (publicationjpg), resized to 2048x2048 px, WebP quality 82; no crop, no rotation."
+  },
+  {
+   "name": "Veil Nebula (Cygnus Loop)",
+   "aliases": [
+    "Veil Nebula",
+    "Cygnus Loop",
+    "NGC 6960",
+    "NGC 6992",
+    "NGC 6995",
+    "Pickering's Triangle"
+   ],
+   "file": "neb_veil.webp",
+   "ra": 312.9072,
+   "dec": 31.0382,
+   "obj_ra": 312.75,
+   "obj_dec": 30.6667,
+   "obj_src": "SIMBAD (via CDS Sesame), 22 Dec 2026",
+   "dist_ly": 2360,
+   "dist_text": "about 2,400 light-years",
+   "dist_src": "Fesen et al. 2021, ApJ 920, 90 (Gaia EDR3 stars in front of and behind the shell): 725 +/- 15 pc.",
+   "ly": 119.0,
+   "h": 1.005,
+   "rot": 0.6,
+   "fov_arcmin": [
+    173.1,
+    173.97
+   ],
+   "level": 2,
+   "kind": "Supernova remnant, the whole loop",
+   "facility": "WIYN 0.9-metre telescope (Mosaic camera), narrow-band visible light",
+   "false_colour": true,
+   "colours": "False colour from narrow filters: orange is hydrogen, green is sulphur and blue is oxygen.",
+   "title": "Panoramic Loop in Cygnus",
+   "credit": "T.A. Rector (University of Alaska Anchorage) and WIYN/NOIRLab/NSF/AURA",
+   "licence": "CC BY 4.0",
+   "page": "https://noirlab.edu/public/images/noao1209a/",
+   "url": "https://noirlab.edu/public/media/archives/images/publicationjpg/noao1209a.jpg",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 2,400 light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 119 light-years"
+    ],
+    [
+     "Explosion",
+     "about 10,000 to 20,000 years ago"
+    ]
+   ],
+   "how": "Nine pictures from the 0.9-metre telescope on Kitt Peak were stitched together. The loop covers about 45 times the area of the full Moon. Its threads are gas hit by the blast wave.",
+   "unk": "The age of the explosion is still uncertain. Estimates range from about 10,000 to 20,000 years.",
+   "kb": 759,
+   "placement_check": "Gaia DR3 star match: strong at the AVM placement (score 171 vs 72 random).",
+   "processing": "Downloaded noao1209a.jpg (publicationjpg), resized to 2038x2048 px, WebP quality 58; no crop, no rotation. WebP quality reduced to 58 so the file fits under 800 KB.",
+   "note": "The app already has a Cygnus Loop simulation model at L2: the integrator should choose one or show both.",
+   "skip": "the app already shows the Cygnus Loop simulation model at level 2"
+  },
+  {
+   "name": "Cassiopeia A",
+   "aliases": [
+    "Cas A",
+    "Cassiopeia A",
+    "3C 461",
+    "SN 1680"
+   ],
+   "file": "neb_casa.webp",
+   "ra": 350.8498,
+   "dec": 58.8151,
+   "obj_ra": 350.8584,
+   "obj_dec": 58.8113,
+   "obj_src": "SIMBAD (via CDS Sesame), 22 Dec 2026",
+   "dist_ly": 10860,
+   "dist_text": "about 11,000 light-years",
+   "dist_src": "Alarie, Bilodeau & Drissen 2014, MNRAS 441, 2996 (3D expansion of the ejecta): 3.33 +/- 0.10 kpc.",
+   "ly": 19.2,
+   "h": 1.144,
+   "rot": 27.2,
+   "fov_arcmin": [
+    6.09,
+    6.97
+   ],
+   "level": 3,
+   "kind": "Young supernova remnant",
+   "facility": "Webb (NIRCam), near-infrared",
+   "false_colour": true,
+   "colours": "False colour: near-infrared light shown as visible colours. Pink and orange clumps are gas from the star; the white smoke-like glow is from fast electrons.",
+   "title": "Cas A (NIRCam image)",
+   "credit": "NASA, ESA, CSA, STScI, D. Milisavljevic (Purdue University), T. Temim (Princeton University), I. De Looze (University of Gent)",
+   "licence": "CC BY 4.0",
+   "page": "https://esawebb.org/images/weic2330a/",
+   "url": "https://cdn.esawebb.org/archives/images/publicationjpg/weic2330a.jpg",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 11,000 light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 19 light-years"
+    ],
+    [
+     "Explosion light reached Earth",
+     "about 340 years ago"
+    ]
+   ],
+   "how": "The James Webb Space Telescope took this in 2023 with NIRCam. The pink and orange knots are pieces of the exploded star. Light echoes glow on dust in the lower right.",
+   "unk": "Nobody clearly saw the explosion around 1680, although it was fairly close. Dust probably dimmed it.",
+   "kb": 452,
+   "placement_check": "Gaia DR3 star match: strong at the AVM placement (score 177 vs 29 random).",
+   "processing": "Downloaded weic2330a.jpg (publicationjpg), resized to 1788x2048 px, WebP quality 82; no crop, no rotation.",
+   "note": "The app already has a Cas A 3D model at L3.",
+   "skip": "the app already shows the 3D model fitted to Chandra and Spitzer data at level 3"
+  },
+  {
+   "name": "Southern Ring Nebula (NGC 3132)",
+   "aliases": [
+    "Southern Ring Nebula",
+    "Eight-Burst Nebula",
+    "NGC 3132"
+   ],
+   "file": "neb_ngc3132.webp",
+   "ra": 151.7559,
+   "dec": -40.4359,
+   "obj_ra": 151.7574,
+   "obj_dec": -40.4364,
+   "obj_src": "SIMBAD (via CDS Sesame), 22 Dec 2026",
+   "dist_ly": 2460,
+   "dist_text": "about 2,500 light-years",
+   "dist_src": "Gaia DR3 parallax of the bright companion star HD 87892 (1.320 +/- 0.034 mas); Bailer-Jones et al. 2021 geometric distance 754 pc.",
+   "ly": 1.73,
+   "h": 0.93,
+   "rot": 112.0,
+   "fov_arcmin": [
+    2.42,
+    2.25
+   ],
+   "level": 2,
+   "kind": "Planetary nebula: the shed layers of a dying star",
+   "facility": "Webb (NIRCam), near-infrared",
+   "false_colour": true,
+   "colours": "False colour: near-infrared light shown as visible colours. Blue-white inside is hot gas; the orange outer shell is cooler gas and dust.",
+   "title": "Southern Ring Nebula (NIRCam Image)",
+   "credit": "NASA, ESA, CSA, STScI, and the Webb ERO Production Team",
+   "licence": "CC BY 4.0",
+   "page": "https://esawebb.org/images/weic2207b/",
+   "url": "https://cdn.esawebb.org/archives/images/publicationjpg/weic2207b.jpg",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 2,500 light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 1.7 light-years"
+    ],
+    [
+     "Taken",
+     "2022, one of Webb's first images"
+    ]
+   ],
+   "how": "This was one of the James Webb Space Telescope's first images, from 2022. The bright star in the middle is a companion. The dying star that made the shells sits right beside it.",
+   "unk": "Several stars may have shaped the uneven shells. How many is still debated.",
+   "kb": 176,
+   "placement_check": "Gaia DR3 star match: strong at the AVM placement (score 191 vs 7 random).",
+   "processing": "Downloaded weic2207b.jpg (publicationjpg), resized to 2048x1907 px, WebP quality 82; no crop, no rotation."
+  },
+  {
+   "name": "Westerlund 2",
+   "aliases": [
+    "Westerlund 2",
+    "Wd 2",
+    "Gum 29",
+    "RCW 49"
+   ],
+   "file": "neb_wd2.webp",
+   "ra": 156.0271,
+   "dec": -57.7634,
+   "obj_ra": 155.9921,
+   "obj_dec": -57.7636,
+   "obj_src": "SIMBAD (via CDS Sesame), 22 Dec 2026",
+   "dist_ly": 14780,
+   "dist_text": "about 15,000 light-years",
+   "dist_src": "Hunt & Reffert 2023, A&A 673, A114 (Gaia DR3 members): 4533 pc. Older estimates range from about 4 to 8 kpc.",
+   "ly": 32.0,
+   "h": 0.749,
+   "rot": -8.8,
+   "fov_arcmin": [
+    7.44,
+    5.57
+   ],
+   "level": 3,
+   "kind": "Young star cluster in its birth cloud",
+   "facility": "Hubble (ACS and WFC3), visible and near-infrared light",
+   "false_colour": true,
+   "colours": "Mostly natural-looking colours, with some near-infrared light added. Red-orange is glowing hydrogen; dark threads are dust.",
+   "title": "Westerlund 2 — Hubble’s 25th anniversary image",
+   "credit": "NASA, ESA, the Hubble Heritage Team (STScI/AURA), A. Nota (ESA/STScI), and the Westerlund 2 Science Team",
+   "licence": "CC BY 4.0",
+   "page": "https://esahubble.org/images/heic1509a/",
+   "url": "https://cdn.esahubble.org/archives/images/publicationjpg/heic1509a.jpg",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 15,000 light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 32 light-years"
+    ],
+    [
+     "Cluster age",
+     "about 1 to 2 million years"
+    ]
+   ],
+   "how": "The Hubble Space Telescope took this for its 25th birthday in 2015. It joins visible and near-infrared pictures. The infrared part lets Hubble see stars through the dust.",
+   "unk": "Its distance is still argued over, from about 13,000 to over 20,000 light-years.",
+   "kb": 329,
+   "placement_check": "Gaia DR3 star match: strong at the AVM placement (score 144 vs 26 random).",
+   "processing": "Downloaded heic1509a.jpg (publicationjpg), resized to 2048x1534 px, WebP quality 82; no crop, no rotation."
+  },
+  {
+   "name": "Rho Ophiuchi cloud core",
+   "aliases": [
+    "Rho Ophiuchi",
+    "rho Oph cloud",
+    "L1688",
+    "Lynds 1688"
+   ],
+   "file": "neb_rhooph.webp",
+   "ra": 246.6273,
+   "dec": -24.3854,
+   "obj_ra": 247.025,
+   "obj_dec": -24.5417,
+   "obj_src": "SIMBAD (via CDS Sesame), 22 Dec 2026",
+   "dist_ly": 448,
+   "dist_text": "about 450 light-years",
+   "dist_src": "Ortiz-Leon et al. 2017, ApJ 834, 141 (VLBA parallaxes of young stars in L1688): 137.3 +/- 1.2 pc; Gaia DR2 agrees within about 2% (Ortiz-Leon et al. 2018).",
+   "ly": 0.866,
+   "h": 0.937,
+   "rot": -80.6,
+   "fov_arcmin": [
+    6.65,
+    6.23
+   ],
+   "level": 2,
+   "kind": "Nearest star-forming cloud",
+   "facility": "Webb (NIRCam), near-infrared",
+   "false_colour": true,
+   "colours": "False colour: near-infrared light shown as visible colours. Red is glowing hydrogen from jets; pale yellow is dust lit by a young star.",
+   "title": "Rho Ophiuchi cloud complex",
+   "credit": "NASA, ESA, CSA, STScI, K. Pontoppidan (STScI), A. Pagan (STScI)",
+   "licence": "CC BY 4.0",
+   "page": "https://esawebb.org/images/weic2316a/",
+   "url": "https://cdn.esawebb.org/archives/images/publicationjpg/weic2316a.jpg",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 450 light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 0.87 light-years"
+    ],
+    [
+     "Taken",
+     "2023, for Webb's first anniversary"
+    ]
+   ],
+   "how": "The James Webb Space Telescope took this for its first anniversary in 2023. It shows only a small part of the cloud. Red jets shoot from about 50 young stars, most about Sun-sized.",
+   "unk": "Some young stars here have discs that could form planets. How many will actually make planets is unknown.",
+   "kb": 154,
+   "placement_check": "Gaia DR3 star match (G<21, 9 stars): strong at the AVM placement (score 143 vs 6 random).",
+   "processing": "Downloaded weic2316a.jpg (publicationjpg), resized to 2048x1918 px, WebP quality 82; no crop, no rotation.",
+   "obj_note": "SIMBAD's L1688 position is a rough cloud centre; the Webb frame shows the rho Oph A/S1 area about 13 arcmin away."
+  },
+  {
+   "name": "Butterfly Nebula (NGC 6302)",
+   "aliases": [
+    "Butterfly Nebula",
+    "Bug Nebula",
+    "NGC 6302",
+    "Caldwell 69"
+   ],
+   "file": "neb_ngc6302.webp",
+   "ra": 258.4323,
+   "dec": -37.1035,
+   "obj_ra": 258.4354,
+   "obj_dec": -37.1031,
+   "obj_src": "SIMBAD (via CDS Sesame), 22 Dec 2026",
+   "dist_ly": 3390,
+   "dist_text": "about 3,400 light-years",
+   "dist_src": "Meaburn et al. 2005, MNRAS 360, 963 (expansion parallax): 1.04 +/- 0.16 kpc. The central star has no Gaia parallax.",
+   "ly": 2.32,
+   "h": 1.166,
+   "rot": 128.4,
+   "fov_arcmin": [
+    2.35,
+    2.74
+   ],
+   "level": 3,
+   "kind": "Planetary nebula: the shed layers of a dying star",
+   "facility": "Hubble (WFC3), visible and ultraviolet light",
+   "false_colour": true,
+   "colours": "False colour from narrow filters. Each colour marks a different glowing gas, such as hydrogen, nitrogen, oxygen and sulphur.",
+   "title": "Butterfly emerges from stellar demise in planetary nebula NGC 6302",
+   "credit": "NASA, ESA and the Hubble SM4 ERO Team",
+   "licence": "CC BY 4.0",
+   "page": "https://esahubble.org/images/heic0910h/",
+   "url": "https://cdn.esahubble.org/archives/images/publicationjpg/heic0910h.jpg",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 3,400 light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 2.3 light-years"
+    ],
+    [
+     "Taken",
+     "2009, just after Hubble's last repair"
+    ]
+   ],
+   "how": "Hubble's new WFC3 camera took this in 2009, after astronauts fitted it. A dark ring of dust hides the dying star at the waist. Its gas streams out in two wings.",
+   "unk": "The hidden central star is one of the hottest known. Why its wings are so sharply pinched is still studied.",
+   "kb": 199,
+   "placement_check": "Gaia DR3 star match: strong at the AVM placement (score 196 vs 11 random).",
+   "processing": "Downloaded heic0910h.jpg (publicationjpg), resized to 1757x2048 px, WebP quality 82; no crop, no rotation."
+  },
+  {
+   "name": "Cat's Eye Nebula (NGC 6543)",
+   "aliases": [
+    "Cat's Eye Nebula",
+    "NGC 6543",
+    "Caldwell 6"
+   ],
+   "file": "neb_ngc6543.webp",
+   "ra": 269.6386,
+   "dec": 66.6328,
+   "obj_ra": 269.6392,
+   "obj_dec": 66.633,
+   "obj_src": "SIMBAD (via CDS Sesame), 22 Dec 2026",
+   "dist_ly": 4300,
+   "dist_text": "about 4,300 light-years",
+   "dist_src": "Gaia DR3 parallax of the central star (0.732 +/- 0.029 mas); Bailer-Jones et al. 2021 geometric distance 1317 pc.",
+   "ly": 1.46,
+   "h": 1.0,
+   "rot": -144.6,
+   "fov_arcmin": [
+    1.17,
+    1.17
+   ],
+   "level": 3,
+   "kind": "Planetary nebula: the shed layers of a dying star",
+   "facility": "Hubble (ACS), visible light",
+   "false_colour": true,
+   "colours": "False colour from narrow filters. Colours mark different glowing gases, such as hydrogen, nitrogen and oxygen.",
+   "title": "Dying star creates fantasy-like sculpture of gas and dust",
+   "credit": "ESA, NASA, HEIC and The Hubble Heritage Team (STScI/AURA)",
+   "licence": "CC BY 4.0",
+   "page": "https://esahubble.org/images/heic0414a/",
+   "url": "https://cdn.esahubble.org/archives/images/large/heic0414a.jpg",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 4,300 light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 1.5 light-years"
+    ],
+    [
+     "Rings around it",
+     "at least 11, puffed off every 1,500 years or so"
+    ]
+   ],
+   "how": "The Hubble Space Telescope took this in 2004. The faint rings are shells puffed off by the star long ago. The bright inner shapes are younger.",
+   "unk": "Why the star puffed off shells at regular steps is not known. A companion star may be involved.",
+   "kb": 58,
+   "placement_check": "Gaia DR3 star match: strong at the AVM placement (6 stars; score 79 vs 3 random).",
+   "processing": "Downloaded heic0414a.jpg (large), resized to 1417x1417 px, WebP quality 82; no crop, no rotation."
+  },
+  {
+   "name": "Homunculus Nebula (Eta Carinae)",
+   "aliases": [
+    "Homunculus",
+    "Eta Carinae",
+    "eta Car"
+   ],
+   "file": "neb_homunculus.webp",
+   "ra": 161.2652,
+   "dec": -59.6839,
+   "obj_ra": 161.2648,
+   "obj_dec": -59.6844,
+   "obj_src": "SIMBAD (via CDS Sesame), 22 Dec 2026",
+   "dist_ly": 7490,
+   "dist_text": "about 7,500 light-years",
+   "dist_src": "Hunt & Reffert 2023, A&A 673, A114 (Gaia DR3 members of Trumpler 16, Eta Car's host cluster): 2297 pc. Smith 2006 (expansion): 2.35 kpc.",
+   "ly": 1.46,
+   "h": 1.015,
+   "rot": 0.0,
+   "fov_arcmin": [
+    0.67,
+    0.68
+   ],
+   "level": 3,
+   "kind": "Cloud thrown off by a giant star in the 1840s",
+   "facility": "Hubble (WFC3), ultraviolet and visible light",
+   "false_colour": true,
+   "colours": "False colour: blue shows ultraviolet light from magnesium; red shows glowing nitrogen.",
+   "title": "Cosmic Fireworks in Ultraviolet",
+   "credit": "NASA, ESA, N. Smith (University of Arizona, Tucson), and J. Morse (BoldlyGo Institute, New York)",
+   "licence": "CC BY 4.0",
+   "page": "https://esahubble.org/images/heic1912a/",
+   "url": "https://cdn.esahubble.org/archives/images/large/heic1912a.jpg",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 7,500 light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 1.5 light-years"
+    ],
+    [
+     "Great eruption",
+     "1840s, when it briefly became one of the brightest stars"
+    ]
+   ],
+   "how": "The Hubble Space Telescope took this in ultraviolet and red light, released in 2019. The two lobes were thrown out in the 1840s eruption. The star itself is hidden in the bright middle.",
+   "unk": "What caused the 1840s eruption is still unknown. A merger of two stars is one idea.",
+   "kb": 151,
+   "placement_check": "Automatic score was weak (the star's glare swamps it), so checked by hand: the three G~11 Gaia stars to the upper left fall within 0.5 arcsec of their predicted spots, and Eta Car sits at the centre.",
+   "processing": "Downloaded heic1912a.jpg (large), resized to 1779x1805 px, WebP quality 82; no crop, no rotation.",
+   "note": "The app already has an Eta Carinae 3D model at L3, and the Carina photo covers this spot.",
+   "skip": "the Carina photograph and the Eta Carinae 3D model already cover it"
+  },
+  {
+   "name": "Bubble Nebula (NGC 7635)",
+   "aliases": [
+    "Bubble Nebula",
+    "NGC 7635",
+    "Sharpless 162",
+    "Caldwell 11"
+   ],
+   "file": "neb_ngc7635.webp",
+   "ra": 350.1754,
+   "dec": 61.1912,
+   "obj_ra": 350.2013,
+   "obj_dec": 61.2017,
+   "obj_src": "SIMBAD (via CDS Sesame), 22 Dec 2026",
+   "dist_ly": 9230,
+   "dist_text": "about 9,200 light-years",
+   "dist_src": "Gaia DR3 parallax of the central star BD+60 2522 (0.334 +/- 0.015 mas); Bailer-Jones et al. 2021 geometric distance 2829 pc.",
+   "ly": 13.9,
+   "h": 0.95,
+   "rot": -33.6,
+   "fov_arcmin": [
+    5.19,
+    4.93
+   ],
+   "level": 3,
+   "kind": "Bubble blown by the wind of a massive star",
+   "facility": "Hubble (WFC3), visible light",
+   "false_colour": true,
+   "colours": "False colour from narrow filters: blue is oxygen, green is hydrogen and red is nitrogen.",
+   "title": "The Bubble Nebula",
+   "credit": "NASA, ESA, Hubble Heritage Team",
+   "licence": "CC BY 4.0",
+   "page": "https://esahubble.org/images/heic1608a/",
+   "url": "https://cdn.esahubble.org/archives/images/publicationjpg/heic1608a.jpg",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 9,200 light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 14 light-years"
+    ],
+    [
+     "Blown by",
+     "the star BD+60 2522, about 45 times the Sun's mass"
+    ]
+   ],
+   "how": "The Hubble Space Telescope took this for its 26th birthday in 2016. A hot, heavy star blows a fast wind. The wind pushes the gas into a bubble.",
+   "unk": "The star is not in the middle of the bubble. Why the bubble is lopsided is not fully clear.",
+   "kb": 125,
+   "placement_check": "Gaia DR3 star match: strong at the AVM placement (7 stars; score 180 vs 4 random).",
+   "processing": "Downloaded heic1608a.jpg (publicationjpg), resized to 2048x1945 px, WebP quality 82; no crop, no rotation."
+  },
+  {
+   "name": "Thor's Helmet (NGC 2359)",
+   "aliases": [
+    "Thor's Helmet",
+    "NGC 2359",
+    "Duck Nebula"
+   ],
+   "file": "neb_ngc2359.webp",
+   "ra": 109.6233,
+   "dec": -13.2307,
+   "obj_ra": 109.625,
+   "obj_dec": -13.2267,
+   "obj_src": "SIMBAD (via CDS Sesame), 22 Dec 2026",
+   "dist_ly": 13430,
+   "dist_text": "about 13,000 light-years",
+   "dist_src": "Gaia DR3 parallax of the central Wolf-Rayet star WR 7 (0.210 +/- 0.027 mas); Bailer-Jones et al. 2021 geometric distance 4118 (3718-4659) pc.",
+   "ly": 28.2,
+   "h": 1.004,
+   "rot": -90.1,
+   "fov_arcmin": [
+    7.21,
+    7.24
+   ],
+   "level": 3,
+   "kind": "Bubble blown by a Wolf-Rayet star",
+   "facility": "ESO VLT (FORS2), visible light",
+   "false_colour": true,
+   "colours": "False colour: blue-green is oxygen gas and red is hydrogen, from narrow filters plus a broad one for stars.",
+   "title": "Thor’s Helmet Nebula imaged on the occasion of ESO’s 50th anniversary",
+   "credit": "ESO/B. Bailleul",
+   "licence": "CC BY 4.0",
+   "page": "https://www.eso.org/public/images/eso1238a/",
+   "url": "https://cdn.eso.org/images/large/eso1238a.jpg",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 13,000 light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 28 light-years"
+    ],
+    [
+     "Taken",
+     "5 October 2012, ESO's 50th birthday"
+    ]
+   ],
+   "how": "ESO's Very Large Telescope took this on 5 October 2012, live on the internet. Brigitte Bailleul won a contest to choose the target. A very hot Wolf-Rayet star blows the bubble.",
+   "unk": "The central star will probably explode as a supernova. Nobody knows when.",
+   "kb": 405,
+   "placement_check": "Gaia DR3 star match: strong at the AVM placement (score 79 vs 11 random).",
+   "processing": "Downloaded eso1238a.jpg (large), resized to 2040x2048 px, WebP quality 82; no crop, no rotation."
+  },
+  {
+   "name": "Vela supernova remnant (part)",
+   "aliases": [
+    "Vela supernova remnant",
+    "Vela SNR",
+    "Vela Jr"
+   ],
+   "file": "neb_vela.webp",
+   "ra": 127.8583,
+   "dec": -43.9867,
+   "obj_ra": 128.5,
+   "obj_dec": -45.8333,
+   "obj_src": "SIMBAD (via CDS Sesame), 22 Dec 2026",
+   "dist_ly": 936,
+   "dist_text": "about 940 light-years",
+   "dist_src": "Dodson et al. 2003, ApJ 596, 1137 (VLBI parallax of the Vela pulsar): 287 (+19/-17) pc.",
+   "ly": 22.9,
+   "h": 1.0,
+   "rot": 0.0,
+   "fov_arcmin": [
+    83.95,
+    83.95
+   ],
+   "level": 2,
+   "kind": "Supernova remnant (one part of it)",
+   "facility": "ESO VLT Survey Telescope (OmegaCAM), visible light",
+   "false_colour": true,
+   "colours": "Mixed filters, shown as magenta, blue, green and red. Orange and pink threads are glowing gas hit by the blast.",
+   "title": "The Vela supernova remnant imaged by the VLT Survey Telescope",
+   "credit": "ESO/VPHAS+ team. Acknowledgement: Cambridge Astronomical Survey Unit",
+   "licence": "CC BY 4.0",
+   "page": "https://www.eso.org/public/images/eso2214a/",
+   "url": "https://cdn.eso.org/images/publicationjpg/eso2214a.jpg",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 940 light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 23 light-years"
+    ],
+    [
+     "Whole remnant",
+     "about 8 degrees across; this picture shows a part"
+    ],
+    [
+     "Explosion",
+     "about 11,000 years ago"
+    ]
+   ],
+   "how": "ESO's VLT Survey Telescope made this 554-million-pixel mosaic. It shows one part of the remnant, near its northern edge. The whole remnant is about 16 Moons wide.",
+   "unk": "The exact shape of the blast in 3D is unknown. Clouds of different density bent it as it grew.",
+   "kb": 724,
+   "placement_check": "Gaia DR3 star match: strong at the AVM placement (score 159 vs 58 random).",
+   "processing": "Downloaded eso2214a.jpg (publicationjpg), resized to 2048x2048 px, WebP quality 76; no crop, no rotation.",
+   "obj_note": "This 1.4-degree frame lies about 2 degrees north-west of the centre of the 8-degree remnant; no single photo here covers it whole."
+  },
+  {
+   "name": "Prawn Nebula (IC 4628)",
+   "aliases": [
+    "Prawn Nebula",
+    "IC 4628",
+    "Gum 56",
+    "RCW 113"
+   ],
+   "file": "neb_prawn.webp",
+   "ra": 254.3052,
+   "dec": -40.4124,
+   "obj_ra": 254.2278,
+   "obj_dec": -40.5123,
+   "obj_src": "SIMBAD (via CDS Sesame), 22 Dec 2026",
+   "dist_ly": 5070,
+   "dist_text": "about 5,100 light-years",
+   "dist_src": "Assumed at the Sco OB1 association it belongs to: Hunt & Reffert 2023 (Gaia DR3 members of NGC 6231) 1553 pc. ESO quotes about 6,000 ly.",
+   "ly": 93.0,
+   "h": 0.723,
+   "rot": 0.2,
+   "fov_arcmin": [
+    63.1,
+    45.6
+   ],
+   "level": 3,
+   "kind": "Star-forming cloud",
+   "facility": "ESO VLT Survey Telescope (OmegaCAM), visible light",
+   "false_colour": true,
+   "colours": "Mainly narrow and red filters. Red and orange is glowing hydrogen; blue is oxygen and starlight.",
+   "title": "Detailed view of the Prawn Nebula from ESO's VST",
+   "credit": "ESO. Acknowledgement: Martin Pugh",
+   "licence": "CC BY 4.0",
+   "page": "https://www.eso.org/public/images/eso1340a/",
+   "url": "https://cdn.eso.org/images/publicationjpg/eso1340a.jpg",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 5,100 light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 93 light-years"
+    ],
+    [
+     "Part of",
+     "the Sco OB1 group of young stars"
+    ]
+   ],
+   "how": "ESO's VLT Survey Telescope in Chile took this. Some colour data came from amateur astronomer Martin Pugh. Clumps of hot new stars light the gas.",
+   "unk": "The exact distance is uncertain. It is linked to a group of stars, not measured for the cloud itself.",
+   "kb": 463,
+   "placement_check": "Gaia DR3 star match: strong at the AVM placement (score 152 vs 47 random).",
+   "processing": "Downloaded eso1340a.jpg (publicationjpg), resized to 2048x1480 px, WebP quality 82; no crop, no rotation."
+  },
+  {
+   "name": "Cat's Paw Nebula (NGC 6334)",
+   "aliases": [
+    "Cat's Paw Nebula",
+    "NGC 6334",
+    "Bear Claw Nebula"
+   ],
+   "file": "neb_ngc6334.webp",
+   "ra": 260.038,
+   "dec": -35.9486,
+   "obj_ra": 260.2184,
+   "obj_dec": -36.1307,
+   "obj_src": "SIMBAD (via CDS Sesame), 22 Dec 2026",
+   "dist_ly": 5380,
+   "dist_text": "about 5,400 light-years",
+   "dist_src": "Hunt & Reffert 2023, A&A 673, A114 (Gaia DR3 members of NGC 6334): 1650 pc. Maser parallax (Chibueze et al. 2014): 1.34 kpc.",
+   "ly": 48.1,
+   "h": 1.039,
+   "rot": 0.0,
+   "fov_arcmin": [
+    30.71,
+    31.91
+   ],
+   "level": 3,
+   "kind": "Star-forming cloud",
+   "facility": "ESO MPG/ESO 2.2-metre telescope (WFI), visible light",
+   "false_colour": false,
+   "colours": "Close to natural colour, plus a filter for glowing hydrogen. Red is hydrogen gas; dust between us makes it look extra red.",
+   "title": "The Cat's Paw Nebula",
+   "credit": "ESO",
+   "licence": "CC BY 4.0",
+   "page": "https://www.eso.org/public/images/eso1003a/",
+   "url": "https://cdn.eso.org/images/publicationjpg/eso1003a.jpg",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 5,400 light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 48 light-years"
+    ],
+    [
+     "Size of the cloud",
+     "about 50 light-years (ESO)"
+    ]
+   ],
+   "how": "ESO's 2.2-metre telescope at La Silla took this with its Wide Field Imager. Blue, green and red filters were joined with one for hydrogen. The round pads are bubbles of glowing gas.",
+   "unk": "Tens of thousands of stars may be forming here. Most are hidden in dust, so the true count is unknown.",
+   "kb": 255,
+   "placement_check": "Gaia DR3 star match: strong at the AVM placement (score 170 vs 15 random). Frame centre is about 13 arcmin from SIMBAD's position by design.",
+   "processing": "Downloaded eso1003a.jpg (publicationjpg), resized to 1972x2048 px, WebP quality 82; no crop, no rotation."
+  },
+  {
+   "name": "Pleiades (M45)",
+   "aliases": [
+    "Pleiades",
+    "M45",
+    "Messier 45",
+    "Seven Sisters",
+    "Subaru",
+    "Melotte 22"
+   ],
+   "file": "neb_m45.webp",
+   "ra": 56.5814,
+   "dec": 24.1005,
+   "obj_ra": 56.6008,
+   "obj_dec": 24.1139,
+   "obj_src": "SIMBAD (via CDS Sesame), 22 Dec 2026",
+   "dist_ly": 440,
+   "dist_text": "about 440 light-years",
+   "dist_src": "Hunt & Reffert 2023, A&A 673, A114 (Gaia DR3 members of Melotte 22): 134.8 pc. Cantat-Gaudin et al. 2020: 135.6 pc (7.346 mas).",
+   "ly": 8.79,
+   "h": 0.73,
+   "rot": 90.7,
+   "fov_arcmin": [
+    68.68,
+    50.13
+   ],
+   "level": 2,
+   "kind": "Young open star cluster",
+   "facility": "WIYN 0.9-metre telescope (Mosaic camera), visible light",
+   "false_colour": false,
+   "colours": "Close to natural colour from blue, green and near-infrared filters. The blue haze is starlight reflected by dust.",
+   "title": "M45 Pleiades",
+   "credit": "NOIRLab/NSF/AURA/T.A. Rector (University of Alaska Anchorage), R. Cool (University of Arizona) and WIYN",
+   "licence": "CC BY 4.0",
+   "page": "https://noirlab.edu/public/images/noao-m45/",
+   "url": "https://noirlab.edu/public/media/archives/images/publicationjpg/noao-m45.jpg",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 440 light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 8.8 light-years"
+    ],
+    [
+     "Age",
+     "about 100 million years"
+    ]
+   ],
+   "how": "The 0.9-metre telescope on Kitt Peak, Arizona, took this. The blue haze is a dust cloud the cluster is passing through. North is to the right in this picture.",
+   "unk": "Its distance once caused a long argument between methods. Gaia has now mostly settled it.",
+   "kb": 171,
+   "placement_check": "Gaia DR3 star match: strong at the AVM placement (score 159 vs 15 random).",
+   "processing": "Downloaded noao-m45.jpg (publicationjpg), resized to 2048x1495 px, WebP quality 82; no crop, no rotation."
+  },
+  {
+   "name": "Hyades",
+   "aliases": [
+    "Hyades",
+    "Melotte 25",
+    "Caldwell 41"
+   ],
+   "file": "neb_hyades.webp",
+   "ra": 67.134,
+   "dec": 15.5804,
+   "obj_ra": 67.4471,
+   "obj_dec": 16.9481,
+   "obj_src": "SIMBAD (via CDS Sesame), 22 Dec 2026",
+   "dist_ly": 154,
+   "dist_text": "about 150 light-years",
+   "dist_src": "Hunt & Reffert 2023, A&A 673, A114 (Gaia DR3 members of Melotte 25): 47.2 pc.",
+   "ly": 24.0,
+   "h": 0.584,
+   "rot": 0.2,
+   "fov_arcmin": [
+    535.86,
+    312.83
+   ],
+   "level": 2,
+   "kind": "Nearest open star cluster",
+   "facility": "Digitized Sky Survey 2 (Palomar and UK Schmidt plates), visible light",
+   "false_colour": false,
+   "colours": "Close to natural colour from blue, red and near-infrared survey plates.",
+   "title": "The Hyades star cluster",
+   "credit": "NOIRLab/NSF/AURA/Digitized Sky Survey 2",
+   "licence": "CC BY 4.0",
+   "page": "https://noirlab.edu/public/images/noirlab2018e/",
+   "url": "https://noirlab.edu/public/media/archives/images/publicationjpg/noirlab2018e.jpg",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 150 light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 24 light-years"
+    ],
+    [
+     "Age",
+     "about 650 million years"
+    ],
+    [
+     "Bright orange star",
+     "Aldebaran, much closer and not a member"
+    ]
+   ],
+   "how": "This wide view was made from Digitized Sky Survey 2 photographs. The cluster is so close it spans about 10 degrees of sky. Its stars really sit at different depths.",
+   "unk": "The cluster is slowly falling apart into long tails of stars. How fast it loses stars is still measured.",
+   "kb": 228,
+   "placement_check": "Gaia DR3 star match: strong at the AVM placement (score 186 vs 21 random). Frame is centred about 1.4 degrees from SIMBAD's centre by design.",
+   "processing": "Downloaded noirlab2018e.jpg (publicationjpg), resized to 2048x1196 px, WebP quality 82; no crop, no rotation.",
+   "note": "The cluster is about 30 ly deep, so a flat photo at 153 ly is a simplification."
+  },
+  {
+   "name": "Jewel Box (NGC 4755)",
+   "aliases": [
+    "Jewel Box",
+    "NGC 4755",
+    "Kappa Crucis Cluster",
+    "Caldwell 94"
+   ],
+   "file": "neb_ngc4755.webp",
+   "ra": 193.4135,
+   "dec": -60.3644,
+   "obj_ra": 193.415,
+   "obj_dec": -60.3711,
+   "obj_src": "SIMBAD (via CDS Sesame), 22 Dec 2026",
+   "dist_ly": 6450,
+   "dist_text": "about 6,500 light-years",
+   "dist_src": "Hunt & Reffert 2023, A&A 673, A114 (Gaia DR3 members of NGC 4755): 1978 pc. Cantat-Gaudin et al. 2020: 1992 pc.",
+   "ly": 38.2,
+   "h": 1.0,
+   "rot": 0.0,
+   "fov_arcmin": [
+    20.35,
+    20.35
+   ],
+   "level": 3,
+   "kind": "Young open star cluster",
+   "facility": "ESO MPG/ESO 2.2-metre telescope (WFI), visible light",
+   "false_colour": false,
+   "colours": "Close to natural colour from blue, green and near-infrared filters. The orange star is a red supergiant.",
+   "title": "Wide field image of the Jewel Box",
+   "credit": "ESO",
+   "licence": "CC BY 4.0",
+   "page": "https://www.eso.org/public/images/eso0940b/",
+   "url": "https://cdn.eso.org/images/publicationjpg/eso0940b.jpg",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 6,500 light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 38 light-years"
+    ],
+    [
+     "Age",
+     "about 15 million years"
+    ]
+   ],
+   "how": "ESO's 2.2-metre telescope at La Silla took this with its Wide Field Imager. The bright blue stars are young giants. The orange one is a red supergiant near the end of its life.",
+   "unk": "Some of its stars seem to have formed at slightly different times. Whether that is real is still studied.",
+   "kb": 627,
+   "placement_check": "The AVM centre was off by about 42 arcsec. A Gaia DR3 star search found the true centre at RA 193.4135, Dec -60.3644 (score 159 vs 42 random); rotation and scale from AVM are right. ra/dec here are the corrected values.",
+   "processing": "Downloaded eso0940b.jpg (publicationjpg), resized to 2048x2048 px, WebP quality 82; no crop, no rotation."
+  },
+  {
+   "name": "Omega Centauri (NGC 5139)",
+   "aliases": [
+    "Omega Centauri",
+    "omega Cen",
+    "NGC 5139",
+    "Caldwell 80"
+   ],
+   "file": "neb_omegacen.webp",
+   "ra": 201.6848,
+   "dec": -47.4936,
+   "obj_ra": 201.697,
+   "obj_dec": -47.4795,
+   "obj_src": "SIMBAD (via CDS Sesame), 22 Dec 2026",
+   "dist_ly": 17710,
+   "dist_text": "about 18,000 light-years",
+   "dist_src": "Baumgardt & Vasiliev 2021, MNRAS 505, 5957: 5.43 +/- 0.05 kpc.",
+   "ly": 164.0,
+   "h": 0.941,
+   "rot": 0.0,
+   "fov_arcmin": [
+    31.88,
+    29.99
+   ],
+   "level": 3,
+   "kind": "The Milky Way's biggest globular cluster",
+   "facility": "ESO MPG/ESO 2.2-metre telescope (WFI), visible light",
+   "false_colour": false,
+   "colours": "Close to natural colour from blue, green and near-infrared filters.",
+   "title": "The globular cluster Omega Centauri",
+   "credit": "ESO",
+   "licence": "CC BY 4.0",
+   "page": "https://www.eso.org/public/images/eso0844a/",
+   "url": "https://cdn.eso.org/images/publicationjpg/eso0844a.jpg",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 18,000 light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 164 light-years"
+    ],
+    [
+     "Stars",
+     "about 10 million"
+    ]
+   ],
+   "how": "ESO's 2.2-metre telescope at La Silla took this. It shows only the central part, about as wide as the full Moon. Two small gaps were filled with older survey data.",
+   "unk": "It may be the core of a small galaxy the Milky Way swallowed. Whether a middle-sized black hole sits at its centre is still argued over.",
+   "kb": 764,
+   "placement_check": "Gaia DR3 star match: strong at the AVM placement (score 167 vs 80 random).",
+   "processing": "Downloaded eso0844a.jpg (publicationjpg), resized to 2048x1926 px, WebP quality 58; no crop, no rotation. WebP quality reduced to 58 so the file fits under 800 KB."
+  },
+  {
+   "name": "47 Tucanae (NGC 104)",
+   "aliases": [
+    "47 Tucanae",
+    "47 Tuc",
+    "NGC 104",
+    "Caldwell 106"
+   ],
+   "file": "neb_47tuc.webp",
+   "ra": 6.0258,
+   "dec": -72.0777,
+   "obj_ra": 6.0223,
+   "obj_dec": -72.0814,
+   "obj_src": "SIMBAD (via CDS Sesame), 22 Dec 2026",
+   "dist_ly": 14740,
+   "dist_text": "about 15,000 light-years",
+   "dist_src": "Baumgardt & Vasiliev 2021, MNRAS 505, 5957: 4.52 +/- 0.03 kpc.",
+   "ly": 201.0,
+   "h": 1.0,
+   "rot": 6.3,
+   "fov_arcmin": [
+    46.89,
+    46.89
+   ],
+   "level": 3,
+   "kind": "Globular star cluster",
+   "facility": "ESO VISTA (VIRCAM), near-infrared",
+   "false_colour": true,
+   "colours": "False colour: three near-infrared bands are shown as blue, green and red.",
+   "title": "The globular star cluster 47 Tucanae",
+   "credit": "ESO/M.-R. Cioni/VISTA Magellanic Cloud survey. Acknowledgment: Cambridge Astronomical Survey Unit",
+   "licence": "CC BY 4.0",
+   "page": "https://www.eso.org/public/images/eso1302a/",
+   "url": "https://cdn.eso.org/images/publicationjpg/eso1302a.jpg",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 15,000 light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 201 light-years"
+    ],
+    [
+     "Age",
+     "about 13 billion years"
+    ]
+   ],
+   "how": "ESO's VISTA telescope took this in near-infrared light for its Magellanic Cloud survey. The cluster sits in front of the Small Magellanic Cloud on our sky.",
+   "unk": "Whether a middle-sized black hole hides at its centre is still debated.",
+   "kb": 599,
+   "placement_check": "Gaia DR3 star match: strong at the AVM placement (score 108 vs 47 random).",
+   "processing": "Downloaded eso1302a.jpg (publicationjpg), resized to 2048x2048 px, WebP quality 76; no crop, no rotation."
+  },
+  {
+   "name": "Hercules Cluster (M13)",
+   "aliases": [
+    "M13",
+    "Messier 13",
+    "NGC 6205",
+    "Great Globular Cluster in Hercules"
+   ],
+   "file": "neb_m13.webp",
+   "ra": 250.431,
+   "dec": 36.4602,
+   "obj_ra": 250.4235,
+   "obj_dec": 36.4613,
+   "obj_src": "SIMBAD (via CDS Sesame), 22 Dec 2026",
+   "dist_ly": 24200,
+   "dist_text": "about 24,000 light-years",
+   "dist_src": "Baumgardt & Vasiliev 2021, MNRAS 505, 5957: 7.42 +/- 0.08 kpc.",
+   "ly": 151.0,
+   "h": 1.0,
+   "rot": -89.9,
+   "fov_arcmin": [
+    21.5,
+    21.5
+   ],
+   "level": 3,
+   "kind": "Globular star cluster",
+   "facility": "Mayall 4-metre telescope (Mosaic camera), visible light",
+   "false_colour": false,
+   "colours": "Close to natural colour from blue, green and near-infrared filters.",
+   "title": "M13, NGC 6205",
+   "credit": "T.A. Rector (University of Alaska Anchorage) and H. Schweiker (WIYN and NOIRLab/NSF/AURA)",
+   "licence": "CC BY 4.0",
+   "page": "https://noirlab.edu/public/images/noao-m13kpno4m/",
+   "url": "https://noirlab.edu/public/media/archives/images/publicationjpg/noao-m13kpno4m.jpg",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 24,000 light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 151 light-years"
+    ],
+    [
+     "Stars",
+     "several hundred thousand"
+    ]
+   ],
+   "how": "The 4-metre Mayall telescope on Kitt Peak, Arizona, took this. Many short pictures were added so the bright core was not burned out. North is to the left.",
+   "unk": "Its stars are all very old, but they differ in make-up. How several generations formed in one cluster is not settled.",
+   "kb": 457,
+   "placement_check": "Gaia DR3 star match: strong at the AVM placement (score 113 vs 43 random).",
+   "processing": "Downloaded noao-m13kpno4m.jpg (publicationjpg), resized to 2048x2047 px, WebP quality 82; no crop, no rotation."
+  },
+  {
+   "name": "M4 (NGC 6121)",
+   "aliases": [
+    "M4",
+    "Messier 4",
+    "NGC 6121"
+   ],
+   "file": "neb_m4.webp",
+   "ra": 245.896,
+   "dec": -26.5145,
+   "obj_ra": 245.8968,
+   "obj_dec": -26.5258,
+   "obj_src": "SIMBAD (via CDS Sesame), 22 Dec 2026",
+   "dist_ly": 6030,
+   "dist_text": "about 6,000 light-years",
+   "dist_src": "Baumgardt & Vasiliev 2021, MNRAS 505, 5957: 1.85 +/- 0.02 kpc.",
+   "ly": 55.6,
+   "h": 0.966,
+   "rot": 0.0,
+   "fov_arcmin": [
+    31.68,
+    30.61
+   ],
+   "level": 3,
+   "kind": "One of the nearest globular clusters",
+   "facility": "ESO MPG/ESO 2.2-metre telescope (WFI), visible light",
+   "false_colour": false,
+   "colours": "Close to natural colour from blue, green and near-infrared filters.",
+   "title": "The globular star cluster Messier 4",
+   "credit": "ESO. Acknowledgement: ESO Imaging Survey",
+   "licence": "CC BY 4.0",
+   "page": "https://www.eso.org/public/images/eso1235a/",
+   "url": "https://cdn.eso.org/images/publicationjpg/eso1235a.jpg",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 6,000 light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 56 light-years"
+    ],
+    [
+     "Age",
+     "about 12 billion years"
+    ]
+   ],
+   "how": "ESO's 2.2-metre telescope at La Silla took this with its Wide Field Imager. Dust in front makes the cluster look dimmer and redder than it is.",
+   "unk": "Many of its oldest stars have become white dwarfs. Their exact cooling ages are still refined.",
+   "kb": 704,
+   "placement_check": "Gaia DR3 star match: strong at the AVM placement (score 171 vs 71 random).",
+   "processing": "Downloaded eso1235a.jpg (publicationjpg), resized to 2048x1979 px, WebP quality 82; no crop, no rotation."
+  },
+  {
+   "name": "NGC 6397",
+   "aliases": [
+    "NGC 6397",
+    "Caldwell 86"
+   ],
+   "file": "neb_ngc6397.webp",
+   "ra": 265.1699,
+   "dec": -53.674,
+   "obj_ra": 265.1754,
+   "obj_dec": -53.6743,
+   "obj_src": "SIMBAD (via CDS Sesame), 22 Dec 2026",
+   "dist_ly": 8090,
+   "dist_text": "about 8,100 light-years",
+   "dist_src": "Baumgardt & Vasiliev 2021, MNRAS 505, 5957: 2.48 +/- 0.02 kpc.",
+   "ly": 37.1,
+   "h": 0.997,
+   "rot": 0.0,
+   "fov_arcmin": [
+    15.78,
+    15.74
+   ],
+   "level": 3,
+   "kind": "One of the nearest globular clusters",
+   "facility": "ESO MPG/ESO 2.2-metre telescope (WFI), visible light",
+   "false_colour": false,
+   "colours": "Close to natural colour from blue, green and near-infrared filters. Spikes on bright stars come from the camera.",
+   "title": "Globular cluster NGC 6397",
+   "credit": "ESO",
+   "licence": "CC BY 4.0",
+   "page": "https://www.eso.org/public/images/eso0425a/",
+   "url": "https://cdn.eso.org/images/large/eso0425a.jpg",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 8,100 light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 37 light-years"
+    ],
+    [
+     "Stars",
+     "about 400,000 (ESO)"
+    ]
+   ],
+   "how": "ESO's 2.2-metre telescope at La Silla took this in 2004. The core has collapsed, so the centre is very crowded. Spikes on bright stars are an effect of overexposure.",
+   "unk": "What sits at the dense core is debated. It may be a group of dead stars or a black hole.",
+   "kb": 697,
+   "placement_check": "Gaia DR3 star match: strong at the AVM placement (score 157 vs 50 random).",
+   "processing": "Downloaded eso0425a.jpg (large), resized to 2048x2043 px, WebP quality 82; no crop, no rotation."
+  },
+  {
+   "name": "Betelgeuse (SPHERE, Dec 2019)",
+   "aliases": [
+    "Betelgeuse",
+    "alpha Orionis",
+    "alf Ori"
+   ],
+   "file": "neb_star_betelgeuse.webp",
+   "star": true,
+   "surface": true,
+   "ra": 88.7929,
+   "dec": 7.4071,
+   "obj_ra": 88.7929,
+   "obj_dec": 7.4071,
+   "obj_src": "SIMBAD (via CDS Sesame), 22 Dec 2026",
+   "dist_ly": 548,
+   "dist_text": "about 550 light-years",
+   "dist_src": "Joyce et al. 2020, ApJ 902, 63 (seismic and evolution modelling with the radio/Hipparcos parallax): 168 (+27/-15) pc.",
+   "level": 2,
+   "ang_mas": 42.11,
+   "ang_src": "Montarges et al. 2021, Nature 594, 365: uniform-disc diameter 42.11 +/- 0.05 mas (VLTI/GRAVITY, Feb 2020); 42.61 mas in Jan 2019.",
+   "disc_frac": 0.31,
+   "disc_frac_how": "Measured: outline at 25% of peak brightness, equivalent-circle diameter 0.31 of the width (0.33 x 0.30). The half-brightness outline gives only 0.24 because the southern half is dimmed. The AVM scale in the file (0.45 mas/px) is inconsistent with the 42 mas disc and was not used. Uncertainty about +/-0.04.",
+   "fov_mas": 135.8,
+   "ly": 0.000361,
+   "h": 1.0,
+   "rot": 0.0,
+   "rot_src": "AVM in the file: north up, east left.",
+   "wavelength": "visible red light; VLT SPHERE-ZIMPOL, about 645 nm",
+   "obs_date": "December 2019 (during the Great Dimming)",
+   "kind": "Red supergiant star, its surface resolved",
+   "facility": "ESO VLT (SPHERE), visible light",
+   "false_colour": false,
+   "colours": "Orange is the star's own visible light, shown as one colour. Darker areas are dimmer.",
+   "title": "SPHERE's view of Betelgeuse in December 2019",
+   "credit": "ESO/M. Montargès et al.",
+   "licence": "CC BY 4.0",
+   "page": "https://www.eso.org/public/images/eso2003a/",
+   "url": "https://cdn.eso.org/images/large/eso2003a.jpg",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 550 light-years"
+    ],
+    [
+     "Size on our sky",
+     "about 42 thousandths of an arcsecond"
+    ],
+    [
+     "Seen in",
+     "visible red light"
+    ],
+    [
+     "Taken",
+     "December 2019 (during the Great Dimming)"
+    ]
+   ],
+   "how": "ESO's Very Large Telescope took this with its SPHERE camera in December 2019. Betelgeuse had faded strongly that winter. The lower half of the star looks much darker.",
+   "unk": "The 2019-2020 dimming was probably a dust cloud the star puffed out. Exactly what launched it is still studied.",
+   "kb": 4,
+   "processing": "Used as published: 816x816 px, WebP quality 90.",
+   "star_name": "Betelgeuse"
+  },
+  {
+   "name": "Antares (VLTI, 2014)",
+   "aliases": [
+    "Antares",
+    "alpha Scorpii",
+    "alf Sco"
+   ],
+   "file": "neb_star_antares.webp",
+   "star": true,
+   "surface": true,
+   "ra": 247.3519,
+   "dec": -26.432,
+   "obj_ra": 247.3519,
+   "obj_dec": -26.432,
+   "obj_src": "SIMBAD (via CDS Sesame), 22 Dec 2026",
+   "dist_ly": 554,
+   "dist_text": "about 550 light-years",
+   "dist_src": "Hipparcos parallax 5.89 +/- 1.00 mas (van Leeuwen 2007), as used by Ohnaka et al. 2017: about 170 pc.",
+   "level": 2,
+   "ang_mas": 37.61,
+   "ang_src": "Ohnaka, Weigelt & Hofmann 2017, Nature 548, 310: continuum angular diameter 37.61 +/- 0.12 mas (VLTI/AMBER).",
+   "disc_frac": 0.501,
+   "disc_frac_how": "Measured: half-brightness outline, equivalent-circle diameter 0.56 of the width. Note the AVM scale (0.125 mas/px, frame 75 mas) puts the 37.6-mas continuum disc at 0.50: this picture is at 2.3066 um, inside a CO line, where the star looks larger. If you size the frame from AVM, use fov 75 mas.",
+   "fov_mas": 75.0,
+   "ly": 0.000202,
+   "h": 1.0,
+   "rot": 0.0,
+   "rot_src": "AVM in the file: north up, east left.",
+   "wavelength": "near-infrared, 2.3066 micrometres (a carbon monoxide line); VLTI AMBER",
+   "obs_date": "April 2014",
+   "kind": "Red supergiant star, its surface resolved",
+   "facility": "ESO VLTI (AMBER), infrared",
+   "false_colour": true,
+   "colours": "False colour: infrared light, invisible to the eye, shown in orange. Brighter means more light.",
+   "title": "VLTI reconstructed view of the surface of Antares",
+   "credit": "ESO/K. Ohnaka",
+   "licence": "CC BY 4.0",
+   "page": "https://www.eso.org/public/images/eso1726a/",
+   "url": "https://cdn.eso.org/images/large/eso1726a.jpg",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 550 light-years"
+    ],
+    [
+     "Size on our sky",
+     "about 38 thousandths of an arcsecond"
+    ],
+    [
+     "Seen in",
+     "near-infrared, 2.3066 micrometres (a carbon monoxide line)"
+    ],
+    [
+     "Taken",
+     "April 2014"
+    ]
+   ],
+   "how": "Three small telescopes of ESO's VLT Interferometer were linked to act like one huge one. Keiichi Ohnaka's team rebuilt this picture in 2017 from data taken in 2014. It shows gas clumps above the surface.",
+   "unk": "The gas moves faster than boiling from below can explain. What drives it is still unknown.",
+   "kb": 9,
+   "processing": "Used as published: 600x600 px, WebP quality 90.",
+   "fov_note": "fov_mas from the AVM scale (0.125 mas/px); ang_mas/disc_frac would give 67 mas.",
+   "alt_image": "eso1726c (velocity map) has a black ring drawn on the limb, so it was not used.",
+   "star_name": "Antares",
+   "disc_frac_note": "from the file's own 75 mas frame (37.61/75), not the measured 0.56, as the asset agent advised"
+  },
+  {
+   "name": "R Doradus (ALMA, 2023)",
+   "aliases": [
+    "R Doradus",
+    "R Dor"
+   ],
+   "file": "neb_star_rdor.webp",
+   "star": true,
+   "surface": true,
+   "ra": 69.19,
+   "dec": -62.0772,
+   "obj_ra": 69.19,
+   "obj_dec": -62.0772,
+   "obj_src": "SIMBAD (via CDS Sesame), 22 Dec 2026",
+   "dist_ly": 179,
+   "dist_text": "about 180 light-years",
+   "dist_src": "Vlemmings et al. 2024, Nature 633, 323: 55 +/- 3 pc (Hipparcos-based).",
+   "level": 2,
+   "ang_mas": 59.8,
+   "ang_src": "Vlemmings et al. 2024, Nature 633, 323: stellar disc 59.8 +/- 0.4 mas at 338 GHz (radius 1.64 au).",
+   "disc_frac": 0.305,
+   "disc_frac_how": "Measured: half-brightness outline, equivalent-circle diameter 0.305 of the width (0.304 x 0.311).",
+   "fov_mas": 196.1,
+   "ly": 0.000171,
+   "h": 1.0,
+   "rot": 0.0,
+   "rot_src": "No AVM in the file; assumed north up, east left as in the paper's figure (RA/Dec offset axes). Not independently checked.",
+   "wavelength": "radio (submillimetre), 338 GHz, about 0.89 mm; ALMA",
+   "obs_date": "2 August 2023 (one of five dates, July-August 2023)",
+   "kind": "Red giant star, its bubbling surface resolved",
+   "facility": "ALMA, radio (submillimetre)",
+   "false_colour": true,
+   "colours": "False colour: radio light is shown in yellow. Brighter patches are hotter bubbles of gas.",
+   "title": "Detailed images of the surface of the star R Doradus (no annotations)",
+   "credit": "ALMA (ESO/NAOJ/NRAO)/W. Vlemmings et al.",
+   "licence": "CC BY 4.0",
+   "page": "https://www.eso.org/public/images/eso2412b/",
+   "url": "https://cdn.eso.org/images/large/eso2412b.jpg",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 180 light-years"
+    ],
+    [
+     "Size on our sky",
+     "about 60 thousandths of an arcsecond"
+    ],
+    [
+     "Seen in",
+     "radio (submillimetre), 338 GHz, about 0.89 mm"
+    ],
+    [
+     "Taken",
+     "2 August 2023 (one of five dates, July-August 2023)"
+    ]
+   ],
+   "how": "The ALMA radio telescope array in Chile took this on 2 August 2023. It is one frame from a month-long series. The bright patches are giant bubbles, each about 75 times the Sun's size.",
+   "unk": "The bubbles change in about a month, faster than models predicted. Why is not yet understood.",
+   "kb": 17,
+   "processing": "Cropped the third panel (2023-08-02) from the three-panel eso2412b: box (2252,88)-(3316,1152) of the 3378x1252 original, inside the grey frame. 1064x1064 px, WebP quality 90.",
+   "other_dates": "Panels for 2023-07-18 and 2023-07-27 exist in the same file.",
+   "star_name": "R Doradus"
+  },
+  {
+   "name": "pi1 Gruis (VLTI, 2014)",
+   "aliases": [
+    "pi1 Gruis",
+    "pi1 Gru",
+    "pi.01 Gru"
+   ],
+   "file": "neb_star_pi1gru.webp",
+   "star": true,
+   "surface": true,
+   "ra": 335.6842,
+   "dec": -45.948,
+   "obj_ra": 335.6842,
+   "obj_dec": -45.948,
+   "obj_src": "SIMBAD (via CDS Sesame), 22 Dec 2026",
+   "dist_ly": 532,
+   "dist_text": "about 530 light-years",
+   "dist_src": "Hipparcos parallax 6.13 +/- 0.76 mas (van Leeuwen 2007), as used by Paladini et al. 2018: about 163 pc. Gaia DR3 6.19 +/- 0.45 mas (RUWE 2.9).",
+   "level": 2,
+   "ang_mas": 18.37,
+   "ang_src": "Paladini et al. 2018, Nature 553, 310: uniform-disc diameter 18.37 +/- 0.18 mas (VLTI/PIONIER, H band).",
+   "disc_frac": 0.67,
+   "disc_frac_how": "Measured: half-brightness outline, equivalent-circle diameter 0.67 of the width (0.69 x 0.65). The AVM scale in the file is inconsistent with the paper's 0.45 mas/px and was not used.",
+   "fov_mas": 27.4,
+   "ly": 7.07e-05,
+   "h": 1.0,
+   "rot": 0.0,
+   "rot_src": "AVM in the file: north up, east left.",
+   "wavelength": "near-infrared, H band (1.625, 1.678 and 1.730 micrometres); VLTI PIONIER",
+   "obs_date": "25 and 29 September 2014",
+   "kind": "Red giant star, its giant convection cells resolved",
+   "facility": "ESO VLTI (PIONIER), infrared",
+   "false_colour": true,
+   "colours": "False colour: three infrared wavelengths shown as blue, green and red. The patches are huge rising and sinking cells.",
+   "title": "The surface of the red giant star π1 Gruis from PIONIER on the VLT",
+   "credit": "ESO",
+   "licence": "CC BY 4.0",
+   "page": "https://www.eso.org/public/images/eso1741a/",
+   "url": "https://cdn.eso.org/images/large/eso1741a.jpg",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 530 light-years"
+    ],
+    [
+     "Size on our sky",
+     "about 18 thousandths of an arcsecond"
+    ],
+    [
+     "Seen in",
+     "near-infrared, H band (1.625, 1.678 and 1.730 micrometres)"
+    ],
+    [
+     "Taken",
+     "25 and 29 September 2014"
+    ]
+   ],
+   "how": "Four small telescopes of ESO's VLT Interferometer were linked with the PIONIER instrument in 2014. Each bright patch is a convection cell. One cell is about a quarter of the star's width.",
+   "unk": "Models predict cells like these, but the exact pattern over time is unknown. Repeated images are needed.",
+   "kb": 15,
+   "processing": "Resized from 2000x2000 to 1024x1024 px (the data hold far less detail), WebP quality 90.",
+   "star_name": "pi1 Gruis"
+  },
+  {
+   "name": "W Hydrae (ALMA, 2015)",
+   "aliases": [
+    "W Hydrae",
+    "W Hya"
+   ],
+   "file": "neb_star_whya.webp",
+   "star": true,
+   "surface": true,
+   "ra": 207.2583,
+   "dec": -28.3676,
+   "obj_ra": 207.2583,
+   "obj_dec": -28.3676,
+   "obj_src": "SIMBAD (via CDS Sesame), 22 Dec 2026",
+   "dist_ly": 320,
+   "dist_text": "about 320 light-years",
+   "dist_src": "Vlemmings et al. 2017, Nature Astronomy 1, 848: adopted 98 pc (from Knapp et al. 2003). No Gaia DR3 parallax.",
+   "level": 2,
+   "ang_mas": 53.7,
+   "ang_src": "Vlemmings et al. 2017, Nature Astronomy 1, 848: fitted uniform disc 56.5 x 51.0 mas (PA 65.7 deg) at 338 GHz; 53.7 mas is the mean. The photosphere is about 40 mas (radius about 20 mas).",
+   "disc_frac": 0.29,
+   "disc_frac_how": "Measured: half-brightness outline, equivalent-circle diameter 0.29 of the width (0.30 x 0.29), after the square crop.",
+   "fov_mas": 185.2,
+   "ly": 0.000287,
+   "h": 1.0,
+   "rot": 0.0,
+   "rot_src": "Assumed north up, east left as in the paper's Fig. 1 (RA/Dec offset axes). Not independently checked.",
+   "wavelength": "radio (submillimetre), 338 GHz, about 0.89 mm; ALMA",
+   "obs_date": "December 2015",
+   "kind": "Red giant (AGB) star, its radio surface resolved",
+   "facility": "ALMA, radio (submillimetre)",
+   "false_colour": true,
+   "colours": "False colour: radio light shown in orange. The bright spot is very hot gas.",
+   "title": "The sharpest image yet of a red giant star",
+   "credit": "ALMA (ESO/NAOJ/NRAO)/W. Vlemmings",
+   "licence": "Chalmers press image: free to publish with credit; no commercial use; no changes to the message. Not CC.",
+   "page": "https://news.cision.com/chalmers/i/the-sharpest-image-yet-of-a-red-giant-star-1,c15959287",
+   "url": "https://mb.cision.com/Public/5569/3179389/bec6b08b9ed40df7_org.jpg",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 320 light-years"
+    ],
+    [
+     "Size on our sky",
+     "about 54 thousandths of an arcsecond"
+    ],
+    [
+     "Seen in",
+     "radio (submillimetre), 338 GHz, about 0.89 mm"
+    ],
+    [
+     "Taken",
+     "December 2015"
+    ]
+   ],
+   "how": "The ALMA radio telescope array in Chile took this in December 2015. Radio light shows a layer just above the surface. A small hot spot glows on the disc.",
+   "unk": "The hot spot may be a shock wave or a flare. Which one is still open.",
+   "kb": 19,
+   "processing": "Cropped to a 1669x1669 square centred on the star (box 426,0-2095,1669 of 2428x1669), resized to 1024x1024, WebP quality 90.",
+   "flag": "The authors' blue dotted ellipse (Earth's orbit for scale) is drawn ON the disc and cannot be removed without retouching. ESO's own W Hya image (20171102_whya, Takigawa et al., CC BY 4.0) shows only the gas around the star and its scale could not be pinned to the disc, so it was not used.",
+   "ang_mas_axes": [
+    56.5,
+    51.0
+   ],
+   "ang_pa": 65.7,
+   "skip": "the authors drew Earth's orbit as a dotted ellipse on the star; it cannot be removed without retouching",
+   "star_name": "W Hydrae"
+  },
+  {
+   "name": "Mira (Hubble, 1995)",
+   "aliases": [
+    "Mira",
+    "omicron Ceti",
+    "o Cet"
+   ],
+   "file": "neb_star_mira.webp",
+   "star": true,
+   "surface": true,
+   "ra": 34.8366,
+   "dec": -2.9776,
+   "obj_ra": 34.8366,
+   "obj_dec": -2.9776,
+   "obj_src": "SIMBAD (via CDS Sesame), 22 Dec 2026",
+   "dist_ly": 300,
+   "dist_text": "about 300 light-years",
+   "dist_src": "Hipparcos parallax 10.91 +/- 1.22 mas (van Leeuwen 2007): about 92 pc.",
+   "level": 2,
+   "ang_mas": 60,
+   "ang_src": "Karovska et al. 1997 (ApJ 482, L175) / NASA release STScI-PRC97-26: about 60 mas in visible light; slightly elongated.",
+   "disc_frac": 0.25,
+   "disc_frac_how": "Measured: half-brightness outline, equivalent-circle diameter 0.25 of the width (0.25 x 0.27). Rough: the image is small and smoothed.",
+   "fov_mas": 240.0,
+   "ly": 0.000349,
+   "h": 1.0,
+   "rot": 15.7,
+   "rot_src": "From astropix AVM for STScI 1997-26 (rotation -15.7, i.e. up is 15.7 deg east of north). That AVM may belong to the companion image 1997-26b; treat as approximate.",
+   "wavelength": "visible light; Hubble Faint Object Camera",
+   "obs_date": "11 December 1995",
+   "kind": "Pulsating red giant star, its disc resolved",
+   "facility": "Hubble (FOC), visible light",
+   "false_colour": true,
+   "colours": "False colour: brightness is shown in orange. The shape is real; the colour is not.",
+   "title": "Red Giant Star Mira's Football Shape",
+   "credit": "Margarita Karovska (Harvard-Smithsonian Center for Astrophysics) and NASA",
+   "licence": "NASA image: not copyrighted (NASA media guidelines); credit as given.",
+   "page": "https://science.nasa.gov/asset/hubble/red-giant-star-miras-football-shape/",
+   "url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/releases/1997/08/STScI-01EVVK9RAH5XKRDKE805EPMB57.tif",
+   "copied": "2026-12-22",
+   "rows": [
+    [
+     "Distance",
+     "about 300 light-years"
+    ],
+    [
+     "Size on our sky",
+     "about 60 thousandths of an arcsecond"
+    ],
+    [
+     "Seen in",
+     "visible light"
+    ],
+    [
+     "Taken",
+     "11 December 1995"
+    ]
+   ],
+   "how": "The Hubble Space Telescope took this in 1995 with its Faint Object Camera. Mira's disc looks slightly squashed, like a rugby ball. It was one of the first star discs Hubble resolved.",
+   "unk": "The squashed shape may come from pulsation or from spots. Mira changes size and brightness every 332 days.",
+   "kb": 2,
+   "processing": "Converted the 502x502 TIFF to WebP quality 90, no crop.",
+   "star_name": "Mira"
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+  "note": "Hand-entered depictions from the first examples. Same formats as the other files in this folder.",
+  "photos": [
+    {"name": "Carina Nebula", "aliases": ["NGC 3372", "Carina"], "file": "carina.webp", "level": 3,
+     "ra": 161.2837, "dec": -59.8611, "obj_ra": 161.2837, "obj_dec": -59.8611, "dist_ly": 7500, "ly": 135, "h": 1.073, "rot": 0,
+     "kind": "Star-forming cloud, one of the largest in the Milky Way", "facility": "ESO VLT Survey Telescope, visible light and hydrogen glow", "false_colour": false,
+     "colours": "Red is glowing hydrogen, strengthened by a filter that sees only its light; the rest is close to what a camera sees.",
+     "rows": [["Distance", "about 7,500 light-years"], ["Width of this picture", "about 135 light-years"]],
+     "how": "A mosaic from ESO's VLT Survey Telescope in Chile (ESO; acknowledgement: VPHAS+ Consortium, Cambridge Astronomical Survey Unit, 2012). It is a flat picture, true only as seen from Earth, so it fades if you look from far off to the side. The 3D cloud around Eta Carinae sits inside it.",
+     "unk": "How the cloud is shaped in depth: the picture shows it from one side only.",
+     "title": "The Carina Nebula captured by the VLT Survey Telescope", "credit": "ESO. Acknowledgement: VPHAS+ Consortium/Cambridge Astronomical Survey Unit", "licence": "CC BY 4.0",
+     "page": "https://www.eso.org/public/images/eso1250a/", "url": "https://cdn.eso.org/images/publicationjpg/eso1250a.jpg", "copied": "2026-12-22"}
+  ],
+  "galaxies": [
+    {"name": "NGC 300", "aliases": ["Caldwell 70"], "mode": "disc", "file": "ngc300.webp", "level": 4,
+     "obj_ra": 13.7238, "obj_dec": -37.6825, "dist_mly": 6.81, "dist_src": "Local Volume Database v1.1.3",
+     "pa": 114.3, "inc": 39.8, "i_src": "Westmeier, Braun and Koribalski 2011", "plane_mly": 0.051505,
+     "type": "Spiral galaxy", "facility": "ESO Wide Field Imager", "false_colour": false,
+     "rows": [["Width", "about 43,000 light-years (to the standard faint edge)"]],
+     "how": "The disc is ESO's Wide Field Imager picture (ESO, 2010), turned face-on using the disc's measured tilt, 39.8°, and direction on the sky, 114°, from the motion of its hydrogen gas (Westmeier et al. 2011). From our side it is exactly the photograph; from other angles it is that one picture laid on a thin disc, so treat those views as approximate. The pink knots are clouds of glowing hydrogen where stars are forming; the sharp points with spikes are stars of our own Galaxy in front of it.",
+     "unk": "How much of it is dark matter: its gas keeps orbiting fast far beyond its visible edge.",
+     "title": "Wide Field Imager view of the southern spiral NGC 300", "credit": "ESO", "licence": "CC BY 4.0",
+     "page": "https://www.eso.org/public/images/eso1037a/", "url": "https://cdn.eso.org/images/publicationjpg/eso1037a.jpg", "copied": "2026-12-22",
+     "edit": "turned face-on onto the measured disc with tools/deproject_galaxy.py"}
+  ],
+  "stars": {
+    "rotators": {
+      "Altair": {"R": [2.029, 1.634], "T": [6860, 8450], "inc": 57.2, "pa": -61.8, "period_h": 9, "src": "Monnier et al. 2007, Science 317, 342",
+        "how": "Measured: the star's outline and the brightness across its face, by combining four telescopes of the CHARA array into one (Monnier et al. 2007). It spins once every 9 hours, so fast that its equator bulges about 24% wider than its poles, and the stretched equator is about 1,600 K cooler and darker. Filled in by the model: the smooth shading between the measured pole and equator, and the darkening towards the edge, from theory. Surface detail is not known and none is drawn."}
+    }
+  }
+}

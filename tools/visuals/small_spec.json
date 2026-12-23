@@ -1,0 +1,596 @@
+[
+ {
+  "entry": "{id:\"steins\",name:\"Šteins\",kind:\"small\",sub:\"Main-belt asteroid\",r:2.63,rotH:6.04681,retro:1,year:\"3.63 years\",pole:[91,-62],color:0x9c988f,model:\"sb_steins\",approx:1,tag:[PH,\"3D shape from Rosetta images of about 60% of the surface; the rest from lightcurves\"],\n orb:{a:2.3631418,e:.1467868,i:9.92475,O:55.29362,w:251.43712,M:275.40289,jd:2461200.5},extra:[[\"Size\",\"about 6.8 × 5.7 × 4.4 km\"],[\"Seen by\",\"Rosetta, flying past on 5 September 2008\"]],\n how:\"ESA's Rosetta flew past on 5 September 2008, on its way to comet 67P. Its cameras saw about 60% of the surface; the rest of the shape comes from brightness curves (Jorda et al. 2012). It is shaped like a cut diamond, with a large crater near its south pole. The grey is plain: the surface colour was not mapped.\",\n unk:\"How it got its diamond shape. Sunlight may have slowly sped up its spin, letting rubble slide towards its equator.\"}",
+  "model": "sb_steins",
+  "tris": 20480,
+  "kb": 361,
+  "credit": {
+   "title": "Shape Model of Asteroid 2867 Steins V1.0",
+   "authors": "Farnham, T.L., Jorda, L. (2013)",
+   "id": "RO-A-OSINAC/OSIWAC-5-STEINS-SHAPE-V1.0",
+   "file": "steins_cart.wrl",
+   "url": "https://pdssbn.astro.umd.edu/holdings/ro-a-osinac_osiwac-5-steins-shape-v1.0/data/steins_cart.wrl",
+   "page": "https://pdssbn.astro.umd.edu/holdings/ro-a-osinac_osiwac-5-steins-shape-v1.0/dataset.shtml",
+   "ref": "Jorda et al. 2012, Icarus 221, 1089",
+   "licence": "Public domain (NASA PDS); cite the data set",
+   "copied": "2026-12-22"
+  },
+  "src": {
+   "elements": "JPL SBDB API (https://ssd-api.jpl.nasa.gov/sbdb.api), osculating elements at JD 2461200.5 (2026-06-09 TDB), fetched 22 Dec 2026",
+   "pole": "Positive pole RA 91, Dec -62 (±5°), period 6.04681 h: PDS data set description (Jorda et al. 2012); ecliptic latitude -85°, so retro:1",
+   "r": "Volume-equivalent radius 2.63 km (data set table; model volume 76.3 km³)",
+   "size": "Principal-axis dimensions 6.83 × 5.70 × 4.42 km (data set table)",
+   "g": "Omitted: mass never measured"
+  },
+  "notes": "Seam between the photographed part and the lightcurve part shows as a ridge around the body (documented in the data set)."
+ },
+ {
+  "entry": "{id:\"ida\",name:\"Ida\",kind:\"small\",sub:\"Main-belt asteroid with a moon\",r:15.7,g:.011,rotH:-4.633632,year:\"4.85 years\",moons:1,pole:[348.76,87.10],color:0x8a8276,model:\"sb_ida\",approx:1,tag:[PH,\"3D shape from Galileo images\"],\n orb:{a:2.863348,e:.0461096,i:1.13036,O:323.53666,w:113.25718,M:49.64769,jd:2461200.5},extra:[[\"Size\",\"about 58 × 30 × 23 km\"],[\"Seen by\",\"Galileo, flying past on 28 August 1993\"]],\n how:\"NASA's Galileo flew past on 28 August 1993, on its way to Jupiter. It found the first known moon of an asteroid, tiny Dactyl, about 1.5 km across. Dactyl's orbit gave Ida's mass. The shape comes from Galileo images (Thomas et al. 1996); no 3D model of Dactyl exists, so it is not shown.\",\n unk:\"Where Dactyl came from. It may be a chip thrown off Ida by an impact.\"}",
+  "model": "sb_ida",
+  "tris": 32040,
+  "kb": 564,
+  "credit": {
+   "title": "Small Body Shape Models V2.1",
+   "authors": "Thomas, P.C., et al.",
+   "id": "EAR-A-5-DDR-SHAPE-MODELS-V2.1",
+   "page": "https://sbn.psi.edu/pds/resource/oshape.html",
+   "file": "243ida.tab",
+   "url": "https://sbnarchive.psi.edu/pds3/non_mission/EAR_A_5_DDR_SHAPE_MODELS_V2_1/data/243ida.tab",
+   "licence": "Public domain (NASA PDS); cite the data set",
+   "copied": "2026-12-22",
+   "ref": "Thomas et al. 1996, Icarus 120, 20",
+   "note": "2° latitude/longitude radius grid, triangulated; longitudes east, +Z = IAU north pole"
+  },
+  "src": {
+   "elements": "JPL SBDB API (https://ssd-api.jpl.nasa.gov/sbdb.api), osculating elements at JD 2461200.5 (2026-06-09 TDB), fetched 22 Dec 2026",
+   "pole": "IAU north pole RA 348.76, Dec 87.10, retrograde, period 0.1930680 d = 4.633632 h (243ida.lbl, from Davies et al. 1996). Drawn Venus-style: north pole with negative rotH",
+   "r": "Volume-equivalent radius of the model, 15.66 km",
+   "size": "Model extents 58.0 × 30.2 × 22.7 km (Thomas et al. 1996 ellipsoid 59.8 × 25.4 × 18.6)",
+   "g": "GM 0.00275 km³/s² (Belton et al. 1996, via SBDB) / (15.66 km)² = 0.011 m/s²"
+  },
+  "notes": ""
+ },
+ {
+  "entry": "{id:\"gaspra\",name:\"Gaspra\",kind:\"small\",sub:\"Main-belt asteroid\",r:6.1,rotH:7.042073,year:\"3.29 years\",pole:[9.47,26.70],color:0x8a8070,model:\"sb_gaspra\",approx:1,tag:[PH,\"3D shape from Galileo images\"],\n orb:{a:2.2099784,e:.1737375,i:4.10465,O:252.96729,w:130.00376,M:112.95087,jd:2461200.5},extra:[[\"Size\",\"about 19 × 13 × 11 km\"],[\"Seen by\",\"Galileo, flying past on 29 October 1991\"]],\n how:\"Galileo took the first close-up pictures of an asteroid here, on 29 October 1991. The shape comes from those images (Thomas et al. 1994). It has few large craters, so its surface is probably young.\",\n unk:\"What larger body it broke off from, and when.\"}",
+  "model": "sb_gaspra",
+  "tris": 32040,
+  "kb": 564,
+  "credit": {
+   "title": "Small Body Shape Models V2.1",
+   "authors": "Thomas, P.C., et al.",
+   "id": "EAR-A-5-DDR-SHAPE-MODELS-V2.1",
+   "page": "https://sbn.psi.edu/pds/resource/oshape.html",
+   "file": "951gaspra.tab",
+   "url": "https://sbnarchive.psi.edu/pds3/non_mission/EAR_A_5_DDR_SHAPE_MODELS_V2_1/data/951gaspra.tab",
+   "licence": "Public domain (NASA PDS); cite the data set",
+   "copied": "2026-12-22",
+   "ref": "Thomas et al. 1994, Icarus 107, 23",
+   "note": "2° radius grid, triangulated; longitudes west (converted to east)"
+  },
+  "src": {
+   "elements": "JPL SBDB API (https://ssd-api.jpl.nasa.gov/sbdb.api), osculating elements at JD 2461200.5 (2026-06-09 TDB), fetched 22 Dec 2026",
+   "pole": "RA 9.47, Dec 26.70 (IAU WGCCRE 2015; label gives 9.5, 26.7), period 0.2934197 d = 7.042073 h, prograde (951gaspra.lbl)",
+   "r": "Volume-equivalent radius of the model, 6.10 km",
+   "size": "Model extents 18.6 × 13.0 × 10.7 km (Thomas et al. 1994: 18.2 × 10.5 × 8.9)",
+   "g": "Omitted: mass never measured"
+  },
+  "notes": ""
+ },
+ {
+  "entry": "{id:\"toutatis\",name:\"Toutatis\",kind:\"small\",sub:\"Near-Earth asteroid\",r:1.22,rotH:129.8,retro:1,year:\"4.06 years\",pole:[150.72,-48.64],color:0x8a8478,model:\"sb_toutatis\",approx:1,tag:[RA,\"3D shape from radar echoes\"],\n orb:{a:2.5430472,e:.6246302,i:.44808,O:125.36548,w:277.86154,M:125.51616,jd:2461200.5},extra:[[\"Size\",\"about 4.6 × 2.3 × 1.9 km\"],[\"Seen by\",\"Radar in 1992 and 1996; China's Chang'e 2 flew past on 13 December 2012\"]],\n how:\"Shape from radar echoes bounced off it by the Arecibo and Goldstone dishes in 1992 and 1996 (Hudson et al. 2003). China's Chang'e 2 craft flew past in December 2012 and photographed it. It tumbles instead of spinning neatly; here it turns once every 5.4 days, a simplification.\",\n unk:\"Exactly how it tumbles. Two motions, about 5.4 and 7.4 days long, combine so its pattern never quite repeats.\"}",
+  "model": "sb_toutatis",
+  "tris": 39996,
+  "kb": 704,
+  "credit": {
+   "title": "Asteroid Radar Shape Models V2.0",
+   "authors": "Hudson, R.S., Ostro, S.J., et al. (compiled by Neese, C.)",
+   "id": "EAR-A-5-DDR-RADARSHAPE-MODELS-V2.0",
+   "page": "https://sbn.psi.edu/pds/resource/rshape.html",
+   "file": "4179toutatis2.tab",
+   "url": "https://sbnarchive.psi.edu/pds3/non_mission/EAR_A_5_DDR_RADARSHAPE_MODELS_V2_0/data/4179toutatis2.tab",
+   "licence": "Public domain (NASA PDS); cite the data set",
+   "copied": "2026-12-22",
+   "ref": "Hudson, Ostro and Scheeres 2003, Icarus 161, 346",
+   "note": "High-resolution version (20,000 vertices). Rotated so the long axis is +X and the maximum-inertia axis is +Z (original +Z was the long axis)."
+  },
+  "src": {
+   "elements": "JPL SBDB API (https://ssd-api.jpl.nasa.gov/sbdb.api), osculating elements at JD 2461200.5 (2026-06-09 TDB), fetched 22 Dec 2026",
+   "pole": "Angular momentum vector ecliptic (180.2, -54.8) (Hudson & Ostro 1995, Science 270, 84) = RA 150.72, Dec -48.64. Non-principal-axis rotation: long-axis precession 5.41 d, roll 7.35 d. Drawn as a spin about the max-inertia axis at 5.41 d = 129.8 h about L (an approximation). Ecliptic latitude negative, so retro:1",
+   "r": "Volume-equivalent radius of the model, 1.22 km",
+   "size": "Model extents 4.58 × 2.29 × 1.92 km (Hudson et al. 2003 ellipsoid 4.26 × 2.03 × 1.70)",
+   "g": "Omitted: mass never measured"
+  },
+  "notes": ""
+ },
+ {
+  "entry": "{id:\"kleopatra\",name:\"Kleopatra\",kind:\"small\",sub:\"Main-belt asteroid with two moons\",r:55.3,g:.065,rotH:5.38528,year:\"4.67 years\",moons:2,pole:[69,42],color:0x7e7a74,model:\"sb_kleopatra\",approx:1,tag:[RA,\"3D shape from radar echoes, 1999\"],\n orb:{a:2.7952728,e:.2501677,i:13.11553,O:215.30985,w:179.76976,M:259.85671,jd:2461200.5},extra:[[\"Size\",\"about 219 × 94 × 82 km in this model\"]],\n how:\"Shape from radar echoes recorded by the Arecibo dish in 1999 (Ostro et al. 2000). It looks like a dog bone. Later radar and telescope work, in 2018 and 2021, found it longer: about 270 km end to end. Its two small moons are not shown.\",\n unk:\"How it got its dog-bone shape. It spins so fast that it is close to flying apart.\"}",
+  "model": "sb_kleopatra",
+  "tris": 4092,
+  "kb": 73,
+  "credit": {
+   "title": "Asteroid Radar Shape Models V2.0",
+   "authors": "Hudson, R.S., Ostro, S.J., et al. (compiled by Neese, C.)",
+   "id": "EAR-A-5-DDR-RADARSHAPE-MODELS-V2.0",
+   "page": "https://sbn.psi.edu/pds/resource/rshape.html",
+   "file": "216kleopatra.tab",
+   "url": "https://sbnarchive.psi.edu/pds3/non_mission/EAR_A_5_DDR_RADARSHAPE_MODELS_V2_0/data/216kleopatra.tab",
+   "licence": "Public domain (NASA PDS); cite the data set",
+   "copied": "2026-12-22",
+   "ref": "Ostro et al. 2000, Science 288, 836",
+   "note": "Principal-axis frame, +Z max inertia; used as is"
+  },
+  "src": {
+   "elements": "JPL SBDB API (https://ssd-api.jpl.nasa.gov/sbdb.api), osculating elements at JD 2461200.5 (2026-06-09 TDB), fetched 22 Dec 2026",
+   "pole": "RA 69, Dec 42 (Shepard et al. 2018, via SBDB; = ecliptic 74, +20), period 5.38528 h (Marchis et al. 2021; LCDB 5.385)",
+   "r": "Volume-equivalent radius of this model, 55.3 km (newer: 59.4 km, Marchis et al. 2021)",
+   "size": "Model extents 219.0 × 94.5 × 82.3 km; Shepard et al. 2018: 276 × 94 × 78",
+   "g": "Mass 2.97e18 kg (Marchis et al. 2021, A&A 653, A57; Brož et al. 2021) → GM 0.198 km³/s² / (55.3 km)² = 0.065 m/s²"
+  },
+  "notes": "Only a coarse model (4,092 triangles) is public. No DAMIT model; the newer Shepard 2018 / Marchis 2021 shapes were not found in PDS."
+ },
+ {
+  "entry": "{id:\"tempel1\",name:\"9P/Tempel 1\",kind:\"small\",sub:\"Comet\",r:2.83,rotH:40.7,year:\"6.00 years\",pole:[255,64.5],color:0x4a4744,model:\"sb_tempel1\",approx:1,tag:[PH,\"3D shape from Deep Impact and Stardust images; about 70% seen\"],\n orb:{a:3.3037355,e:.4658789,i:10.49233,O:66.89971,w:184.5524,M:259.49672,jd:2461200.5},extra:[[\"Size\",\"about 6.8 × 5.6 × 5.0 km\"],[\"Seen by\",\"Deep Impact on 4 July 2005; Stardust on 14 February 2011\"]],\n how:\"NASA's Deep Impact fired a 370 kg probe into it on 4 July 2005 and watched the blast. Stardust flew past in 2011 and saw the impact site. Together they saw about 70% of the surface (Thomas et al. 2013). Only the solid nucleus is drawn, not the gas and dust it gives off near the Sun.\",\n unk:\"How big the impact crater really is. Dust hid it in 2005, and in 2011 Stardust found only a faint scar about 150 m wide.\"}",
+  "model": "sb_tempel1",
+  "tris": 32040,
+  "kb": 564,
+  "credit": {
+   "title": "Plate Shape Model of Comet 9P/Tempel 1 V2.0",
+   "authors": "Farnham, T.L., Thomas, P.C. (2013)",
+   "id": "DIF-C-HRIV/ITS/MRI-5-TEMPEL1-SHAPE-V2.0",
+   "file": "tempel1_2012_cart.wrl",
+   "url": "https://pdssbn.astro.umd.edu/holdings/dif-c-hriv_its_mri-5-tempel1-shape-v2.0/data/tempel1_2012_cart.wrl",
+   "page": "https://pdssbn.astro.umd.edu/holdings/dif-c-hriv_its_mri-5-tempel1-shape-v2.0/dataset.shtml",
+   "ref": "Thomas et al. 2013, Icarus 222, 453",
+   "licence": "Public domain (NASA PDS); cite the data set",
+   "copied": "2026-12-22"
+  },
+  "src": {
+   "elements": "JPL Horizons API, heliocentric ecliptic J2000 osculating elements at JD 2461200.5 (2026-06-09 TDB), fetched 22 Dec 2026",
+   "pole": "Positive pole RA 255, Dec 64.5 (data set description); period 40.7 h (SBDB rot_per; it changed slightly between 2005 and 2011)",
+   "r": "Radius of equal-volume sphere 2.83 km (data set table)",
+   "size": "Model extents 6.8 × 5.6 × 5.0 km (SBDB extent 7.6 × 4.9)",
+   "g": "Omitted: mass not measured (density only estimated)"
+  },
+  "notes": ""
+ },
+ {
+  "entry": "{id:\"hartley2\",name:\"103P/Hartley 2\",kind:\"small\",sub:\"Comet\",r:.58,rotH:18.4,year:\"6.48 years\",pole:[8,54],color:0x4a4744,model:\"sb_hartley2\",approx:1,tag:[PH,\"3D shape from Deep Impact (EPOXI) images; about half seen\"],\n orb:{a:3.4764787,e:.6931468,i:13.60063,O:219.76386,w:181.3352,M:147.62009,jd:2461200.5},extra:[[\"Size\",\"about 2.3 × 0.9 × 0.8 km\"],[\"Seen by\",\"EPOXI (the Deep Impact craft), flying past on 4 November 2010\"]],\n how:\"NASA's EPOXI mission, the reused Deep Impact craft, flew past on 4 November 2010. It saw about half the surface (Thomas et al. 2013). Jets of carbon dioxide blast chunks of ice off its ends. It tumbles; here it turns once in about 18 hours, a simplification (Belton et al. 2013).\",\n unk:\"Why such a small comet is so active. It gives off more water than its sunlit surface should allow.\"}",
+  "model": "sb_hartley2",
+  "tris": 32040,
+  "kb": 564,
+  "credit": {
+   "title": "Plate Shape Model of Comet 103P/Hartley 2 V1.0",
+   "authors": "Farnham, T.L., Thomas, P.C. (2013)",
+   "id": "DIF-C-HRIV/MRI-5-HARTLEY2-SHAPE-V1.0",
+   "file": "hartley2_2012_cart.wrl",
+   "url": "https://pdssbn.astro.umd.edu/holdings/dif-c-hriv_mri-5-hartley2-shape-v1.0/data/hartley2_2012_cart.wrl",
+   "page": "https://pdssbn.astro.umd.edu/holdings/dif-c-hriv_mri-5-hartley2-shape-v1.0/dataset.shtml",
+   "ref": "Thomas et al. 2013, Icarus 222, 550",
+   "licence": "Public domain (NASA PDS); cite the data set",
+   "copied": "2026-12-22",
+   "note": "The model's +Z is the LONG axis (no spin pole, by design). Rotated so the long axis is +X and the max-inertia axis (C: lat 0.25°, lon 16.14°E, matches the label) is +Z."
+  },
+  "src": {
+   "elements": "JPL Horizons API, heliocentric ecliptic J2000 osculating elements at JD 2461200.5 (2026-06-09 TDB), fetched 22 Dec 2026",
+   "pole": "Angular momentum vector RA 8, Dec 54; long axis precesses around it every 18.40 h, roll 26.72 h, long axis at 81° to it (Belton et al. 2013, Icarus 222, 595). Drawn as an end-over-end spin about the max-inertia axis at 18.4 h about M (approximation)",
+   "r": "Radius of equal-volume sphere 0.58 km (data set table)",
+   "size": "Model extents 2.34 × 0.94 × 0.78 km",
+   "g": "Omitted: mass not measured"
+  },
+  "notes": ""
+ },
+ {
+  "entry": "{id:\"wild2\",name:\"81P/Wild 2\",kind:\"small\",sub:\"Comet\",r:1.9,rotH:13.5,retro:1,year:\"6.41 years\",pole:[112,-17],color:0x4a4744,model:\"sb_wild2\",approx:1,tag:[PH,\"3D shape from Stardust images of half the surface; the other half is a smooth stand-in\"],\n orb:{a:3.4503982,e:.5380452,i:3.23884,O:136.1094,w:41.54951,M:195.37824,jd:2461200.5},extra:[[\"Size\",\"about 5.4 × 4.3 × 2.7 km\"],[\"Seen by\",\"Stardust, flying past on 2 January 2004\"]],\n how:\"NASA's Stardust flew through its dust on 2 January 2004 and brought samples to Earth in 2006. Only the sunlit half was mapped (Kirk et al. 2005). The unseen half is filled in with a smooth egg shape, so its ragged edge is not real.\",\n unk:\"Why its dust holds minerals made in great heat near the young Sun. The comet itself formed far out, in the cold.\"}",
+  "model": "sb_wild2",
+  "tris": 17518,
+  "kb": 309,
+  "credit": {
+   "title": "Shape Models of Comet Wild 2 V2.1",
+   "authors": "Farnham, T.L., Duxbury, T., Li, J.-Y. (2005)",
+   "id": "SDU-C-NAVCAM-5-WILD2-SHAPE-MODEL-V2.1",
+   "file": "wild2_cart_full.tab",
+   "url": "https://pdssbn.astro.umd.edu/holdings/sdu-c-navcam-5-wild2-shape-model-v2.1/data/wild2_cart_full.tab",
+   "page": "https://pdssbn.astro.umd.edu/holdings/sdu-c-navcam-5-wild2-shape-model-v2.1/dataset.shtml",
+   "ref": "Kirk et al. 2005, LPSC 36, #2244; Duxbury et al. 2004, JGR 109, E12S02",
+   "licence": "Public domain (NASA PDS); cite the data set",
+   "copied": "2026-12-22",
+   "note": "'full' version: hidden half = best-fit ellipsoid 1.350 × 2.002 × 2.607 km (semi-axes). Converted from metres to km."
+  },
+  "src": {
+   "elements": "JPL Horizons API, heliocentric ecliptic J2000 osculating elements at JD 2461200.5 (2026-06-09 TDB), fetched 22 Dec 2026",
+   "pole": "Positive pole RA 112, Dec -17 (model +Z, wild2_cart_full.lbl); ecliptic latitude -38°, so retro:1. Period 13.5 ± 0.1 h (Farnham et al. 2010, CBET 2244; used by NAIF)",
+   "r": "Volume-equivalent radius of the model, 1.90 km",
+   "size": "Model extents 5.36 × 4.28 × 2.74 km",
+   "g": "Omitted: mass not measured"
+  },
+  "notes": "Ragged seam between the mapped half and the ellipsoid (in the archived data)."
+ },
+ {
+  "entry": "{id:\"halley\",name:\"1P/Halley\",kind:\"small\",sub:\"Comet\",r:4.6,rotH:52.8,year:\"about 76 years\",color:0x3e3b38,model:\"sb_halley\",approx:1,tag:[PH,\"Rough 3D shape from Vega and Giotto images\"],\n orb:{a:17.8590772,e:.9680203,i:162.17875,O:59.36033,w:112.26003,M:192.27518,jd:2461200.5},extra:[[\"Size\",\"about 15 × 8 × 7 km\"],[\"Seen by\",\"Vega 1, Vega 2 and Giotto, March 1986\"],[\"Next closest to the Sun\",\"July 2061\"]],\n how:\"Two Soviet Vega craft and ESA's Giotto flew past in March 1986. It was the first close look at a comet's nucleus. Dust hid much of it, so this shape is rough, uncertain by about 1 km (Stooke). It tumbles; the steady spin here, about 2.2 days, is a simplification.\",\n unk:\"How it really spins. Studies disagree, giving periods of about 2.2, 3.7 and 7 days.\"}",
+  "model": "sb_halley",
+  "tris": 5040,
+  "kb": 90,
+  "credit": {
+   "title": "Stooke Small Body Shape Models V2.0",
+   "authors": "Stooke, P. (2016)",
+   "id": "EAR-A-5-DDR-STOOKE-SHAPE-MODELS-V2.0",
+   "page": "https://sbn.psi.edu/pds/resource/stkshape.html",
+   "file": "1682q1halley.tab",
+   "url": "https://sbnarchive.psi.edu/pds3/non_mission/EAR_A_5_DDR_STOOKE_SHAPE_MODELS_V2_0/data/1682q1halley.tab",
+   "licence": "Public domain (NASA PDS); cite the data set",
+   "copied": "2026-12-22",
+   "note": "5° radius grid (5,040 triangles: native resolution, not decimated). Model origin offset ~0.46 km from the volume centroid: recentred. Model +Z was the long axis; rotated so the long axis is +X and the max-inertia axis +Z."
+  },
+  "src": {
+   "elements": "JPL Horizons API, heliocentric ecliptic J2000 osculating elements at JD 2461200.5 (2026-06-09 TDB), fetched 22 Dec 2026 (orbit solution JPL#75, retrograde i = 162°; perihelion 2061-07-28)",
+   "pole": "Omitted (default ecliptic north): Halley's spin is complex and debated (Samarasinha & A'Hearn 1991: 2.2 d and 7.4 d; Belton et al. 1991: 3.69 d and 7.1 d). rotH 52.8 h = 2.2 d, a simplification",
+   "r": "Volume-equivalent radius of the model, 4.58 km",
+   "size": "Model extents 15.1 × 8.0 × 7.4 km (SBDB extent 14.9 × 8.2)",
+   "g": "Omitted"
+  },
+  "notes": "Coarse (5,040 triangles) — Stooke's grid is the only public Halley model."
+ },
+ {
+  "entry": "{id:\"pan\",name:\"Pan\",kind:\"moon\",parent:\"saturn\",r:14.0,a:133600,P:0.575051,lock:1,color:0xb8b2a8,model:\"sb_pan\",approx:1,tag:[PH,\"3D shape from Cassini images\"],extra:[[\"Size\",\"about 41 × 32 × 22 km\"]],\n how:\"Cassini photographed it many times, closest in March 2017. It orbits in the Encke Gap of Saturn's rings and keeps the gap clear. A ridge of ring dust around its equator gives it a walnut shape.\",unk:\"How fast its ridge built up, and whether it is still growing.\"}",
+  "model": "sb_pan",
+  "tris": 27468,
+  "kb": 484,
+  "credit": {
+   "title": "Saturn Small Moon Shape Models V1.0",
+   "authors": "Thomas, P.C. (2018)",
+   "id": "urn:nasa:pds:saturn_satellite_shape_models (PDS4 bundle, V1.0)",
+   "page": "https://sbn.psi.edu/pds/resource/saturnsatshapes.html",
+   "ref": "Thomas et al. 2013, Icarus 226, 999-1019",
+   "file": "pan_30k_plt.tab",
+   "url": "https://sbnarchive.psi.edu/pds4/certified/saturn_satellite_shape_models_V1_0/data/pan_30k_plt.tab",
+   "licence": "Public domain (NASA PDS); cite the data set",
+   "copied": "2026-12-22"
+  },
+  "src": {
+   "elements": "JPL planetary satellite mean elements (https://ssd.jpl.nasa.gov/sats/elem/), fetched 22 Dec 2026: a 133600 km, P 0.575051 d",
+   "pole": "Synchronous (lock:1); model +Z north pole, +X prime meridian toward Saturn (label)",
+   "r": "Mean radius 14.0 km (JPL sats phys_par); model 13.7",
+   "g": "Omitted: GM 0.00028 ± 0.00014 km³/s² is too uncertain"
+  },
+  "notes": ""
+ },
+ {
+  "entry": "{id:\"daphnis\",name:\"Daphnis\",kind:\"moon\",parent:\"saturn\",r:3.9,a:136500,P:0.59408,lock:1,color:0xb8b2a8,model:\"sb_daphnis\",approx:1,tag:[PH,\"3D shape from Cassini images\"],extra:[[\"Size\",\"about 11 × 10 × 6 km\"]],\n how:\"Cassini found it in 2005 inside the narrow Keeler Gap in Saturn's rings. Its pull raises waves on the gap's edges, up to about 1.5 km high. Like Pan, it has a thin ridge around its middle.\",unk:\"Whether it formed inside the rings, gathering ring particles onto a denser core.\"}",
+  "model": "sb_daphnis",
+  "tris": 26926,
+  "kb": 474,
+  "credit": {
+   "title": "Saturn Small Moon Shape Models V1.0",
+   "authors": "Thomas, P.C. (2018)",
+   "id": "urn:nasa:pds:saturn_satellite_shape_models (PDS4 bundle, V1.0)",
+   "page": "https://sbn.psi.edu/pds/resource/saturnsatshapes.html",
+   "ref": "Thomas et al. 2013, Icarus 226, 999-1019",
+   "file": "daphnis_30k_plt.tab",
+   "url": "https://sbnarchive.psi.edu/pds4/certified/saturn_satellite_shape_models_V1_0/data/daphnis_30k_plt.tab",
+   "licence": "Public domain (NASA PDS); cite the data set",
+   "copied": "2026-12-22"
+  },
+  "src": {
+   "elements": "JPL planetary satellite mean elements (https://ssd.jpl.nasa.gov/sats/elem/), fetched 22 Dec 2026: a 136500 km, P 0.59408 d",
+   "pole": "Synchronous (lock:1); model +Z north pole, +X prime meridian toward Saturn (label)",
+   "r": "Volume-equivalent radius of the model, 3.89 km",
+   "g": "Omitted: no reliable mass"
+  },
+  "notes": ""
+ },
+ {
+  "entry": "{id:\"atlas\",name:\"Atlas\",kind:\"moon\",parent:\"saturn\",r:15.1,g:.0016,a:137700,P:0.604602,lock:1,color:0xbab4aa,model:\"sb_atlas\",approx:1,tag:[PH,\"3D shape from Cassini images\"],extra:[[\"Size\",\"about 48 × 41 × 19 km\"]],\n how:\"Cassini imaged it closely in April 2017. It orbits just outside Saturn's A ring. A smooth ridge of gathered ring dust makes it look like a flying saucer.\",unk:\"Why its ridge is so smooth compared with the rest of the moon.\"}",
+  "model": "sb_atlas",
+  "tris": 26990,
+  "kb": 475,
+  "credit": {
+   "title": "Saturn Small Moon Shape Models V1.0",
+   "authors": "Thomas, P.C. (2018)",
+   "id": "urn:nasa:pds:saturn_satellite_shape_models (PDS4 bundle, V1.0)",
+   "page": "https://sbn.psi.edu/pds/resource/saturnsatshapes.html",
+   "ref": "Thomas et al. 2013, Icarus 226, 999-1019",
+   "file": "atlas_30k_plt.tab",
+   "url": "https://sbnarchive.psi.edu/pds4/certified/saturn_satellite_shape_models_V1_0/data/atlas_30k_plt.tab",
+   "licence": "Public domain (NASA PDS); cite the data set",
+   "copied": "2026-12-22"
+  },
+  "src": {
+   "elements": "JPL planetary satellite mean elements (https://ssd.jpl.nasa.gov/sats/elem/), fetched 22 Dec 2026: a 137700 km, P 0.604602 d",
+   "pole": "Synchronous (lock:1); model +Z north pole, +X prime meridian toward Saturn (label)",
+   "r": "Mean radius 15.1 km (JPL)",
+   "g": "GM 0.00037 km³/s² (JPL) / (15.1 km)² = 0.0016 m/s²"
+  },
+  "notes": ""
+ },
+ {
+  "entry": "{id:\"prometheus\",name:\"Prometheus\",kind:\"moon\",parent:\"saturn\",r:43.1,g:.0058,a:139400,P:0.615878,lock:1,color:0xaaa49b,model:\"sb_prometheus\",approx:1,tag:[PH,\"3D shape from Cassini images\"],extra:[[\"Size\",\"about 143 × 83 × 59 km\"]],\n how:\"Shape from Cassini images (Thomas et al. 2013). It and Pandora are shepherd moons that keep Saturn's narrow F ring in line. On every orbit, Prometheus pulls streamers of material out of the ring.\",unk:\"How the F ring stays so narrow and lumpy while Prometheus keeps disturbing it.\"}",
+  "model": "sb_prometheus",
+  "tris": 28362,
+  "kb": 499,
+  "credit": {
+   "title": "Saturn Small Moon Shape Models V1.0",
+   "authors": "Thomas, P.C. (2018)",
+   "id": "urn:nasa:pds:saturn_satellite_shape_models (PDS4 bundle, V1.0)",
+   "page": "https://sbn.psi.edu/pds/resource/saturnsatshapes.html",
+   "ref": "Thomas et al. 2013, Icarus 226, 999-1019",
+   "file": "prometheus_30k_plt.tab",
+   "url": "https://sbnarchive.psi.edu/pds4/certified/saturn_satellite_shape_models_V1_0/data/prometheus_30k_plt.tab",
+   "licence": "Public domain (NASA PDS); cite the data set",
+   "copied": "2026-12-22"
+  },
+  "src": {
+   "elements": "JPL planetary satellite mean elements (https://ssd.jpl.nasa.gov/sats/elem/), fetched 22 Dec 2026: a 139400 km, P 0.615878 d",
+   "pole": "Synchronous (lock:1); model +Z north pole, +X prime meridian toward Saturn (label)",
+   "r": "Mean radius 43.1 km (JPL)",
+   "g": "GM 0.01071 km³/s² (JPL) / (43.1 km)² = 0.0058 m/s²"
+  },
+  "notes": ""
+ },
+ {
+  "entry": "{id:\"pandora\",name:\"Pandora\",kind:\"moon\",parent:\"saturn\",r:40.6,g:.0056,a:141700,P:0.631369,lock:1,color:0xaaa49b,model:\"sb_pandora\",approx:1,tag:[PH,\"3D shape from Cassini images\"],extra:[[\"Size\",\"about 112 × 83 × 66 km\"]],\n how:\"Shape from Cassini images (Thomas et al. 2013). It orbits just outside the F ring and helps Prometheus shepherd it. A thick layer of fine dust softens its craters.\",unk:\"Where the dust that smooths its craters comes from.\"}",
+  "model": "sb_pandora",
+  "tris": 27124,
+  "kb": 478,
+  "credit": {
+   "title": "Saturn Small Moon Shape Models V1.0",
+   "authors": "Thomas, P.C. (2018)",
+   "id": "urn:nasa:pds:saturn_satellite_shape_models (PDS4 bundle, V1.0)",
+   "page": "https://sbn.psi.edu/pds/resource/saturnsatshapes.html",
+   "ref": "Thomas et al. 2013, Icarus 226, 999-1019",
+   "file": "pandora_30k_plt.tab",
+   "url": "https://sbnarchive.psi.edu/pds4/certified/saturn_satellite_shape_models_V1_0/data/pandora_30k_plt.tab",
+   "licence": "Public domain (NASA PDS); cite the data set",
+   "copied": "2026-12-22"
+  },
+  "src": {
+   "elements": "JPL planetary satellite mean elements (https://ssd.jpl.nasa.gov/sats/elem/), fetched 22 Dec 2026: a 141700 km, P 0.631369 d",
+   "pole": "Synchronous (lock:1); model +Z north pole, +X prime meridian toward Saturn (label)",
+   "r": "Mean radius 40.6 km (JPL)",
+   "g": "GM 0.00926 km³/s² (JPL) / (40.6 km)² = 0.0056 m/s²"
+  },
+  "notes": ""
+ },
+ {
+  "entry": "{id:\"janus\",name:\"Janus\",kind:\"moon\",parent:\"saturn\",r:89.2,g:.016,a:151500,P:0.697353,lock:1,color:0xa8a39b,model:\"sb_janus\",approx:1,tag:[PH,\"3D shape from Cassini images\"],extra:[[\"Size\",\"about 207 × 190 × 153 km\"]],\n how:\"Janus and Epimetheus share almost the same orbit. Every four years the inner one catches up, and they swap orbits without touching. Shape from Cassini images (Thomas et al. 2013).\",unk:\"Whether Janus and Epimetheus were once a single moon that broke apart.\"}",
+  "model": "sb_janus",
+  "tris": 26758,
+  "kb": 471,
+  "credit": {
+   "title": "Saturn Small Moon Shape Models V1.0",
+   "authors": "Thomas, P.C. (2018)",
+   "id": "urn:nasa:pds:saturn_satellite_shape_models (PDS4 bundle, V1.0)",
+   "page": "https://sbn.psi.edu/pds/resource/saturnsatshapes.html",
+   "ref": "Thomas et al. 2013, Icarus 226, 999-1019",
+   "file": "janus_30k_plt.tab",
+   "url": "https://sbnarchive.psi.edu/pds4/certified/saturn_satellite_shape_models_V1_0/data/janus_30k_plt.tab",
+   "licence": "Public domain (NASA PDS); cite the data set",
+   "copied": "2026-12-22"
+  },
+  "src": {
+   "elements": "JPL planetary satellite mean elements (https://ssd.jpl.nasa.gov/sats/elem/), fetched 22 Dec 2026: a 151500 km, P 0.697353 d",
+   "pole": "Synchronous (lock:1); model +Z north pole, +X prime meridian toward Saturn (label)",
+   "r": "Mean radius 89.2 km (JPL)",
+   "g": "GM 0.12662 km³/s² (JPL) / (89.2 km)² = 0.016 m/s²"
+  },
+  "notes": ""
+ },
+ {
+  "entry": "{id:\"epimetheus\",name:\"Epimetheus\",kind:\"moon\",parent:\"saturn\",r:58.2,g:.010,a:151400,P:0.697012,lock:1,color:0xa8a39b,model:\"sb_epimetheus\",approx:1,tag:[PH,\"3D shape from Cassini images\"],extra:[[\"Size\",\"about 146 × 113 × 108 km\"]],\n how:\"It shares an orbit with Janus, and the two swap places every four years. Shape from Cassini images, which show grooves that may be cracks from a big impact (Thomas et al. 2013).\",unk:\"Whether it and Janus were once one moon.\"}",
+  "model": "sb_epimetheus",
+  "tris": 27826,
+  "kb": 490,
+  "credit": {
+   "title": "Saturn Small Moon Shape Models V1.0",
+   "authors": "Thomas, P.C. (2018)",
+   "id": "urn:nasa:pds:saturn_satellite_shape_models (PDS4 bundle, V1.0)",
+   "page": "https://sbn.psi.edu/pds/resource/saturnsatshapes.html",
+   "ref": "Thomas et al. 2013, Icarus 226, 999-1019",
+   "file": "epimetheus_30k_plt.tab",
+   "url": "https://sbnarchive.psi.edu/pds4/certified/saturn_satellite_shape_models_V1_0/data/epimetheus_30k_plt.tab",
+   "licence": "Public domain (NASA PDS); cite the data set",
+   "copied": "2026-12-22"
+  },
+  "src": {
+   "elements": "JPL planetary satellite mean elements (https://ssd.jpl.nasa.gov/sats/elem/), fetched 22 Dec 2026: a 151400 km, P 0.697012 d",
+   "pole": "Synchronous (lock:1); model +Z north pole, +X prime meridian toward Saturn (label)",
+   "r": "Mean radius 58.2 km (JPL)",
+   "g": "GM 0.03514 km³/s² (JPL) / (58.2 km)² = 0.010 m/s²"
+  },
+  "notes": ""
+ },
+ {
+  "entry": "{id:\"telesto\",name:\"Telesto\",kind:\"moon\",parent:\"saturn\",r:12.3,a:295000,P:1.887802,lock:1,color:0xc6c3bc,model:\"sb_telesto\",approx:1,tag:[PH,\"3D shape from Cassini images\"],extra:[[\"Size\",\"about 33 × 24 × 20 km\"]],\n how:\"It travels in the same orbit as Tethys, about 60° ahead of the bigger moon, at a balance point. Cassini found its surface unusually smooth, blanketed with fine dust (Thomas et al. 2013).\",unk:\"Why its surface is so much smoother than its neighbours'.\"}",
+  "model": "sb_telesto",
+  "tris": 27604,
+  "kb": 486,
+  "credit": {
+   "title": "Saturn Small Moon Shape Models V1.0",
+   "authors": "Thomas, P.C. (2018)",
+   "id": "urn:nasa:pds:saturn_satellite_shape_models (PDS4 bundle, V1.0)",
+   "page": "https://sbn.psi.edu/pds/resource/saturnsatshapes.html",
+   "ref": "Thomas et al. 2013, Icarus 226, 999-1019",
+   "file": "telesto_30k_plt.tab",
+   "url": "https://sbnarchive.psi.edu/pds4/certified/saturn_satellite_shape_models_V1_0/data/telesto_30k_plt.tab",
+   "licence": "Public domain (NASA PDS); cite the data set",
+   "copied": "2026-12-22"
+  },
+  "src": {
+   "elements": "JPL planetary satellite mean elements (https://ssd.jpl.nasa.gov/sats/elem/), fetched 22 Dec 2026: a 295000 km, P 1.887802 d",
+   "pole": "Synchronous (lock:1); model +Z north pole, +X prime meridian toward Saturn (label)",
+   "r": "Volume-equivalent radius of the model, 12.3 km",
+   "g": "Omitted: mass not measured"
+  },
+  "notes": ""
+ },
+ {
+  "entry": "{id:\"calypso\",name:\"Calypso\",kind:\"moon\",parent:\"saturn\",r:9.5,a:295000,P:1.887803,lock:1,color:0xc8c6c0,model:\"sb_calypso\",approx:1,tag:[PH,\"3D shape from Cassini images\"],extra:[[\"Size\",\"about 31 × 19 × 14 km\"]],\n how:\"It travels in the same orbit as Tethys, about 60° behind the bigger moon. It is very bright, probably coated with ice grains from the plumes of Enceladus.\",unk:\"How long the small moons at these balance points have been there.\"}",
+  "model": "sb_calypso",
+  "tris": 28276,
+  "kb": 498,
+  "credit": {
+   "title": "Saturn Small Moon Shape Models V1.0",
+   "authors": "Thomas, P.C. (2018)",
+   "id": "urn:nasa:pds:saturn_satellite_shape_models (PDS4 bundle, V1.0)",
+   "page": "https://sbn.psi.edu/pds/resource/saturnsatshapes.html",
+   "ref": "Thomas et al. 2013, Icarus 226, 999-1019",
+   "file": "calypso_30k_plt.tab",
+   "url": "https://sbnarchive.psi.edu/pds4/certified/saturn_satellite_shape_models_V1_0/data/calypso_30k_plt.tab",
+   "licence": "Public domain (NASA PDS); cite the data set",
+   "copied": "2026-12-22"
+  },
+  "src": {
+   "elements": "JPL planetary satellite mean elements (https://ssd.jpl.nasa.gov/sats/elem/), fetched 22 Dec 2026: a 295000 km, P 1.887803 d",
+   "pole": "Synchronous (lock:1); model +Z north pole, +X prime meridian toward Saturn (label)",
+   "r": "Volume-equivalent radius of the model, 9.52 km",
+   "g": "Omitted: mass not measured"
+  },
+  "notes": ""
+ },
+ {
+  "entry": "{id:\"helene\",name:\"Helene\",kind:\"moon\",parent:\"saturn\",r:18.0,g:.0015,a:377600,P:2.736916,lock:1,color:0xc6c3bc,model:\"sb_helene\",approx:1,tag:[PH,\"3D shape from Cassini images\"],extra:[[\"Size\",\"about 41 × 40 × 32 km\"]],\n how:\"It travels in the same orbit as Dione, about 60° ahead of the bigger moon. Cassini saw streaks and gullies where dust slides across its surface (Thomas et al. 2013).\",unk:\"What makes the dust on its surface move.\"}",
+  "model": "sb_helene",
+  "tris": 26986,
+  "kb": 475,
+  "credit": {
+   "title": "Saturn Small Moon Shape Models V1.0",
+   "authors": "Thomas, P.C. (2018)",
+   "id": "urn:nasa:pds:saturn_satellite_shape_models (PDS4 bundle, V1.0)",
+   "page": "https://sbn.psi.edu/pds/resource/saturnsatshapes.html",
+   "ref": "Thomas et al. 2013, Icarus 226, 999-1019",
+   "file": "helene_30k_plt.tab",
+   "url": "https://sbnarchive.psi.edu/pds4/certified/saturn_satellite_shape_models_V1_0/data/helene_30k_plt.tab",
+   "licence": "Public domain (NASA PDS); cite the data set",
+   "copied": "2026-12-22"
+  },
+  "src": {
+   "elements": "JPL planetary satellite mean elements (https://ssd.jpl.nasa.gov/sats/elem/), fetched 22 Dec 2026: a 377600 km, P 2.736916 d",
+   "pole": "Synchronous (lock:1); model +Z north pole, +X prime meridian toward Saturn (label)",
+   "r": "Mean radius 18.0 km (JPL)",
+   "g": "GM 0.00048 km³/s² (JPL) / (18.0 km)² = 0.0015 m/s²"
+  },
+  "notes": ""
+ },
+ {
+  "entry": "{id:\"phoebe\",name:\"Phoebe\",kind:\"moon\",parent:\"saturn\",r:106.5,g:.049,a:12929400,P:-550.30391,rotH:9.2735,pole:[356.90,77.80],color:0x4e4a45,model:\"sb_phoebe\",approx:1,tag:[PH,\"3D shape from Cassini images\"],extra:[[\"Size\",\"about 228 × 226 × 213 km\"]],\n how:\"Cassini flew past on 11 June 2004, just before reaching Saturn. Phoebe orbits backwards and far out, so it is probably a captured object from the outer solar system. Its dust feeds a huge, faint ring, found by the Spitzer telescope in 2009.\",unk:\"Whether it formed beyond Neptune, in the Kuiper belt, before Saturn captured it.\"}",
+  "model": "sb_phoebe",
+  "tris": 100000,
+  "kb": 1759,
+  "credit": {
+   "title": "Phoebe SPC Shape Model and Assessment Products V1.0",
+   "authors": "Weirich, J.R., Gaskell, R., Palmer, E.E., Domingue, D.L., Hare, T.M. (2023)",
+   "id": "urn:nasa:pds:satellite-phoebe.cassini.shape-models-maps (doi:10.26033/3k3c-5713)",
+   "file": "phoebe_512_o.obj",
+   "url": "https://sbnarchive.psi.edu/pds4/cassini/satellite-phoebe.cassini.shape-models-maps_V1_0/data/phoebe_512_o.obj",
+   "page": "https://sbn.psi.edu/pds/resource/weirichphoebeshape.html",
+   "licence": "Public domain (NASA PDS); cite the data set",
+   "copied": "2026-12-22",
+   "note": "3,145,728 facets decimated to 100,000 with fast-simplification (quadric error); heights near the poles are less reliable (bundle description)"
+  },
+  "src": {
+   "elements": "JPL planetary satellite mean elements (https://ssd.jpl.nasa.gov/sats/elem/), fetched 22 Dec 2026: a 12,929,400 km, P 550.30391 d (retrograde orbit, i 175° to the Laplace plane, so P negative). Note: the app draws the orbit in Saturn's equator plane; Phoebe's real plane is near Saturn's orbit plane (Laplace plane tilt 26.7°)",
+   "pole": "IAU WGCCRE 2015: RA 356.90, Dec 77.80, W = 178.58 + 931.639 d → rotH 9.2735 h (not locked)",
+   "r": "Mean radius 106.5 km (JPL)",
+   "g": "GM 0.55479 km³/s² (JPL) / (106.5 km)² = 0.049 m/s²"
+  },
+  "notes": ""
+ },
+ {
+  "entry": "{id:\"amalthea\",name:\"Amalthea\",kind:\"moon\",parent:\"jupiter\",r:83.5,g:.024,a:181400,P:0.499918,lock:1,color:0x8e5e48,model:\"sb_amalthea\",approx:1,tag:[PH,\"Rough 3D shape from Voyager images\"],extra:[[\"Size\",\"about 267 × 157 × 139 km\"]],\n how:\"Shape from Voyager images taken in 1979, so it is rough (Stooke). Galileo flew past at about 160 km in 2002 and found it light and porous. It is one of the reddest objects in the solar system.\",unk:\"Whether it formed where it is now, or farther from Jupiter.\"}",
+  "model": "sb_amalthea",
+  "tris": 5040,
+  "kb": 90,
+  "credit": {
+   "title": "Stooke Small Body Shape Models V2.0",
+   "authors": "Stooke, P. (2016)",
+   "id": "EAR-A-5-DDR-STOOKE-SHAPE-MODELS-V2.0",
+   "page": "https://sbn.psi.edu/pds/resource/stkshape.html",
+   "file": "j5amalthea.tab",
+   "url": "https://sbnarchive.psi.edu/pds3/non_mission/EAR_A_5_DDR_STOOKE_SHAPE_MODELS_V2_0/data/j5amalthea.tab",
+   "licence": "Public domain (NASA PDS); cite the data set",
+   "copied": "2026-12-22",
+   "ref": "Stooke 1994, Earth Moon Planets 64, 187 (corrected)",
+   "note": "5° grid, native 5,040 triangles; west longitudes converted to east"
+  },
+  "src": {
+   "elements": "JPL planetary satellite mean elements (https://ssd.jpl.nasa.gov/sats/elem/), fetched 22 Dec 2026: a 181,400 km, P 0.499918 d",
+   "pole": "Synchronous; IAU frame, +X toward Jupiter",
+   "r": "Mean radius 83.5 km (JPL); model 81.7",
+   "g": "GM 0.16456 km³/s² (JPL) / (83.5 km)² = 0.024 m/s²"
+  },
+  "notes": ""
+ },
+ {
+  "entry": "{id:\"thebe\",name:\"Thebe\",kind:\"moon\",parent:\"jupiter\",r:49.3,a:221900,P:0.676105,lock:1,color:0x7c6858,model:\"sb_thebe\",approx:1,tag:[PH,\"Rough 3D shape from Galileo images\"],extra:[[\"Size\",\"about 105 × 94 × 79 km\"]],\n how:\"Shape from low-resolution Galileo images, so it is rough and preliminary (Stooke). It orbits just outside Amalthea, and dust knocked off it feeds one of Jupiter's faint rings.\",unk:\"Its true shape. No close, sharp images exist.\"}",
+  "model": "sb_thebe",
+  "tris": 5040,
+  "kb": 90,
+  "credit": {
+   "title": "Stooke Small Body Shape Models V2.0",
+   "authors": "Stooke, P. (2016)",
+   "id": "EAR-A-5-DDR-STOOKE-SHAPE-MODELS-V2.0",
+   "page": "https://sbn.psi.edu/pds/resource/stkshape.html",
+   "file": "j14thebe.tab",
+   "url": "https://sbnarchive.psi.edu/pds3/non_mission/EAR_A_5_DDR_STOOKE_SHAPE_MODELS_V2_0/data/j14thebe.tab",
+   "licence": "Public domain (NASA PDS); cite the data set",
+   "copied": "2026-12-22",
+   "note": "5° grid, native 5,040 triangles; prime meridian faces Jupiter (label)"
+  },
+  "src": {
+   "elements": "JPL planetary satellite mean elements (https://ssd.jpl.nasa.gov/sats/elem/), fetched 22 Dec 2026: a 221,900 km, P 0.676105 d",
+   "pole": "Synchronous",
+   "r": "Mean radius 49.3 km (JPL); model 45.5",
+   "g": "Omitted: GM 0.030 ± 0.0125 too uncertain"
+  },
+  "notes": ""
+ },
+ {
+  "entry": "{id:\"proteus\",name:\"Proteus\",kind:\"moon\",parent:\"neptune\",r:208,a:117700,P:1.1229,lock:1,color:0x5c5956,model:\"sb_proteus\",approx:1,tag:[PH,\"Rough 3D shape from Voyager 2 images\"],extra:[[\"Size\",\"about 437 × 411 × 398 km\"]],\n how:\"Voyager 2 found it in 1989. It is Neptune's second-largest moon, about 420 km wide, and very dark. The shape, from Voyager 2 images, is rough (Stooke 1994).\",unk:\"Why it is not round. It is close to the size at which gravity pulls a moon into a ball.\"}",
+  "model": "sb_proteus",
+  "tris": 5040,
+  "kb": 90,
+  "credit": {
+   "title": "Stooke Small Body Shape Models V2.0",
+   "authors": "Stooke, P. (2016)",
+   "id": "EAR-A-5-DDR-STOOKE-SHAPE-MODELS-V2.0",
+   "page": "https://sbn.psi.edu/pds/resource/stkshape.html",
+   "file": "n8proteus.tab",
+   "url": "https://sbnarchive.psi.edu/pds3/non_mission/EAR_A_5_DDR_STOOKE_SHAPE_MODELS_V2_0/data/n8proteus.tab",
+   "licence": "Public domain (NASA PDS); cite the data set",
+   "copied": "2026-12-22",
+   "ref": "Stooke 1994, Earth Moon Planets 65, 31",
+   "note": "5° grid, native 5,040 triangles"
+  },
+  "src": {
+   "elements": "JPL planetary satellite mean elements (https://ssd.jpl.nasa.gov/sats/elem/), fetched 22 Dec 2026: a 117,700 km, P 1.1229 d (NEP098, Neptune-equatorial frame)",
+   "pole": "Synchronous",
+   "r": "Mean radius 208 km (JPL); model 201",
+   "g": "Omitted: GM uncertainty exceeds the value"
+  },
+  "notes": ""
+ },
+ {
+  "entry": "{id:\"larissa\",name:\"Larissa\",kind:\"moon\",parent:\"neptune\",r:96,a:73600,P:0.5549,lock:1,color:0x5c5956,model:\"sb_larissa\",approx:1,tag:[PH,\"Very rough 3D shape fitted to one Voyager 2 image\"],extra:[[\"Size\",\"about 201 × 193 × 178 km\"]],\n how:\"Voyager 2 found it in 1989. This shape is fitted to one image, so it is only a rough guess (Stooke 1994).\",unk:\"Its real shape and surface. No craft has been back since 1989.\"}",
+  "model": "sb_larissa",
+  "tris": 5040,
+  "kb": 90,
+  "credit": {
+   "title": "Stooke Small Body Shape Models V2.0",
+   "authors": "Stooke, P. (2016)",
+   "id": "EAR-A-5-DDR-STOOKE-SHAPE-MODELS-V2.0",
+   "page": "https://sbn.psi.edu/pds/resource/stkshape.html",
+   "file": "n7larissa.tab",
+   "url": "https://sbnarchive.psi.edu/pds3/non_mission/EAR_A_5_DDR_STOOKE_SHAPE_MODELS_V2_0/data/n7larissa.tab",
+   "licence": "Public domain (NASA PDS); cite the data set",
+   "copied": "2026-12-22",
+   "ref": "Stooke 1994, Earth Moon Planets 65, 31",
+   "note": "5° grid, native 5,040 triangles; label: 'very poorly constrained, fit to only one image'"
+  },
+  "src": {
+   "elements": "JPL planetary satellite mean elements (https://ssd.jpl.nasa.gov/sats/elem/), fetched 22 Dec 2026: a 73,600 km, P 0.5549 d",
+   "pole": "Synchronous",
+   "r": "Mean radius 96 km (JPL); model 94.6",
+   "g": "Omitted"
+  },
+  "notes": "Weakest model in the set; integrator may skip."
+ }
+]

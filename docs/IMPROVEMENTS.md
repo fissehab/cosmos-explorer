@@ -174,6 +174,28 @@ Three senior educators (a professor, a museum educator, an instructional designe
 - **App fixes found by the fact-checkers:** the Hubble tension is "about 5 to 7 standard errors, depending on the data compared" (was "more than 7"); Virgo's galaxies move at "hundreds of km/s, some at over 1,000"; planet gravity rows say "(equator)", as NASA's values are equatorial; exoplanet widths not measured by transits say "estimated from its mass". Jupiter has 115 known moons and Saturn 293 (NASA, mid-2026; were 101 and 285); sunlight near 1 AU reads "0.97 ×", not "1/1.0".
 - **Open:** the Radcliffe Wave's closest point (app 850 ly; Alves et al. 2020 about 300 pc); Betelgeuse's catalogue B−V (1.50, Hipparcos; most sources about 1.85); Voyager 1 passes Jupiter about 7 million km away in the app because its path table has one point every 30 days (the real pass was about 349,000 km from the centre); Proxima's distance is HYG's Hipparcos 2007 value (4.23 ly; Gaia DR3 gives about 4.25); the app's "Radius of the observable universe" row is the CMB surface (45.2 Gly), with the particle horizon at 46.1 Gly in the same model.
 
+## Visual richness pass (2026-12-22)
+
+Done (approved plan: all three tiers; about 45 MB of new files, all lazy-loaded):
+- **Pictures** at true size and sky orientation, one fade rule (`photoTick`): 31 nebulae, clusters and star-forming regions (Gaia-checked placements), 25 galaxies (16 turned face-on onto their measured discs, 9 facing Earth), the EHT black holes at true size (Sgr A* at level 3, M87* at level 5, each with its polarised picture as a second view), 4 galaxy clusters, 10 deep fields and lenses (level 6 by redshift and angle), 6 photographed planetary systems at their stars, 5 star-surface pictures (Betelgeuse, Antares, R Doradus, π1 Gruis, Mira).
+- **Models from measurements**: 158 stars as spheres at their measured size and temperature (7 fast rotators squashed and gravity-darkened), 12 double stars with the companion on its ORB6 orbit, 557 dwarf galaxies as glows at their LVDB size and shape, up to 110 nearby 2MRS galaxies as type illustrations at their measured size and tilt, the Milky Way's thick disc, halo, dust lanes and 1,433 WISE H II regions with measured distances.
+- **Solar system**: 24 small-body shape models, Lutetia, 9 moon maps (Cassini, Voyager 2: unseen parts left black), Haumea's measured ellipsoid and ring, Quaoar's two rings, Gonggong and Orcus, 4 spacecraft models (Europa Clipper, JUICE, Lucy, Psyche).
+- **Honesty**: new tags `model` and `ir`; radio pictures tagged as rebuilt from data; every file in `tools/visuals/*.json`, CREDITS.md and the Sources dialog.
+
+Stayed a dot (and why):
+- About 109,000 catalogue stars: no measured diameter. Only stars with a measured (or carefully estimated) radius get a sphere.
+- 156 Local Group dwarfs: the Local Volume Database has no half-light radius for them.
+- 2MRS galaxies past the cap (110, phones 40) or with no matched shape: they stay points until they are among the nearest; the far universe (level 6) and the 3,922 planet hosts stay points.
+- Quasars: true point sources at any telescope's resolution.
+- Most globular clusters (all but 6) and most nebulae: no checked, freely licensed picture placed yet.
+- Rejected pictures: Praesepe and M80 (sky metadata did not match Gaia), Witch Head and M22 (need plate-solving), W Hydrae's ALMA surface (annotation drawn on the star), CHARA star-surface images (journal copyright; spheres from the same papers instead), Mathilde (the only model has "purely esthetic" edits). Cas A, Eta Carinae's Homunculus and the Cygnus Loop keep their 3D models instead of a flat photo.
+
+Open:
+- Capella's companion side depends on an ω convention (ORB6 lists the primary's value; +180° applied). Check against a published relative position.
+- Betelgeuse and Deneb sizes depend on contested distances (shown as ranges or "uncertain").
+- Maffei 1 and 2 have no picture; M31/M33 keep their earlier images.
+- Phones: Saturn's view now draws about 60k triangles (13 more moons); shape models show only above 5 px.
+
 ## Natural Contemplation (2026-12-22)
 - `glory/`: 16 meditations (four parts, Earth to the Transfiguration), each joining a view of the explorer with RSV Scripture (incl. the Orthodox deuterocanon and the Ethiopian 1 Enoch and Jubilees), the Fathers and monastics, Ponder, unscored check questions and a prayer. Quiet reading mode (on by default) and read-aloud from `course.js`.
 - Verification: `tools/glory_fetch.py` stores every source text (RSV from BibleGateway; Fathers from CCEL's unrevised NPNF/ANF, since New Advent's copies are re-edited); `tools/glory_check.py` compares every quotation with its source and checks structure, links, style, theology phrases and the 500-verse RSV limit.
