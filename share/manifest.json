@@ -11,8 +11,8 @@
    },
    "name": "The solar system",
    "desc": "The Sun, planets, moons and spacecraft at true scale, where they are today.",
-   "img": "solar-system-e5470b7a.jpg",
-   "tags": "2615a5d9a7c5"
+   "img": "solar-system-6e7cc91b.jpg",
+   "tags": "ccd0c7c38e22"
   },
   "nearby-stars": {
    "key": "2:",
@@ -21,8 +21,8 @@
    },
    "name": "Nearby stars",
    "desc": "109,000 real stars around the Sun, placed at their measured distances, with the constellations as seen from here.",
-   "img": "nearby-stars-394787a7.jpg",
-   "tags": "f87c1d12dfc3"
+   "img": "nearby-stars-c55872b1.jpg",
+   "tags": "40a07847bb31"
   },
   "milky-way": {
    "key": "3:",
@@ -31,8 +31,8 @@
    },
    "name": "The Milky Way",
    "desc": "Our galaxy: its spiral arms, nebulae, star clusters and the black hole at its centre.",
-   "img": "milky-way-d7edca63.jpg",
-   "tags": "d988e5f1f8e0"
+   "img": "milky-way-80bd588b.jpg",
+   "tags": "15c0fc31c57b"
   },
   "local-group": {
    "key": "4:",
@@ -41,8 +41,8 @@
    },
    "name": "The Local Group",
    "desc": "The Milky Way, Andromeda, Triangulum and more than 200 smaller galaxies around them.",
-   "img": "local-group-78dda7cf.jpg",
-   "tags": "d2830d525489"
+   "img": "local-group-323a3f81.jpg",
+   "tags": "32954698bab6"
   },
   "local-universe": {
    "key": "5:",
@@ -51,8 +51,8 @@
    },
    "name": "The local universe",
    "desc": "Galaxy clusters and superclusters out to about a billion light-years, from real galaxy surveys.",
-   "img": "local-universe-21b558d1.jpg",
-   "tags": "30ba61db10d1"
+   "img": "local-universe-4dabb9a1.jpg",
+   "tags": "5f4158de3540"
   },
   "observable-universe": {
    "key": "6:",
@@ -61,8 +61,8 @@
    },
    "name": "The observable universe",
    "desc": "Everything we can see, out to the cosmic microwave background, the oldest light there is.",
-   "img": "observable-universe-2aa0c0db.jpg",
-   "tags": "b43073afd61b"
+   "img": "observable-universe-e2fbd56e.jpg",
+   "tags": "c129ef4e3176"
   },
   "sun": {
    "key": "1:sun",
@@ -72,8 +72,8 @@
    },
    "name": "Sun",
    "desc": "Our star, where it is today, at true scale. Watched continuously by solar observatories.",
-   "img": "sun-006000c8.jpg",
-   "tags": "97139bd3316d"
+   "img": "sun-706d4a76.jpg",
+   "tags": "35e22349d719"
   },
   "mercury": {
    "key": "1:mercury",
@@ -83,8 +83,8 @@
    },
    "name": "Mercury",
    "desc": "Planet, where it is today, at true scale. Mapped completely by the MESSENGER orbiter, 2011 to 2015.",
-   "img": "mercury-407850e5.jpg",
-   "tags": "ebd02f0355ae"
+   "img": "mercury-b2aa8d73.jpg",
+   "tags": "47ce81e27a92"
   },
   "venus": {
    "key": "1:venus",
@@ -94,8 +94,8 @@
    },
    "name": "Venus",
    "desc": "Planet, where it is today, at true scale. The surface is never visible; cloud covers the whole planet.",
-   "img": "venus-c15ad896.jpg",
-   "tags": "8e49a568c7fb"
+   "img": "venus-a09ced36.jpg",
+   "tags": "4ba083584eab"
   },
   "earth": {
    "key": "1:earth",
@@ -105,8 +105,8 @@
    },
    "name": "Earth",
    "desc": "Planet, where it is today, at true scale. Many cloud-free satellite passes stitched together.",
-   "img": "earth-0c1d8c90.jpg",
-   "tags": "aa82b24edaff"
+   "img": "earth-29826423.jpg",
+   "tags": "e414a9a052c1"
   },
   "moon": {
    "key": "1:moon",
@@ -116,8 +116,8 @@
    },
    "name": "Moon",
    "desc": "Moon of Earth, where it is today, at true scale. Mapped completely by the Lunar Reconnaissance Orbiter since 2009.",
-   "img": "moon-0a7c1047.jpg",
-   "tags": "a18036876e07"
+   "img": "moon-e00dcacc.jpg",
+   "tags": "ddffa7d29085"
   },
   "mars": {
    "key": "1:mars",
@@ -127,8 +127,8 @@
    },
    "name": "Mars",
    "desc": "Planet, where it is today, at true scale. Mapped completely by orbiters since Viking in the 1970s.",
-   "img": "mars-b7f95cf3.jpg",
-   "tags": "b7e6bcadc9ea"
+   "img": "mars-255bd3e6.jpg",
+   "tags": "f6639c052d32"
   },
   "phobos": {
    "key": "1:phobos",
@@ -138,8 +138,8 @@
    },
    "name": "Phobos",
    "desc": "Moon of Mars, where it is today, at true scale. Shape from Viking, Mars Express and other orbiters.",
-   "img": "phobos-66cc9c47.jpg",
-   "tags": "0e851669f8e7"
+   "img": "phobos-1e3624cc.jpg",
+   "tags": "6ddbfffcc627"
   },
   "deimos": {
    "key": "1:deimos",
@@ -149,8 +149,8 @@
    },
    "name": "Deimos",
    "desc": "Moon of Mars, where it is today, at true scale. Imaged by Viking and Mars orbiters.",
-   "img": "deimos-fb771a0c.jpg",
-   "tags": "4ae7d5f78978"
+   "img": "deimos-9250c9e0.jpg",
+   "tags": "86db77ea32cf"
   },
   "jupiter": {
    "key": "1:jupiter",
@@ -160,8 +160,8 @@
    },
    "name": "Jupiter",
    "desc": "Planet, where it is today, at true scale. There is no surface.",
-   "img": "jupiter-c3f2ffa1.jpg",
-   "tags": "030d0a7a4724"
+   "img": "jupiter-c6cf2dfb.jpg",
+   "tags": "0c23b1486a5e"
   },
   "io": {
    "key": "1:io",
@@ -171,8 +171,8 @@
    },
    "name": "Io",
    "desc": "Moon of Jupiter, where it is today, at true scale. Voyager, Galileo and Juno flybys.",
-   "img": "io-ede42557.jpg",
-   "tags": "3548fbc03641"
+   "img": "io-5fa8f946.jpg",
+   "tags": "17fbc8db5713"
   },
   "europa": {
    "key": "1:europa",
@@ -182,8 +182,8 @@
    },
    "name": "Europa",
    "desc": "Moon of Jupiter, where it is today, at true scale. Voyager and Galileo images; some regions are seen only at low resolution.",
-   "img": "europa-b5e68c1f.jpg",
-   "tags": "6b71eb9e826c"
+   "img": "europa-156daf11.jpg",
+   "tags": "6be3db6a5a67"
   },
   "ganymede": {
    "key": "1:ganymede",
@@ -193,8 +193,8 @@
    },
    "name": "Ganymede",
    "desc": "Moon of Jupiter, where it is today, at true scale. Voyager, Galileo and Juno images.",
-   "img": "ganymede-632782d4.jpg",
-   "tags": "ecb6d3d46ffb"
+   "img": "ganymede-64433a61.jpg",
+   "tags": "244d6fba73b4"
   },
   "callisto": {
    "key": "1:callisto",
@@ -204,8 +204,8 @@
    },
    "name": "Callisto",
    "desc": "Moon of Jupiter, where it is today, at true scale. Voyager and Galileo images.",
-   "img": "callisto-09b0e388.jpg",
-   "tags": "ff1cde131a5e"
+   "img": "callisto-3cd09f2f.jpg",
+   "tags": "8db80ba08c53"
   },
   "saturn": {
    "key": "1:saturn",
@@ -215,8 +215,8 @@
    },
    "name": "Saturn",
    "desc": "Planet, where it is today, at true scale. Cassini orbited from 2004 to 2017.",
-   "img": "saturn-ad6da2a2.jpg",
-   "tags": "80c84b655dca"
+   "img": "saturn-0f243d1e.jpg",
+   "tags": "3370b306fe6d"
   },
   "enceladus": {
    "key": "1:enceladus",
@@ -226,8 +226,8 @@
    },
    "name": "Enceladus",
    "desc": "Moon of Saturn, where it is today, at true scale. Mapped by Cassini, which flew through the water plumes at its south pole.",
-   "img": "enceladus-1a851627.jpg",
-   "tags": "d52117503aed"
+   "img": "enceladus-618439b2.jpg",
+   "tags": "d6a66d3ec363"
   },
   "titan": {
    "key": "1:titan",
@@ -237,8 +237,8 @@
    },
    "name": "Titan",
    "desc": "Moon of Saturn, where it is today, at true scale. Thick orange haze hides the surface from ordinary cameras.",
-   "img": "titan-1fd3f38d.jpg",
-   "tags": "62225e522243"
+   "img": "titan-b11afb36.jpg",
+   "tags": "08ef9cc0b4a2"
   },
   "mimas": {
    "key": "1:mimas",
@@ -248,8 +248,8 @@
    },
    "name": "Mimas",
    "desc": "Moon of Saturn, where it is today, at true scale. Mapped by Cassini.",
-   "img": "mimas-b204b403.jpg",
-   "tags": "aa23c1b3199a"
+   "img": "mimas-5201b5b4.jpg",
+   "tags": "ae1846155227"
   },
   "tethys": {
    "key": "1:tethys",
@@ -259,8 +259,8 @@
    },
    "name": "Tethys",
    "desc": "Moon of Saturn, where it is today, at true scale. Mapped from pictures by NASA's Cassini orbiter, which circled Saturn from 2004 to 2017.",
-   "img": "tethys-dfc4276d.jpg",
-   "tags": "f8e7862dbeab"
+   "img": "tethys-f3af9d8c.jpg",
+   "tags": "936a0c7a8e56"
   },
   "dione": {
    "key": "1:dione",
@@ -270,8 +270,8 @@
    },
    "name": "Dione",
    "desc": "Moon of Saturn, where it is today, at true scale. Mapped from Cassini pictures, with Voyager pictures filling a few gaps.",
-   "img": "dione-c6dd42fd.jpg",
-   "tags": "1fe50e29f65c"
+   "img": "dione-bacd6fb8.jpg",
+   "tags": "b1fc1b5cb3ca"
   },
   "rhea": {
    "key": "1:rhea",
@@ -281,8 +281,8 @@
    },
    "name": "Rhea",
    "desc": "Moon of Saturn, where it is today, at true scale. Mapped by Cassini; six Voyager pictures fill gaps near the north pole.",
-   "img": "rhea-fb215c65.jpg",
-   "tags": "3ca9b138fa16"
+   "img": "rhea-47c9792a.jpg",
+   "tags": "8a84760e3e38"
   },
   "iapetus": {
    "key": "1:iapetus",
@@ -292,8 +292,8 @@
    },
    "name": "Iapetus",
    "desc": "Moon of Saturn, where it is today, at true scale. Mapped by Cassini, with Voyager pictures filling the poles.",
-   "img": "iapetus-296dbf51.jpg",
-   "tags": "e172daffcb6c"
+   "img": "iapetus-67a96985.jpg",
+   "tags": "69306d650e54"
   },
   "uranus": {
    "key": "1:uranus",
@@ -303,8 +303,8 @@
    },
    "name": "Uranus",
    "desc": "Planet, where it is today, at true scale. Only Voyager 2 has visited, for a few hours in January 1986.",
-   "img": "uranus-9698e8c2.jpg",
-   "tags": "9b79cb249cbe"
+   "img": "uranus-a6c020fe.jpg",
+   "tags": "c8a143b14888"
   },
   "miranda": {
    "key": "1:miranda",
@@ -314,8 +314,8 @@
    },
    "name": "Miranda",
    "desc": "Moon of Uranus, where it is today, at true scale. Voyager 2 flew past on 24 January 1986, when only the southern half was sunlit.",
-   "img": "miranda-a7e35387.jpg",
-   "tags": "22ec4c213b7d"
+   "img": "miranda-d2d89254.jpg",
+   "tags": "a5c10fce3b6f"
   },
   "ariel": {
    "key": "1:ariel",
@@ -325,8 +325,8 @@
    },
    "name": "Ariel",
    "desc": "Moon of Uranus, where it is today, at true scale. Voyager 2 photographed only its southern half, in January 1986.",
-   "img": "ariel-954ac9d6.jpg",
-   "tags": "26fd1ccbe740"
+   "img": "ariel-f75efa0c.jpg",
+   "tags": "0b691b92c2c1"
   },
   "umbriel": {
    "key": "1:umbriel",
@@ -336,8 +336,8 @@
    },
    "name": "Umbriel",
    "desc": "Moon of Uranus, where it is today, at true scale. Voyager 2 photographed only its southern half, in January 1986.",
-   "img": "umbriel-af32145a.jpg",
-   "tags": "311d55ea5ea6"
+   "img": "umbriel-4ea9bd80.jpg",
+   "tags": "a39205c68d5b"
   },
   "titania": {
    "key": "1:titania",
@@ -347,8 +347,8 @@
    },
    "name": "Titania",
    "desc": "Moon of Uranus, where it is today, at true scale. Voyager 2 photographed only its southern half, in January 1986.",
-   "img": "titania-f35accd7.jpg",
-   "tags": "9fb0f996395f"
+   "img": "titania-d67d3902.jpg",
+   "tags": "a9766f18de37"
   },
   "oberon": {
    "key": "1:oberon",
@@ -358,8 +358,8 @@
    },
    "name": "Oberon",
    "desc": "Moon of Uranus, where it is today, at true scale. Voyager 2 photographed its southern half in January 1986, but only blurrily.",
-   "img": "oberon-08964ff6.jpg",
-   "tags": "f6162ce55287"
+   "img": "oberon-d713d786.jpg",
+   "tags": "c2a0d0a7f89c"
   },
   "neptune": {
    "key": "1:neptune",
@@ -369,8 +369,8 @@
    },
    "name": "Neptune",
    "desc": "Planet, where it is today, at true scale. Only Voyager 2 has visited, in August 1989.",
-   "img": "neptune-7045100a.jpg",
-   "tags": "792c91b1ce59"
+   "img": "neptune-9d95c6af.jpg",
+   "tags": "7c512432e4c8"
   },
   "triton": {
    "key": "1:triton",
@@ -380,8 +380,8 @@
    },
    "name": "Triton",
    "desc": "Moon of Neptune, where it is today, at true scale. Voyager 2 saw only the sunlit southern part in 1989.",
-   "img": "triton-ed319d4a.jpg",
-   "tags": "db9321d3cc3e"
+   "img": "triton-209d4151.jpg",
+   "tags": "bc367947fbef"
   },
   "proteus": {
    "key": "1:proteus",
@@ -391,8 +391,8 @@
    },
    "name": "Proteus",
    "desc": "Moon of Neptune, where it is today, at true scale. Voyager 2 found it in 1989.",
-   "img": "proteus-97eadcc2.jpg",
-   "tags": "3026254e3782"
+   "img": "proteus-d74ec50e.jpg",
+   "tags": "8eb92c5fdb4f"
   },
   "ceres": {
    "key": "1:ceres",
@@ -402,8 +402,8 @@
    },
    "name": "Ceres",
    "desc": "Dwarf planet, where it is today, at true scale. Mapped completely by the Dawn orbiter, 2015 to 2018.",
-   "img": "ceres-ba8815c4.jpg",
-   "tags": "3c3e7d598ae5"
+   "img": "ceres-30672442.jpg",
+   "tags": "402b0fab9e5f"
   },
   "pluto": {
    "key": "1:pluto",
@@ -413,8 +413,8 @@
    },
    "name": "Pluto",
    "desc": "Dwarf planet, where it is today, at true scale. New Horizons flew past once, in July 2015.",
-   "img": "pluto-c8bb4a72.jpg",
-   "tags": "3fd01cf7dc7a"
+   "img": "pluto-39f2df7f.jpg",
+   "tags": "e3f7ad32eec4"
   },
   "charon": {
    "key": "1:charon",
@@ -424,8 +424,8 @@
    },
    "name": "Charon",
    "desc": "Moon of Pluto, where it is today, at true scale. Seen by New Horizons in 2015.",
-   "img": "charon-8db3270c.jpg",
-   "tags": "bd1a32a7ba98"
+   "img": "charon-ccf83965.jpg",
+   "tags": "4bbc354e4fb2"
   },
   "haumea": {
    "key": "1:haumea",
@@ -435,8 +435,8 @@
    },
    "name": "Haumea",
    "desc": "Dwarf planet, where it is today, at true scale. Never seen as more than a point of light.",
-   "img": "haumea-b884bbaa.jpg",
-   "tags": "7a854486c098"
+   "img": "haumea-6d379b05.jpg",
+   "tags": "e9129f991b61"
   },
   "makemake": {
    "key": "1:makemake",
@@ -446,8 +446,8 @@
    },
    "name": "Makemake",
    "desc": "Dwarf planet, where it is today, at true scale. A point of light in every telescope.",
-   "img": "makemake-3cbd9df4.jpg",
-   "tags": "d5773559637a"
+   "img": "makemake-210c097b.jpg",
+   "tags": "422b0660ddea"
   },
   "eris": {
    "key": "1:eris",
@@ -457,8 +457,8 @@
    },
    "name": "Eris",
    "desc": "Dwarf planet, where it is today, at true scale. A point of light.",
-   "img": "eris-145f095c.jpg",
-   "tags": "5f47c1b01ccc"
+   "img": "eris-20a934d6.jpg",
+   "tags": "00917b7a011f"
   },
   "sedna": {
    "key": "1:sedna",
@@ -468,8 +468,8 @@
    },
    "name": "Sedna",
    "desc": "Dwarf planet, where it is today, at true scale. A point of light, one of the reddest objects known.",
-   "img": "sedna-549b69a8.jpg",
-   "tags": "7ea1d802540e"
+   "img": "sedna-dee492e7.jpg",
+   "tags": "5b2b7baddd66"
   },
   "quaoar": {
    "key": "1:quaoar",
@@ -479,8 +479,8 @@
    },
    "name": "Quaoar",
    "desc": "Dwarf planet, where it is today, at true scale. A point of light in every telescope.",
-   "img": "quaoar-d59f0c05.jpg",
-   "tags": "00772790f6ff"
+   "img": "quaoar-c04557bf.jpg",
+   "tags": "be34ee7f1b17"
   },
   "gonggong": {
    "key": "1:gonggong",
@@ -490,8 +490,8 @@
    },
    "name": "Gonggong",
    "desc": "Dwarf planet, where it is today, at true scale. A point of light, one of the reddest bodies known.",
-   "img": "gonggong-feeeddb6.jpg",
-   "tags": "7ce742a751f8"
+   "img": "gonggong-1c219c16.jpg",
+   "tags": "31e923cf797d"
   },
   "orcus": {
    "key": "1:orcus",
@@ -501,8 +501,8 @@
    },
    "name": "Orcus",
    "desc": "Dwarf planet, where it is today, at true scale. A point of light.",
-   "img": "orcus-1fe648c4.jpg",
-   "tags": "d57a4bccb4e9"
+   "img": "orcus-37393950.jpg",
+   "tags": "a64089a45072"
   },
   "bennu": {
    "key": "1:bennu",
@@ -512,8 +512,8 @@
    },
    "name": "Bennu",
    "desc": "Small body, where it is today, at true scale. OSIRIS-REx mapped it for two years and brought a sample to Earth in 2023.",
-   "img": "bennu-f1d0d252.jpg",
-   "tags": "1503192f9a1c"
+   "img": "bennu-2d6af43d.jpg",
+   "tags": "54ee088d9ca7"
   },
   "ryugu": {
    "key": "1:ryugu",
@@ -523,8 +523,8 @@
    },
    "name": "Ryugu",
    "desc": "Small body, where it is today, at true scale. Japan's Hayabusa2 mapped it, fired a projectile into it and returned samples in 2020.",
-   "img": "ryugu-bc7995b5.jpg",
-   "tags": "a1d06d5af634"
+   "img": "ryugu-452d52a0.jpg",
+   "tags": "25292c199f36"
   },
   "didymos": {
    "key": "1:didymos",
@@ -534,8 +534,8 @@
    },
    "name": "Didymos",
    "desc": "Small body, where it is today, at true scale. NASA's DART craft photographed it in 2022 just before crashing into its moon, Dimorphos.",
-   "img": "didymos-1e571cc3.jpg",
-   "tags": "30bb88880fa9"
+   "img": "didymos-1a907513.jpg",
+   "tags": "7731088f4c6e"
   },
   "dimorphos": {
    "key": "1:dimorphos",
@@ -545,8 +545,8 @@
    },
    "name": "Dimorphos",
    "desc": "Moon of Didymos, where it is today, at true scale. DART hit it on 26 September 2022 and shortened its orbit from 11 h 55 min to 11 h 22 min: the first test of moving an asteroid.",
-   "img": "dimorphos-4b0be4d7.jpg",
-   "tags": "45e92e24d757"
+   "img": "dimorphos-b04a2246.jpg",
+   "tags": "639f4d6bef62"
   },
   "psyche": {
    "key": "1:psyche",
@@ -556,8 +556,8 @@
    },
    "name": "Psyche",
    "desc": "Small body, where it is today, at true scale. Shape from radar echoes and adaptive-optics images (Shepard et al.",
-   "img": "psyche-63429330.jpg",
-   "tags": "6170cf74c049"
+   "img": "psyche-8a5ccc60.jpg",
+   "tags": "08803ad6912a"
   },
   "67p-churyumov-gerasimenko": {
    "key": "1:comet67p",
@@ -567,8 +567,8 @@
    },
    "name": "67P/Churyumov–Gerasimenko",
    "desc": "Small body, where it is today, at true scale. ESA's Rosetta orbited it for two years, 2014 to 2016, and put the Philae lander on it.",
-   "img": "67p-churyumov-gerasimenko-5ddbc923.jpg",
-   "tags": "9080acde6ae9"
+   "img": "67p-churyumov-gerasimenko-149514e2.jpg",
+   "tags": "474bd696f898"
   },
   "arrokoth": {
    "key": "1:arrokoth",
@@ -578,8 +578,8 @@
    },
    "name": "Arrokoth",
    "desc": "Small body, where it is today, at true scale. New Horizons flew past on 1 January 2019, the most distant world ever visited.",
-   "img": "arrokoth-237e6ed0.jpg",
-   "tags": "1b9a283a3b71"
+   "img": "arrokoth-db499491.jpg",
+   "tags": "4afa2033ae61"
   },
   "vesta": {
    "key": "1:vesta",
@@ -589,8 +589,8 @@
    },
    "name": "Vesta",
    "desc": "Small body, where it is today, at true scale. Dawn orbited it in 2011 and 2012.",
-   "img": "vesta-b394dcd0.jpg",
-   "tags": "1311a411c6f8"
+   "img": "vesta-c5ff0af5.jpg",
+   "tags": "d67c34c4c3bb"
   },
   "eros": {
    "key": "1:eros",
@@ -600,8 +600,8 @@
    },
    "name": "Eros",
    "desc": "Small body, where it is today, at true scale. NEAR Shoemaker orbited it for a year and landed on it in February 2001, the first landing on an asteroid.",
-   "img": "eros-5961f986.jpg",
-   "tags": "06e4cecf5ca7"
+   "img": "eros-f97df479.jpg",
+   "tags": "925643df1385"
   },
   "itokawa": {
    "key": "1:itokawa",
@@ -611,8 +611,8 @@
    },
    "name": "Itokawa",
    "desc": "Small body, where it is today, at true scale. Japan's Hayabusa landed on it and brought the first asteroid dust back to Earth in 2010.",
-   "img": "itokawa-f09fe032.jpg",
-   "tags": "6235a4fd4af8"
+   "img": "itokawa-34d47f2a.jpg",
+   "tags": "dd6f6082d92d"
   },
   "lutetia": {
    "key": "1:lutetia",
@@ -622,8 +622,8 @@
    },
    "name": "Lutetia",
    "desc": "Small body, where it is today, at true scale. ESA's Rosetta flew past in 2010 on its way to comet 67P.",
-   "img": "lutetia-13ab5f44.jpg",
-   "tags": "798441e5d2cf"
+   "img": "lutetia-8b13d912.jpg",
+   "tags": "50e199f3e767"
   },
   "teins": {
    "key": "1:steins",
@@ -633,8 +633,8 @@
    },
    "name": "Šteins",
    "desc": "Small body, where it is today, at true scale. ESA's Rosetta flew past on 5 September 2008, on its way to comet 67P.",
-   "img": "teins-f2c67a67.jpg",
-   "tags": "1751e8fb7b16"
+   "img": "teins-c249dcb3.jpg",
+   "tags": "ff987fae164b"
   },
   "ida": {
    "key": "1:ida",
@@ -644,8 +644,8 @@
    },
    "name": "Ida",
    "desc": "Small body, where it is today, at true scale. NASA's Galileo flew past on 28 August 1993, on its way to Jupiter.",
-   "img": "ida-2ee9c72d.jpg",
-   "tags": "62b0cbaee6bb"
+   "img": "ida-5b1214a3.jpg",
+   "tags": "05b391ffb963"
   },
   "gaspra": {
    "key": "1:gaspra",
@@ -655,8 +655,8 @@
    },
    "name": "Gaspra",
    "desc": "Small body, where it is today, at true scale. Galileo took the first close-up pictures of an asteroid here, on 29 October 1991.",
-   "img": "gaspra-782e1865.jpg",
-   "tags": "46203f56432a"
+   "img": "gaspra-47955676.jpg",
+   "tags": "54a38e1c7271"
   },
   "toutatis": {
    "key": "1:toutatis",
@@ -666,8 +666,8 @@
    },
    "name": "Toutatis",
    "desc": "Small body, where it is today, at true scale. Shape from radar echoes bounced off it by the Arecibo and Goldstone dishes in 1992 and 1996 (Hudson et al.",
-   "img": "toutatis-a5b7e2cf.jpg",
-   "tags": "86457bbde5d6"
+   "img": "toutatis-15beeefa.jpg",
+   "tags": "dccb34714627"
   },
   "kleopatra": {
    "key": "1:kleopatra",
@@ -677,8 +677,8 @@
    },
    "name": "Kleopatra",
    "desc": "Small body, where it is today, at true scale. Shape from radar echoes recorded by the Arecibo dish in 1999 (Ostro et al.",
-   "img": "kleopatra-62450443.jpg",
-   "tags": "a83450f7d5f0"
+   "img": "kleopatra-6cdabccd.jpg",
+   "tags": "ea17093bc595"
   },
   "9p-tempel-1": {
    "key": "1:tempel1",
@@ -688,8 +688,8 @@
    },
    "name": "9P/Tempel 1",
    "desc": "Small body, where it is today, at true scale. NASA's Deep Impact fired a 370 kg probe into it on 4 July 2005 and watched the blast.",
-   "img": "9p-tempel-1-9df91349.jpg",
-   "tags": "537b3c5b382a"
+   "img": "9p-tempel-1-b0195ee4.jpg",
+   "tags": "b17856c436db"
   },
   "103p-hartley-2": {
    "key": "1:hartley2",
@@ -699,8 +699,8 @@
    },
    "name": "103P/Hartley 2",
    "desc": "Small body, where it is today, at true scale. NASA's EPOXI mission, the reused Deep Impact craft, flew past on 4 November 2010.",
-   "img": "103p-hartley-2-4d840479.jpg",
-   "tags": "9986f001c893"
+   "img": "103p-hartley-2-56e75fc0.jpg",
+   "tags": "d7e7dbc90862"
   },
   "81p-wild-2": {
    "key": "1:wild2",
@@ -710,8 +710,8 @@
    },
    "name": "81P/Wild 2",
    "desc": "Small body, where it is today, at true scale. NASA's Stardust flew through its dust on 2 January 2004 and brought samples to Earth in 2006.",
-   "img": "81p-wild-2-90527d18.jpg",
-   "tags": "56e7f746e19a"
+   "img": "81p-wild-2-f13f83ab.jpg",
+   "tags": "a1e578aec54e"
   },
   "1p-halley": {
    "key": "1:halley",
@@ -721,8 +721,8 @@
    },
    "name": "1P/Halley",
    "desc": "Small body, where it is today, at true scale. Two Soviet Vega craft and ESA's Giotto flew past in March 1986.",
-   "img": "1p-halley-483729df.jpg",
-   "tags": "f98de6f52f7e"
+   "img": "1p-halley-7e2a5315.jpg",
+   "tags": "527c06029da9"
   },
   "voyager-1": {
    "key": "1:voyager1",
@@ -732,8 +732,8 @@
    },
    "name": "Voyager 1",
    "desc": "Spacecraft, where it is today, at true scale. Launched in 1977, it flew past Jupiter and Saturn, crossed the heliopause in 2012 and reached one light-day from Earth on 18 November 2026.",
-   "img": "voyager-1-95aff56a.jpg",
-   "tags": "796aa627507b"
+   "img": "voyager-1-f39776fd.jpg",
+   "tags": "9b6c9ca35466"
   },
   "voyager-2": {
    "key": "1:voyager2",
@@ -743,8 +743,8 @@
    },
    "name": "Voyager 2",
    "desc": "Spacecraft, where it is today, at true scale. Launched in 1977.",
-   "img": "voyager-2-6931f82f.jpg",
-   "tags": "73fa1758a4da"
+   "img": "voyager-2-8b1baea7.jpg",
+   "tags": "2e46457e13af"
   },
   "new-horizons": {
    "key": "1:newhorizons",
@@ -754,8 +754,8 @@
    },
    "name": "New Horizons",
    "desc": "Spacecraft, where it is today, at true scale. Launched in 2006, flew past Pluto in 2015 and the small body Arrokoth in 2019, and is still crossing the Kuiper belt.",
-   "img": "new-horizons-43728da9.jpg",
-   "tags": "9b3762ab39f1"
+   "img": "new-horizons-c6e2a347.jpg",
+   "tags": "a06592b3b950"
   },
   "pioneer-10": {
    "key": "1:pioneer10",
@@ -765,8 +765,8 @@
    },
    "name": "Pioneer 10",
    "desc": "Spacecraft, where it is today, at true scale. Launched in 1972, the first craft through the asteroid belt and the first to fly past Jupiter.",
-   "img": "pioneer-10-e547cb75.jpg",
-   "tags": "91f22aef7a9c"
+   "img": "pioneer-10-39e2a4dc.jpg",
+   "tags": "19d41bfa5f0b"
   },
   "pioneer-11": {
    "key": "1:pioneer11",
@@ -776,8 +776,8 @@
    },
    "name": "Pioneer 11",
    "desc": "Spacecraft, where it is today, at true scale. Launched in 1973, it flew past Jupiter and became the first craft to visit Saturn, in 1979.",
-   "img": "pioneer-11-f749ee8f.jpg",
-   "tags": "97731c295e0b"
+   "img": "pioneer-11-4fc9e761.jpg",
+   "tags": "3f3c81fb2230"
   },
   "parker-solar-probe": {
    "key": "1:parker",
@@ -787,8 +787,8 @@
    },
    "name": "Parker Solar Probe",
    "desc": "Spacecraft, where it is today, at true scale. Launched in 2018.",
-   "img": "parker-solar-probe-fc4cf620.jpg",
-   "tags": "0bcfff1a98f5"
+   "img": "parker-solar-probe-f864eb05.jpg",
+   "tags": "f959721396d9"
   },
   "juno": {
    "key": "1:juno",
@@ -798,8 +798,8 @@
    },
    "name": "Juno",
    "desc": "Spacecraft, where it is today, at true scale. In orbit around Jupiter since July 2016.",
-   "img": "juno-e6a8ede2.jpg",
-   "tags": "789c20d88593"
+   "img": "juno-40aec00a.jpg",
+   "tags": "28ebcb800a17"
   },
   "europa-clipper": {
    "key": "1:europaclipper",
@@ -809,8 +809,8 @@
    },
    "name": "Europa Clipper",
    "desc": "Spacecraft, where it is today, at true scale. Launched in October 2024 to study Jupiter's moon Europa.",
-   "img": "europa-clipper-363b4ee0.jpg",
-   "tags": "e3cd507524f4"
+   "img": "europa-clipper-b8a46f42.jpg",
+   "tags": "e9df74849c7e"
   },
   "juice": {
    "key": "1:juice",
@@ -820,8 +820,8 @@
    },
    "name": "JUICE",
    "desc": "Spacecraft, where it is today, at true scale. ESA's Jupiter Icy Moons Explorer, launched in April 2023.",
-   "img": "juice-68688952.jpg",
-   "tags": "357f8dbd1d97"
+   "img": "juice-193a4fe1.jpg",
+   "tags": "3947b4109c41"
   },
   "lucy": {
    "key": "1:lucy",
@@ -831,8 +831,8 @@
    },
    "name": "Lucy",
    "desc": "Spacecraft, where it is today, at true scale. Launched in 2021 to the Trojan asteroids, two swarms that share Jupiter's orbit.",
-   "img": "lucy-8045ed0f.jpg",
-   "tags": "bbfb5afa7f4e"
+   "img": "lucy-d95f738d.jpg",
+   "tags": "c2f5a4b69c9f"
   },
   "psyche-spacecraft": {
    "key": "1:psychecraft",
@@ -842,8 +842,8 @@
    },
    "name": "Psyche spacecraft",
    "desc": "Spacecraft, where it is today, at true scale. Launched in October 2023 on electric thrusters.",
-   "img": "psyche-spacecraft-15319fec.jpg",
-   "tags": "afb7003f6e2e"
+   "img": "psyche-spacecraft-1f526f93.jpg",
+   "tags": "44e14aa0edc7"
   },
   "hubble-space-telescope": {
    "key": "1:hubble",
@@ -853,8 +853,8 @@
    },
    "name": "Hubble Space Telescope",
    "desc": "Spacecraft, where it is today, at true scale. Launched in 1990, it circles Earth about 510 km up, once every 95 minutes.",
-   "img": "hubble-space-telescope-c95e7b3e.jpg",
-   "tags": "ede47485c0e5"
+   "img": "hubble-space-telescope-b4947170.jpg",
+   "tags": "833b275cfa86"
   },
   "international-space-station": {
    "key": "1:iss",
@@ -864,8 +864,8 @@
    },
    "name": "International Space Station",
    "desc": "Spacecraft, where it is today, at true scale. People have lived aboard without a break since November 2000.",
-   "img": "international-space-station-03111173.jpg",
-   "tags": "f661250c48b6"
+   "img": "international-space-station-c1fbf2ab.jpg",
+   "tags": "3d0bf8058774"
   },
   "apollo-11-lander-eagle": {
    "key": "1:apollo11",
@@ -875,8 +875,8 @@
    },
    "name": "Apollo 11 lander (Eagle)",
    "desc": "Spacecraft, where it is today, at true scale. Neil Armstrong and Buzz Aldrin landed here, in the Sea of Tranquility, on 20 July 1969.",
-   "img": "apollo-11-lander-eagle-011f2964.jpg",
-   "tags": "ad70ac420055"
+   "img": "apollo-11-lander-eagle-95c7901d.jpg",
+   "tags": "3a4100ef116a"
   },
   "james-webb-space-telescope": {
    "key": "1:jwst",
@@ -886,8 +886,8 @@
    },
    "name": "James Webb Space Telescope",
    "desc": "Spacecraft, where it is today, at true scale. Launched on 25 December 2021.",
-   "img": "james-webb-space-telescope-be51e5b0.jpg",
-   "tags": "9312bdb0ec59"
+   "img": "james-webb-space-telescope-19ce2e64.jpg",
+   "tags": "9af452a6791b"
   },
   "cygnus-loop": {
    "key": "2:Cygnus Loop",
@@ -897,8 +897,8 @@
    },
    "name": "Cygnus Loop",
    "desc": "Supernova remnant: the wreck of an exploded star, among the stars near the Sun, in 3D. This is not the whole remnant's shape.",
-   "img": "cygnus-loop-f6362686.jpg",
-   "tags": "3c81bae1c861"
+   "img": "cygnus-loop-99ed1bc1.jpg",
+   "tags": "9ccf35cc7009"
   },
   "orion-nebula-m42": {
    "key": "2:Orion Nebula (M42)",
@@ -908,8 +908,8 @@
    },
    "name": "Orion Nebula (M42)",
    "desc": "Star-forming cloud, the nearest large one, among the stars near the Sun, in 3D. Hubble's mosaic of the centre of the cloud, where thousands of young stars are forming (NASA, ESA, M.",
-   "img": "orion-nebula-m42-cd0de13b.jpg",
-   "tags": "120c59d7d3dc"
+   "img": "orion-nebula-m42-16db7620.jpg",
+   "tags": "a30e1f1d9103"
   },
   "ring-nebula-m57": {
    "key": "2:Ring Nebula (M57)",
@@ -919,8 +919,8 @@
    },
    "name": "Ring Nebula (M57)",
    "desc": "Planetary nebula: the shed outer layers of a dying star, among the stars near the Sun, in 3D. A star like the Sun, near the end of its life, puffed off its outer layers.",
-   "img": "ring-nebula-m57-99b6433e.jpg",
-   "tags": "5545aab06d49"
+   "img": "ring-nebula-m57-48d75494.jpg",
+   "tags": "1396322d1e5e"
   },
   "helix-nebula-ngc-7293": {
    "key": "2:Helix Nebula (NGC 7293)",
@@ -930,8 +930,8 @@
    },
    "name": "Helix Nebula (NGC 7293)",
    "desc": "Planetary nebula, one of the nearest, among the stars near the Sun, in 3D. Gas thrown off by a dying Sun-like star, seen in infrared by ESO's VISTA telescope (ESO/VISTA/J.",
-   "img": "helix-nebula-ngc-7293-b7c6b457.jpg",
-   "tags": "e6f877303a2c"
+   "img": "helix-nebula-ngc-7293-12b87ad4.jpg",
+   "tags": "97341db7958d"
   },
   "radcliffe-wave": {
    "key": "2:Radcliffe Wave",
@@ -941,8 +941,8 @@
    },
    "name": "Radcliffe Wave",
    "desc": "A long wave of gas clouds and young stars, among the stars near the Sun, in 3D. Found in 2020 by mapping the distances of dust clouds with Gaia (Alves et al.",
-   "img": "radcliffe-wave-d1900f6d.jpg",
-   "tags": "8e7ef9d210cd"
+   "img": "radcliffe-wave-fccd9648.jpg",
+   "tags": "eede8cc4e2a2"
   },
   "proxima-centauri": {
    "key": "2:Proxima Centauri",
@@ -952,8 +952,8 @@
    },
    "name": "Proxima Centauri",
    "desc": "Star, among the stars near the Sun, in 3D. Measured: its width on the sky, by interferometry, which with its distance gives its true size; and its surface temperature from its light.",
-   "img": "proxima-centauri-f7783180.jpg",
-   "tags": "571a68fd24f3"
+   "img": "proxima-centauri-1dd48115.jpg",
+   "tags": "e4d18e193c3b"
   },
   "alpha-centauri-b": {
    "key": "2:Alpha Centauri B",
@@ -963,8 +963,8 @@
    },
    "name": "Alpha Centauri B",
    "desc": "Star, among the stars near the Sun, in 3D. Measured: its width on the sky, by interferometry, which with its distance gives its true size; and its surface temperature from its light.",
-   "img": "alpha-centauri-b-881ecb86.jpg",
-   "tags": "93bbc4e60bae"
+   "img": "alpha-centauri-b-c444fc6f.jpg",
+   "tags": "061b3efb017c"
   },
   "alpha-centauri-a": {
    "key": "2:Alpha Centauri A",
@@ -974,8 +974,8 @@
    },
    "name": "Alpha Centauri A",
    "desc": "Star, among the stars near the Sun, in 3D. Measured: its width on the sky, by interferometry, which with its distance gives its true size; and its surface temperature from its light.",
-   "img": "alpha-centauri-a-96d50c9a.jpg",
-   "tags": "96ce439e2c1b"
+   "img": "alpha-centauri-a-debeadd6.jpg",
+   "tags": "c21229815f7c"
   },
   "barnards-star": {
    "key": "2:Barnard's Star",
@@ -985,8 +985,8 @@
    },
    "name": "Barnard's Star",
    "desc": "Star, among the stars near the Sun, in 3D. Measured: its width on the sky, by interferometry, which with its distance gives its true size; and its surface temperature from its light.",
-   "img": "barnards-star-5a9f9160.jpg",
-   "tags": "b30bcdef00e0"
+   "img": "barnards-star-2b954134.jpg",
+   "tags": "51cc24cf55c9"
   },
   "wolf-359": {
    "key": "2:Wolf 359",
@@ -996,8 +996,8 @@
    },
    "name": "Wolf 359",
    "desc": "Star, among the stars near the Sun, in 3D. Measured: its width on the sky, by interferometry, which with its distance gives its true size; and its surface temperature from its light.",
-   "img": "wolf-359-6ecef92d.jpg",
-   "tags": "824f727fca2f"
+   "img": "wolf-359-773f840e.jpg",
+   "tags": "22c5dcd0a7b0"
   },
   "sirius": {
    "key": "2:Sirius",
@@ -1007,8 +1007,8 @@
    },
    "name": "Sirius",
    "desc": "Star, among the stars near the Sun, in 3D. Measured: its width on the sky, by interferometry, which with its distance gives its true size; and its surface temperature from its light.",
-   "img": "sirius-167e807a.jpg",
-   "tags": "6b595597a066"
+   "img": "sirius-fee4fa8e.jpg",
+   "tags": "58c0328663ef"
   },
   "epsilon-eridani": {
    "key": "2:Epsilon Eridani",
@@ -1018,8 +1018,8 @@
    },
    "name": "Epsilon Eridani",
    "desc": "Star, among the stars near the Sun, in 3D. Measured: its width on the sky, by interferometry, which with its distance gives its true size; and its surface temperature from its light.",
-   "img": "epsilon-eridani-629508c6.jpg",
-   "tags": "7d213113d533"
+   "img": "epsilon-eridani-8f70a89d.jpg",
+   "tags": "26eabf4a620a"
   },
   "61-cyg": {
    "key": "2:61 Cyg",
@@ -1029,8 +1029,8 @@
    },
    "name": "61 Cyg",
    "desc": "Star, among the stars near the Sun, in 3D. Measured: its width on the sky, by interferometry, which with its distance gives its true size; and its surface temperature from its light.",
-   "img": "61-cyg-a4f532c2.jpg",
-   "tags": "fdddc3e5367b"
+   "img": "61-cyg-239f5ea9.jpg",
+   "tags": "82cf9379efbe"
   },
   "procyon": {
    "key": "2:Procyon",
@@ -1040,8 +1040,8 @@
    },
    "name": "Procyon",
    "desc": "Star, among the stars near the Sun, in 3D. Measured: its width on the sky, by interferometry, which with its distance gives its true size; and its surface temperature from its light.",
-   "img": "procyon-af7a31ad.jpg",
-   "tags": "e4c188031672"
+   "img": "procyon-7b4fa6ee.jpg",
+   "tags": "6e9d70de71de"
   },
   "tau-ceti": {
    "key": "2:Tau Ceti",
@@ -1051,8 +1051,8 @@
    },
    "name": "Tau Ceti",
    "desc": "Star, among the stars near the Sun, in 3D. Measured: its width on the sky, by interferometry, which with its distance gives its true size; and its surface temperature from its light.",
-   "img": "tau-ceti-961c9633.jpg",
-   "tags": "ffb7da3d7752"
+   "img": "tau-ceti-015fb215.jpg",
+   "tags": "6680d299839a"
   },
   "altair": {
    "key": "2:Altair",
@@ -1062,8 +1062,8 @@
    },
    "name": "Altair",
    "desc": "Star, among the stars near the Sun, in 3D. Measured: the star's outline and the brightness across its face, by combining four telescopes of the CHARA array into one (Monnier et al.",
-   "img": "altair-166fb638.jpg",
-   "tags": "d9a0528b8108"
+   "img": "altair-3377126e.jpg",
+   "tags": "b27b41ca0681"
   },
   "vega": {
    "key": "2:Vega",
@@ -1073,8 +1073,8 @@
    },
    "name": "Vega",
    "desc": "Star, among the stars near the Sun, in 3D. Measured: the star's outline, by interferometry, which shows it is squashed by its fast spin, and how the temperature changes from pole to equator.",
-   "img": "vega-d86a5d80.jpg",
-   "tags": "fb3c27e9e092"
+   "img": "vega-8a4ba40a.jpg",
+   "tags": "bebaa9af1d44"
   },
   "fomalhaut": {
    "key": "2:Fomalhaut",
@@ -1084,8 +1084,8 @@
    },
    "name": "Fomalhaut",
    "desc": "Star, among the stars near the Sun, in 3D. Measured: its width on the sky, by interferometry, which with its distance gives its true size; and its surface temperature from its light.",
-   "img": "fomalhaut-2657fd51.jpg",
-   "tags": "73e7195befba"
+   "img": "fomalhaut-bb56d4fb.jpg",
+   "tags": "5d5b3fac75d1"
   },
   "pollux": {
    "key": "2:Pollux",
@@ -1095,8 +1095,8 @@
    },
    "name": "Pollux",
    "desc": "Star, among the stars near the Sun, in 3D. Measured: its width on the sky, by interferometry, which with its distance gives its true size; and its surface temperature from its light.",
-   "img": "pollux-b436935b.jpg",
-   "tags": "029cdf802b40"
+   "img": "pollux-760fbaa5.jpg",
+   "tags": "44f40bf8b15e"
   },
   "arcturus": {
    "key": "2:Arcturus",
@@ -1106,8 +1106,8 @@
    },
    "name": "Arcturus",
    "desc": "Star, among the stars near the Sun, in 3D. Measured: its width on the sky, by interferometry, which with its distance gives its true size; and its surface temperature from its light.",
-   "img": "arcturus-2596e32a.jpg",
-   "tags": "6b20c0571a97"
+   "img": "arcturus-724defe7.jpg",
+   "tags": "f6c042d11e77"
   },
   "capella": {
    "key": "2:Capella",
@@ -1117,8 +1117,8 @@
    },
    "name": "Capella",
    "desc": "Star, among the stars near the Sun, in 3D. Measured: its width on the sky, by interferometry, which with its distance gives its true size; and its surface temperature from its light.",
-   "img": "capella-8e12ce11.jpg",
-   "tags": "549cffce1c6c"
+   "img": "capella-5b2dc7fc.jpg",
+   "tags": "cc668ce3599a"
   },
   "castor": {
    "key": "2:Castor",
@@ -1128,8 +1128,8 @@
    },
    "name": "Castor",
    "desc": "Star, among the stars near the Sun, in 3D. Measured: its width on the sky, by interferometry, which with its distance gives its true size; and its surface temperature from its light.",
-   "img": "castor-64a73126.jpg",
-   "tags": "201325636b4d"
+   "img": "castor-455754ad.jpg",
+   "tags": "3bddc75af0bb"
   },
   "51-pegasi": {
    "key": "2:51 Pegasi",
@@ -1139,8 +1139,8 @@
    },
    "name": "51 Pegasi",
    "desc": "Star, among the stars near the Sun, in 3D. Measured: its width on the sky, by interferometry, which with its distance gives its true size; and its surface temperature from its light.",
-   "img": "51-pegasi-0cea9f0c.jpg",
-   "tags": "387cfb0ecf4d"
+   "img": "51-pegasi-4c68834c.jpg",
+   "tags": "b4cc27b74f21"
   },
   "aldebaran": {
    "key": "2:Aldebaran",
@@ -1150,8 +1150,8 @@
    },
    "name": "Aldebaran",
    "desc": "Star, among the stars near the Sun, in 3D. Measured: its width on the sky, by interferometry, which with its distance gives its true size; and its surface temperature from its light.",
-   "img": "aldebaran-26ff16fd.jpg",
-   "tags": "49ba2605d1c8"
+   "img": "aldebaran-6e56923e.jpg",
+   "tags": "0b64bc292265"
   },
   "regulus": {
    "key": "2:Regulus",
@@ -1161,8 +1161,8 @@
    },
    "name": "Regulus",
    "desc": "Star, among the stars near the Sun, in 3D. Measured: the star's outline, by interferometry, which shows it is squashed by its fast spin, and how the temperature changes from pole to equator.",
-   "img": "regulus-fd0d5d35.jpg",
-   "tags": "be2e80765036"
+   "img": "regulus-3e19c383.jpg",
+   "tags": "d7c005351aec"
   },
   "mizar": {
    "key": "2:Mizar",
@@ -1172,8 +1172,8 @@
    },
    "name": "Mizar",
    "desc": "Star, among the stars near the Sun, in 3D. Its size is worked out from its brightness and surface temperature (not measured directly), so it is less certain.",
-   "img": "mizar-be11d9e3.jpg",
-   "tags": "42116060c5bb"
+   "img": "mizar-28fb057b.jpg",
+   "tags": "bc8f624f9fe4"
   },
   "gacrux": {
    "key": "2:Gacrux",
@@ -1183,8 +1183,8 @@
    },
    "name": "Gacrux",
    "desc": "Star, among the stars near the Sun, in 3D. Its size is worked out from its brightness, colour and distance (not measured directly), so it is less certain; the surface temperature comes from its light.",
-   "img": "gacrux-82906c1a.jpg",
-   "tags": "269e797fb4da"
+   "img": "gacrux-fa1f7e34.jpg",
+   "tags": "d6fd5000e5cf"
   },
   "algol": {
    "key": "2:Algol",
@@ -1194,8 +1194,8 @@
    },
    "name": "Algol",
    "desc": "Star, among the stars near the Sun, in 3D. Measured: its width on the sky, by interferometry, which with its distance gives its true size; and its surface temperature from its light.",
-   "img": "algol-562d0042.jpg",
-   "tags": "efc124662e49"
+   "img": "algol-3e9a7278.jpg",
+   "tags": "571bc41abefd"
   },
   "dubhe": {
    "key": "2:Dubhe",
@@ -1205,8 +1205,8 @@
    },
    "name": "Dubhe",
    "desc": "Star, among the stars near the Sun, in 3D. Measured: its width on the sky, by interferometry, which with its distance gives its true size; and its surface temperature from its light.",
-   "img": "dubhe-39b6b585.jpg",
-   "tags": "1a19b6136a7f"
+   "img": "dubhe-bc00a23e.jpg",
+   "tags": "3e9ff9e6edfc"
   },
   "achernar": {
    "key": "2:Achernar",
@@ -1216,8 +1216,8 @@
    },
    "name": "Achernar",
    "desc": "Star, among the stars near the Sun, in 3D. Measured: the star's outline, by interferometry, which shows it is squashed by its fast spin, and how the temperature changes from pole to equator.",
-   "img": "achernar-14873deb.jpg",
-   "tags": "f83525e289e3"
+   "img": "achernar-63ff578c.jpg",
+   "tags": "b69a06b90af2"
   },
   "spica": {
    "key": "2:Spica",
@@ -1227,8 +1227,8 @@
    },
    "name": "Spica",
    "desc": "Star, among the stars near the Sun, in 3D. Measured: its width on the sky, by interferometry, which with its distance gives its true size; and its surface temperature from its light.",
-   "img": "spica-84876175.jpg",
-   "tags": "b504fd1e0955"
+   "img": "spica-b91db054.jpg",
+   "tags": "06cb99f7f841"
   },
   "mimosa": {
    "key": "2:Mimosa",
@@ -1238,8 +1238,8 @@
    },
    "name": "Mimosa",
    "desc": "Star, among the stars near the Sun, in 3D. Measured: its width on the sky, by interferometry, which with its distance gives its true size; and its surface temperature from its light.",
-   "img": "mimosa-ce29b0dd.jpg",
-   "tags": "8adbf241fc74"
+   "img": "mimosa-75cb62c8.jpg",
+   "tags": "d98d806544f0"
   },
   "mira": {
    "key": "2:Mira",
@@ -1260,8 +1260,8 @@
    },
    "name": "Canopus",
    "desc": "Star, among the stars near the Sun, in 3D. Measured: its width on the sky, by interferometry, which with its distance gives its true size; and its surface temperature from its light.",
-   "img": "canopus-1fd2293c.jpg",
-   "tags": "5229cd74a306"
+   "img": "canopus-7b273ff1.jpg",
+   "tags": "ca6d9d24a927"
   },
   "acrux": {
    "key": "2:Acrux",
@@ -1271,8 +1271,8 @@
    },
    "name": "Acrux",
    "desc": "Star, among the stars near the Sun, in 3D. Its size is worked out from its brightness and surface temperature (not measured directly), so it is less certain.",
-   "img": "acrux-b77caa8e.jpg",
-   "tags": "81d37fe39e04"
+   "img": "acrux-d790716c.jpg",
+   "tags": "83aa9bc80326"
   },
   "hadar": {
    "key": "2:Hadar",
@@ -1282,8 +1282,8 @@
    },
    "name": "Hadar",
    "desc": "Star, among the stars near the Sun, in 3D. Its size is worked out from its brightness and surface temperature (not measured directly), so it is less certain.",
-   "img": "hadar-93fb2b13.jpg",
-   "tags": "04165acc00f7"
+   "img": "hadar-7e5b67ac.jpg",
+   "tags": "69392f114721"
   },
   "alcyone": {
    "key": "2:Alcyone",
@@ -1293,8 +1293,8 @@
    },
    "name": "Alcyone",
    "desc": "Star, among the stars near the Sun, in 3D. Its size is worked out from its brightness, colour and distance (not measured directly), so it is less certain; the surface temperature comes from its light.",
-   "img": "alcyone-b875a0f2.jpg",
-   "tags": "15b11e206ece"
+   "img": "alcyone-d331564c.jpg",
+   "tags": "e8165a0af2b7"
   },
   "adhara": {
    "key": "2:Adhara",
@@ -1304,8 +1304,8 @@
    },
    "name": "Adhara",
    "desc": "Star, among the stars near the Sun, in 3D. Measured: its width on the sky, by interferometry, which with its distance gives its true size; and its surface temperature from its light.",
-   "img": "adhara-40311a93.jpg",
-   "tags": "359b0983b7f2"
+   "img": "adhara-956f0045.jpg",
+   "tags": "43ed36a4d281"
   },
   "polaris": {
    "key": "2:Polaris",
@@ -1315,8 +1315,8 @@
    },
    "name": "Polaris",
    "desc": "Star, among the stars near the Sun, in 3D. Measured: its width on the sky, by interferometry, which with its distance gives its true size; and its surface temperature from its light.",
-   "img": "polaris-08e5823b.jpg",
-   "tags": "1e50cf19d2ab"
+   "img": "polaris-608d627a.jpg",
+   "tags": "efeac7ef4bda"
   },
   "albireo": {
    "key": "2:Albireo",
@@ -1326,8 +1326,8 @@
    },
    "name": "Albireo",
    "desc": "Star, among the stars near the Sun, in 3D. Measured: its width on the sky, by interferometry, which with its distance gives its true size; and its surface temperature from its light.",
-   "img": "albireo-6fa7f8b6.jpg",
-   "tags": "a463531d3602"
+   "img": "albireo-7ed5c27f.jpg",
+   "tags": "de3b7215e5cc"
   },
   "betelgeuse": {
    "key": "2:Betelgeuse",
@@ -1337,8 +1337,8 @@
    },
    "name": "Betelgeuse",
    "desc": "Star, among the stars near the Sun, in 3D. Measured: its width on the sky, by interferometry, which with its distance gives its true size; and its surface temperature from its light.",
-   "img": "betelgeuse-53329aa0.jpg",
-   "tags": "802ee251dfac"
+   "img": "betelgeuse-188c276f.jpg",
+   "tags": "0ffeee3092c2"
   },
   "antares": {
    "key": "2:Antares",
@@ -1348,8 +1348,8 @@
    },
    "name": "Antares",
    "desc": "Star, among the stars near the Sun, in 3D. Measured: its width on the sky, by interferometry, which with its distance gives its true size; and its surface temperature from its light.",
-   "img": "antares-dd82ce48.jpg",
-   "tags": "379adeedf743"
+   "img": "antares-24701a31.jpg",
+   "tags": "8c89b1e3e4a5"
   },
   "shaula": {
    "key": "2:Shaula",
@@ -1359,8 +1359,8 @@
    },
    "name": "Shaula",
    "desc": "Star, among the stars near the Sun, in 3D. Its size is worked out from its brightness, colour and distance (not measured directly), so it is less certain; the surface temperature comes from its light.",
-   "img": "shaula-634807b8.jpg",
-   "tags": "1c7da9bdee3e"
+   "img": "shaula-aed2a8e0.jpg",
+   "tags": "8ff51515d291"
   },
   "rigel": {
    "key": "2:Rigel",
@@ -1370,8 +1370,8 @@
    },
    "name": "Rigel",
    "desc": "Star, among the stars near the Sun, in 3D. Measured: its width on the sky, by interferometry, which with its distance gives its true size; and its surface temperature from its light.",
-   "img": "rigel-c6c22034.jpg",
-   "tags": "ee6bab4e15e8"
+   "img": "rigel-dc8981cc.jpg",
+   "tags": "6856ef67c977"
   },
   "deneb": {
    "key": "2:Deneb",
@@ -1381,8 +1381,8 @@
    },
    "name": "Deneb",
    "desc": "Star, among the stars near the Sun, in 3D. Measured: its width on the sky, by interferometry, which with its distance gives its true size; and its surface temperature from its light.",
-   "img": "deneb-fb971c86.jpg",
-   "tags": "bf4e7f6dbddf"
+   "img": "deneb-f926cc25.jpg",
+   "tags": "64ccf7d9e8cd"
   },
   "alnilam": {
    "key": "2:Alnilam",
@@ -1403,8 +1403,8 @@
    },
    "name": "TRAPPIST-1",
    "desc": "Red dwarf star, too faint for the catalogue, among the stars near the Sun, in 3D. Its size comes from its planets' transits, which give the star's density, together with its mass.",
-   "img": "trappist-1-67109c45.jpg",
-   "tags": "4a7307d0190b"
+   "img": "trappist-1-ed6f30a2.jpg",
+   "tags": "e3074cad7611"
   },
   "thuban": {
    "key": "2:Thuban",
@@ -1414,8 +1414,8 @@
    },
    "name": "Thuban",
    "desc": "Star, among the stars near the Sun, in 3D. Distance comes from parallax measured by the Hipparcos satellite (HYG catalogue).",
-   "img": "thuban-70bfef0e.jpg",
-   "tags": "98f780bddb67"
+   "img": "thuban-3f429b1f.jpg",
+   "tags": "abdcbf262810"
   },
   "electra": {
    "key": "2:Electra",
@@ -1425,8 +1425,8 @@
    },
    "name": "Electra",
    "desc": "Star, among the stars near the Sun, in 3D. Distance comes from parallax measured by the Hipparcos satellite (HYG catalogue).",
-   "img": "electra-a1214a49.jpg",
-   "tags": "20ee310e256f"
+   "img": "electra-a52a5ff3.jpg",
+   "tags": "28e278e3546b"
   },
   "maia": {
    "key": "2:Maia",
@@ -1436,8 +1436,8 @@
    },
    "name": "Maia",
    "desc": "Star, among the stars near the Sun, in 3D. Distance comes from parallax measured by the Hipparcos satellite (HYG catalogue).",
-   "img": "maia-0df12d5f.jpg",
-   "tags": "d2ba80741f4e"
+   "img": "maia-f0086479.jpg",
+   "tags": "099b094c9400"
   },
   "merope": {
    "key": "2:Merope",
@@ -1447,8 +1447,8 @@
    },
    "name": "Merope",
    "desc": "Star, among the stars near the Sun, in 3D. Distance comes from parallax measured by the Hipparcos satellite (HYG catalogue).",
-   "img": "merope-b0d7dea3.jpg",
-   "tags": "3b6a425647c2"
+   "img": "merope-0e23924c.jpg",
+   "tags": "991e9bce49bc"
   },
   "taygeta": {
    "key": "2:Taygeta",
@@ -1458,8 +1458,8 @@
    },
    "name": "Taygeta",
    "desc": "Star, among the stars near the Sun, in 3D. Distance comes from parallax measured by the Hipparcos satellite (HYG catalogue).",
-   "img": "taygeta-bccbab5a.jpg",
-   "tags": "fd30993f48f8"
+   "img": "taygeta-f11ce4de.jpg",
+   "tags": "a21ee84890a8"
   },
   "pleione": {
    "key": "2:Pleione",
@@ -1469,8 +1469,8 @@
    },
    "name": "Pleione",
    "desc": "Star, among the stars near the Sun, in 3D. Distance comes from parallax measured by the Hipparcos satellite (HYG catalogue).",
-   "img": "pleione-0d931f10.jpg",
-   "tags": "7caef90d3e61"
+   "img": "pleione-9b99e16a.jpg",
+   "tags": "0cbfeb5008b1"
   },
   "celaeno": {
    "key": "2:Celaeno",
@@ -1480,8 +1480,8 @@
    },
    "name": "Celaeno",
    "desc": "Star, among the stars near the Sun, in 3D. Distance comes from parallax measured by the Hipparcos satellite (HYG catalogue).",
-   "img": "celaeno-109ba55b.jpg",
-   "tags": "37f06307a069"
+   "img": "celaeno-dd050213.jpg",
+   "tags": "fab5418c0c54"
   },
   "asterope": {
    "key": "2:Asterope",
@@ -1491,8 +1491,8 @@
    },
    "name": "Asterope",
    "desc": "Star, among the stars near the Sun, in 3D. Distance comes from parallax measured by the Hipparcos satellite (HYG catalogue).",
-   "img": "asterope-a2c718b9.jpg",
-   "tags": "451d18e34c7b"
+   "img": "asterope-961255ab.jpg",
+   "tags": "f0f18db13950"
   },
   "andromeda": {
    "key": "2:Andromeda",
@@ -1502,8 +1502,8 @@
    },
    "name": "Andromeda",
    "desc": "Constellation: the Chained Princess, among the stars near the Sun, in 3D. A constellation is a pattern seen from Earth.",
-   "img": "andromeda-6cd8e0be.jpg",
-   "tags": "4b1b12285ba0"
+   "img": "andromeda-418e2889.jpg",
+   "tags": "b752a4e4759c"
   },
   "aquarius": {
    "key": "2:Aquarius",
@@ -1513,8 +1513,8 @@
    },
    "name": "Aquarius",
    "desc": "Constellation of the zodiac: the Water Bearer, among the stars near the Sun, in 3D. A constellation is a pattern seen from Earth.",
-   "img": "aquarius-d71d7687.jpg",
-   "tags": "146d29406d9e"
+   "img": "aquarius-bd1e2a6b.jpg",
+   "tags": "77be9768c6e6"
   },
   "aquila": {
    "key": "2:Aquila",
@@ -1524,8 +1524,8 @@
    },
    "name": "Aquila",
    "desc": "Constellation: the Eagle, among the stars near the Sun, in 3D. A constellation is a pattern seen from Earth.",
-   "img": "aquila-df32ec80.jpg",
-   "tags": "4b264652b0fe"
+   "img": "aquila-6a91de1d.jpg",
+   "tags": "4771f5eed796"
   },
   "ara": {
    "key": "2:Ara",
@@ -1535,8 +1535,8 @@
    },
    "name": "Ara",
    "desc": "Constellation: the Altar, among the stars near the Sun, in 3D. A constellation is a pattern seen from Earth.",
-   "img": "ara-feb44b48.jpg",
-   "tags": "9e561e4efc34"
+   "img": "ara-c11c2bb6.jpg",
+   "tags": "6e12761d7406"
   },
   "aries": {
    "key": "2:Aries",
@@ -1546,8 +1546,8 @@
    },
    "name": "Aries",
    "desc": "Constellation of the zodiac: the Ram, among the stars near the Sun, in 3D. A constellation is a pattern seen from Earth.",
-   "img": "aries-8046c0e7.jpg",
-   "tags": "5c114f36a35b"
+   "img": "aries-fcabf422.jpg",
+   "tags": "a4d15bf8fb48"
   },
   "auriga": {
    "key": "2:Auriga",
@@ -1557,8 +1557,8 @@
    },
    "name": "Auriga",
    "desc": "Constellation: the Charioteer, among the stars near the Sun, in 3D. A constellation is a pattern seen from Earth.",
-   "img": "auriga-82313f62.jpg",
-   "tags": "90934405bf9b"
+   "img": "auriga-340eecc2.jpg",
+   "tags": "1de6ce300bea"
   },
   "bootes": {
    "key": "2:Bootes",
@@ -1568,8 +1568,8 @@
    },
    "name": "Bootes",
    "desc": "Constellation: the Herdsman, among the stars near the Sun, in 3D. A constellation is a pattern seen from Earth.",
-   "img": "bootes-467e592e.jpg",
-   "tags": "4b7823db6fcc"
+   "img": "bootes-b23595be.jpg",
+   "tags": "bf17e46d68bc"
   },
   "cancer": {
    "key": "2:Cancer",
@@ -1579,8 +1579,8 @@
    },
    "name": "Cancer",
    "desc": "Constellation of the zodiac: the Crab, among the stars near the Sun, in 3D. A constellation is a pattern seen from Earth.",
-   "img": "cancer-36629587.jpg",
-   "tags": "cd7a990f176a"
+   "img": "cancer-618773a9.jpg",
+   "tags": "2f03a2c9dc51"
   },
   "canis-major": {
    "key": "2:Canis Major",
@@ -1590,8 +1590,8 @@
    },
    "name": "Canis Major",
    "desc": "Constellation: the Great Dog, among the stars near the Sun, in 3D. A constellation is a pattern seen from Earth.",
-   "img": "canis-major-8cf7f4d1.jpg",
-   "tags": "7a3434009768"
+   "img": "canis-major-02e4c37e.jpg",
+   "tags": "8a0449a67561"
   },
   "canis-minor": {
    "key": "2:Canis Minor",
@@ -1601,8 +1601,8 @@
    },
    "name": "Canis Minor",
    "desc": "Constellation: the Little Dog, among the stars near the Sun, in 3D. A constellation is a pattern seen from Earth.",
-   "img": "canis-minor-b742c665.jpg",
-   "tags": "b05a61751858"
+   "img": "canis-minor-d5a95b79.jpg",
+   "tags": "2d1af8d7a642"
   },
   "capricornus": {
    "key": "2:Capricornus",
@@ -1612,8 +1612,8 @@
    },
    "name": "Capricornus",
    "desc": "Constellation of the zodiac: the Sea Goat, among the stars near the Sun, in 3D. A constellation is a pattern seen from Earth.",
-   "img": "capricornus-d979eed6.jpg",
-   "tags": "8b955ea632db"
+   "img": "capricornus-f3794640.jpg",
+   "tags": "81ce5e9a314f"
   },
   "cassiopeia": {
    "key": "2:Cassiopeia",
@@ -1623,8 +1623,8 @@
    },
    "name": "Cassiopeia",
    "desc": "Constellation: the Queen, among the stars near the Sun, in 3D. A constellation is a pattern seen from Earth.",
-   "img": "cassiopeia-db665c54.jpg",
-   "tags": "9018bb7ae5ae"
+   "img": "cassiopeia-80aeddaf.jpg",
+   "tags": "2b19b6dcd6b5"
   },
   "centaurus": {
    "key": "2:Centaurus",
@@ -1634,8 +1634,8 @@
    },
    "name": "Centaurus",
    "desc": "Constellation: the Centaur, among the stars near the Sun, in 3D. A constellation is a pattern seen from Earth.",
-   "img": "centaurus-6d51fb48.jpg",
-   "tags": "e41e465337ee"
+   "img": "centaurus-c0dfac69.jpg",
+   "tags": "cbf0e08c4ffb"
   },
   "cepheus": {
    "key": "2:Cepheus",
@@ -1645,8 +1645,8 @@
    },
    "name": "Cepheus",
    "desc": "Constellation: the King, among the stars near the Sun, in 3D. A constellation is a pattern seen from Earth.",
-   "img": "cepheus-15220622.jpg",
-   "tags": "9e049b242a47"
+   "img": "cepheus-38475779.jpg",
+   "tags": "cb9410dec905"
   },
   "cetus": {
    "key": "2:Cetus",
@@ -1656,8 +1656,8 @@
    },
    "name": "Cetus",
    "desc": "Constellation: the Sea Monster, among the stars near the Sun, in 3D. A constellation is a pattern seen from Earth.",
-   "img": "cetus-3bbd2bf6.jpg",
-   "tags": "c0ace2809c54"
+   "img": "cetus-0c4b41c4.jpg",
+   "tags": "ff5760733e9e"
   },
   "corona-australis": {
    "key": "2:Corona Australis",
@@ -1667,8 +1667,8 @@
    },
    "name": "Corona Australis",
    "desc": "Constellation: the Southern Crown, among the stars near the Sun, in 3D. A constellation is a pattern seen from Earth.",
-   "img": "corona-australis-6ac19fd5.jpg",
-   "tags": "700d3592cf56"
+   "img": "corona-australis-125ee20c.jpg",
+   "tags": "4e3eb69b1e7d"
   },
   "corona-borealis": {
    "key": "2:Corona Borealis",
@@ -1678,8 +1678,8 @@
    },
    "name": "Corona Borealis",
    "desc": "Constellation: the Northern Crown, among the stars near the Sun, in 3D. A constellation is a pattern seen from Earth.",
-   "img": "corona-borealis-2dd5a053.jpg",
-   "tags": "eda6ef29255f"
+   "img": "corona-borealis-7d40d332.jpg",
+   "tags": "9b89e30ecc3e"
   },
   "corvus": {
    "key": "2:Corvus",
@@ -1689,8 +1689,8 @@
    },
    "name": "Corvus",
    "desc": "Constellation: the Crow, among the stars near the Sun, in 3D. A constellation is a pattern seen from Earth.",
-   "img": "corvus-5a9cc1c8.jpg",
-   "tags": "9b4e7fecb412"
+   "img": "corvus-f72b69bd.jpg",
+   "tags": "53c30fc3b5b3"
   },
   "crater": {
    "key": "2:Crater",
@@ -1700,8 +1700,8 @@
    },
    "name": "Crater",
    "desc": "Constellation: the Cup, among the stars near the Sun, in 3D. A constellation is a pattern seen from Earth.",
-   "img": "crater-f4efa584.jpg",
-   "tags": "9427da50c676"
+   "img": "crater-c6938501.jpg",
+   "tags": "e33453a429fb"
   },
   "cygnus": {
    "key": "2:Cygnus",
@@ -1711,8 +1711,8 @@
    },
    "name": "Cygnus",
    "desc": "Constellation: the Swan, among the stars near the Sun, in 3D. A constellation is a pattern seen from Earth.",
-   "img": "cygnus-3f2aa26a.jpg",
-   "tags": "ce0ce259402a"
+   "img": "cygnus-026495ac.jpg",
+   "tags": "3cd5fecadd3e"
   },
   "delphinus": {
    "key": "2:Delphinus",
@@ -1722,8 +1722,8 @@
    },
    "name": "Delphinus",
    "desc": "Constellation: the Dolphin, among the stars near the Sun, in 3D. A constellation is a pattern seen from Earth.",
-   "img": "delphinus-ac76b61a.jpg",
-   "tags": "e477fbf2ae81"
+   "img": "delphinus-cb5f18a2.jpg",
+   "tags": "a2c57bb732c0"
   },
   "draco": {
    "key": "2:Draco",
@@ -1733,8 +1733,8 @@
    },
    "name": "Draco",
    "desc": "Constellation: the Dragon, among the stars near the Sun, in 3D. A constellation is a pattern seen from Earth.",
-   "img": "draco-19bac279.jpg",
-   "tags": "4917270f77a5"
+   "img": "draco-74db6e18.jpg",
+   "tags": "71d836c214e5"
   },
   "equuleus": {
    "key": "2:Equuleus",
@@ -1744,8 +1744,8 @@
    },
    "name": "Equuleus",
    "desc": "Constellation: the Little Horse, among the stars near the Sun, in 3D. A constellation is a pattern seen from Earth.",
-   "img": "equuleus-c0c328a0.jpg",
-   "tags": "09e7fc5d668a"
+   "img": "equuleus-e87e605c.jpg",
+   "tags": "58a7ff47a647"
   },
   "eridanus": {
    "key": "2:Eridanus",
@@ -1755,8 +1755,8 @@
    },
    "name": "Eridanus",
    "desc": "Constellation: the River, among the stars near the Sun, in 3D. A constellation is a pattern seen from Earth.",
-   "img": "eridanus-e2a35381.jpg",
-   "tags": "fa938dd72c26"
+   "img": "eridanus-dd37a35f.jpg",
+   "tags": "297b3adcdde5"
   },
   "gemini": {
    "key": "2:Gemini",
@@ -1766,8 +1766,8 @@
    },
    "name": "Gemini",
    "desc": "Constellation of the zodiac: the Twins, among the stars near the Sun, in 3D. A constellation is a pattern seen from Earth.",
-   "img": "gemini-55269288.jpg",
-   "tags": "29c250c1a42b"
+   "img": "gemini-5a60dc84.jpg",
+   "tags": "4301aa9863a3"
   },
   "hercules": {
    "key": "2:Hercules",
@@ -1777,8 +1777,8 @@
    },
    "name": "Hercules",
    "desc": "Constellation: Hercules (the Kneeler), among the stars near the Sun, in 3D. A constellation is a pattern seen from Earth.",
-   "img": "hercules-2b3d4f30.jpg",
-   "tags": "160d4fd57b39"
+   "img": "hercules-eb012a39.jpg",
+   "tags": "a508b36cce33"
   },
   "hydra": {
    "key": "2:Hydra",
@@ -1788,8 +1788,8 @@
    },
    "name": "Hydra",
    "desc": "Constellation: the Water Snake, among the stars near the Sun, in 3D. A constellation is a pattern seen from Earth.",
-   "img": "hydra-cdda7338.jpg",
-   "tags": "2f6487a0f5f1"
+   "img": "hydra-c933e7c3.jpg",
+   "tags": "df94384fd0a1"
   },
   "leo": {
    "key": "2:Leo",
@@ -1799,8 +1799,8 @@
    },
    "name": "Leo",
    "desc": "Constellation of the zodiac: the Lion, among the stars near the Sun, in 3D. A constellation is a pattern seen from Earth.",
-   "img": "leo-f72fcec5.jpg",
-   "tags": "fc809a98dc7a"
+   "img": "leo-bac39806.jpg",
+   "tags": "b89386620d9d"
   },
   "lepus": {
    "key": "2:Lepus",
@@ -1810,8 +1810,8 @@
    },
    "name": "Lepus",
    "desc": "Constellation: the Hare, among the stars near the Sun, in 3D. A constellation is a pattern seen from Earth.",
-   "img": "lepus-273ac0f0.jpg",
-   "tags": "729b7583741e"
+   "img": "lepus-888195f6.jpg",
+   "tags": "c893bfea99b8"
   },
   "libra": {
    "key": "2:Libra",
@@ -1821,8 +1821,8 @@
    },
    "name": "Libra",
    "desc": "Constellation of the zodiac: the Scales, among the stars near the Sun, in 3D. A constellation is a pattern seen from Earth.",
-   "img": "libra-e2598020.jpg",
-   "tags": "ba5639dbfaf2"
+   "img": "libra-7a1b430f.jpg",
+   "tags": "39b08e749b5e"
   },
   "lupus": {
    "key": "2:Lupus",
@@ -1832,8 +1832,8 @@
    },
    "name": "Lupus",
    "desc": "Constellation: the Wolf, among the stars near the Sun, in 3D. A constellation is a pattern seen from Earth.",
-   "img": "lupus-b09e0d29.jpg",
-   "tags": "4d633fe8908c"
+   "img": "lupus-70091a98.jpg",
+   "tags": "525b045ef6f8"
   },
   "lyra": {
    "key": "2:Lyra",
@@ -1843,8 +1843,8 @@
    },
    "name": "Lyra",
    "desc": "Constellation: the Lyre, among the stars near the Sun, in 3D. A constellation is a pattern seen from Earth.",
-   "img": "lyra-5c97f31c.jpg",
-   "tags": "64d40aa12ada"
+   "img": "lyra-43d01b35.jpg",
+   "tags": "8e1bfc80dadf"
   },
   "ophiuchus": {
    "key": "2:Ophiuchus",
@@ -1854,8 +1854,8 @@
    },
    "name": "Ophiuchus",
    "desc": "Constellation: the Serpent Bearer, among the stars near the Sun, in 3D. A constellation is a pattern seen from Earth.",
-   "img": "ophiuchus-d18e6b6b.jpg",
-   "tags": "161c1d611479"
+   "img": "ophiuchus-7f58e617.jpg",
+   "tags": "a36a486ee8d0"
   },
   "orion": {
    "key": "2:Orion",
@@ -1865,8 +1865,8 @@
    },
    "name": "Orion",
    "desc": "Constellation: the Hunter, among the stars near the Sun, in 3D. A constellation is a pattern seen from Earth.",
-   "img": "orion-726d58f1.jpg",
-   "tags": "aa74b815cc97"
+   "img": "orion-4e663aaf.jpg",
+   "tags": "b15e5b314311"
   },
   "pegasus": {
    "key": "2:Pegasus",
@@ -1876,8 +1876,8 @@
    },
    "name": "Pegasus",
    "desc": "Constellation: the Winged Horse, among the stars near the Sun, in 3D. A constellation is a pattern seen from Earth.",
-   "img": "pegasus-b583dd0a.jpg",
-   "tags": "9de05ee85d72"
+   "img": "pegasus-6c77538c.jpg",
+   "tags": "54570ba53c9d"
   },
   "perseus": {
    "key": "2:Perseus",
@@ -1887,8 +1887,8 @@
    },
    "name": "Perseus",
    "desc": "Constellation: Perseus, among the stars near the Sun, in 3D. A constellation is a pattern seen from Earth.",
-   "img": "perseus-33a6ff57.jpg",
-   "tags": "c7426262426c"
+   "img": "perseus-72d38b02.jpg",
+   "tags": "25e23ff2a4cf"
   },
   "piscis-austrinus": {
    "key": "2:Piscis Austrinus",
@@ -1898,8 +1898,8 @@
    },
    "name": "Piscis Austrinus",
    "desc": "Constellation: the Southern Fish, among the stars near the Sun, in 3D. A constellation is a pattern seen from Earth.",
-   "img": "piscis-austrinus-020a86c6.jpg",
-   "tags": "aca59d43d0b6"
+   "img": "piscis-austrinus-0d95f573.jpg",
+   "tags": "3b3495d3633a"
   },
   "pisces": {
    "key": "2:Pisces",
@@ -1909,8 +1909,8 @@
    },
    "name": "Pisces",
    "desc": "Constellation of the zodiac: the Fishes, among the stars near the Sun, in 3D. A constellation is a pattern seen from Earth.",
-   "img": "pisces-2c064cac.jpg",
-   "tags": "8e2bb69212b0"
+   "img": "pisces-3cbd62d5.jpg",
+   "tags": "4e2bcec50589"
   },
   "sagitta": {
    "key": "2:Sagitta",
@@ -1920,8 +1920,8 @@
    },
    "name": "Sagitta",
    "desc": "Constellation: the Arrow, among the stars near the Sun, in 3D. A constellation is a pattern seen from Earth.",
-   "img": "sagitta-df0393b1.jpg",
-   "tags": "d94c730809c9"
+   "img": "sagitta-25993005.jpg",
+   "tags": "6c8de2235e9e"
   },
   "sagittarius": {
    "key": "2:Sagittarius",
@@ -1931,8 +1931,8 @@
    },
    "name": "Sagittarius",
    "desc": "Constellation of the zodiac: the Archer, among the stars near the Sun, in 3D. A constellation is a pattern seen from Earth.",
-   "img": "sagittarius-4c58374f.jpg",
-   "tags": "721787ebacd4"
+   "img": "sagittarius-80e6fd09.jpg",
+   "tags": "09278300d131"
   },
   "scorpius": {
    "key": "2:Scorpius",
@@ -1942,8 +1942,8 @@
    },
    "name": "Scorpius",
    "desc": "Constellation of the zodiac: the Scorpion, among the stars near the Sun, in 3D. A constellation is a pattern seen from Earth.",
-   "img": "scorpius-ea40cb2e.jpg",
-   "tags": "172fa1b6169f"
+   "img": "scorpius-02d741cf.jpg",
+   "tags": "f0909ed932b5"
   },
   "serpens": {
    "key": "2:Serpens",
@@ -1953,8 +1953,8 @@
    },
    "name": "Serpens",
    "desc": "Constellation: the Serpent, among the stars near the Sun, in 3D. A constellation is a pattern seen from Earth.",
-   "img": "serpens-6f304b9c.jpg",
-   "tags": "0eadf4370733"
+   "img": "serpens-decce2c9.jpg",
+   "tags": "e6413371430c"
   },
   "taurus": {
    "key": "2:Taurus",
@@ -1964,8 +1964,8 @@
    },
    "name": "Taurus",
    "desc": "Constellation of the zodiac: the Bull, among the stars near the Sun, in 3D. A constellation is a pattern seen from Earth.",
-   "img": "taurus-d422ede7.jpg",
-   "tags": "7ddc5bae2022"
+   "img": "taurus-d13d7b20.jpg",
+   "tags": "62644a870be1"
   },
   "triangulum": {
    "key": "2:Triangulum",
@@ -1975,8 +1975,8 @@
    },
    "name": "Triangulum",
    "desc": "Constellation: the Triangle, among the stars near the Sun, in 3D. A constellation is a pattern seen from Earth.",
-   "img": "triangulum-135345f6.jpg",
-   "tags": "4a7897126f2e"
+   "img": "triangulum-9eddfdad.jpg",
+   "tags": "809cda90e651"
   },
   "ursa-major": {
    "key": "2:Ursa Major",
@@ -1986,8 +1986,8 @@
    },
    "name": "Ursa Major",
    "desc": "Constellation: the Great Bear, among the stars near the Sun, in 3D. A constellation is a pattern seen from Earth.",
-   "img": "ursa-major-f01cb0d9.jpg",
-   "tags": "5c28417e5391"
+   "img": "ursa-major-ea138b79.jpg",
+   "tags": "c3c1fc50dc44"
   },
   "ursa-minor": {
    "key": "2:Ursa Minor",
@@ -1997,8 +1997,8 @@
    },
    "name": "Ursa Minor",
    "desc": "Constellation: the Little Bear, among the stars near the Sun, in 3D. A constellation is a pattern seen from Earth.",
-   "img": "ursa-minor-2fa91ce4.jpg",
-   "tags": "41a4c9b8339d"
+   "img": "ursa-minor-27360464.jpg",
+   "tags": "c791b5aae2e4"
   },
   "virgo": {
    "key": "2:Virgo",
@@ -2008,8 +2008,8 @@
    },
    "name": "Virgo",
    "desc": "Constellation of the zodiac: the Maiden, among the stars near the Sun, in 3D. A constellation is a pattern seen from Earth.",
-   "img": "virgo-94158fa7.jpg",
-   "tags": "69a20e5e4505"
+   "img": "virgo-4c0b381b.jpg",
+   "tags": "905fd6f3d8fd"
   },
   "crux": {
    "key": "2:Crux",
@@ -2019,8 +2019,8 @@
    },
    "name": "Crux",
    "desc": "Constellation: the Southern Cross, among the stars near the Sun, in 3D. A constellation is a pattern seen from Earth.",
-   "img": "crux-d8a6c81b.jpg",
-   "tags": "184df825ab4e"
+   "img": "crux-697cd109.jpg",
+   "tags": "36e8211d51cf"
   },
   "argo-navis": {
    "key": "2:Argo Navis",
@@ -2030,8 +2030,8 @@
    },
    "name": "Argo Navis",
    "desc": "Constellation of Ptolemy, now split in three: the Ship Argo, among the stars near the Sun, in 3D. A constellation is a pattern seen from Earth.",
-   "img": "argo-navis-92ab3ec4.jpg",
-   "tags": "1d38a58321b3"
+   "img": "argo-navis-eb416b73.jpg",
+   "tags": "6c798935d835"
   },
   "big-dipper": {
    "key": "2:Big Dipper",
@@ -2041,8 +2041,8 @@
    },
    "name": "Big Dipper",
    "desc": "Star pattern in Ursa Major, among the stars near the Sun, in 3D. An asterism is a well-known pattern that is not one of the 88 official constellations.",
-   "img": "big-dipper-8d925a6c.jpg",
-   "tags": "bd5947bfc8e1"
+   "img": "big-dipper-8aa3066f.jpg",
+   "tags": "c8f0b901b6fe"
   },
   "orions-belt": {
    "key": "2:Orion's Belt",
@@ -2052,8 +2052,8 @@
    },
    "name": "Orion's Belt",
    "desc": "Star pattern in Orion, among the stars near the Sun, in 3D. An asterism is a well-known pattern that is not one of the 88 official constellations.",
-   "img": "orions-belt-eeddcd89.jpg",
-   "tags": "70ccf1301d55"
+   "img": "orions-belt-186a6d01.jpg",
+   "tags": "ea89d93d9e9c"
   },
   "summer-triangle": {
    "key": "2:Summer Triangle",
@@ -2063,8 +2063,8 @@
    },
    "name": "Summer Triangle",
    "desc": "Star pattern in Lyra, Cygnus and Aquila, among the stars near the Sun, in 3D. An asterism is a well-known pattern that is not one of the 88 official constellations.",
-   "img": "summer-triangle-d554bbca.jpg",
-   "tags": "286c8c3e7ca6"
+   "img": "summer-triangle-48bd1309.jpg",
+   "tags": "02346ee87080"
   },
   "winter-hexagon": {
    "key": "2:Winter Hexagon",
@@ -2074,8 +2074,8 @@
    },
    "name": "Winter Hexagon",
    "desc": "Star pattern in Canis Major, Canis Minor, Gemini, Auriga, Taurus and Orion, among the stars near the Sun, in 3D. An asterism is a well-known pattern that is not one of the 88 official constellations.",
-   "img": "winter-hexagon-b7edbfb0.jpg",
-   "tags": "2284d85aa4ca"
+   "img": "winter-hexagon-9d632e4d.jpg",
+   "tags": "d64970ecaa0b"
   },
   "great-square-of-pegasus": {
    "key": "2:Great Square of Pegasus",
@@ -2085,8 +2085,8 @@
    },
    "name": "Great Square of Pegasus",
    "desc": "Star pattern in Pegasus and Andromeda, among the stars near the Sun, in 3D. An asterism is a well-known pattern that is not one of the 88 official constellations.",
-   "img": "great-square-of-pegasus-9532f89a.jpg",
-   "tags": "f0b65127fcce"
+   "img": "great-square-of-pegasus-cd9a9ade.jpg",
+   "tags": "890a41f85604"
   },
   "teapot": {
    "key": "2:Teapot",
@@ -2096,8 +2096,8 @@
    },
    "name": "Teapot",
    "desc": "Star pattern in Sagittarius, among the stars near the Sun, in 3D. An asterism is a well-known pattern that is not one of the 88 official constellations.",
-   "img": "teapot-979de219.jpg",
-   "tags": "20118feba817"
+   "img": "teapot-51899b82.jpg",
+   "tags": "51afeedbedd7"
   },
   "sickle": {
    "key": "2:Sickle",
@@ -2107,8 +2107,8 @@
    },
    "name": "Sickle",
    "desc": "Star pattern in Leo, among the stars near the Sun, in 3D. An asterism is a well-known pattern that is not one of the 88 official constellations.",
-   "img": "sickle-562e0c3c.jpg",
-   "tags": "697394b85b4a"
+   "img": "sickle-38268df5.jpg",
+   "tags": "18c5ccbed883"
   },
   "northern-cross": {
    "key": "2:Northern Cross",
@@ -2118,8 +2118,8 @@
    },
    "name": "Northern Cross",
    "desc": "Star pattern in Cygnus, among the stars near the Sun, in 3D. An asterism is a well-known pattern that is not one of the 88 official constellations.",
-   "img": "northern-cross-f93b7c31.jpg",
-   "tags": "fb8a44955f4a"
+   "img": "northern-cross-08dc33b2.jpg",
+   "tags": "f2dbe1466af7"
   },
   "southern-cross": {
    "key": "2:Southern Cross",
@@ -2129,8 +2129,8 @@
    },
    "name": "Southern Cross",
    "desc": "Star pattern in Crux, among the stars near the Sun, in 3D. An asterism is a well-known pattern that is not one of the 88 official constellations.",
-   "img": "southern-cross-a7b7a6b9.jpg",
-   "tags": "4483509c870a"
+   "img": "southern-cross-64768e20.jpg",
+   "tags": "3795ac0ff9db"
   },
   "pleiades-m45": {
    "key": "2:Pleiades (M45)",
@@ -2140,8 +2140,8 @@
    },
    "name": "Pleiades (M45)",
    "desc": "Star cluster: stars born together, among the stars near the Sun, in 3D. The 0.9-metre telescope on Kitt Peak, Arizona, took this.",
-   "img": "pleiades-m45-17594c1d.jpg",
-   "tags": "ba696ca74a5a"
+   "img": "pleiades-m45-251533f9.jpg",
+   "tags": "f51f4efb47ab"
   },
   "hyades": {
    "key": "2:Hyades",
@@ -2151,8 +2151,8 @@
    },
    "name": "Hyades",
    "desc": "Star cluster: stars born together, among the stars near the Sun, in 3D. This wide view was made from Digitized Sky Survey 2 photographs.",
-   "img": "hyades-e9e5d888.jpg",
-   "tags": "3af6511a5401"
+   "img": "hyades-796f42d9.jpg",
+   "tags": "b82714c267b2"
   },
   "zodiac": {
    "key": "2:Zodiac",
@@ -2162,8 +2162,8 @@
    },
    "name": "Zodiac",
    "desc": "The band of sky the Sun, Moon and planets cross, among the stars near the Sun, in 3D. The planets orbit in nearly one plane, so from Earth the Sun, Moon and planets all cross the same band of stars.",
-   "img": "zodiac-6f5079de.jpg",
-   "tags": "b34a610683a6"
+   "img": "zodiac-cd8ebd14.jpg",
+   "tags": "8cfbe9ee02e6"
   },
   "teegardens-star": {
    "key": "2:Teegarden's Star",
@@ -2173,8 +2173,8 @@
    },
    "name": "Teegarden's Star",
    "desc": "Star with 3 known planets, among the stars near the Sun, in 3D. Its size comes from fitting models of stars to its light and distance, as listed in the NASA Exoplanet Archive; it was not measured…",
-   "img": "teegardens-star-ada82afb.jpg",
-   "tags": "24bb27deea12"
+   "img": "teegardens-star-a3a8db69.jpg",
+   "tags": "6d422cc5d386"
   },
   "55-cnc": {
    "key": "2:55 Cnc",
@@ -2184,8 +2184,8 @@
    },
    "name": "55 Cnc",
    "desc": "Star with 7 known planets, among the stars near the Sun, in 3D. Measured: its width on the sky, by interferometry, which with its distance gives its true size; and its surface temperature from its…",
-   "img": "55-cnc-ac189107.jpg",
-   "tags": "d682757193d7"
+   "img": "55-cnc-ce20dd15.jpg",
+   "tags": "4325562b1b73"
   },
   "bet-pic": {
    "key": "2:bet Pic",
@@ -2195,8 +2195,8 @@
    },
    "name": "bet Pic",
    "desc": "Star with 3 known planets, among the stars near the Sun, in 3D. Its size is worked out from its brightness, colour and distance (not measured directly), so it is less certain; the surface…",
-   "img": "bet-pic-a0a03279.jpg",
-   "tags": "9c3328dcf068"
+   "img": "bet-pic-15dbf226.jpg",
+   "tags": "f3378006a199"
   },
   "toi-700": {
    "key": "2:TOI-700",
@@ -2206,8 +2206,8 @@
    },
    "name": "TOI-700",
    "desc": "Star with 4 known planets, among the stars near the Sun, in 3D. Its size comes from fitting models of stars to its light and distance, as listed in the NASA Exoplanet Archive; it was not measured…",
-   "img": "toi-700-3aacf2c0.jpg",
-   "tags": "a31ff7a320b2"
+   "img": "toi-700-7cbb8440.jpg",
+   "tags": "c2be0002d0b8"
   },
   "k2-18": {
    "key": "2:K2-18",
@@ -2217,8 +2217,8 @@
    },
    "name": "K2-18",
    "desc": "Star with 2 known planets, among the stars near the Sun, in 3D. Its size comes from fitting models of stars to its light and distance, as listed in the NASA Exoplanet Archive; it was not measured…",
-   "img": "k2-18-abcb1f42.jpg",
-   "tags": "63869e4df253"
+   "img": "k2-18-2febed8e.jpg",
+   "tags": "0f8ae4886c98"
   },
   "hr-8799": {
    "key": "2:HR 8799",
@@ -2228,8 +2228,8 @@
    },
    "name": "HR 8799",
    "desc": "Star with 4 known planets, among the stars near the Sun, in 3D. Measured: its width on the sky, by interferometry, which with its distance gives its true size; and its surface temperature from its…",
-   "img": "hr-8799-f4057470.jpg",
-   "tags": "331d595cde38"
+   "img": "hr-8799-aee2eee0.jpg",
+   "tags": "97bde0fa9e56"
   },
   "hd-209458": {
    "key": "2:HD 209458",
@@ -2239,8 +2239,8 @@
    },
    "name": "HD 209458",
    "desc": "Star with 1 known planet, among the stars near the Sun, in 3D. Measured: its width on the sky, by interferometry, which with its distance gives its true size; and its surface temperature from its…",
-   "img": "hd-209458-47137ccf.jpg",
-   "tags": "f71dc75383de"
+   "img": "hd-209458-f73efa3a.jpg",
+   "tags": "34678a0a8eaf"
   },
   "kepler-16": {
    "key": "2:Kepler-16",
@@ -2250,8 +2250,8 @@
    },
    "name": "Kepler-16",
    "desc": "Star with 1 known planet, among the stars near the Sun, in 3D. Its size comes from its eclipses: how long its companion takes to cross it, with the speed of the orbit.",
-   "img": "kepler-16-da7f02f1.jpg",
-   "tags": "755e866f6ec1"
+   "img": "kepler-16-141fa000.jpg",
+   "tags": "cd22ecdb1a44"
   },
   "pds-70": {
    "key": "2:PDS 70",
@@ -2261,8 +2261,8 @@
    },
    "name": "PDS 70",
    "desc": "Star with 3 known planets, among the stars near the Sun, in 3D. Its size comes from fitting models of stars to its light and distance, as listed in the NASA Exoplanet Archive; it was not measured…",
-   "img": "pds-70-92913bb1.jpg",
-   "tags": "c0a7a7bc73c3"
+   "img": "pds-70-bc6e4e0f.jpg",
+   "tags": "12b2a74c5971"
   },
   "kepler-186": {
    "key": "2:Kepler-186",
@@ -2272,8 +2272,8 @@
    },
    "name": "Kepler-186",
    "desc": "Star with 5 known planets, among the stars near the Sun, in 3D. Its size comes from fitting models of stars to its light and distance, as listed in the NASA Exoplanet Archive; it was not measured…",
-   "img": "kepler-186-59985eb9.jpg",
-   "tags": "982a37b85a8e"
+   "img": "kepler-186-792c9d54.jpg",
+   "tags": "1c81fb97b1fa"
   },
   "kepler-22": {
    "key": "2:Kepler-22",
@@ -2283,8 +2283,8 @@
    },
    "name": "Kepler-22",
    "desc": "Star with 1 known planet, among the stars near the Sun, in 3D. Its size comes from fitting models of stars to its light and distance, as listed in the NASA Exoplanet Archive; it was not measured…",
-   "img": "kepler-22-0b5371f0.jpg",
-   "tags": "c13f127f1dbc"
+   "img": "kepler-22-cb166e29.jpg",
+   "tags": "fb5ba9772dd7"
   },
   "wasp-39": {
    "key": "2:WASP-39",
@@ -2294,8 +2294,8 @@
    },
    "name": "WASP-39",
    "desc": "Star with 1 known planet, among the stars near the Sun, in 3D. Its size comes from fitting models of stars to its light and distance, as listed in the NASA Exoplanet Archive; it was not measured…",
-   "img": "wasp-39-5847d292.jpg",
-   "tags": "4098a08a1bd3"
+   "img": "wasp-39-a2cd0e5c.jpg",
+   "tags": "5b22033035ae"
   },
   "kepler-452": {
    "key": "2:Kepler-452",
@@ -2305,8 +2305,8 @@
    },
    "name": "Kepler-452",
    "desc": "Star with 1 known planet, among the stars near the Sun, in 3D. Its size comes from fitting models of stars to its light and distance, as listed in the NASA Exoplanet Archive; it was not measured…",
-   "img": "kepler-452-4b75daee.jpg",
-   "tags": "1672cc23b549"
+   "img": "kepler-452-154a502e.jpg",
+   "tags": "04195a58ade3"
   },
   "psr-b1257-12": {
    "key": "2:PSR B1257+12",
@@ -2316,8 +2316,8 @@
    },
    "name": "PSR B1257+12",
    "desc": "Star with 3 known planets, among the stars near the Sun, in 3D. First exoplanets ever confirmed (1992), orbiting a dead star (pulsar).",
-   "img": "psr-b1257-12-91ab2d0c.jpg",
-   "tags": "caed45b32b82"
+   "img": "psr-b1257-12-48d525c6.jpg",
+   "tags": "33d79c47daa1"
   },
   "kepler-90": {
    "key": "2:Kepler-90",
@@ -2338,8 +2338,8 @@
    },
    "name": "70 Ophiuchi",
    "desc": "Double star, among the stars near the Sun, in 3D. Its size is worked out from its brightness and surface temperature (not measured directly), so it is less certain.",
-   "img": "70-ophiuchi-8136ea5d.jpg",
-   "tags": "026d5179c5ed"
+   "img": "70-ophiuchi-52006978.jpg",
+   "tags": "e378778b7845"
   },
   "xi-ursae-majoris": {
    "key": "2:xi Ursae Majoris",
@@ -2349,8 +2349,8 @@
    },
    "name": "xi Ursae Majoris",
    "desc": "Double star, among the stars near the Sun, in 3D. Its size is worked out from its brightness and surface temperature (not measured directly), so it is less certain.",
-   "img": "xi-ursae-majoris-c36804fa.jpg",
-   "tags": "b27c8d52318e"
+   "img": "xi-ursae-majoris-74715eed.jpg",
+   "tags": "752d71eac36c"
   },
   "zeta-herculis": {
    "key": "2:zeta Herculis",
@@ -2360,8 +2360,8 @@
    },
    "name": "zeta Herculis",
    "desc": "Double star, among the stars near the Sun, in 3D. Its size is worked out from its brightness and surface temperature (not measured directly), so it is less certain.",
-   "img": "zeta-herculis-edcd7fb4.jpg",
-   "tags": "7ed8a1a84b0c"
+   "img": "zeta-herculis-ba165562.jpg",
+   "tags": "2205a834d3d3"
   },
   "r-doradus": {
    "key": "2:R Doradus",
@@ -2371,8 +2371,8 @@
    },
    "name": "R Doradus",
    "desc": "Red giant star, among the stars near the Sun, in 3D. Measured: its width on the sky, by interferometry, which with its distance gives its true size.",
-   "img": "r-doradus-4cade661.jpg",
-   "tags": "896ff522e611"
+   "img": "r-doradus-00a771fe.jpg",
+   "tags": "aa04f8668c8f"
   },
   "pi1-gruis": {
    "key": "2:pi1 Gruis",
@@ -2382,8 +2382,8 @@
    },
    "name": "pi1 Gruis",
    "desc": "Red giant star, among the stars near the Sun, in 3D. Measured: its width on the sky, by interferometry, which with its distance gives its true size.",
-   "img": "pi1-gruis-9e5cbe27.jpg",
-   "tags": "7a64ccc9f060"
+   "img": "pi1-gruis-1aee2aef.jpg",
+   "tags": "a1cb932c692d"
   },
   "w-hydrae": {
    "key": "2:W Hydrae",
@@ -2393,8 +2393,8 @@
    },
    "name": "W Hydrae",
    "desc": "Red giant star, among the stars near the Sun, in 3D. Measured: its width on the sky, by interferometry, which with its distance gives its true size.",
-   "img": "w-hydrae-2cb67df3.jpg",
-   "tags": "fe389b6cfe9e"
+   "img": "w-hydrae-ee5e9b03.jpg",
+   "tags": "86509fbfe771"
   },
   "hr-8799-planets-webb": {
    "key": "2:HR 8799 planets (Webb)",
@@ -2404,8 +2404,8 @@
    },
    "name": "HR 8799 planets (Webb)",
    "desc": "Four giant planets around a young star, among the stars near the Sun, in 3D. Webb blocked the star's glare with a coronagraph, a mask inside its camera, in November 2023.",
-   "img": "hr-8799-planets-webb-168e1110.jpg",
-   "tags": "e836c69d0cf8"
+   "img": "hr-8799-planets-webb-61786b7a.jpg",
+   "tags": "d5fd9517307d"
   },
   "51-eridani-b-webb": {
    "key": "2:51 Eridani b (Webb)",
@@ -2415,8 +2415,8 @@
    },
    "name": "51 Eridani b (Webb)",
    "desc": "Young giant planet, among the stars near the Sun, in 3D. Webb's coronagraph blocked the star's light in October 2023.",
-   "img": "51-eridani-b-webb-42edd3b1.jpg",
-   "tags": "905900c11096"
+   "img": "51-eridani-b-webb-60505e13.jpg",
+   "tags": "5bc5bbe8ab58"
   },
   "beta-pictoris-b-and-disc": {
    "key": "2:Beta Pictoris b and disc",
@@ -2426,8 +2426,8 @@
    },
    "name": "Beta Pictoris b and disc",
    "desc": "Planet inside a dusty disc, among the stars near the Sun, in 3D. This picture joins two ESO images: the dusty disc from 1996 and the planet from late 2009.",
-   "img": "beta-pictoris-b-and-disc-42151962.jpg",
-   "tags": "02cae2a7051a"
+   "img": "beta-pictoris-b-and-disc-4f835e00.jpg",
+   "tags": "e99d6e5922e9"
   },
   "pds-70-b-a-forming-planet": {
    "key": "2:PDS 70 b, a forming planet",
@@ -2437,8 +2437,8 @@
    },
    "name": "PDS 70 b, a forming planet",
    "desc": "A planet still forming, among the stars near the Sun, in 3D. ESO's SPHERE instrument on the Very Large Telescope took this in 2018.",
-   "img": "pds-70-b-a-forming-planet-fe3ab0f0.jpg",
-   "tags": "337918bbcc77"
+   "img": "pds-70-b-a-forming-planet-a08a8e18.jpg",
+   "tags": "6bc961eaa8bc"
   },
   "af-leporis-b": {
    "key": "2:AF Leporis b",
@@ -2448,8 +2448,8 @@
    },
    "name": "AF Leporis b",
    "desc": "Young giant planet, among the stars near the Sun, in 3D. Two teams found this planet with ESO's SPHERE instrument in 2022; this is one of their two images.",
-   "img": "af-leporis-b-aaa97cc3.jpg",
-   "tags": "f1da6cd51a9c"
+   "img": "af-leporis-b-802ed385.jpg",
+   "tags": "7547cb794ddf"
   },
   "fomalhaut-dust-belts-webb": {
    "key": "2:Fomalhaut dust belts (Webb)",
@@ -2459,8 +2459,8 @@
    },
    "name": "Fomalhaut dust belts (Webb)",
    "desc": "Dust belts around a star (no planets visible), among the stars near the Sun, in 3D. Webb's MIRI camera saw warm dust around the bright star Fomalhaut; the picture was released in May 2023.",
-   "img": "fomalhaut-dust-belts-webb-5ebc080a.jpg",
-   "tags": "e46a3b64f075"
+   "img": "fomalhaut-dust-belts-webb-7e47fa6b.jpg",
+   "tags": "c313f04bc21a"
   },
   "horsehead-nebula-barnard-33": {
    "key": "2:Horsehead Nebula (Barnard 33)",
@@ -2470,8 +2470,8 @@
    },
    "name": "Horsehead Nebula (Barnard 33)",
    "desc": "Dark dust cloud in front of glowing gas, among the stars near the Sun, in 3D. The 0.9-metre telescope on Kitt Peak, Arizona, took this.",
-   "img": "horsehead-nebula-barnard-33-aaf76073.jpg",
-   "tags": "84b25fdd89a5"
+   "img": "horsehead-nebula-barnard-33-7ced2437.jpg",
+   "tags": "a9d52e964fef"
   },
   "southern-ring-nebula-ngc-3132": {
    "key": "2:Southern Ring Nebula (NGC 3132)",
@@ -2481,8 +2481,8 @@
    },
    "name": "Southern Ring Nebula (NGC 3132)",
    "desc": "Planetary nebula: the shed layers of a dying star, among the stars near the Sun, in 3D. This was one of the James Webb Space Telescope's first images, from 2022.",
-   "img": "southern-ring-nebula-ngc-3132-0e1f9939.jpg",
-   "tags": "9417466b1846"
+   "img": "southern-ring-nebula-ngc-3132-06dc6597.jpg",
+   "tags": "ef84ab4503c9"
   },
   "rho-ophiuchi-cloud-core": {
    "key": "2:Rho Ophiuchi cloud core",
@@ -2492,8 +2492,8 @@
    },
    "name": "Rho Ophiuchi cloud core",
    "desc": "Nearest star-forming cloud, among the stars near the Sun, in 3D. The James Webb Space Telescope took this for its first anniversary in 2023.",
-   "img": "rho-ophiuchi-cloud-core-10aee855.jpg",
-   "tags": "769543fad7b1"
+   "img": "rho-ophiuchi-cloud-core-021f8b9f.jpg",
+   "tags": "0e8319e4c10f"
   },
   "vela-supernova-remnant-part": {
    "key": "2:Vela supernova remnant (part)",
@@ -2503,8 +2503,8 @@
    },
    "name": "Vela supernova remnant (part)",
    "desc": "Supernova remnant (one part of it), among the stars near the Sun, in 3D. ESO's VLT Survey Telescope made this 554-million-pixel mosaic.",
-   "img": "vela-supernova-remnant-part-7640b874.jpg",
-   "tags": "d7c673bd594b"
+   "img": "vela-supernova-remnant-part-034debb0.jpg",
+   "tags": "ea6fb64c8896"
   },
   "sagittarius-a-star-the-centre": {
    "key": "3:Sagittarius A* (the centre)",
@@ -2514,8 +2514,8 @@
    },
    "name": "Sagittarius A* (the centre)",
    "desc": "Supermassive black hole, in the Milky Way, in 3D. Its mass comes from decades of watching stars whip around an unseen point.",
-   "img": "sagittarius-a-star-the-centre-054657d8.jpg",
-   "tags": "29282611da47"
+   "img": "sagittarius-a-star-the-centre-eb875258.jpg",
+   "tags": "ac421cbd7dee"
   },
   "cassiopeia-a": {
    "key": "3:Cassiopeia A",
@@ -2558,8 +2558,8 @@
    },
    "name": "Pillars of Creation (Eagle Nebula)",
    "desc": "Columns of cold gas where stars are forming, in the Milky Way, in 3D. The 3D shape was sculpted from VLT measurements of how fast the gas moves, together with Hubble images (3D print model,…",
-   "img": "pillars-of-creation-eagle-nebula-98649caf.jpg",
-   "tags": "272c24ec5747"
+   "img": "pillars-of-creation-eagle-nebula-6e93ded6.jpg",
+   "tags": "d91752dddf38"
   },
   "g292-0-1-8": {
    "key": "3:G292.0+1.8",
@@ -2569,8 +2569,8 @@
    },
    "name": "G292.0+1.8",
    "desc": "Young supernova remnant, rich in oxygen, in the Milky Way, in 3D. One of only a few remnants in the Milky Way rich in oxygen.",
-   "img": "g292-0-1-8-99d750f3.jpg",
-   "tags": "b8af6e5a8697"
+   "img": "g292-0-1-8-f180e04d.jpg",
+   "tags": "1a31425c7a72"
   },
   "47-tucanae": {
    "key": "3:47 Tucanae",
@@ -2591,8 +2591,8 @@
    },
    "name": "Omega Centauri",
    "desc": "Globular cluster, in the Milky Way, in 3D. ESO's 2.2-metre telescope at La Silla took this.",
-   "img": "omega-centauri-f051e925.jpg",
-   "tags": "fd49ae69a48b"
+   "img": "omega-centauri-64d1916a.jpg",
+   "tags": "1d847bd4ca8d"
   },
   "m4": {
    "key": "3:M4",
@@ -2602,8 +2602,8 @@
    },
    "name": "M4",
    "desc": "Globular cluster, in the Milky Way, in 3D. ESO's 2.2-metre telescope at La Silla took this with its Wide Field Imager.",
-   "img": "m4-0409ce9e.jpg",
-   "tags": "809b2de41b90"
+   "img": "m4-171faf18.jpg",
+   "tags": "46d8ed0131a7"
   },
   "m13-the-hercules-cluster": {
    "key": "3:M13, the Hercules cluster",
@@ -2613,8 +2613,8 @@
    },
    "name": "M13, the Hercules cluster",
    "desc": "Globular cluster, in the Milky Way, in 3D. In 1974 a radio message was beamed at it from Arecibo.",
-   "img": "m13-the-hercules-cluster-1f99aa45.jpg",
-   "tags": "f6b0c18fff47"
+   "img": "m13-the-hercules-cluster-9d6a5316.jpg",
+   "tags": "2b2f3eb74f70"
   },
   "large-magellanic-cloud": {
    "key": "3:Large Magellanic Cloud",
@@ -2657,8 +2657,8 @@
    },
    "name": "Carina Nebula",
    "desc": "Star-forming cloud, one of the largest in the Milky Way, in the Milky Way, in 3D. A mosaic from ESO's VLT Survey Telescope in Chile (ESO; acknowledgement: VPHAS+ Consortium, Cambridge Astronomical…",
-   "img": "carina-nebula-7ae38b18.jpg",
-   "tags": "e71ac66695c2"
+   "img": "carina-nebula-6d77e501.jpg",
+   "tags": "8e4146d70168"
   },
   "sagittarius-a-star-black-hole-eht": {
    "key": "3:Sagittarius A* black hole (EHT)",
@@ -2668,8 +2668,8 @@
    },
    "name": "Sagittarius A* black hole (EHT)",
    "desc": "Our galaxy's central black hole, radio image, in the Milky Way, in 3D. This is a radio picture; the orange colours are false and only show brightness.",
-   "img": "sagittarius-a-star-black-hole-eht-f6c74700.jpg",
-   "tags": "464f96081cc6"
+   "img": "sagittarius-a-star-black-hole-eht-fe35a40c.jpg",
+   "tags": "4e0170f24087"
   },
   "eagle-nebula-m16": {
    "key": "3:Eagle Nebula (M16)",
@@ -2679,8 +2679,8 @@
    },
    "name": "Eagle Nebula (M16)",
    "desc": "Star-forming cloud with the Pillars of Creation, in the Milky Way, in 3D. ESO's 2.2-metre telescope at La Silla in Chile took this picture with its Wide Field Imager.",
-   "img": "eagle-nebula-m16-4029f5bb.jpg",
-   "tags": "56580b46f2f0"
+   "img": "eagle-nebula-m16-a7fcab6f.jpg",
+   "tags": "10dc984205b4"
   },
   "pillars-of-creation-photo": {
    "key": "3:Pillars of Creation (photo)",
@@ -2690,8 +2690,8 @@
    },
    "name": "Pillars of Creation (photo)",
    "desc": "Close-up of dusty pillars where stars form, in the Milky Way, in 3D. The James Webb Space Telescope took this in 2022 with its NIRCam camera.",
-   "img": "pillars-of-creation-photo-42484577.jpg",
-   "tags": "04254a6782a3"
+   "img": "pillars-of-creation-photo-0cb77327.jpg",
+   "tags": "a8aac56a2be3"
   },
   "lagoon-nebula-m8": {
    "key": "3:Lagoon Nebula (M8)",
@@ -2701,8 +2701,8 @@
    },
    "name": "Lagoon Nebula (M8)",
    "desc": "Star-forming cloud, in the Milky Way, in 3D. ESO's VLT Survey Telescope in Chile took this for the VPHAS+ survey.",
-   "img": "lagoon-nebula-m8-a2b35ddb.jpg",
-   "tags": "56d8eb557bda"
+   "img": "lagoon-nebula-m8-2ad98f11.jpg",
+   "tags": "11c5f46c5cf5"
   },
   "cosmic-cliffs-ngc-3324": {
    "key": "3:Cosmic Cliffs (NGC 3324)",
@@ -2712,8 +2712,8 @@
    },
    "name": "Cosmic Cliffs (NGC 3324)",
    "desc": "Edge of a star-forming cloud, in the Milky Way, in 3D. This was one of the James Webb Space Telescope's first images, released in 2022.",
-   "img": "cosmic-cliffs-ngc-3324-0af4a90a.jpg",
-   "tags": "bc35231d9bc2"
+   "img": "cosmic-cliffs-ngc-3324-389c65c8.jpg",
+   "tags": "eb11fb83074a"
   },
   "tarantula-nebula-30-doradus": {
    "key": "3:Tarantula Nebula (30 Doradus)",
@@ -2734,8 +2734,8 @@
    },
    "name": "Omega Nebula (M17)",
    "desc": "Star-forming cloud, in the Milky Way, in 3D. This was the first image released from ESO's VLT Survey Telescope, in 2011.",
-   "img": "omega-nebula-m17-9f2a65c8.jpg",
-   "tags": "895d0bc8ea0d"
+   "img": "omega-nebula-m17-f260849e.jpg",
+   "tags": "32c002ab9367"
   },
   "rosette-nebula-ngc-2237": {
    "key": "3:Rosette Nebula (NGC 2237)",
@@ -2745,8 +2745,8 @@
    },
    "name": "Rosette Nebula (NGC 2237)",
    "desc": "Star-forming cloud around a young cluster, in the Milky Way, in 3D. The Dark Energy Camera on the 4-metre Blanco telescope in Chile took this.",
-   "img": "rosette-nebula-ngc-2237-058ef29c.jpg",
-   "tags": "2d01041a9eac"
+   "img": "rosette-nebula-ngc-2237-98971fb8.jpg",
+   "tags": "fd9ad032d691"
   },
   "crab-nebula-photo": {
    "key": "3:Crab Nebula (photo)",
@@ -2756,8 +2756,8 @@
    },
    "name": "Crab Nebula (photo)",
    "desc": "Supernova remnant from the explosion seen in 1054, in the Milky Way, in 3D. The Hubble Space Telescope made this mosaic from 24 pictures, released in 2005.",
-   "img": "crab-nebula-photo-c42f069b.jpg",
-   "tags": "3fdbfb7033ed"
+   "img": "crab-nebula-photo-e7a18720.jpg",
+   "tags": "43a66ebd6b50"
   },
   "trifid-nebula-m20": {
    "key": "3:Trifid Nebula (M20)",
@@ -2767,8 +2767,8 @@
    },
    "name": "Trifid Nebula (M20)",
    "desc": "Star-forming cloud with glowing and dusty parts, in the Milky Way, in 3D. The new Vera C.",
-   "img": "trifid-nebula-m20-19c35e62.jpg",
-   "tags": "347b1f457eec"
+   "img": "trifid-nebula-m20-116f8d72.jpg",
+   "tags": "bc0cec4ba228"
   },
   "westerlund-2": {
    "key": "3:Westerlund 2",
@@ -2778,8 +2778,8 @@
    },
    "name": "Westerlund 2",
    "desc": "Young star cluster in its birth cloud, in the Milky Way, in 3D. The Hubble Space Telescope took this for its 25th birthday in 2015.",
-   "img": "westerlund-2-4d1a8975.jpg",
-   "tags": "f220d0fe5240"
+   "img": "westerlund-2-663c92c2.jpg",
+   "tags": "d8e999d3e5b0"
   },
   "butterfly-nebula-ngc-6302": {
    "key": "3:Butterfly Nebula (NGC 6302)",
@@ -2789,8 +2789,8 @@
    },
    "name": "Butterfly Nebula (NGC 6302)",
    "desc": "Planetary nebula: the shed layers of a dying star, in the Milky Way, in 3D. Hubble's new WFC3 camera took this in 2009, after astronauts fitted it.",
-   "img": "butterfly-nebula-ngc-6302-e4630dd0.jpg",
-   "tags": "32d777642656"
+   "img": "butterfly-nebula-ngc-6302-e03160ce.jpg",
+   "tags": "0b78d6079e3b"
   },
   "cats-eye-nebula-ngc-6543": {
    "key": "3:Cat's Eye Nebula (NGC 6543)",
@@ -2811,8 +2811,8 @@
    },
    "name": "Bubble Nebula (NGC 7635)",
    "desc": "Bubble blown by the wind of a massive star, in the Milky Way, in 3D. The Hubble Space Telescope took this for its 26th birthday in 2016.",
-   "img": "bubble-nebula-ngc-7635-acf722af.jpg",
-   "tags": "64b8e4a614d7"
+   "img": "bubble-nebula-ngc-7635-68385e8f.jpg",
+   "tags": "be40d5af1717"
   },
   "thors-helmet-ngc-2359": {
    "key": "3:Thor's Helmet (NGC 2359)",
@@ -2822,8 +2822,8 @@
    },
    "name": "Thor's Helmet (NGC 2359)",
    "desc": "Bubble blown by a Wolf-Rayet star, in the Milky Way, in 3D. ESO's Very Large Telescope took this on 5 October 2012, live on the internet.",
-   "img": "thors-helmet-ngc-2359-121e07e9.jpg",
-   "tags": "daff6beefcea"
+   "img": "thors-helmet-ngc-2359-9c412e06.jpg",
+   "tags": "29a56eaebac6"
   },
   "prawn-nebula-ic-4628": {
    "key": "3:Prawn Nebula (IC 4628)",
@@ -2833,8 +2833,8 @@
    },
    "name": "Prawn Nebula (IC 4628)",
    "desc": "Star-forming cloud, in the Milky Way, in 3D. ESO's VLT Survey Telescope in Chile took this.",
-   "img": "prawn-nebula-ic-4628-ec1ada84.jpg",
-   "tags": "acee0fca430b"
+   "img": "prawn-nebula-ic-4628-c42eb91d.jpg",
+   "tags": "792c53f51286"
   },
   "cats-paw-nebula-ngc-6334": {
    "key": "3:Cat's Paw Nebula (NGC 6334)",
@@ -2844,8 +2844,8 @@
    },
    "name": "Cat's Paw Nebula (NGC 6334)",
    "desc": "Star-forming cloud, in the Milky Way, in 3D. ESO's 2.2-metre telescope at La Silla took this with its Wide Field Imager.",
-   "img": "cats-paw-nebula-ngc-6334-749eb6f3.jpg",
-   "tags": "d14618494d2f"
+   "img": "cats-paw-nebula-ngc-6334-ae424073.jpg",
+   "tags": "0ec1d5e6ebc2"
   },
   "jewel-box-ngc-4755": {
    "key": "3:Jewel Box (NGC 4755)",
@@ -2855,8 +2855,8 @@
    },
    "name": "Jewel Box (NGC 4755)",
    "desc": "Young open star cluster, in the Milky Way, in 3D. ESO's 2.2-metre telescope at La Silla took this with its Wide Field Imager.",
-   "img": "jewel-box-ngc-4755-6bfaee35.jpg",
-   "tags": "9ac3d6143d70"
+   "img": "jewel-box-ngc-4755-ba42b93c.jpg",
+   "tags": "6c8ea91149c2"
   },
   "hercules-cluster-m13": {
    "key": "3:Hercules Cluster (M13)",
@@ -2877,8 +2877,8 @@
    },
    "name": "NGC 6397",
    "desc": "One of the nearest globular clusters, in the Milky Way, in 3D. ESO's 2.2-metre telescope at La Silla took this in 2004.",
-   "img": "ngc-6397-71a7a7af.jpg",
-   "tags": "b5284b577711"
+   "img": "ngc-6397-d932c3f1.jpg",
+   "tags": "2309a83b0dbd"
   },
   "andromeda-m31": {
    "key": "4:Andromeda (M31)",
@@ -2888,8 +2888,8 @@
    },
    "name": "Andromeda (M31)",
    "desc": "Spiral galaxy, the nearest large one, in the Local Group, in 3D. The most distant thing visible to the unaided eye.",
-   "img": "andromeda-m31-92f114de.jpg",
-   "tags": "4c5007cf4e8f"
+   "img": "andromeda-m31-6f47efef.jpg",
+   "tags": "18f4fcccd786"
   },
   "triangulum-m33": {
    "key": "4:Triangulum (M33)",
@@ -2921,8 +2921,8 @@
    },
    "name": "IC 10",
    "desc": "Starburst dwarf galaxy, in the Local Group, in 3D. This picture was taken with the Kitt Peak Mayall 4-metre telescope (NOIRLab, 2020).",
-   "img": "ic-10-7a60c797.jpg",
-   "tags": "d5357569d7e9"
+   "img": "ic-10-a61edb1b.jpg",
+   "tags": "de2b0545fcfb"
   },
   "ngc-55": {
    "key": "4:NGC 55",
@@ -2943,8 +2943,8 @@
    },
    "name": "NGC 300",
    "desc": "Spiral galaxy, in the Local Group, in 3D. The disc is ESO's Wide Field Imager picture (ESO, 2010), turned face-on using the disc's measured tilt, 39.8°, and direction on the sky, 114°, from the…",
-   "img": "ngc-300-d49b888c.jpg",
-   "tags": "f5883f01a504"
+   "img": "ngc-300-592cdd6e.jpg",
+   "tags": "efecb0927476"
   },
   "bodes-galaxy-m81": {
    "key": "4:Bode's Galaxy (M81)",
@@ -2998,8 +2998,8 @@
    },
    "name": "Virgo cluster",
    "desc": "Galaxy cluster, the nearest big one, in the local universe, in 3D. This is a wide survey picture, stitched from many shots by the Dark Energy Camera in Chile.",
-   "img": "virgo-cluster-3c7db902.jpg",
-   "tags": "3f4b5d54901e"
+   "img": "virgo-cluster-ca9668f3.jpg",
+   "tags": "9cfa42a53563"
   },
   "fornax-cluster": {
    "key": "5:Fornax cluster",
@@ -3009,8 +3009,8 @@
    },
    "name": "Fornax cluster",
    "desc": "Galaxy cluster, in the local universe, in 3D. The second richest cluster within 100 million light-years.",
-   "img": "fornax-cluster-02db3ded.jpg",
-   "tags": "725e013a058e"
+   "img": "fornax-cluster-3a847f66.jpg",
+   "tags": "8fc78f1ed553"
   },
   "m81-group": {
    "key": "5:M81 group",
@@ -3053,8 +3053,8 @@
    },
    "name": "Leo I group",
    "desc": "Galaxy group, in the local universe, in 3D. Contains M95, M96 and M105.",
-   "img": "leo-i-group-46483113.jpg",
-   "tags": "73728a34010c"
+   "img": "leo-i-group-143bb101.jpg",
+   "tags": "5d42dcad20e2"
   },
   "ursa-major-cluster": {
    "key": "5:Ursa Major cluster",
@@ -3064,8 +3064,8 @@
    },
    "name": "Ursa Major cluster",
    "desc": "Galaxy cluster, in the local universe, in 3D. A loose cluster of spirals, part of the Virgo supercluster.",
-   "img": "ursa-major-cluster-97d5947d.jpg",
-   "tags": "f5b6758826ff"
+   "img": "ursa-major-cluster-8810b5f4.jpg",
+   "tags": "7b99712455b7"
   },
   "antlia-cluster": {
    "key": "5:Antlia cluster",
@@ -3075,8 +3075,8 @@
    },
    "name": "Antlia cluster",
    "desc": "Galaxy cluster, in the local universe, in 3D. Third nearest rich cluster.",
-   "img": "antlia-cluster-e5887107.jpg",
-   "tags": "c1ee359770a6"
+   "img": "antlia-cluster-faa4f8bc.jpg",
+   "tags": "f3ba0dca2bac"
   },
   "centaurus-cluster": {
    "key": "5:Centaurus cluster",
@@ -3086,8 +3086,8 @@
    },
    "name": "Centaurus cluster",
    "desc": "Galaxy cluster, in the local universe, in 3D. A massive cluster on the near side of the Great Attractor region.",
-   "img": "centaurus-cluster-038000b3.jpg",
-   "tags": "bb563bd23667"
+   "img": "centaurus-cluster-fb59b236.jpg",
+   "tags": "02c0133c113f"
   },
   "hydra-cluster": {
    "key": "5:Hydra cluster",
@@ -3097,8 +3097,8 @@
    },
    "name": "Hydra cluster",
    "desc": "Galaxy cluster, in the local universe, in 3D. Paired with Centaurus in the Hydra–Centaurus supercluster.",
-   "img": "hydra-cluster-594ad9d2.jpg",
-   "tags": "b32253971414"
+   "img": "hydra-cluster-fb5faf4a.jpg",
+   "tags": "f064533babc3"
   },
   "norma-cluster": {
    "key": "5:Norma cluster",
@@ -3108,8 +3108,8 @@
    },
    "name": "Norma cluster",
    "desc": "Galaxy cluster, at the Great Attractor, in the local universe, in 3D. Massive, but nearly hidden behind the Milky Way's dust.",
-   "img": "norma-cluster-ccc5e78b.jpg",
-   "tags": "ca0e8f727039"
+   "img": "norma-cluster-213ed6ec.jpg",
+   "tags": "64559dbc8ab3"
   },
   "pavo-indus": {
    "key": "5:Pavo–Indus",
@@ -3119,8 +3119,8 @@
    },
    "name": "Pavo–Indus",
    "desc": "Supercluster, in the local universe, in 3D. A wall of galaxies on the far side of the Local Void.",
-   "img": "pavo-indus-62c2d254.jpg",
-   "tags": "f60a7c8cd764"
+   "img": "pavo-indus-14c927b1.jpg",
+   "tags": "3d6d75f3f5f8"
   },
   "perseus-cluster": {
    "key": "5:Perseus cluster",
@@ -3141,8 +3141,8 @@
    },
    "name": "Pisces chain",
    "desc": "Part of the Perseus–Pisces supercluster, in the local universe, in 3D. A long filament of galaxies about 300 million light-years end to end.",
-   "img": "pisces-chain-0965f6d4.jpg",
-   "tags": "e0755a470e14"
+   "img": "pisces-chain-29a40bb4.jpg",
+   "tags": "66eb652a2edd"
   },
   "leo-cluster-abell-1367": {
    "key": "5:Leo cluster (Abell 1367)",
@@ -3163,8 +3163,8 @@
    },
    "name": "Coma cluster",
    "desc": "Galaxy cluster, in the local universe, in 3D. The Dark Energy Camera on a 4-metre telescope in Chile took this picture.",
-   "img": "coma-cluster-1026492b.jpg",
-   "tags": "27a21ec53a3d"
+   "img": "coma-cluster-71ec72ad.jpg",
+   "tags": "b534effff0d0"
   },
   "ophiuchus-cluster": {
    "key": "5:Ophiuchus cluster",
@@ -3174,8 +3174,8 @@
    },
    "name": "Ophiuchus cluster",
    "desc": "Galaxy cluster, in the local universe, in 3D. Huge, but behind the centre of the Milky Way, so long overlooked.",
-   "img": "ophiuchus-cluster-35d8eed2.jpg",
-   "tags": "95b3dfe0f6dd"
+   "img": "ophiuchus-cluster-30475d85.jpg",
+   "tags": "d029f81a7d88"
   },
   "hercules-cluster": {
    "key": "5:Hercules cluster",
@@ -3196,8 +3196,8 @@
    },
    "name": "Shapley supercluster",
    "desc": "Supercluster, the largest concentration nearby, in the local universe, in 3D. Thousands of galaxies in dozens of clusters.",
-   "img": "shapley-supercluster-839c31b6.jpg",
-   "tags": "ff51b2e5e0a0"
+   "img": "shapley-supercluster-574dbad1.jpg",
+   "tags": "fad51c25c266"
   },
   "hooleilana": {
    "key": "5:Ho'oleilana",
@@ -3207,8 +3207,8 @@
    },
    "name": "Ho'oleilana",
    "desc": "Claimed shell of galaxies, about 1 billion light-years across, in the local universe, in 3D. Found in 2023 in galaxy-distance surveys (Tully, Howlett and Pomarède).",
-   "img": "hooleilana-84fb9c29.jpg",
-   "tags": "18e248e130a6"
+   "img": "hooleilana-b691b240.jpg",
+   "tags": "0520f95f24c6"
   },
   "m87-star-black-hole-eht": {
    "key": "5:M87* black hole (EHT)",
@@ -3218,8 +3218,8 @@
    },
    "name": "M87* black hole (EHT)",
    "desc": "Supermassive black hole, radio image, in the local universe, in 3D. This is a radio picture; the orange colours are false and only show brightness.",
-   "img": "m87-star-black-hole-eht-c5cec4dd.jpg",
-   "tags": "eb34bd70d545"
+   "img": "m87-star-black-hole-eht-dbe2d1d5.jpg",
+   "tags": "ae33c3bffe0d"
   },
   "einstein-ring-in-ngc-6505": {
    "key": "5:Einstein ring in NGC 6505",
@@ -3251,8 +3251,8 @@
    },
    "name": "Sculptor Galaxy (NGC 253)",
    "desc": "Starburst spiral galaxy, in the local universe, in 3D. This picture was taken with ESO's VLT Survey Telescope in Chile (2011).",
-   "img": "sculptor-galaxy-ngc-253-b48ef0b4.jpg",
-   "tags": "4d8fc3939589"
+   "img": "sculptor-galaxy-ngc-253-62a3992c.jpg",
+   "tags": "b15d3872d7b2"
   },
   "whirlpool-galaxy-m51": {
    "key": "5:Whirlpool Galaxy (M51)",
@@ -3262,8 +3262,8 @@
    },
    "name": "Whirlpool Galaxy (M51)",
    "desc": "Spiral galaxy, in the local universe, in 3D. This picture was taken with the WIYN 3.5-metre telescope at Kitt Peak in May 2013.",
-   "img": "whirlpool-galaxy-m51-3abdaf8e.jpg",
-   "tags": "126de006afb8"
+   "img": "whirlpool-galaxy-m51-ea57f507.jpg",
+   "tags": "c4950ac0e8e8"
   },
   "pinwheel-galaxy-m101": {
    "key": "5:Pinwheel Galaxy (M101)",
@@ -3273,8 +3273,8 @@
    },
    "name": "Pinwheel Galaxy (M101)",
    "desc": "Spiral galaxy, in the local universe, in 3D. This picture was taken with the Kitt Peak Mayall 4-metre telescope (NOIRLab, released 2020).",
-   "img": "pinwheel-galaxy-m101-4dc07b6d.jpg",
-   "tags": "d401ad405006"
+   "img": "pinwheel-galaxy-m101-67c772b8.jpg",
+   "tags": "22c084413a38"
   },
   "southern-pinwheel-galaxy-m83": {
    "key": "5:Southern Pinwheel Galaxy (M83)",
@@ -3284,8 +3284,8 @@
    },
    "name": "Southern Pinwheel Galaxy (M83)",
    "desc": "Barred spiral galaxy, in the local universe, in 3D. This picture was taken with the Dark Energy Camera on the Blanco 4-metre telescope in Chile (NOIRLab, 2024).",
-   "img": "southern-pinwheel-galaxy-m83-af2a437a.jpg",
-   "tags": "f4a4eb007d61"
+   "img": "southern-pinwheel-galaxy-m83-0d339e84.jpg",
+   "tags": "537614c4425c"
   },
   "m106-ngc-4258": {
    "key": "5:M106 (NGC 4258)",
@@ -3295,8 +3295,8 @@
    },
    "name": "M106 (NGC 4258)",
    "desc": "Spiral galaxy, in the local universe, in 3D. This picture was taken at Kitt Peak National Observatory (NOIRLab, 2021).",
-   "img": "m106-ngc-4258-24e64572.jpg",
-   "tags": "2045f96b6d4d"
+   "img": "m106-ngc-4258-fedc5973.jpg",
+   "tags": "a726b4f864eb"
   },
   "black-eye-galaxy-m64": {
    "key": "5:Black Eye Galaxy (M64)",
@@ -3306,8 +3306,8 @@
    },
    "name": "Black Eye Galaxy (M64)",
    "desc": "Spiral galaxy, in the local universe, in 3D. This picture was taken at the Kitt Peak Visitor Center during public observing in 2014.",
-   "img": "black-eye-galaxy-m64-6443d847.jpg",
-   "tags": "913aed90f664"
+   "img": "black-eye-galaxy-m64-b0f4f834.jpg",
+   "tags": "1be1fefe2df6"
   },
   "m94-ngc-4736": {
    "key": "5:M94 (NGC 4736)",
@@ -3317,8 +3317,8 @@
    },
    "name": "M94 (NGC 4736)",
    "desc": "Spiral galaxy, in the local universe, in 3D. This picture was taken with the Kitt Peak 0.9-metre telescope in May 1998.",
-   "img": "m94-ngc-4736-d81d7726.jpg",
-   "tags": "2a8953943ccb"
+   "img": "m94-ngc-4736-c2112f83.jpg",
+   "tags": "0c85f3868b4a"
   },
   "messier-77-ngc-1068": {
    "key": "5:Messier 77 (NGC 1068)",
@@ -3339,8 +3339,8 @@
    },
    "name": "NGC 1300",
    "desc": "Barred spiral galaxy, in the local universe, in 3D. This picture comes from the Legacy Surveys, made with the Dark Energy Camera in Chile (data release 2023).",
-   "img": "ngc-1300-4a8a6d02.jpg",
-   "tags": "1c51275b4137"
+   "img": "ngc-1300-4f4c03d1.jpg",
+   "tags": "56f887c58778"
   },
   "great-barred-spiral-galaxy-ngc-1365": {
    "key": "5:Great Barred Spiral Galaxy (NGC 1365)",
@@ -3350,8 +3350,8 @@
    },
    "name": "Great Barred Spiral Galaxy (NGC 1365)",
    "desc": "Barred spiral galaxy, in the local universe, in 3D. This picture was taken by the Dark Energy Survey with the Blanco 4-metre telescope in Chile (NOIRLab, 2021).",
-   "img": "great-barred-spiral-galaxy-ngc-1365-a4289444.jpg",
-   "tags": "968ec269fc47"
+   "img": "great-barred-spiral-galaxy-ngc-1365-b0c674fd.jpg",
+   "tags": "eab5bf13af3c"
   },
   "fireworks-galaxy-ngc-6946": {
    "key": "5:Fireworks Galaxy (NGC 6946)",
@@ -3372,8 +3372,8 @@
    },
    "name": "Sombrero Galaxy (M104)",
    "desc": "Spiral galaxy, in the local universe, in 3D. This is a Hubble Space Telescope picture, reprocessed in 2025.",
-   "img": "sombrero-galaxy-m104-c2ed1cee.jpg",
-   "tags": "6b467434e8e5"
+   "img": "sombrero-galaxy-m104-d4eb4387.jpg",
+   "tags": "0d6ec8e2a4a7"
   },
   "needle-galaxy-ngc-4565": {
    "key": "5:Needle Galaxy (NGC 4565)",
@@ -3383,8 +3383,8 @@
    },
    "name": "Needle Galaxy (NGC 4565)",
    "desc": "Edge-on spiral galaxy, in the local universe, in 3D. This picture comes from the Legacy Surveys, made with the Dark Energy Camera in Chile (data release 2021).",
-   "img": "needle-galaxy-ngc-4565-78bda8d4.jpg",
-   "tags": "2f21cbf836c9"
+   "img": "needle-galaxy-ngc-4565-a128df91.jpg",
+   "tags": "345fabc30b40"
   },
   "whale-galaxy-ngc-4631": {
    "key": "5:Whale Galaxy (NGC 4631)",
@@ -3394,8 +3394,8 @@
    },
    "name": "Whale Galaxy (NGC 4631)",
    "desc": "Edge-on barred spiral galaxy, in the local universe, in 3D. This black-and-white photograph was taken with the Kitt Peak Mayall 4-metre telescope in 1975.",
-   "img": "whale-galaxy-ngc-4631-3eba74f9.jpg",
-   "tags": "bad074e5210f"
+   "img": "whale-galaxy-ngc-4631-7049b910.jpg",
+   "tags": "0a56f3a2cdd7"
   },
   "centaurus-a-ngc-5128": {
    "key": "5:Centaurus A (NGC 5128)",
@@ -3405,8 +3405,8 @@
    },
    "name": "Centaurus A (NGC 5128)",
    "desc": "Peculiar elliptical galaxy, in the local universe, in 3D. This picture was taken with the MPG/ESO 2.2-metre telescope in Chile (2012).",
-   "img": "centaurus-a-ngc-5128-34df05c1.jpg",
-   "tags": "23936bb18780"
+   "img": "centaurus-a-ngc-5128-a56bfb7e.jpg",
+   "tags": "c0ca65d61c1c"
   },
   "virgo-a-m87": {
    "key": "5:Virgo A (M87)",
@@ -3416,8 +3416,8 @@
    },
    "name": "Virgo A (M87)",
    "desc": "Giant elliptical galaxy, in the local universe, in 3D. This picture was taken with ESO's Very Large Telescope in Chile (2019).",
-   "img": "virgo-a-m87-5de3ad2d.jpg",
-   "tags": "fe38bb3f3ef2"
+   "img": "virgo-a-m87-9a2fcd6f.jpg",
+   "tags": "f404bf950635"
   },
   "antennae-galaxies-ngc-4038-4039": {
    "key": "5:Antennae Galaxies (NGC 4038/4039)",
@@ -3427,8 +3427,8 @@
    },
    "name": "Antennae Galaxies (NGC 4038/4039)",
    "desc": "Colliding galaxies, in the local universe, in 3D. This picture was taken with the Dark Energy Camera on the Blanco 4-metre telescope in Chile (NOIRLab, 2026).",
-   "img": "antennae-galaxies-ngc-4038-4039-0376e3a5.jpg",
-   "tags": "776ccb837ff8"
+   "img": "antennae-galaxies-ngc-4038-4039-4d272dcf.jpg",
+   "tags": "416c5b992516"
   },
   "mom-z14": {
    "key": "6:MoM-z14",
@@ -3438,8 +3438,8 @@
    },
    "name": "MoM-z14",
    "desc": "Galaxy, the most distant confirmed, in the observable universe, in 3D. The current record holder, confirmed by its spectrum (Naidu et al.",
-   "img": "mom-z14-a394731c.jpg",
-   "tags": "6027438f49ad"
+   "img": "mom-z14-218cc5e4.jpg",
+   "tags": "4fca1c9de729"
   },
   "jades-gs-z14-0": {
    "key": "6:JADES-GS-z14-0",
@@ -3449,8 +3449,8 @@
    },
    "name": "JADES-GS-z14-0",
    "desc": "Galaxy, in the observable universe, in 3D. The previous record holder.",
-   "img": "jades-gs-z14-0-3e564662.jpg",
-   "tags": "7a8bb6f18afc"
+   "img": "jades-gs-z14-0-f9593bc3.jpg",
+   "tags": "6a94c3e926a0"
   },
   "ghz2": {
    "key": "6:GHZ2",
@@ -3460,8 +3460,8 @@
    },
    "name": "GHZ2",
    "desc": "Galaxy, seen through the cluster Abell 2744, in the observable universe, in 3D. Its light is slightly magnified by a foreground galaxy cluster acting as a lens.",
-   "img": "ghz2-8bf48e66.jpg",
-   "tags": "a2ffb7b7a9c9"
+   "img": "ghz2-4d99c13b.jpg",
+   "tags": "1a351edde28e"
   },
   "uhz1": {
    "key": "6:UHZ1",
@@ -3471,8 +3471,8 @@
    },
    "name": "UHZ1",
    "desc": "Galaxy with one of the two earliest black holes seen in X-rays, in the observable universe, in 3D. Chandra caught X-rays from a growing black hole of tens of millions of Suns inside it, only about…",
-   "img": "uhz1-1cd31489.jpg",
-   "tags": "99aaf2223d47"
+   "img": "uhz1-d202ef52.jpg",
+   "tags": "93825f587311"
   },
   "gn-z11": {
    "key": "6:GN-z11",
@@ -3482,8 +3482,8 @@
    },
    "name": "GN-z11",
    "desc": "Galaxy, in the observable universe, in 3D. Found by Hubble in 2016 and held the record until Webb.",
-   "img": "gn-z11-e07de495.jpg",
-   "tags": "7be429b389b8"
+   "img": "gn-z11-d9861c48.jpg",
+   "tags": "083b4ed01576"
   },
   "quasar-eucl-j1504-6252": {
    "key": "6:Quasar EUCL J1504+6252",
@@ -3493,8 +3493,8 @@
    },
    "name": "Quasar EUCL J1504+6252",
    "desc": "Quasar, the most distant known, in the observable universe, in 3D. Found by Euclid and announced in November 2026.",
-   "img": "quasar-eucl-j1504-6252-2a37f47d.jpg",
-   "tags": "4979c0dc1d74"
+   "img": "quasar-eucl-j1504-6252-0dd35a77.jpg",
+   "tags": "90dbfc66f020"
   },
   "quasar-eucl-j1729-6410": {
    "key": "6:Quasar EUCL J1729+6410",
@@ -3504,8 +3504,8 @@
    },
    "name": "Quasar EUCL J1729+6410",
    "desc": "Quasar, in the observable universe, in 3D. Found by Euclid; the record quasar from July to November 2026 (Yang et al.",
-   "img": "quasar-eucl-j1729-6410-eeb1c005.jpg",
-   "tags": "e12417ebe655"
+   "img": "quasar-eucl-j1729-6410-6cfdf8a6.jpg",
+   "tags": "99d9ef3cea61"
   },
   "quasar-j0313-1806": {
    "key": "6:Quasar J0313−1806",
@@ -3515,8 +3515,8 @@
    },
    "name": "Quasar J0313−1806",
    "desc": "Quasar, in the observable universe, in 3D. The record quasar from 2021 to 2026.",
-   "img": "quasar-j0313-1806-aa7a1432.jpg",
-   "tags": "9e1acb371564"
+   "img": "quasar-j0313-1806-6e688388.jpg",
+   "tags": "386ab5376f16"
   },
   "hercules-corona-borealis-great-wall": {
    "key": "6:Hercules–Corona Borealis Great Wall",
@@ -3526,8 +3526,8 @@
    },
    "name": "Hercules–Corona Borealis Great Wall",
    "desc": "Claimed structure, contested, in the observable universe, in 3D. A clustering of gamma-ray bursts that may trace a structure 10 billion light-years long.",
-   "img": "hercules-corona-borealis-great-wall-cbd93227.jpg",
-   "tags": "754fb92f92eb"
+   "img": "hercules-corona-borealis-great-wall-375e46bb.jpg",
+   "tags": "170b669aaa6f"
   },
   "bullet-cluster": {
    "key": "6:Bullet Cluster",
@@ -3537,8 +3537,8 @@
    },
    "name": "Bullet Cluster",
    "desc": "Colliding galaxy clusters, in the observable universe, in 3D. Two clusters that passed through each other.",
-   "img": "bullet-cluster-408c3ef7.jpg",
-   "tags": "8df0989b0806"
+   "img": "bullet-cluster-d123e555.jpg",
+   "tags": "b3d35b716250"
   },
   "3c-273": {
    "key": "6:3C 273",
@@ -3548,8 +3548,8 @@
    },
    "name": "3C 273",
    "desc": "Quasar, the first identified, in the observable universe, in 3D. In 1963 its spectrum showed it was billions of light-years away and therefore impossibly bright: the discovery of quasars.",
-   "img": "3c-273-98dcf61a.jpg",
-   "tags": "14f6e3657f25"
+   "img": "3c-273-cc34cb12.jpg",
+   "tags": "40fce6c3d8e8"
   },
   "sloan-great-wall": {
    "key": "6:Sloan Great Wall",
@@ -3559,8 +3559,8 @@
    },
    "name": "Sloan Great Wall",
    "desc": "Wall of galaxies, in the observable universe, in 3D. A sheet of galaxies about 1.4 billion light-years long, found in 2003.",
-   "img": "sloan-great-wall-44e577bc.jpg",
-   "tags": "2186bc141731"
+   "img": "sloan-great-wall-17f9a33f.jpg",
+   "tags": "133f5dab9b16"
   },
   "smacs-0723-webbs-first-deep-field": {
    "key": "6:SMACS 0723 (Webb's First Deep Field)",
@@ -3570,8 +3570,8 @@
    },
    "name": "SMACS 0723 (Webb's First Deep Field)",
    "desc": "Galaxy cluster and gravitational lens, in the observable universe, in 3D. Webb took this in about 12.5 hours; it was its first full-colour picture, released in July 2022.",
-   "img": "smacs-0723-webbs-first-deep-field-44894c95.jpg",
-   "tags": "487ebf234567"
+   "img": "smacs-0723-webbs-first-deep-field-340a8502.jpg",
+   "tags": "28365502feed"
   },
   "abell-2744-pandoras-cluster": {
    "key": "6:Abell 2744 (Pandora's Cluster)",
@@ -3581,8 +3581,8 @@
    },
    "name": "Abell 2744 (Pandora's Cluster)",
    "desc": "Merging galaxy clusters and gravitational lens, in the observable universe, in 3D. Webb took this mosaic for the UNCOVER programme; it was released in February 2023.",
-   "img": "abell-2744-pandoras-cluster-588b267e.jpg",
-   "tags": "794582d6acf0"
+   "img": "abell-2744-pandoras-cluster-821d8a27.jpg",
+   "tags": "ef6842df95c0"
   },
   "hubble-ultra-deep-field": {
    "key": "6:Hubble Ultra Deep Field",
@@ -3592,8 +3592,8 @@
    },
    "name": "Hubble Ultra Deep Field",
    "desc": "Deep field: about 10,000 galaxies, in the observable universe, in 3D. Hubble stared at one tiny, dark patch of sky for about 11 days in total, in 2003 and 2004.",
-   "img": "hubble-ultra-deep-field-7b5a8507.jpg",
-   "tags": "a2eef9196f63"
+   "img": "hubble-ultra-deep-field-4434f028.jpg",
+   "tags": "bbcb4a35fcd9"
   },
   "hubble-extreme-deep-field-xdf": {
    "key": "6:Hubble eXtreme Deep Field (XDF)",
@@ -3603,8 +3603,8 @@
    },
    "name": "Hubble eXtreme Deep Field (XDF)",
    "desc": "Deep field: about 5,500 galaxies, in the observable universe, in 3D. The XDF stacks ten years of Hubble pictures of the centre of the Ultra Deep Field.",
-   "img": "hubble-extreme-deep-field-xdf-2696079a.jpg",
-   "tags": "6353669c9205"
+   "img": "hubble-extreme-deep-field-xdf-f36b0029.jpg",
+   "tags": "12490f96d304"
   },
   "jades-deep-field-goods-south": {
    "key": "6:JADES deep field (GOODS-South)",
@@ -3614,8 +3614,8 @@
    },
    "name": "JADES deep field (GOODS-South)",
    "desc": "Deep field, in the observable universe, in 3D. Webb's JADES survey took this picture of a patch beside the Hubble Ultra Deep Field.",
-   "img": "jades-deep-field-goods-south-edd4f7d4.jpg",
-   "tags": "ca5cebea60e0"
+   "img": "jades-deep-field-goods-south-6deefc66.jpg",
+   "tags": "5db0becb1dcb"
   },
   "macs-0416-galaxy-cluster": {
    "key": "6:MACS 0416 galaxy cluster",
@@ -3625,8 +3625,8 @@
    },
    "name": "MACS 0416 galaxy cluster",
    "desc": "Galaxy cluster and gravitational lens, in the observable universe, in 3D. This joins Hubble's visible light with Webb's infrared; it was released in November 2023.",
-   "img": "macs-0416-galaxy-cluster-84aef678.jpg",
-   "tags": "5d1f189fbb2b"
+   "img": "macs-0416-galaxy-cluster-2ab62ac8.jpg",
+   "tags": "20a975a17386"
   },
   "cosmic-horseshoe-lrg-3-757": {
    "key": "6:Cosmic Horseshoe (LRG 3-757)",
@@ -3636,8 +3636,8 @@
    },
    "name": "Cosmic Horseshoe (LRG 3-757)",
    "desc": "Gravitational lens (Einstein ring), in the observable universe, in 3D. Hubble's Wide Field Camera 3 took this; it was published in December 2011.",
-   "img": "cosmic-horseshoe-lrg-3-757-83585fd7.jpg",
-   "tags": "78cfe25e24cb"
+   "img": "cosmic-horseshoe-lrg-3-757-194ee8e8.jpg",
+   "tags": "e9833c725674"
   },
   "abell-1689": {
    "key": "6:Abell 1689",
@@ -3647,8 +3647,8 @@
    },
    "name": "Abell 1689",
    "desc": "Galaxy cluster and gravitational lens, in the observable universe, in 3D. Hubble's Advanced Camera for Surveys took this view, released in 2013.",
-   "img": "abell-1689-3cffc559.jpg",
-   "tags": "f5b6d649d954"
+   "img": "abell-1689-4dccad88.jpg",
+   "tags": "1bc7724772b6"
   }
  }
 }
