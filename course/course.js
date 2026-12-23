@@ -112,30 +112,8 @@ const cn=$("#continue");if(cn){const i=LIST.findIndex(l=>l.slug===st.last);const
    more reliable across browsers than speechSynthesis.pause(). */
 const SS=window.speechSynthesis,mainEl=$("main");
 if(SS&&mainEl&&here&&here!=="scripture"){
-  const VBAD=/\b(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Ralph|Fred|Junior|Kathy|Princess|Grandma|Grandpa|Eddy|Flo|Reed|Rocko|Sandy|Shelley|eSpeak)\b/i;
-  const score=v=>{const n=v.name;let s=VBAD.test(n)?-100:0;
-    if(/Natural|Neural/i.test(n))s+=60;if(/Premium/i.test(n))s+=55;if(/Enhanced/i.test(n))s+=45;if(/Siri/i.test(n))s+=40;if(/^Google/i.test(n))s+=35;if(/Online/i.test(n))s+=20;
-    if(/^(Samantha|Daniel|Karen|Moira|Serena|Tessa|Arthur|Martha|Catherine|Aaron|Nicky|Libby|Sonia|Ryan|Aria|Jenny|Guy)\b/i.test(n))s+=15;
-    if(/^en[-_]GB/i.test(v.lang))s+=4;else if(/^en[-_](US|AU|IE|CA|NZ)/i.test(v.lang))s+=3;else if(/^en[-_](IN|ZA)/i.test(v.lang))s+=2;return s+(v.default?1:0);};
-  let voice=null;const pick=()=>{const vs=SS.getVoices().filter(v=>/^en([-_]|$)/i.test(v.lang));voice=vs.length?vs.sort((a,b)=>score(b)-score(a))[0]:null;};
-  pick();SS.addEventListener?SS.addEventListener("voiceschanged",pick):(SS.onvoiceschanged=pick);
-  const SUP={"⁰":"0","¹":"1","²":"2","³":"3","⁴":"4","⁵":"5","⁶":"6","⁷":"7","⁸":"8","⁹":"9","⁻":"minus "};
-  const BOOK="(?:[1-4] )?(?:[A-Z][a-z]+)(?: of [A-Z][a-z]+)?";   // "Psalm 19:1–6 (Greek 18:2–7)" and the older "Psalm 19 (18):1–6" → "Psalm 19, verses 1 to 6"
-  const refs=t=>t.replace(/ \(Greek \d+(?::\d+(?:\s*[–-]\s*\d+)?)?\)/g,"").replace(new RegExp("\\b("+BOOK+") (\\d+)(?: \\(\\d+\\))?:(\\d+)\\s*[–-]\\s*(\\d+)","g"),"$1 $2, verses $3 to $4")
-    .replace(new RegExp("\\b("+BOOK+") (\\d+)(?: \\(\\d+\\))?:(\\d+)","g"),"$1 $2, verse $3").replace(/\b([1-4]) (Enoch|Kings|Samuel|Chronicles|Corinthians|Thessalonians|Timothy|Peter|John|Esdras|Maccabees)\b/g,(m,n,b)=>["","First","Second","Third","Fourth"][n]+" "+b);
-  const ear=t=>(" "+refs(t)+" ")
-    .replace(/([⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g,m=>{const n=[...m].map(c=>SUP[c]).join("");return n==="2"?" squared ":n==="3"?" cubed ":" to the power "+n+" ";})
-    .replace(/[₀-₉]/g,c=>" "+(c.charCodeAt(0)-8320)).replace(/\bH\s?0\b/g,"H-nought")
-    .replace(/[✓✕◇◆▶∑✦→←↑↓▾]/g," ").replace(/\s*·\s*/g,", ").replace(/≈/g," about ").replace(/~\s*/g,"about ").replace(/≤/g," at most ").replace(/≥/g," at least ").replace(/−/g,"-")
-    .replace(/(\d)\s*–\s*(\d)/g,"$1 to $2").replace(/–/g,", ").replace(/±/g," plus or minus ").replace(/×/g," times ").replace(/(\d)\s*°/g,"$1 degrees").replace(/\be\.g\.\s*/g,"for example ").replace(/\bi\.e\.\s*/g,"that is ")
-    .replace(/\bc\.\s*(?=\d)/g,"about ").replace(/km\/s\/Mpc\b/g,"kilometres per second per megaparsec").replace(/\bkm\/s\b/g,"kilometres per second").replace(/m\/s\s*squared/g,"metres per second squared")
-    .replace(/(\d)\s*km\b/g,"$1 kilometres").replace(/(\d)\s*AU\b/g,"$1 astronomical units").replace(/(\d)\s*kg\b/g,"$1 kilograms")
-    .replace(/(\d)\s*ly\b/g,"$1 light-years").replace(/(\d)\s*kly\b/g,"$1 thousand light-years").replace(/(\d)\s*Mly\b/g,"$1 million light-years").replace(/(\d)\s*Gly\b/g,"$1 billion light-years")
-    .replace(/(\d)\s*Mpc\b/g,"$1 megaparsecs").replace(/(\d)\s*kpc\b/g,"$1 kiloparsecs").replace(/(\d)\s*pc\b/g,"$1 parsecs").replace(/(\d)\s*Gyr\b/g,"$1 billion years").replace(/(\d)\s*Myr\b/g,"$1 million years")
-    .replace(/(\d)\s*mas\b/g,"$1 milliarcseconds").replace(/(\d)\s*″/g,"$1 arcseconds").replace(/(\d)\s*′/g,"$1 arcminutes").replace(/(\d)\s*K\b/g,"$1 kelvin").replace(/(\d)\s*M☉/g,"$1 solar masses").replace(/M☉/g,"solar masses")
-    .replace(/(\d) min\b/g,"$1 minutes").replace(/(\d) s\b/g,"$1 seconds").replace(/(\d)σ/g,"$1 sigma").replace(/Ω/g," omega ").replace(/Λ/g," lambda ").replace(/λ/g," lambda ")
-    .replace(/\s=\s/g," equals ").replace(/\s?\(([a-d])\)\s/g,", $1: ").replace(/\bUTC\b/g,"U T C").replace(/\s+([,.;:!?])/g,"$1").replace(/([?.!:]),/g,"$1").replace(/\s+/g," ").trim();
-  const chunks=t=>{const out=[];let cur="";for(const p of ear(t).replace(/([.!?])\s+(?=[A-Z"'(“])/g,"$1\u0001").split("\u0001")){if(cur&&cur.length+p.length>200){out.push(cur);cur=p;}else cur=cur?cur+" "+p:p;}if(cur)out.push(cur);return out;};
+  /* voice.js (one folder up) chooses the voice and tidies the text; the explorer uses the same file */
+  const voiceP=new Promise((ok,no)=>{const s=document.createElement("script");s.src="../voice.js";s.onload=()=>ok(window.CosmosVoice);s.onerror=no;document.head.append(s);});let CV=null;voiceP.then(v=>{CV=v;},()=>{});
   /* what to read, in page order */
   const SKIP=".vh,.fnote,.nc-more,.sources,.pn,.done-btn,.dg-text,svg,table,.tbl,dl.where,.worked .num-only,.listen-row,#reader,nav,.co.maths details:not([open]),.co.check details>:not(summary),.kicker";
   const clean=e=>{const c=e.cloneNode(true);c.querySelectorAll(".tag,.open3d,.vh,sup.ref,sup.v,sup.fn,.co-k,svg").forEach(x=>x.remove());c.querySelectorAll((e.closest(".know-row")?"strong,":"")+".q,.opt,.c-opt").forEach(x=>x.append(". "));return c.textContent.replace(/\[\d+(?:[,–-]\d+)*\]/g,"").replace(/([?.])\. /g,"$1 ").replace(/\s+([.,;:])/g,"$1").replace(/\s+/g," ").trim();};
@@ -172,10 +150,9 @@ if(SS&&mainEl&&here&&here!=="scripture"){
   const mark=()=>{mainEl.querySelectorAll(".reading").forEach(x=>x.classList.remove("reading"));const it=L[i];if(!it)return;it.e.classList.add("reading");
     const r=it.e.getBoundingClientRect();if(r.top<80||r.bottom>innerHeight-90)it.e.scrollIntoView({block:"center",behavior:rm.matches?"auto":"smooth"});
     const sec=it.e.closest("section")&&it.e.closest("section").querySelector("h2");rw.textContent=sec?sec.textContent:(h1?h1.textContent:"");};
-  const speakItem=()=>{const g=++gen;SS.cancel();if(i>=L.length){stop();return;}mark();const parts=chunks(L[i].t);
-    if(!voice)pick();const nat=voice&&/Natural|Neural|Premium|Enhanced|Siri|Google/i.test(voice.name);
+  const speakItem=()=>{const g=++gen;SS.cancel();if(i>=L.length){stop();return;}if(!CV){voiceP.then(()=>{if(g===gen)speakItem();},()=>{if(g===gen)stop();});return;}mark();const parts=CV.chunks(L[i].t);
     setTimeout(()=>{if(g!==gen)return;   // Chrome can drop a speak() issued in the same tick as cancel()
-      parts.forEach((p,k)=>{const u=new SpeechSynthesisUtterance(p);if(voice){u.voice=voice;u.lang=voice.lang;}else u.lang="en-GB";u.rate=(nat?1:.92)*rate;u.pitch=1;u.volume=1;
+      parts.forEach((p,k)=>{const u=CV.say(p,rate);
         if(k===parts.length-1)u.onend=()=>{if(g===gen&&on&&!paused){i++;speakItem();}};
         u.onerror=e=>{if(g===gen&&e.error!=="interrupted"&&e.error!=="canceled"&&k===parts.length-1){i++;speakItem();}};SS.speak(u);});},60);};
   const sync=()=>{bar.hidden=!on;document.body.classList.toggle("reading-on",on);pb.textContent=paused?"▶":"❚❚";pb.setAttribute("aria-label",paused?"Resume":"Pause");
@@ -192,7 +169,7 @@ if(SS&&mainEl&&here&&here!=="scripture"){
   mainEl.addEventListener("click",e=>{if(!on||e.target.closest("a,button,summary,input"))return;const k=L.findIndex(x=>x.e===e.target.closest("h1,h2,h3,p,li,dd,.eq,figcaption,summary"));if(k>=0){i=k;paused=false;sync();speakItem();}});
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&on){stop();}});
   addEventListener("pagehide",()=>SS.cancel());
-  window.COURSE.reader={items:()=>items().map(x=>x.t),ear,chunks,state:()=>({on,paused,i,n:L.length,rate,voice:voice&&voice.name}),start,stop};
+  window.COURSE.reader={items:()=>items().map(x=>x.t),ready:voiceP,ear:t=>CV?CV.ear(t):t,chunks:t=>CV?CV.chunks(t):[t],state:()=>({on,paused,i,n:L.length,rate,voice:CV&&CV.voice&&CV.voice.name}),start,stop};
 }
 /* Links that leave these pages, into the explorer or to another site, open in a new tab, so the reader keeps their place
    (the user's rule, 2026-12-22). Moving between lessons or meditations stays in the same tab. The explorer's gold Back button

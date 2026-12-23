@@ -1,0 +1,257 @@
+#!/usr/bin/env python3
+"""Check the explorer itself in a real browser. Run it before pushing.
+
+  python3 -m http.server 8000                                   # in the repo root, in another shell
+  python3 tools/app_check.py                                    # every part, about a minute
+  python3 tools/app_check.py links failures                     # only these parts
+  python3 tools/app_check.py --browser webkit                   # Safari's engine (default: chromium)
+
+COSMOS_BASE sets the address (default http://localhost:8000). Needs Python Playwright.
+Parts run side by side, each in its own browser: sky (planet positions against JPL Horizons), levels, search, play,
+marks (bookmarks), links (shared links there and back, odd links), storage (damaged and blocked), failures (missing files,
+no 3D), phone (sizes and overlaps). Any page error or request to another server is a failure.
+"""
+import json, os, sys, time
+from concurrent.futures import ProcessPoolExecutor
+
+BASE = os.environ.get("COSMOS_BASE", "http://localhost:8000").rstrip("/") + "/"
+GPU = ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] if sys.platform == "darwin" else ["--enable-unsafe-swiftshader"]
+SEEN = "if(!localStorage.getItem('cosmos.v1'))localStorage.setItem('cosmos.v1','{\"howto\":1}')"
+# JPL Horizons, distance from the Sun in AU (heliocentric ecliptic vectors), fetched 22 Dec 2026; the third number is the agreement asked for
+HORIZONS = {"2000-01-01T12:00": {"mercury": (0.466471, 2e-4), "venus": (0.720213, 2e-4), "earth": (0.983328, 2e-4), "mars": (1.391208, 2e-4), "jupiter": (4.965381, 2e-3), "saturn": (9.183848, 2e-3)},
+            "2026-12-23T00:00": {"mercury": (0.466449, 2e-4), "venus": (0.718475, 2e-4), "earth": (0.983656, 2e-4), "mars": (1.640861, 2e-4), "jupiter": (5.333057, 2e-3), "saturn": (9.409479, 2e-3)},
+            "2045-08-01T00:00": {"mercury": (0.408155, 2e-4), "venus": (0.722787, 2e-4), "earth": (1.014985, 2e-4), "mars": (1.569177, 2e-4), "jupiter": (5.011096, 2e-3)}}
+
+
+class Part:
+    def __init__(s, browser):
+        s.b, s.out, s.errs = browser, [], []
+
+    def ck(s, name, ok, got=""):
+        s.out.append((bool(ok), name, "" if ok else str(got)[:240]))
+
+    def ctx(s, w=1280, h=800, phone=False, init=SEEN):
+        c = s.b.new_context(viewport={"width": w, "height": h}, has_touch=phone, is_mobile=phone)
+        if init:
+            c.add_init_script(init)
+        return c
+
+    def open(s, c, link="", wait=700, need=True, block=None, status=None):
+        g = c.new_page()
+        g.on("pageerror", lambda e: s.errs.append(f"{link or 'home'}: {str(e)[:200]}"))
+        g.on("request", lambda r: None if r.url.startswith((BASE, "data:", "blob:", "about:")) else s.errs.append("request to another server: " + r.url[:120]))
+        if block:
+            g.route(block, lambda r: r.abort() if not status else r.fulfill(status=status, body=""))
+        g.goto(BASE + link)
+        if need:
+            g.wait_for_function("window.__cosmos", timeout=20000)
+            g.evaluate("__cosmos.ready")
+            g.wait_for_timeout(wait)
+        return g
+
+
+title = lambda g: g.evaluate("document.querySelector('#card').hidden?'':(document.querySelector('#card h2')||{}).textContent||''")
+still = lambda g: (g.wait_for_timeout(250), g.wait_for_function("!__cosmos.nav.fly", timeout=20000), g.wait_for_timeout(250))
+
+
+def sky(t):
+    g = t.open(t.ctx(), "#l=1&o=sun")
+    for day, bodies in HORIZONS.items():
+        r = g.evaluate("([d,ids])=>{__cosmos.time=Date.parse(d+':00Z');__cosmos.compute(Date.parse(d+':00Z'));return ids.map(i=>{const p=__cosmos.byId[i].pos;return Math.hypot(...p)})}", [day, list(bodies)])
+        for (b, (want, tol)), got in zip(bodies.items(), r):
+            t.ck(f"{b} on {day}", abs(got / want - 1) < tol, f"{got:.6f} AU, JPL {want}")
+
+
+def levels(t):
+    g = t.open(t.ctx())
+    for l in (6, 5, 4, 3, 2, 1):
+        g.evaluate("l=>__cosmos.goLevel(l)", l)
+        g.wait_for_timeout(1300)
+        t.ck(f"level {l} opens", g.evaluate("__cosmos.level") == l)
+        t.ck(f"level {l} has labels", g.evaluate("[...document.querySelectorAll('#labels>*')].some(e=>!e.hidden)"))
+        t.ck(f"level {l} loads everything", g.evaluate("(document.querySelector('#fail')||{hidden:true}).hidden"), g.evaluate("(document.querySelector('#fail')||{}).innerText"))
+    for i in ("saturn", "moon", "voyager1"):
+        g.evaluate("i=>__cosmos.select(i)", i)
+        g.wait_for_timeout(500)
+        rows = g.evaluate("__cosmos.cardRows()")
+        t.ck(f"{i}: card has rows", title(g) and len(rows) > 2, rows)
+        t.ck(f"{i}: no broken numbers", not any(x in json.dumps(rows) for x in ("NaN", "undefined", "Infinity")), rows)
+
+
+def search(t):
+    g = t.open(t.ctx())
+    g.click("#bSearch")
+    for q, want in (("titan", "Titan"), ("orion", "Orion"), ("sirius b", "Sirius B"), ("our galaxy", "Milky Way"), ("big bang", "Edge"), ("m13", "M13"), ("gj 273", "Luyten"), ("andro", "Andromeda")):
+        g.fill("#q", q)
+        g.wait_for_timeout(300)
+        got = g.evaluate("(document.querySelector('#results button')||{}).innerText||''")
+        t.ck(f"search {q}", got.startswith(want), got)
+    g.fill("#q", "saturn")
+    g.wait_for_timeout(300)
+    g.keyboard.press("Enter")
+    g.wait_for_timeout(1500)
+    t.ck("Enter opens Saturn", title(g) == "Saturn", title(g))
+    t.ck("focus moves to the card", g.evaluate("!!document.activeElement.closest('#card')"))
+    g.keyboard.press("Escape")
+    g.wait_for_timeout(200)
+    t.ck("Escape closes the card", title(g) == "", title(g))
+
+
+def play(t):
+    g = t.open(t.ctx(), "#l=1&o=mars")
+    still(g)
+    before = g.evaluate("__cosmos.hash().replace(/&t=[^&]*/,'')")
+    g.evaluate("__cosmos.play('tour')")
+    g.wait_for_timeout(1500)
+    t.ck("the tour starts", g.evaluate("__cosmos.playState.on"))
+    g.evaluate("__cosmos.next()")
+    g.wait_for_timeout(800)
+    g.keyboard.press("Escape")
+    g.wait_for_timeout(600)
+    still(g)
+    t.ck("Escape ends it", not g.evaluate("__cosmos.playState.on"))
+    t.ck("and puts the view back", g.evaluate("__cosmos.state.sel") in ("mars", "Mars") and g.evaluate("__cosmos.level") == 1, before)
+    lines = g.evaluate("__cosmos.copy()")
+    t.ck("captions: no exclamation marks, no 'wrong'", not [x for x in lines if "!" in x or "wrong" in x.lower()], [x for x in lines if "!" in x or "wrong" in x.lower()])
+    t.ck("captions: no broken numbers", not [x for x in lines if "NaN" in x or "undefined" in x])
+    ear = g.evaluate("__cosmos.ear('At 12:00 UTC it was 9.253 AU away. Psalm 19:1–6 (Greek 18:2–7)').chunks.join(' ')")
+    t.ck("read aloud says units and verses", "12:00 U T C" in ear and "9.253 astronomical units" in ear and "Psalm 19, verses 1 to 6" in ear, ear)
+
+
+def marks(t):
+    g = t.open(t.ctx(), "#l=1&o=saturn")
+    still(g)
+    g.evaluate("__cosmos.marks.save()")
+    g.wait_for_timeout(500)
+    m = g.evaluate("__cosmos.marks.list()")
+    t.ck("saved under its own name", len(m) == 1 and m[0]["name"].startswith("Saturn"), m)
+    t.ck("with a picture", m and m[0]["thumb"] > 1000, m)
+    g.evaluate("__cosmos.goLevel(3)")
+    g.wait_for_timeout(1300)
+    left = g.evaluate("id=>__cosmos.marks.open(id)", m[0]["id"])
+    still(g)
+    t.ck("opens again", title(g) == "Saturn" and not left, (title(g), left))
+    g.evaluate("([i,n])=>__cosmos.marks.rename(i,n)", [m[0]["id"], "<b>Rings</b>"])
+    t.ck("a name is only text", g.evaluate("(__cosmos.marks.panel(),!document.querySelector('#bmDlg b')||!/^Rings$/.test(document.querySelector('#bmDlg b').textContent))"))
+    g.evaluate("id=>__cosmos.marks.remove(id)", m[0]["id"])
+    t.ck("deleted", g.evaluate("__cosmos.marks.list().length") == 0)
+    g.evaluate("__cosmos.marks.undo()")
+    t.ck("undo brings it back", g.evaluate("__cosmos.marks.list().length") == 1)
+
+
+def links(t):
+    from urllib.parse import parse_qs
+    c = t.ctx()
+    num = lambda q: {k: v[0] for k, v in parse_qs(q).items()}
+    for v in ("l=1&o=saturn&t=2026-12-22T12:00&run=0&el=30&az=40&d=0.01", "l=2&o=Betelgeuse&v=con&lab=2", "l=3&o=Orion+Nebula", "l=5&o=Virgo+Cluster", "l=6&h0=73.5&v=cmb"):
+        g = t.open(c, "?" + v, 900)
+        still(g)
+        url, a = g.evaluate("__cosmos.share.link()"), num(g.evaluate("__cosmos.share.q()"))
+        t.ck(f"{v}: arrival line", g.evaluate("!document.querySelector('#shPill').hidden"))
+        g.close()
+        h = t.open(c, url[len(BASE):], 900)
+        still(h)
+        z = num(h.evaluate("__cosmos.share.q()"))
+        near = lambda k: k in ("d", "el", "az") and abs(float(a.get(k, 0)) - float(z.get(k, 0))) <= max(.2, .01 * abs(float(a.get(k, 0))))
+        t.ck(f"{v}: same view there and back", all(a.get(k) == z.get(k) or near(k) for k in set(a) | set(z)), (a, z))
+        h.close()
+    for v in ("#play=constructor", "#play=__proto__", "#play=find:9", "#l=9&o=x", "#l=1&o=__proto__", "#l=1&o=earth&t=-200000-01-01T00:00", "?l=2&o=%3Cimg%20src=x%20onerror=window.__pwn=1%3E", "?l=3&d=1e999&el=NaN", "#l=1&ret=//evil.example", "?fbclid=abc"):
+        g = t.open(c, v, 300)
+        t.ck("odd link " + v, g.evaluate("!window.__pwn&&!document.querySelector('img[src=x]')&&!!document.querySelector('.rung.cur')&&__cosmos.hash()!=null&&![...document.querySelectorAll('a')].some(a=>/evil/.test(a.href))"))
+        g.close()
+
+
+def storage(t):
+    for k, v in (("cosmos.v1", "[1]"), ("cosmos.v1", "{bad"), ("cosmos.v1", '{"found":5,"age":"x"}'), ("cosmos.last.v1", "7"), ("cosmos.bookmarks.v1", "{bad"), ("cosmos.bookmarks.v1", '{"v":99,"list":[]}'), ("cosmos.bookmarks.v1", "5")):
+        c = t.ctx(init=f"localStorage.setItem({json.dumps(k)},{json.dumps(v)})")
+        g = t.open(c, "#l=1&o=mars", 500)
+        g.evaluate("(document.querySelector('#bPlay').click(),__cosmos.marks.panel())")
+        t.ck(f"starts with {k} = {v}", title(g) == "Mars", title(g))
+        c.close()
+    c = t.ctx(init="Object.defineProperty(window,'localStorage',{get(){throw new DOMException('denied','SecurityError')}})")
+    g = t.open(c, "#l=1&o=mars", 500)
+    g.evaluate("__cosmos.marks.save('a')")
+    g.wait_for_timeout(300)
+    t.ck("blocked storage: bookmarks last for the visit", g.evaluate("__cosmos.marks.list().length") == 1)
+
+
+def failures(t):
+    c = t.ctx()
+    said = "(()=>{const f=document.querySelector('#fail');return f&&!f.hidden?f.innerText:''})()"
+    for block, link in (("**/data/stars.json", "#l=2"), ("**/data/catalog.json", "#l=2"), ("**/data/quasars.json", "#l=6"), ("**/data/myths.json", "#l=1&o=saturn&more=1"), ("**/models/comet_67p.glb", "#l=1&o=comet67p"), ("**/vendor/draco/**", "#l=1&o=voyager1")):
+        for st in (None, 404):
+            g = t.open(c, link, 0, need=False, block=block, status=st)
+            try:
+                g.wait_for_function(said, timeout=9000)
+                ok = True
+            except Exception:
+                ok = False
+            t.ck(f"says so when {block[3:]} is {'missing' if st else 'unreachable'}", ok)
+            g.close()
+    g = t.open(c, "", 0, need=False, block="**/three.min.js")
+    g.wait_for_timeout(600)
+    t.ck("no 3D library: links to the pages that work", g.locator("#card a").count() >= 2 and "3D view" in title(g), title(g))
+    nogl = t.ctx(init="HTMLCanvasElement.prototype.getContext=()=>null")
+    g = nogl.new_page()                                        # the app stops itself here on purpose, so its error is expected
+    g.goto(BASE)
+    g.wait_for_timeout(800)
+    t.ck("no WebGL: links to the pages that work", g.locator("#card a").count() >= 2, title(g))
+
+
+def phone(t):
+    for w, h in ((320, 640), (360, 780), (390, 844), (844, 390)):
+        c = t.ctx(w, h, True)
+        g = t.open(c, "#l=1&o=saturn", 600)
+        still(g)
+        bad = g.evaluate("""([W,H])=>{const q=['#railPill','#tools','#time','#zoomer','#card','#ruler'].map(s=>document.querySelector(s)).filter(e=>e&&!e.hidden&&e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden').map(e=>[e.id,e.getBoundingClientRect()]).filter(x=>x[1].width&&x[1].height),o=[];
+          q.forEach(([a,r],i)=>{if(r.left<-1||r.right>W+1||r.top<-1||r.bottom>H+1)o.push(a+' leaves the screen');q.slice(i+1).forEach(([b,s])=>{if(Math.min(r.right,s.right)-Math.max(r.left,s.left)>2&&Math.min(r.bottom,s.bottom)-Math.max(r.top,s.top)>2)o.push(a+' over '+b);});});return o;}""", [w, h])
+        t.ck(f"{w}×{h}: nothing overlaps or leaves the screen", not bad, bad)
+        c.close()
+
+
+PARTS = {f.__name__: f for f in (sky, levels, search, play, marks, links, storage, failures, phone)}
+
+
+def run(job):
+    name, engine = job
+    from playwright.sync_api import sync_playwright
+    t0 = time.time()
+    with sync_playwright() as p:
+        b = p.chromium.launch(args=GPU) if engine == "chromium" else getattr(p, engine).launch()
+        t = Part(b)
+        try:
+            PARTS[name](t)
+        except Exception as e:
+            t.ck("ran to the end", False, repr(e))
+        b.close()
+    for e in t.errs:
+        t.ck("no page errors", False, e)
+    return name, t.out, time.time() - t0
+
+
+def main(argv):
+    engine = "chromium"
+    if "--browser" in argv:
+        i = argv.index("--browser")
+        engine = argv[i + 1]
+        del argv[i:i + 2]
+    names = argv or list(PARTS)
+    unknown = [n for n in names if n not in PARTS]
+    if unknown:
+        print("no such part:", ", ".join(unknown), "· parts:", ", ".join(PARTS))
+        return 2
+    bad = n = 0
+    with ProcessPoolExecutor(4) as ex:                         # four browsers at once: more would slow each other down
+        for name, out, secs in ex.map(run, [(x, engine) for x in sorted(names, key=lambda x: x not in ("links", "failures"))]):
+            wrong = [o for o in out if not o[0]]
+            n += len(out)
+            bad += len(wrong)
+            print(f"{name}: {len(out) - len(wrong)} of {len(out)} pass ({secs:.0f} s)")
+            for _, what, got in wrong:
+                print("  FAIL", what, "|", got)
+    print(f"{n} checks, {bad} failed ({engine})")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
