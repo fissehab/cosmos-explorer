@@ -477,7 +477,8 @@ body.playing #toast{display:none}
   <h3>Pictures, shapes and measurements, one by one</h3>
   <ul id="visCredits"><li>Loading…</li></ul>
   <h3>Course and Natural Contemplation</h3>
-  <ul><li>The course "How We Know the Cosmos" (course/) cites its sources at the end of each lesson; its pictures are screenshots of this explorer.</li>
+  <ul><li>Read aloud: the course, the meditations and everything Play says are read from recordings made with Kokoro-82M by hexgrad (voice af_heart, Apache License 2.0). Cards, and Play's live numbers outside 1980 to 2080 or for ages over 130, use your device's own voice.</li>
+    <li>The course "How We Know the Cosmos" (course/) cites its sources at the end of each lesson; its pictures are screenshots of this explorer.</li>
     <li>Its side module "Stars, omens and fate" (course/sf-*) traces sky stories, omens and astrology, tests them by evidence and reasoning, and then gives Orthodox Christian teaching, labelled as a faith perspective. Its quotations (Scripture in the World English Bible Updated; Cicero, Aulus Gellius, Hippolytus, the Fathers, the canons and the studies) are public-domain translations or short credited excerpts, each checked against its stored source by tools/course_check.py. Its pull and distance figures use NASA's planetary fact sheets and this explorer's star catalogue.</li>
     <li>Natural Contemplation (glory/): meditations that join views of the explorer with Scripture and the Church Fathers. Science, Scripture and reflection are tagged and kept apart; the science comes from this explorer. Scripture quotations are from the World English Bible Updated, a modern English translation in the public domain (ebible.org/engwebu); notes say where the Greek Old Testament, read in the Orthodox Church, differs. 1 Enoch and Jubilees: R. H. Charles (1917; 1913), public domain. The Fathers and liturgical texts: public-domain translations (mainly the Nicene and Post-Nicene and Ante-Nicene Fathers, 1885-1900, as printed on ccel.org), named on each page. Every quotation is checked against its stored source by tools/glory_check.py.</li></ul>
   </div>
@@ -498,7 +499,7 @@ const $=s=>document.querySelector(s);
 const RM=matchMedia("(prefers-reduced-motion: reduce)");
 let driving=false;                       // true while the play engine itself moves the camera
 const say=t=>{if(driving)return;const e=$("#sr");if(e)e.textContent=t;};
-const hush=()=>{if(window.speechSynthesis)speechSynthesis.cancel();};
+let sayAu=null,sayG=0;const hush=()=>{sayG++;if(sayAu)sayAu.pause();if(window.speechSynthesis)speechSynthesis.cancel();};
 
 /* ---------- small vector helpers (ecliptic x,y in plane, z north; doubles) ---------- */
 const V={add:(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],sub:(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],mul:(a,k)=>[a[0]*k,a[1]*k,a[2]*k],
@@ -1019,7 +1020,7 @@ function closeCard(){const c=$("#card"),had=c.contains(document.activeElement)||
   if(had){const e=sel&&sel.label&&sel.label.e;(e&&!e.hidden&&e.tagName==="BUTTON"?e:$("#bSearch")).focus({preventScroll:true});}}
 function wireToggle(){const t=$("#cardToggle"),c=$("#card");c.hidden=!cardOpen;if(cardOpen)hideToast();t.textContent="✕";t.setAttribute("aria-label","Close");t.onclick=closeCard;
   if(window.speechSynthesis){const sb=document.createElement("button");sb.id="cardSay";sb.innerHTML=SPK_SVG;sb.setAttribute("aria-label","Read this card aloud");sb.title="Read this card aloud";sb.setAttribute("aria-pressed","false");t.after(sb);
-    sb.onclick=()=>{if(speechSynthesis.speaking){hush();sb.setAttribute("aria-pressed","false");return;}sb.setAttribute("aria-pressed","true");speakNow(cardText(),()=>sb.setAttribute("aria-pressed","false"));};}
+    sb.onclick=()=>{if(speechSynthesis.speaking||sayAu&&!sayAu.paused&&!sayAu.ended){hush();sb.setAttribute("aria-pressed","false");return;}sb.setAttribute("aria-pressed","true");speakNow(cardText(),()=>sb.setAttribute("aria-pressed","false"));};}
   const mo=c.querySelector("details.more");if(mo)mo.ontoggle=()=>{moreOpen=mo.open;};}
 function renderCmp(){const o=$("#cmpOut"),top=$("#cmpTop");if(!o)return;if(!cmp||!sel.r){o.innerHTML=top.innerHTML="";return;}const a=sel,b=cmp,mx=Math.max(a.r,b.r),px=r=>Math.max(2,Math.round(r/mx*110));
   const row=(l,f)=>"<tr><td>"+l+"</td><td>"+f(a)+"</td><td>"+f(b)+"</td></tr>",dash="–";
@@ -2088,9 +2089,16 @@ const save=()=>{try{localStorage.setItem("cosmos.v1",JSON.stringify(store));}cat
 const DFd=new Intl.DateTimeFormat("en-GB",{timeZone:"UTC",day:"numeric",month:"short",year:"numeric"}),DFt=new Intl.DateTimeFormat("en-GB",{timeZone:"UTC",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}),DF={format:d=>DFd.format(d)+", "+DFt.format(d)};   // joined here: some browsers write "at" between them
 const SPK_SVG='<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="vertical-align:-2px"><path d="M2 6h3l4-3v10l-4-3H2z" fill="currentColor"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.5 3.5a6 6 0 0 1 0 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
 /* read-aloud: voice.js picks the voice and tidies the text (the course and Natural Contemplation use it too) */
-function speakNow(t,end){const CV=window.CosmosVoice;if(!window.speechSynthesis||!CV){if(!CV)fail("the reading voice");if(end)end();return;}hush();const parts=CV.chunks(t);if(!parts.length){if(end)end();return;}
-  parts.forEach((p,i)=>{const u=CV.say(p);
-    if(end){if(i===parts.length-1)u.onend=end;u.onerror=e=>{if(e.error!=="interrupted"&&e.error!=="canceled"||i===parts.length-1)end();};}speechSynthesis.speak(u);});}
+/* Play's captions play from recordings made in advance (tools/voice_record.py, one per sentence, live numbers over a range of dates and ages: __cosmos.sayings);
+   cards, and anything not recorded, use the device's voice */
+function speakNow(t,end){const CV=window.CosmosVoice;if(!CV){fail("the reading voice");if(end)end();return;}hush();const g=sayG;
+  const synth=()=>{if(g!==sayG)return;const parts=window.speechSynthesis?CV.chunks(t):[];if(!parts.length){if(end)end();return;}
+    parts.forEach((p,i)=>{const u=CV.say(p);
+      if(end){if(i===parts.length-1)u.onend=end;u.onerror=e=>{if(e.error!=="interrupted"&&e.error!=="canceled"||i===parts.length-1)end();};}speechSynthesis.speak(u);});};
+  if(!CV.recorded)return synth();
+  CV.recorded().then(s=>{if(g!==sayG)return;const ps=CV.parts(t);if(!ps.length||!ps.every(p=>s.has(p.key)))return synth();   // every sentence recorded, or none used: never two voices in one caption
+    const as=ps.map(p=>{const a=new Audio();a.preload="auto";a.src=CV.clipKey(p.key);return a;});let k=0;
+    const next=()=>{if(g!==sayG)return;if(k>=as.length){if(end)end();return;}sayAu=as[k++];sayAu.onended=next;sayAu.onerror=()=>{if(g===sayG)synth();};sayAu.play().catch(()=>{if(g===sayG)synth();});};next();});}
 const speak=t=>{if(store.say)speakNow(t);};
 function cardText(){const c=$("#card"),h=c.querySelector("h2"),k=c.querySelector(".kind"),pairs=dl=>dl?[...dl.querySelectorAll("dt")].map(d=>d.textContent+": "+d.nextElementSibling.textContent+".").join(" "):"";
   const dls=[...c.querySelectorAll(":scope > dl")];return[h&&h.textContent+".",k&&k.textContent+".",pairs(dls[0]),dls[1]?"You here. "+pairs(dls[1]):""].filter(Boolean).join(" ");}
@@ -2117,6 +2125,21 @@ function youRows(b){if(store.age==null||!b||!b.r||b.kind==="star")return[];const
 function travelRows(b){const km=(b.id==="earth"?V.len(b.pos):V.len(V.sub(b.pos,byId.earth.pos)))*AU_KM;
   return[["Walking, non-stop",dur(km/5*3600)],["By car, 100 km/h",dur(km/100*3600)],["By airliner, 900 km/h",dur(km/900*3600)],["At Voyager 1's speed",dur(km/vVoy())]];}
 function deepTravel(o){if(!(level===2||level===3)||o===deep[level].home||o.zone)return[];return[["At Voyager 1's speed",fmtYears(V.len(o.p)*deep[level].unitLy*299792.458/vVoy())]];}
+/* everything Play can say aloud, for tools/voice_record.py: every caption, guess (all six orders of the options), answer, mission and
+   light-birthday caption, with live numbers taken every 10 days from 1980 to 2080 and for ages 0 to 130. Restores the clock. */
+function sayings(){const keep=simMs,H=L6.H0,out=new Set(),add=h=>{const d=document.createElement("div");d.innerHTML=String(h).replace(/<small>/g," <small>");const t=d.textContent.trim();if(t)out.add(t);};
+  const steps=[...TOUR,...STORIES,G_SUN,...G_JUP,...G_SEA,...G_MARS],ORD=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
+  const one=s=>{if(s.ask){const a=s.ask,q=val(a.q),o=a.opts(),r=a.reveal();add(q);ORD.forEach(x=>add(q+" "+x.map(j=>o[j]).join(", or ")+"?"));["","Yes. ","Not quite. Look. "].forEach(p=>add(p+r));}else add(val(s.cap));};
+  const at=(t,f)=>{simMs=t;compute(t);f();},each=(a,f)=>a.forEach(x=>{try{f(x);}catch(e){out.err=out.err||e;}});
+  try{for(let t=Date.UTC(1980,0,1,12);t<Date.UTC(2081,0,1);t+=864e6)at(t,()=>{each(steps.filter(s=>!s.at),one);each(FIND,M=>{const o=resolve(val(M.show));if(o&&M.ok(o))add(M.reveal(o));});});
+    for(let y=1980;y<=2080;y++)each(steps.filter(s=>s.at),s=>at(Date.UTC(y,s.at[0],s.at[1],12),()=>one(s)));
+    at(keep,()=>{for(const h of[73.5,67.4]){L6.H0=h;FIND.forEach(M=>{try{const o=resolve(val(M.show));if(o&&M.ok(o))add(M.reveal(o));}catch(e){}});}L6.H0=H;
+      B.forEach(o=>FIND.forEach(M=>{try{if(M.ok(o))add(M.reveal(o));}catch(e){}}));
+      FIND.forEach(M=>{add(M.q);add("Not this one. Keep looking. <small>"+M.q+"</small>");});add("You found them all. Try the Journey out tour next.");
+      add(LYDEF);["Yes.","Not quite.","Look."].forEach(add);
+      each([...Array(131).keys()],A=>{const r=birthday(A);if(r)r.caps.forEach(add);});});}
+  finally{L6.H0=H;simMs=keep;compute(keep);}
+  if(out.err)console.warn("sayings:",out.err);return[...out];}
 /* light birthday: which named star is your birth-day light reaching? */
 function birthday(A){const S=deep[2].objs.filter(o=>o.bd)   // the catalogue's well-known stars only
   .map(o=>({o,d:o.d??V.len(o.p),vis:o.m!=null&&o.m<6})).sort((a,b)=>a.d-b.d);
@@ -2608,7 +2631,7 @@ window.__cosmos={get scene(){return{scene:level===1?scene:deep[level].scene,came
   cardRows:()=>[...document.querySelectorAll("#card dt")].map(d=>[d.textContent,d.nextElementSibling?d.nextElementSibling.textContent.replace(/\u00a0/g," "):""]),zoneGo,
   get nav(){return{panOff:panOff.slice(),az,el,dist,homeV:{...homeV},away:awayNow(),recentre,coast:Math.hypot(vAz,vEl),pad:!$("#pad").hidden,padMode,fly:!!fly,panOK:panOK()};},resetView,
   setArt,artShow,get showCmb(){return showCmb;},set showCmb(v){if(!!v!==showCmb)$("#tCmb").click();},get art(){return ART&&ART.figs?Object.fromEntries(Object.entries(ART.figs).map(([k,f])=>[k,{op:+f.op.toFixed(3),shown:f.mesh.visible,loaded:!!f.tex}])):null;},artData:()=>ART&&ART.data,figures:()=>FIG,myths:()=>MYTH,sunLon,loadMyths,setFig,flySide,sunCon,zodDates,get figSel(){return figSel&&figSel.name;},
-  copy:()=>[...TOUR,...STORIES,G_SUN,...G_JUP,...G_SEA,...G_MARS].flatMap(s=>s.ask?[val(s.ask.q),s.ask.reveal()]:[val(s.cap)])
+  sayings:()=>sayings(),copy:()=>[...TOUR,...STORIES,G_SUN,...G_JUP,...G_SEA,...G_MARS].flatMap(s=>s.ask?[val(s.ask.q),s.ask.reveal()]:[val(s.cap)])
     .concat(FIND.flatMap(M=>{const t=resolve(val(M.show));return t?[M.q,M.reveal(t)]:[M.q];}))
     .concat([0,1,4,10,20,25,40,66,500,2500].flatMap(a=>birthday(a).caps))};
 

@@ -107,7 +107,7 @@ const pg=$("#progress");if(pg){const n=LIST.filter(l=>st.done[l.slug]).length;pg
 const cn=$("#continue");if(cn){const i=LIST.findIndex(l=>l.slug===st.last);const nx=i<0?LIST[0]:(st.done[LIST[i].slug]&&LIST[i+1])?LIST[i+1]:LIST[i];
   cn.href=nx.slug+".html";cn.textContent=(i<0?"Start: ":"Continue: ")+nx.title;}
 
-/* Read aloud: the best voice on the device (same ranking as the 3D app), the text tidied for the ear, spoken a few sentences at a time
+/* Read aloud: recordings in a natural voice where made (voice.js), else the best voice on the device (same ranking as the 3D app), the text tidied for the ear, spoken a few sentences at a time
    (Chrome cuts single utterances off after about 15 s), the passage being read highlighted. Pause restarts the current passage, which is
    more reliable across browsers than speechSynthesis.pause(). */
 const SS=window.speechSynthesis,mainEl=$("main");
@@ -157,7 +157,19 @@ if(SS&&mainEl&&here&&here!=="scripture"){
   const mark=()=>{mainEl.querySelectorAll(".reading").forEach(x=>x.classList.remove("reading"));const it=L[i];if(!it)return;it.e.classList.add("reading");slide(i);keep();
     const r=it.e.getBoundingClientRect();if(r.top<80||r.bottom>innerHeight-140)it.e.scrollIntoView({block:"center",behavior:rm.matches?"auto":"smooth"});
     const sec=it.e.closest("section")&&it.e.closest("section").querySelector("h2");rw.textContent=sec?sec.textContent:(h1?h1.textContent:"");};
-  const speakItem=()=>{const g=++gen;SS.cancel();if(i>=L.length){i=0;keep();stop();return;}if(!CV){voiceP.then(()=>{if(g===gen)speakItem();},()=>{if(g===gen)stop();});return;}mark();const parts=CV.chunks(L[i].t);
+  /* a passage plays from its recording (voice.js: clip) when there is one; else, or if it fails to load, the device's voice reads it */
+  const au=new Audio();au.preload="auto";let auI=-1,RS=null;const warm=new Map();
+  const hush=()=>{SS.cancel();au.pause();};
+  const prefetch=k=>{const x=L[k];if(!x||!RS||!RS.has(CV.key(x.t))||warm.has(k))return;const a=new Audio();a.preload="auto";a.src=CV.clip(x.t);warm.set(k,a);if(warm.size>3)warm.delete(warm.keys().next().value);};
+  const speakItem=()=>{const g=++gen;hush();if(i>=L.length){i=0;keep();stop();return;}if(!CV){voiceP.then(()=>{if(g===gen)speakItem();},()=>{if(g===gen)stop();});return;}
+    if(!RS){CV.recorded().then(s=>{RS=s;if(g===gen)speakItem();});return;}mark();
+    const it=L[i];
+    if(it.rec!==false&&RS.has(CV.key(it.t))){const k=i;auI=k;au.src=CV.clip(it.t);au.playbackRate=rate;au.preservesPitch=true;
+      au.onended=()=>{if(g===gen&&on&&!paused){i++;speakItem();}};
+      au.onerror=()=>{if(g!==gen||auI!==k)return;it.rec=false;auI=-1;speakItem();};
+      au.play().then(()=>prefetch(k+1),e=>{if(g!==gen)return;if(e&&e.name==="NotAllowedError"){paused=true;sync();}});   // a refresh needs a press first
+      return;}
+    auI=-1;const parts=CV.chunks(it.t);
     setTimeout(()=>{if(g!==gen)return;   // Chrome can drop a speak() issued in the same tick as cancel()
       parts.forEach((p,k)=>{const u=CV.say(p,rate);
         if(k===parts.length-1)u.onend=()=>{if(g===gen&&on&&!paused){i++;speakItem();}};
@@ -165,25 +177,27 @@ if(SS&&mainEl&&here&&here!=="scripture"){
   const sync=()=>{bar.hidden=!on;document.body.classList.toggle("reading-on",on);pb.textContent=paused?"▶":"❚❚";pb.setAttribute("aria-label",paused?"Resume":"Pause");
     const at=on?0:place(items());lb.querySelector("span").textContent=on?(paused?"Resume":"Pause"):at?"Continue listening":"Listen";ab.hidden=!at;lb.setAttribute("aria-pressed",String(on&&!paused));};
   function start(from){L=items();i=from||0;on=true;paused=false;sync();speakItem();}
-  function stop(){gen++;SS.cancel();on=false;paused=false;mainEl.querySelectorAll(".reading").forEach(x=>x.classList.remove("reading"));sync();}
-  const toggle=()=>{if(!on)return start(place(items()));paused=!paused;sync();if(paused){gen++;SS.cancel();}else speakItem();};
+  function stop(){gen++;hush();auI=-1;on=false;paused=false;mainEl.querySelectorAll(".reading").forEach(x=>x.classList.remove("reading"));sync();}
+  const toggle=()=>{if(!on)return start(place(items()));paused=!paused;sync();
+    if(paused){if(auI===i&&!au.ended)au.pause();else{gen++;hush();}}   // a recording pauses where it is; the device voice restarts its passage
+    else if(auI===i&&au.src&&!au.ended){au.playbackRate=rate;au.play().catch(()=>speakItem());}else speakItem();};
   lb.onclick=toggle;ab.onclick=()=>{start(0);lb.focus();};
   /* the slider: dragging shows where it will land, letting go moves there (and stays paused if it was paused) */
-  const seek=k=>{i=Math.max(0,Math.min(L.length-1,k));gen++;SS.cancel();if(paused)mark();else speakItem();};
+  const seek=k=>{i=Math.max(0,Math.min(L.length-1,k));gen++;hush();auI=-1;if(paused)mark();else speakItem();};
   sl.addEventListener("input",()=>{sliding=true;slide(+sl.value);const s=L[+sl.value]&&L[+sl.value].e.closest("section"),h=s&&s.querySelector("h2");rw.textContent=h?h.textContent:h1?h1.textContent:"";});
   sl.addEventListener("change",()=>{sliding=false;seek(+sl.value);});
   bar.onclick=e=>{const a=e.target.closest("button");if(!a)return;const k=a.dataset.a;
     if(k==="play")toggle();else if(k==="stop"){stop();lb.focus();}
     else if(k==="back"){i=Math.max(0,i-1);paused=false;sync();speakItem();}else if(k==="next"){i=Math.min(L.length-1,i+1);paused=false;sync();speakItem();}
-    else if(k==="rate"){rate=RATES[(RATES.indexOf(rate)+1)%RATES.length];st.rate=rate;save();fmtRate();slide(i);if(on&&!paused)speakItem();}};
+    else if(k==="rate"){rate=RATES[(RATES.indexOf(rate)+1)%RATES.length];st.rate=rate;save();fmtRate();slide(i);if(auI===i)au.playbackRate=rate;else if(on&&!paused)speakItem();}};
   /* while reading, a click on a paragraph reads from there */
   mainEl.addEventListener("click",e=>{if(!on||e.target.closest("a,button,summary,input"))return;const k=L.findIndex(x=>x.e===e.target.closest("h1,h2,h3,p,li,dd,.eq,figcaption,summary"));if(k>=0){i=k;paused=false;sync();speakItem();}});
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&on){stop();}});
   /* a refresh with the player open brings it back, paused at the same passage (browsers let a page speak only after a press) */
-  const OPEN="cosmos.listen.open";addEventListener("pagehide",()=>{SS.cancel();try{if(on)sessionStorage.setItem(OPEN,pid);else sessionStorage.removeItem(OPEN);}catch(e){}});
+  const OPEN="cosmos.listen.open";addEventListener("pagehide",()=>{hush();try{if(on)sessionStorage.setItem(OPEN,pid);else sessionStorage.removeItem(OPEN);}catch(e){}});
   let was="";try{was=sessionStorage.getItem(OPEN);sessionStorage.removeItem(OPEN);}catch(e){}
   if(was===pid){L=items();i=place(L);on=paused=true;sync();requestAnimationFrame(()=>{if(on&&paused)mark();});}else sync();
-  window.COURSE.reader={items:()=>items().map(x=>x.t),seek,ready:voiceP,ear:t=>CV?CV.ear(t):t,chunks:t=>CV?CV.chunks(t):[t],state:()=>({on,paused,i,n:L.length,rate,voice:CV&&CV.voice&&CV.voice.name}),start,stop};
+  window.COURSE.reader={items:()=>items().map(x=>x.t),seek,ready:voiceP,ear:t=>CV?CV.ear(t):t,chunks:t=>CV?CV.chunks(t):[t],state:()=>({on,paused,i,n:L.length,rate,voice:auI===i&&auI>=0?"recorded":CV&&CV.voice&&CV.voice.name}),clips:()=>CV?items().map(x=>({key:CV.key(x.t),text:CV.ear(x.t)})):[],start,stop};
 }
 /* Links that leave these pages, into the explorer or to another site, open in a new tab, so the reader keeps their place
    (the user's rule, 2026-12-22). Moving between lessons or meditations stays in the same tab. The explorer's gold Back button

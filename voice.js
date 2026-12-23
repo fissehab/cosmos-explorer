@@ -25,7 +25,7 @@
     .replace(/[✓✕◇◆▶∑✦→←↑↓▾⚠⌖●○]/g," ").replace(/\s*·\s*/g,", ").replace(/\s\/\s*(?=[A-Z])/g,", ").replace(/≈/g," about ").replace(/~\s*/g,"about ").replace(/≤/g," at most ").replace(/≥/g," at least ").replace(/−/g,"-")
     .replace(/(\d)\s*–\s*(\d)/g,"$1 to $2").replace(/–/g,", ").replace(/±/g," plus or minus ").replace(/×/g," times ").replace(/(\d)\s*°/g,"$1 degrees").replace(/\be\.g\.\s*/g,"for example ").replace(/\bi\.e\.\s*/g,"that is ")
     .replace(/\bc\.\s*(?=\d)/g,"about ").replace(/km\/s\/Mpc\b/g,"kilometres per second per megaparsec").replace(/\bkm\/s\b/g,"kilometres per second").replace(/m\/s\s*squared/g,"metres per second squared")
-    .replace(/(\d)\s*km\b/g,"$1 kilometres").replace(/(\d)\s*AU\b/g,"$1 astronomical units").replace(/(\d)\s*kg\b/g,"$1 kilograms")
+    .replace(/(\d)\s*km\b/g,"$1 kilometres").replace(/\b(thousand|million|billion|trillion) km\b/g,"$1 kilometres").replace(/(\d)\s*AU\b/g,"$1 astronomical units").replace(/(\d)\s*kg\b/g,"$1 kilograms")
     .replace(/(\d)\s*ly\b/g,"$1 light-years").replace(/(\d)\s*kly\b/g,"$1 thousand light-years").replace(/(\d)\s*Mly\b/g,"$1 million light-years").replace(/(\d)\s*Gly\b/g,"$1 billion light-years")
     .replace(/(\d)\s*Mpc\b/g,"$1 megaparsecs").replace(/(\d)\s*kpc\b/g,"$1 kiloparsecs").replace(/(\d)\s*pc\b/g,"$1 parsecs").replace(/(\d)\s*Gyr\b/g,"$1 billion years").replace(/(\d)\s*Myr\b/g,"$1 million years")
     .replace(/(\d)\s*mas\b/g,"$1 milliarcseconds").replace(/(\d)\s*″/g,"$1 arcseconds").replace(/(\d)\s*′/g,"$1 arcminutes").replace(/(\d)\s*K\b/g,"$1 kelvin").replace(/(\d)\s*M☉/g,"$1 solar masses").replace(/M☉/g,"solar masses")
@@ -36,5 +36,18 @@
   const say=(p,rate)=>{const v=voice||pick(),u=new SpeechSynthesisUtterance(p);if(v){u.voice=v;u.lang=v.lang;}else u.lang="en-US";
     const nat=v&&/Natural|Neural|Premium|Enhanced|Siri|Google/i.test(v.name);u.rate=(nat?.94:.88)*(rate||1);u.pitch=nat?1:1.06;   // unhurried and gentle; recorded-quality voices keep their own pitch
     u.volume=1;return u;};
-  window.CosmosVoice={ear,chunks,say,score,english,get voice(){return voice||pick();}};
+  /* recorded voice (the user's choice, 2026-12-23): fixed passages are read from recordings made in advance with Kokoro-82M (voice
+     af_heart, a warm young American woman), one MP3 per passage in audio/, named by a hash of the passage as heard; tools/voice_record.py
+     makes them. A passage with no recording (changed text, live numbers) falls back to the device's voice above. Bump REC when the voice
+     or its settings change, so every passage is recorded again. */
+  const REC="heart-0.92",AU=new URL("audio/",(document.currentScript&&document.currentScript.src)||location.href).href;
+  const hk=x=>{const s=REC+"|"+x;let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677);}   // cyrb53
+    h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
+    return(4294967296*(2097151&h2)+(h1>>>0)).toString(36);};
+  const key=t=>hk(ear(t)),clip=t=>AU+key(t)+".mp3",clipKey=k=>AU+k+".mp3";
+  /* the explorer's Play is recorded a sentence at a time, so captions put together from parts ("Yes. " + the answer, the light-year note,
+     the shuffled options, live numbers over a range of dates and ages) are all in the same voice */
+  const parts=t=>ear(t).replace(/([.!?])\s+(?=[A-Z"'(“])/g,"$1\u0001").split("\u0001").map(x=>x.trim()).filter(x=>/[A-Za-z0-9]/.test(x)).map(x=>({text:x,key:hk(x)}));
+  let recP=null;const recorded=()=>recP||(recP=fetch(AU+"keys.json").then(r=>r.ok?r.json():[]).then(a=>new Set(Array.isArray(a)?a:[]),()=>new Set()));   // the keys recorded, fetched once
+  window.CosmosVoice={ear,chunks,say,score,english,key,clip,clipKey,parts,recorded,REC,get voice(){return voice||pick();}};
 })();

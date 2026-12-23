@@ -240,13 +240,15 @@ def back(t):
 
 
 def listen(t):
-    """The course's read-aloud player: the slider, and the place kept across a refresh."""
+    """The course's read-aloud player: the recorded voice, the slider, and the place kept across a refresh."""
     fake = "window.__s=[];speechSynthesis.speak=u=>{__s.push(u.text)};speechSynthesis.cancel=()=>{};"
     for page, w in (("course/m1-l1-six-zooms.html", 1280), ("glory/nc-01-heavens.html", 390)):
         g = t.open(t.ctx(w, 800, init=fake), page, need=False)
         g.wait_for_function("window.CosmosVoice")
         st = lambda: g.evaluate("COURSE.reader.state()")
         g.click(".listen")
+        g.wait_for_timeout(700)
+        t.ck(f"{page}: the first passage plays its recording (tools/voice_record.py)", st()["voice"] == "recorded", st())
         r = g.locator("#reader input").bounding_box()
         g.mouse.click(r["x"] + r["width"] / 2, r["y"] + r["height"] / 2)
         g.wait_for_timeout(200)
@@ -258,7 +260,7 @@ def listen(t):
         t.ck(f"{page}: a refresh brings the player back at the same place", g.is_visible("#reader") and st()["paused"] and st()["i"] == k, st())
         g.click("[data-a=play]")
         g.wait_for_timeout(200)
-        t.ck(f"{page}: Play goes on from there", st()["i"] == k and g.evaluate("__s.length") > 0, st())
+        t.ck(f"{page}: Play goes on from there", st()["i"] == k and (st()["voice"] == "recorded" or g.evaluate("__s.length") > 0), st())
 
 
 def storage(t):

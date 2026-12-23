@@ -155,7 +155,7 @@ Three senior engineers (UX, 3D camera, accessibility and education) argued over 
 - The app speaks with the best English voice the device has. In order: neural "Natural" or "Neural" voices (Edge on Windows and macOS), Apple "Premium", "Enhanced" and Siri voices, Google voices (Chrome), then clear standard voices (Samantha, Daniel and others). Novelty voices are never chosen. Natural voices speak at normal speed, others slightly slower.
 - The text is tidied for the ear: "AU" becomes "astronomical units", "km/s" becomes "kilometres per second", and "×", "°", "·" and "c." are read as words. It is spoken a few sentences at a time, so Chrome no longer stops long cards after about 15 seconds.
 - How good it sounds depends on the device. On iPhone and iPad, a Premium or Enhanced English voice downloaded in Settings → Accessibility → Spoken Content → Voices is picked up automatically.
-- Not done: the same neural voice on every device. That needs one of three things:
+- Done 2026-12-23 (see "Recorded voice" below) for every fixed text: recordings made in advance. The three options were:
   - audio files generated in advance, which only works for fixed text, and most captions include live numbers;
   - a neural voice model run in the browser (for example Kokoro-82M, Apache 2.0), which is a download of about 80 to 300 MB and slow on phones;
   - a paid cloud voice service, which a static site cannot call without exposing its key.
@@ -244,3 +244,11 @@ Limits and ideas:
 - ⬜ A priest's or theologian's reading of the reworded meditation passages (nc-03, 04, 08, 09, 14, 16).
 - ✅ Modern English (user, 2026-12-23): every Bible verse on the site is now the World English Bible Updated (public domain), replacing the RSV, Brenton's Septuagint, the King James Apocrypha and the ASV. Sentences and questions that leaned on the old wording were adjusted; notes mark where the Greek Old Testament differs.
 - ⬜ Published distances for the star-forming clouds still marked "estimated".
+
+## Recorded voice (2026-12-23)
+- The user found the device voices robotic and chose Kokoro-82M's af_heart (a warm young American woman) from four samples. Every passage of the course and the meditations, and every sentence Play can say, is recorded in advance at speed 0.92: one MP3 (mono, 24 kHz, 48 kbit/s) per passage in `audio/`, named by `CosmosVoice.key()`, a hash of the passage as heard. About 3,400 passages and sentences, 9.7 hours, 210 MB, loaded one passage at a time with the next one fetched ahead. Kokoro rushes long inputs (passages over about 400 characters came out 15-20% faster), so the tool feeds it about 200 characters at a time; the 367 longer passages were recorded again that way.
+- `audio/keys.json` lists the recordings, so a page never asks for a file that is missing; `audio/manifest.json` keeps each passage's text and pages for the tool.
+- The course player pauses a recording where it is (the device voice still restarts its passage) and changes speed without restarting.
+- Play (user: "make sure the audio in play is also the same high quality"): recorded a sentence at a time, so captions built from parts play in the same voice: all six orders of each guess's options, "Yes." and "Not quite. Look.", the light-year note, the missions, and live numbers (Voyager's age and distance, the Sun's constellation, Mars's delay, the most distant craft) every 10 days from 1980 to 2080, and the light-birthday captions for ages 0 to 130. About 820 sentences. A caption with any sentence unrecorded is read whole by the device's voice.
+- Still the device's voice: explorer cards (live values on thousands of objects), Play outside those dates and ages, and any passage edited since the last recording run. Running Kokoro in the browser would cover these, at a download of about 90 MB plus the ONNX runtime.
+- After editing a lesson, a meditation or a caption: `tools/voice_record.py collect`, `record`, `prune` (docstring has the setup).

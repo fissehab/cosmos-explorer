@@ -183,4 +183,5 @@ The preview pictures in `share/img/` and `share/og-cosmos.jpg` are screenshots o
 
 - three.js r128, MIT licence (`vendor/`), including its GLTF and Draco loaders.
 - The Draco decoder in `vendor/draco/` is Google's, under the Apache License 2.0 (a copy is in `vendor/draco/LICENSE`).
+- The recorded read-aloud voice (`audio/*.mp3`) was made with Kokoro-82M by hexgrad (https://huggingface.co/hexgrad/Kokoro-82M), voice af_heart, Apache License 2.0. The recordings read this site's own text.
 - Fonts in `fonts/`: Inter, Space Grotesk and JetBrains Mono, SIL Open Font License 1.1 (a copy of each licence is beside them).
