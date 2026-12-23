@@ -32,6 +32,17 @@
   "url": "https://archive.org/download/L129CallimachusLycophronAratus/L129-Callimachus%20%26%20Lycophron%20Aratus_djvu.txt",
   "work": "Phaenomena"
  },
+ "athanasius-ca-2-45": {
+  "author": "St Athanasius",
+  "edition": "NPNF series 2, vol. 4 (1892)",
+  "fetched": "2026-12-23",
+  "kind": "father",
+  "section": "Discourse II, 45",
+  "text": "For in this passage, not as signifying the Essence of His Godhead, nor His own everlasting and genuine generation from the Father, has the Word spoken by Solomon, but on the other hand His manhood and Economy towards us.",
+  "translator": "tr. J. H. Newman, rev. A. Robertson",
+  "url": "https://www.ccel.org/ccel/schaff/npnf204.xxi.ii.iii.vi.html",
+  "work": "Four Discourses Against the Arians"
+ },
  "athanasius-cg-35": {
   "author": "Athanasius",
   "edition": "NPNF series 2, vol. 4 (1892), CCEL",

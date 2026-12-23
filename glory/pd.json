@@ -51,6 +51,7 @@
   }
  },
  "1 Kings 19:9-13": {
+  "greek": "3 Kingdoms 19:9–13",
   "ref": "1 Kings 19:9-13",
   "scores": [
    0.63,
@@ -71,6 +72,7 @@
   }
  },
  "1 Kings 8:27": {
+  "greek": "3 Kingdoms 8:27",
   "ref": "1 Kings 8:27",
   "scores": [
    0.71
@@ -83,6 +85,7 @@
   }
  },
  "1 Kings 8:28-30": {
+  "greek": "3 Kingdoms 8:28–30",
   "ref": "1 Kings 8:28-30",
   "scores": [
    0.52,
@@ -161,6 +164,7 @@
   }
  },
  "2 Kings 23:5": {
+  "greek": "4 Kingdoms 23:5",
   "ref": "2 Kings 23:5",
   "scores": [
    0.76
@@ -295,7 +299,8 @@
   "translation": "lxx",
   "verses": {
    "24": "O Israel, how great is the house of God! and how large is the place of his possession!"
-  }
+  },
+  "wording": "King James Apocrypha, as printed with Brenton's Septuagint"
  },
  "Baruch 3:32-33": {
   "ref": "Baruch 3:32-33",
@@ -309,7 +314,8 @@
   "verses": {
    "32": "But he that knoweth all things knoweth her, and hath found her out with his understanding: he that prepared the earth for evermore hath filled it with fourfooted beasts:",
    "33": "he that sendeth forth light, and it goeth, calleth it again, and it obeyeth him with fear."
-  }
+  },
+  "wording": "King James Apocrypha, as printed with Brenton's Septuagint"
  },
  "Baruch 3:32-35": {
   "ref": "Baruch 3:32-35",
@@ -327,7 +333,8 @@
    "33": "he that sendeth forth light, and it goeth, calleth it again, and it obeyeth him with fear.",
    "34": "The stars shined in their watches, and rejoiced: when he calleth them, they say, Here we be; and so with cheerfulness they shewed light unto him that made them.",
    "35": "This is our God, and there shall none other be accounted of in comparison of him."
-  }
+  },
+  "wording": "King James Apocrypha, as printed with Brenton's Septuagint"
  },
  "Baruch 3:35-37": {
   "ref": "Baruch 3:35-37",
@@ -343,7 +350,8 @@
    "35": "This is our God, and there shall none other be accounted of in comparison of him.",
    "36": "He hath found out all the way of knowledge, and hath given it unto Jacob his servant, and to Israel his beloved.",
    "37": "Afterward did he shew himself upon earth, and conversed with men."
-  }
+  },
+  "wording": "King James Apocrypha, as printed with Brenton's Septuagint"
  },
  "Colossians 1:15": {
   "ref": "Colossians 1:15",
@@ -560,44 +568,6 @@
    "19": "and to know the love of Christ which passeth knowledge, that ye may be filled unto all the fulness of God."
   }
  },
- "Exodus 12:1-14": {
-  "ref": "Exodus 12:1-14",
-  "scores": [
-   0.82,
-   0.91,
-   0.73,
-   0.35,
-   0.63,
-   0.56,
-   0.74,
-   0.89,
-   0.48,
-   0.27,
-   0.76,
-   0.86,
-   0.7,
-   0.74
-  ],
-  "source": "https://ebible.org/eng-Brenton/",
-  "src": "Exodus 12:1-14",
-  "translation": "lxx",
-  "verses": {
-   "1": "And the Lord spoke to Moses and Aaron in the land of Egypt, saying,",
-   "10": "Nothing shall be left of it till the morning, and a bone of it ye shall not break; but that which is left of it till the morning ye shall burn with fire.",
-   "11": "And thus shall ye eat it: your loins girded, and your sandals on your feet, and your staves in your hands, and ye shall eat it in haste. It is a passover to the Lord.",
-   "12": "And I will go through the land of Egypt in that night, and will smite every first-born in the land of Egypt both man and beast, and on all the gods of Egypt will I execute vengeance: I am the Lord.",
-   "13": "And the blood shall be for a sign to you on the houses in which ye are, and I will see the blood, and will protect you, and there shall not be on you the plague of destruction, when I smite in the land of Egypt.",
-   "14": "And this day shall be to you a memorial, and ye shall keep it a feast to the Lord through all your generations; ye shall keep it a feast for a perpetual ordinance.",
-   "2": "This month shall be to you the beginning of months: it is the first to you among the months of the year.",
-   "3": "Speak to all the congregation of the children of Israel, saying, On the tenth of this month let them take each man a lamb according to the houses of their families, every man a lamb for his household.",
-   "4": "And if they be few in a household, so that there are not enough for the lamb, he shall take with himself his neighbour that lives near to him,—as to the number of souls, every one according to that which suffices him shall make a reckoning for the lamb.",
-   "5": "It shall be to you a lamb unblemished, a male of a year old: ye shall take it of the lambs and the kids.",
-   "6": "And it shall be kept by you till the fourteenth of this month, and all the multitude of the congregation of the children of Israel shall kill it toward evening.",
-   "7": "And they shall take of the blood, and shall put it on the two door-posts, and on the lintel, in the houses in which soever they shall eat them.",
-   "8": "And they shall eat the flesh in this night roast with fire, and they shall eat unleavened bread with bitter herbs.",
-   "9": "Ye shall not eat of it raw nor sodden in water, but only roast with fire, the head with the feet and the appurtenances."
-  }
- },
  "Exodus 12:1-5": {
   "ref": "Exodus 12:1-5",
   "scores": [
@@ -791,20 +761,6 @@
   "translation": "lxx",
   "verses": {
    "1": "In the beginning God made the heaven and the earth."
-  }
- },
- "Genesis 1:1-2": {
-  "ref": "Genesis 1:1-2",
-  "scores": [
-   0.75,
-   0.7
-  ],
-  "source": "https://ebible.org/eng-Brenton/",
-  "src": "Genesis 1:1-2",
-  "translation": "lxx",
-  "verses": {
-   "1": "In the beginning God made the heaven and the earth.",
-   "2": "But the earth was unsightly and unfurnished, and darkness was over the deep, and the Spirit of God moved over the water."
   }
  },
  "Genesis 1:14-16": {
@@ -1033,20 +989,6 @@
    "9": "By faith he became a sojourner in the land of promise, as in a land not his own, dwelling in tents, with Isaac and Jacob, the heirs with him of the same promise:"
   }
  },
- "Hebrews 11:8-12": {
-  "ref": "Hebrews 11:8-12",
-  "scores": null,
-  "source": "https://ebible.org/eng-asv/",
-  "src": "Hebrews 11:8-12",
-  "translation": "asv",
-  "verses": {
-   "10": "for he looked for the city which hath the foundations, whose builder and maker is God.",
-   "11": "By faith even Sarah herself received power to conceive seed when she was past age, since she counted him faithful who had promised:",
-   "12": "wherefore also there sprang of one, and him as good as dead, so many as the stars of heaven in multitude, and as the sand, which is by the sea-shore, innumerable.",
-   "8": "By faith Abraham, when he was called, obeyed to go out unto a place which he was to receive for an inheritance; and he went out, not knowing whither he went.",
-   "9": "By faith he became a sojourner in the land of promise, as in a land not his own, dwelling in tents, with Isaac and Jacob, the heirs with him of the same promise:"
-  }
- },
  "Hebrews 13:8": {
   "ref": "Hebrews 13:8",
   "scores": null,
@@ -1237,34 +1179,6 @@
    "24": "For they shall not plant, neither shall they sow, neither shall their root be fixed in the ground: he has blown upon them, and they are withered, and a storm shall carry them away like sticks.",
    "25": "Now then to whom have ye compared me, that I may be exalted? saith the Holy One.",
    "26": "Lift up your eyes on high, and see, who has displayed all these things? even he that brings forth his host by number: he shall call them all by name by means of his great glory, and by the power of his might: nothing has escaped thee."
-  }
- },
- "Isaiah 40:23-31": {
-  "ref": "Isaiah 40:23-31",
-  "scores": [
-   0.46,
-   0.3,
-   0.46,
-   0.6,
-   0.58,
-   0.48,
-   0.37,
-   0.53,
-   0.67
-  ],
-  "source": "https://ebible.org/eng-Brenton/",
-  "src": "Isaiah 40:23-31",
-  "translation": "lxx",
-  "verses": {
-   "23": "he that appoints princes to rule as nothing, and has made the earth as nothing.",
-   "24": "For they shall not plant, neither shall they sow, neither shall their root be fixed in the ground: he has blown upon them, and they are withered, and a storm shall carry them away like sticks.",
-   "25": "Now then to whom have ye compared me, that I may be exalted? saith the Holy One.",
-   "26": "Lift up your eyes on high, and see, who has displayed all these things? even he that brings forth his host by number: he shall call them all by name by means of his great glory, and by the power of his might: nothing has escaped thee.",
-   "27": "For say not thou, O Jacob, and why hast thou spoken, Israel, saying, My way is hid from God, and my God has taken away my judgment, and has departed?",
-   "28": "And now, hast thou not known? hast thou not heard? the eternal God, the God that formed the ends of the earth, shall not hunger, nor be weary, and there is no searching of his understanding.",
-   "29": "He gives strength to the hungry, and sorrow to them that are not suffering.",
-   "30": "For the young men shall hunger, and the youths shall be weary, and the choice men shall be powerless:",
-   "31": "but they that wait on God shall renew their strength; they shall put forth new feathers like eagles; they shall run, and not be weary; they shall walk, and not hunger."
   }
  },
  "Isaiah 40:25": {
@@ -1512,6 +1426,7 @@
   }
  },
  "Isaiah 9:2": {
+  "greek": "9:1",
   "ref": "Isaiah 9:2",
   "scores": [
    0.45
@@ -1570,6 +1485,7 @@
   }
  },
  "Jeremiah 31:31-34": {
+  "greek": "38:31–34",
   "ref": "Jeremiah 31:31-34",
   "scores": [
    0.78,
@@ -1588,6 +1504,7 @@
   }
  },
  "Jeremiah 31:35": {
+  "greek": "38:36",
   "ref": "Jeremiah 31:35",
   "scores": [
    0.77
@@ -1601,7 +1518,14 @@
  },
  "Jeremiah 33:19-24": {
   "ref": "Jeremiah 33:19-24",
-  "scores": null,
+  "scores": [
+   0.35,
+   0.0,
+   0.15,
+   0.12,
+   0.58,
+   0.15
+  ],
   "source": "https://ebible.org/eng-asv/",
   "src": "Jeremiah 33:19-24",
   "translation": "asv",
@@ -1616,7 +1540,9 @@
  },
  "Jeremiah 33:26": {
   "ref": "Jeremiah 33:26",
-  "scores": null,
+  "scores": [
+   0.11
+  ],
   "source": "https://ebible.org/eng-asv/",
   "src": "Jeremiah 33:26",
   "translation": "asv",
@@ -1786,12 +1712,14 @@
  },
  "Job 38:7": {
   "ref": "Job 38:7",
-  "scores": null,
-  "source": "https://ebible.org/eng-asv/",
+  "scores": [
+   0.15
+  ],
+  "source": "https://ebible.org/eng-Brenton/",
   "src": "Job 38:7",
-  "translation": "asv",
+  "translation": "lxx",
   "verses": {
-   "7": "When the morning stars sang together, And all the sons of God shouted for joy?"
+   "7": "When the stars were made, all my angels praised me with a loud voice."
   }
  },
  "Job 42:1-6": {
@@ -1845,13 +1773,13 @@
  "Job 9:10": {
   "ref": "Job 9:10",
   "scores": [
-   0.5
+   0.38
   ],
   "source": "https://ebible.org/eng-Brenton/",
-  "src": "Job 5:9",
+  "src": "Job 9:10",
   "translation": "lxx",
   "verses": {
-   "9": "who does great things and untraceable, glorious things also, and marvellous, of which there is no number:"
+   "10": "Who does great and unsearchable things; glorious also and excellent things, innumerable."
   }
  },
  "Job 9:7-10": {
@@ -1889,13 +1817,16 @@
   }
  },
  "Joel 2:31": {
+  "greek": "3:4",
   "ref": "Joel 2:31",
-  "scores": null,
-  "source": "https://ebible.org/eng-asv/",
-  "src": "Joel 2:31",
-  "translation": "asv",
+  "scores": [
+   0.76
+  ],
+  "source": "https://ebible.org/eng-Brenton/",
+  "src": "Joel 3:4",
+  "translation": "lxx",
   "verses": {
-   "31": "The sun shall be turned into darkness, and the moon into blood, before the great and terrible day of Jehovah cometh."
+   "4": "The sun shall be turned into darkness, and the moon into blood, before the great and glorious day of the Lord come."
   }
  },
  "John 10:3": {
@@ -1998,26 +1929,6 @@
   "translation": "lxx",
   "verses": {
    "4": "These are the feasts to the Lord, holy convocations, which ye shall call in their seasons."
-  }
- },
- "Leviticus 23:4-8": {
-  "ref": "Leviticus 23:4-8",
-  "scores": [
-   0.62,
-   0.87,
-   0.89,
-   0.83,
-   0.67
-  ],
-  "source": "https://ebible.org/eng-Brenton/",
-  "src": "Leviticus 23:4-8",
-  "translation": "lxx",
-  "verses": {
-   "4": "These are the feasts to the Lord, holy convocations, which ye shall call in their seasons.",
-   "5": "In the first month, on the fourteenth day of the month, between the evening times is the Lord's passover.",
-   "6": "And on the fifteenth day of this month is the feast of unleavened bread to the Lord; seven days shall ye eat unleavened bread.",
-   "7": "And the first day shall be a holy convocation to you: ye shall do no servile work.",
-   "8": "And ye shall offer whole-burnt-offerings to the Lord seven days; and the seventh day shall be a holy convocation to you: ye shall do no servile work."
   }
  },
  "Leviticus 23:5": {
@@ -2139,12 +2050,14 @@
  },
  "Malachi 3:6": {
   "ref": "Malachi 3:6",
-  "scores": null,
-  "source": "https://ebible.org/eng-asv/",
+  "scores": [
+   0.0
+  ],
+  "source": "https://ebible.org/eng-Brenton/",
   "src": "Malachi 3:6",
-  "translation": "asv",
+  "translation": "lxx",
   "verses": {
-   "6": "For I, Jehovah, change not; therefore ye, O sons of Jacob, are not consumed."
+   "6": "For I am the Lord your God, and I am not changed:"
   }
  },
  "Mark 9:2-8": {
@@ -2229,6 +2142,7 @@
   }
  },
  "Micah 5:2-4": {
+  "greek": "5:1–3",
   "ref": "Micah 5:2-4",
   "scores": [
    0.32,
@@ -2245,13 +2159,16 @@
   }
  },
  "Nehemiah 9:6": {
+  "greek": "2 Esdras 19:6",
   "ref": "Nehemiah 9:6",
-  "scores": null,
-  "source": "https://ebible.org/eng-asv/",
-  "src": "Nehemiah 9:6",
-  "translation": "asv",
+  "scores": [
+   0.5
+  ],
+  "source": "https://ebible.org/eng-Brenton/",
+  "src": "2 Esdras 19:6",
+  "translation": "lxx",
   "verses": {
-   "6": "Thou art Jehovah, even thou alone; thou hast made heaven, the heaven of heavens, with all their host, the earth and all things that are thereon, the seas and all that is in them, and thou preservest them all; and the host of heaven worshippeth thee."
+   "6": "And Esdras said, Thou art the only true Lord; thou madest the heaven, and the heaven of heavens, and all their array, the earth, and all things that are in it, the seas, and all things in them; and thou quickenest all things, and the hosts of heaven worship thee."
   }
  },
  "Numbers 10:10": {
@@ -2418,6 +2335,7 @@
   }
  },
  "Psalm 103:11-16": {
+  "greek": "102:11–16",
   "ref": "Psalm 103:11-16",
   "scores": [
    0.67,
@@ -2440,6 +2358,7 @@
   }
  },
  "Psalm 104:1": {
+  "greek": "103:1",
   "ref": "Psalm 104:1",
   "scores": [
    0.61
@@ -2452,6 +2371,7 @@
   }
  },
  "Psalm 104:19-23": {
+  "greek": "103:19–23",
   "ref": "Psalm 104:19-23",
   "scores": [
    0.5,
@@ -2472,6 +2392,7 @@
   }
  },
  "Psalm 104:24": {
+  "greek": "103:24",
   "ref": "Psalm 104:24",
   "scores": [
    0.56
@@ -2484,6 +2405,7 @@
   }
  },
  "Psalm 104:24-30": {
+  "greek": "103:24–30",
   "ref": "Psalm 104:24-30",
   "scores": [
    0.56,
@@ -2508,6 +2430,7 @@
   }
  },
  "Psalm 104:4": {
+  "greek": "103:4",
   "ref": "Psalm 104:4",
   "scores": [
    0.5
@@ -2520,6 +2443,7 @@
   }
  },
  "Psalm 104:5-9": {
+  "greek": "103:5–9",
   "ref": "Psalm 104:5-9",
   "scores": [
    0.31,
@@ -2540,6 +2464,7 @@
   }
  },
  "Psalm 113:4": {
+  "greek": "112:4",
   "ref": "Psalm 113:4",
   "scores": [
    1.0
@@ -2552,6 +2477,7 @@
   }
  },
  "Psalm 113:8": {
+  "greek": "112:8",
   "ref": "Psalm 113:8",
   "scores": [
    0.5
@@ -2564,6 +2490,7 @@
   }
  },
  "Psalm 115:15-16": {
+  "greek": "113:23–24",
   "ref": "Psalm 115:15-16",
   "scores": [
    0.89,
@@ -2578,6 +2505,7 @@
   }
  },
  "Psalm 119:89-90": {
+  "greek": "118:89–90",
   "ref": "Psalm 119:89-90",
   "scores": [
    0.67,
@@ -2592,6 +2520,7 @@
   }
  },
  "Psalm 121:5-6": {
+  "greek": "120:5–6",
   "ref": "Psalm 121:5-6",
   "scores": [
    0.5,
@@ -2606,6 +2535,7 @@
   }
  },
  "Psalm 131:2": {
+  "greek": "130:2",
   "ref": "Psalm 131:2",
   "scores": [
    0.33
@@ -2618,6 +2548,7 @@
   }
  },
  "Psalm 136:5-9": {
+  "greek": "135:5–9",
   "ref": "Psalm 136:5-9",
   "scores": [
    0.77,
@@ -2638,6 +2569,7 @@
   }
  },
  "Psalm 136:7-9": {
+  "greek": "135:7–9",
   "ref": "Psalm 136:7-9",
   "scores": [
    0.71,
@@ -2654,6 +2586,7 @@
   }
  },
  "Psalm 136:9": {
+  "greek": "135:9",
   "ref": "Psalm 136:9",
   "scores": [
    0.76
@@ -2666,6 +2599,7 @@
   }
  },
  "Psalm 139:1-6": {
+  "greek": "138:1–6",
   "ref": "Psalm 139:1-6",
   "scores": [
    0.47,
@@ -2688,6 +2622,7 @@
   }
  },
  "Psalm 139:13-16": {
+  "greek": "138:13–16",
   "ref": "Psalm 139:13-16",
   "scores": [
    0.29,
@@ -2706,6 +2641,7 @@
   }
  },
  "Psalm 139:6": {
+  "greek": "138:6",
   "ref": "Psalm 139:6",
   "scores": [
    0.71
@@ -2718,6 +2654,7 @@
   }
  },
  "Psalm 139:7-12": {
+  "greek": "138:7–12",
   "ref": "Psalm 139:7-12",
   "scores": [
    1.0,
@@ -2740,18 +2677,20 @@
   }
  },
  "Psalm 144:3": {
+  "greek": "143:3",
   "ref": "Psalm 144:3",
   "scores": [
-   0.4
+   0.34
   ],
   "source": "https://ebible.org/eng-Brenton/",
-  "src": "Psalm 8:5",
+  "src": "Psalm 143:3",
   "translation": "lxx",
   "verses": {
-   "5": "What is man, that thou art mindful of him? or the son of man, that thou visitest him?"
+   "3": "Lord, what is man, that thou art made known to him? or the son of man, that thou takest account of him?"
   }
  },
  "Psalm 144:3-4": {
+  "greek": "143:3–4",
   "ref": "Psalm 144:3-4",
   "scores": [
    0.34,
@@ -2766,6 +2705,7 @@
   }
  },
  "Psalm 145:3": {
+  "greek": "144:3",
   "ref": "Psalm 145:3",
   "scores": [
    0.8
@@ -2778,6 +2718,7 @@
   }
  },
  "Psalm 147:1-2": {
+  "greek": "146:1–2",
   "ref": "Psalm 147:1-2",
   "scores": [
    0.23,
@@ -2792,6 +2733,7 @@
   }
  },
  "Psalm 147:3-5": {
+  "greek": "146:3–5",
   "ref": "Psalm 147:3-5",
   "scores": [
    0.67,
@@ -2808,6 +2750,7 @@
   }
  },
  "Psalm 147:4": {
+  "greek": "146:4",
   "ref": "Psalm 147:4",
   "scores": [
    0.6
@@ -2820,6 +2763,7 @@
   }
  },
  "Psalm 147:5": {
+  "greek": "146:5",
   "ref": "Psalm 147:5",
   "scores": [
    0.41
@@ -2832,6 +2776,7 @@
   }
  },
  "Psalm 147:6-11": {
+  "greek": "146:6–11",
   "ref": "Psalm 147:6-11",
   "scores": [
    0.37,
@@ -2910,6 +2855,7 @@
   }
  },
  "Psalm 19:4-6": {
+  "greek": "18:5–7",
   "ref": "Psalm 19:4-6",
   "scores": [
    0.61,
@@ -2926,6 +2872,7 @@
   }
  },
  "Psalm 24:1-2": {
+  "greek": "23:1–2",
   "ref": "Psalm 24:1-2",
   "scores": [
    0.6,
@@ -2940,6 +2887,7 @@
   }
  },
  "Psalm 27:1": {
+  "greek": "26:1",
   "ref": "Psalm 27:1",
   "scores": [
    0.57
@@ -2952,6 +2900,7 @@
   }
  },
  "Psalm 33:5-9": {
+  "greek": "32:5–9",
   "ref": "Psalm 33:5-9",
   "scores": [
    0.51,
@@ -2972,6 +2921,7 @@
   }
  },
  "Psalm 33:6-9": {
+  "greek": "32:6–9",
   "ref": "Psalm 33:6-9",
   "scores": [
    0.83,
@@ -2990,6 +2940,7 @@
   }
  },
  "Psalm 39:4-5": {
+  "greek": "38:5–6",
   "ref": "Psalm 39:4-5",
   "scores": [
    0.38,
@@ -3004,6 +2955,7 @@
   }
  },
  "Psalm 50:6": {
+  "greek": "49:6",
   "ref": "Psalm 50:6",
   "scores": [
    0.73
@@ -3016,6 +2968,7 @@
   }
  },
  "Psalm 65:9-13": {
+  "greek": "64:10–14",
   "ref": "Psalm 65:9-13",
   "scores": [
    0.59,
@@ -3036,6 +2989,7 @@
   }
  },
  "Psalm 72:10-11": {
+  "greek": "71:10–11",
   "ref": "Psalm 72:10-11",
   "scores": [
    0.42,
@@ -3050,6 +3004,7 @@
   }
  },
  "Psalm 74:16": {
+  "greek": "73:16",
   "ref": "Psalm 74:16",
   "scores": [
    0.67
@@ -3062,6 +3017,7 @@
   }
  },
  "Psalm 74:16-17": {
+  "greek": "73:16–17",
   "ref": "Psalm 74:16-17",
   "scores": [
    0.67,
@@ -3076,6 +3032,7 @@
   }
  },
  "Psalm 81:1-2": {
+  "greek": "80:2–3",
   "ref": "Psalm 81:1-2",
   "scores": [
    0.55,
@@ -3090,6 +3047,7 @@
   }
  },
  "Psalm 81:4-5": {
+  "greek": "80:5–6",
   "ref": "Psalm 81:4-5",
   "scores": [
    0.89,
@@ -3104,6 +3062,7 @@
   }
  },
  "Psalm 89:12": {
+  "greek": "88:13",
   "ref": "Psalm 89:12",
   "scores": [
    0.59
@@ -3116,6 +3075,7 @@
   }
  },
  "Psalm 89:35-37": {
+  "greek": "88:36–38",
   "ref": "Psalm 89:35-37",
   "scores": [
    1.0,
@@ -3132,6 +3092,7 @@
   }
  },
  "Psalm 8:1-2": {
+  "greek": "8:2–3",
   "ref": "Psalm 8:1-2",
   "scores": [
    0.59,
@@ -3146,6 +3107,7 @@
   }
  },
  "Psalm 8:3": {
+  "greek": "8:4",
   "ref": "Psalm 8:3",
   "scores": [
    0.88
@@ -3158,6 +3120,7 @@
   }
  },
  "Psalm 8:6-9": {
+  "greek": "8:7–10",
   "ref": "Psalm 8:6-9",
   "scores": [
    0.84,
@@ -3176,6 +3139,7 @@
   }
  },
  "Psalm 90:5-12": {
+  "greek": "89:5–12",
   "ref": "Psalm 90:5-12",
   "scores": [
    0.38,
@@ -3202,6 +3166,7 @@
   }
  },
  "Psalm 97:6": {
+  "greek": "96:6",
   "ref": "Psalm 97:6",
   "scores": [
    0.5
@@ -3350,7 +3315,8 @@
   "verses": {
    "29": "After this the Lord looked upon the earth, and filled it with his blessings.",
    "30": "With all manner of living things hath he covered the face thereof; and they shall return into it again."
-  }
+  },
+  "wording": "King James Apocrypha, as printed with Brenton's Septuagint"
  },
  "Sirach 17:1-10": {
   "ref": "Sirach 17:1-10",
@@ -3378,7 +3344,8 @@
    "6": "Counsel, and a tongue, and eyes, ears, and a heart, gave he them to understand.",
    "7": "Withal he filled them with the knowledge of understanding, and shewed them good and evil.",
    "8": "He set his eye upon their hearts, that he might shew them the greatness of his works;"
-  }
+  },
+  "wording": "King James Apocrypha, as printed with Brenton's Septuagint"
  },
  "Sirach 18:8-11": {
   "ref": "Sirach 18:8-11",
@@ -3396,7 +3363,8 @@
    "11": "Therefore is God patient with them, and poureth forth his mercy upon them.",
    "8": "What is man, and whereto serveth he; what is his good, and what is his evil?",
    "9": "The number of a man's days at the most is an hundred years."
-  }
+  },
+  "wording": "King James Apocrypha, as printed with Brenton's Septuagint"
  },
  "Sirach 18:9-10": {
   "ref": "Sirach 18:9-10",
@@ -3410,7 +3378,8 @@
   "verses": {
    "10": "As a drop of water unto the sea, and a gravel-stone in comparison of the sand; so are a thousand years to the days of eternity.",
    "9": "The number of a man's days at the most is an hundred years."
-  }
+  },
+  "wording": "King James Apocrypha, as printed with Brenton's Septuagint"
  },
  "Sirach 27:11": {
   "ref": "Sirach 27:11",
@@ -3422,7 +3391,8 @@
   "translation": "lxx",
   "verses": {
    "11": "The discourse of a godly man is always with wisdom; but a fool changeth as the moon."
-  }
+  },
+  "wording": "King James Apocrypha, as printed with Brenton's Septuagint"
  },
  "Sirach 42:15": {
   "ref": "Sirach 42:15",
@@ -3434,39 +3404,8 @@
   "translation": "lxx",
   "verses": {
    "15": "I will now remember the works of the Lord, and declare the things that I have seen: In the words of the Lord are his works."
-  }
- },
- "Sirach 42:15-25": {
-  "ref": "Sirach 42:15-25",
-  "scores": [
-   0.67,
-   0.71,
-   0.31,
-   0.54,
-   0.62,
-   0.73,
-   0.39,
-   0.43,
-   0.8,
-   0.5,
-   0.47
-  ],
-  "source": "https://ebible.org/eng-Brenton/",
-  "src": "Sirach 42:15-25",
-  "translation": "lxx",
-  "verses": {
-   "15": "I will now remember the works of the Lord, and declare the things that I have seen: In the words of the Lord are his works.",
-   "16": "The sun that giveth light looketh upon all things, and the work thereof is full of the glory of the Lord.",
-   "17": "The Lord hath not given power to the saints to declare all his marvellous works, which the Almighty Lord firmly settled, that whatsoever is might be established for his glory.",
-   "18": "He seeketh out the deep, and the heart, and considereth their crafty devices: for the Lord knoweth all that can be known, and he beholdeth the signs of the world,",
-   "19": "declaring the things that are past, and for to come, and revealing the steps of hidden things.",
-   "20": "No thought escapeth him, neither any word is hidden from him.",
-   "21": "He hath garnished the excellent works of his wisdom, and he is from everlasting to everlasting: unto him may nothing be added, neither can he be diminished, and he hath no need of any counsellor.",
-   "22": "Oh how desirable are all his works! and that a man may see even to a spark.",
-   "23": "All these things live and remain for ever for all uses, and they are all obedient.",
-   "24": "All things are double one against another: and he hath made nothing imperfect.",
-   "25": "One thing establisheth the good of another: and who shall be filled with beholding his glory?"
-  }
+  },
+  "wording": "King James Apocrypha, as printed with Brenton's Septuagint"
  },
  "Sirach 42:16-25": {
   "ref": "Sirach 42:16-25",
@@ -3496,7 +3435,8 @@
    "23": "All these things live and remain for ever for all uses, and they are all obedient.",
    "24": "All things are double one against another: and he hath made nothing imperfect.",
    "25": "One thing establisheth the good of another: and who shall be filled with beholding his glory?"
-  }
+  },
+  "wording": "King James Apocrypha, as printed with Brenton's Septuagint"
  },
  "Sirach 43:1-10": {
   "ref": "Sirach 43:1-10",
@@ -3526,7 +3466,8 @@
    "7": "From the moon is the sign of feasts, a light that decreaseth in her perfection.",
    "8": "The month is called after her name, increasing wonderfully in her changing, being an instrument of the armies above, shining in the firmament of heaven;",
    "9": "the beauty of heaven, the glory of the stars, an ornament giving light in the highest places of the Lord."
-  }
+  },
+  "wording": "King James Apocrypha, as printed with Brenton's Septuagint"
  },
  "Sirach 43:1-5": {
   "ref": "Sirach 43:1-5",
@@ -3546,7 +3487,8 @@
    "3": "at noon it parcheth the country, and who can abide the burning heat thereof?",
    "4": "A man blowing a furnace is in works of heat, but the sun burneth the mountains three times more; breathing out fiery vapours, and sending forth bright beams, it dimmeth the eyes.",
    "5": "Great is the Lord that made it; and at his commandment it runneth hastily."
-  }
+  },
+  "wording": "King James Apocrypha, as printed with Brenton's Septuagint"
  },
  "Sirach 43:10": {
   "ref": "Sirach 43:10",
@@ -3558,7 +3500,8 @@
   "translation": "lxx",
   "verses": {
    "10": "At the commandment of the Holy One they will stand in their order, and never faint in their watches."
-  }
+  },
+  "wording": "King James Apocrypha, as printed with Brenton's Septuagint"
  },
  "Sirach 43:27-32": {
   "ref": "Sirach 43:27-32",
@@ -3580,7 +3523,8 @@
    "30": "When ye glorify the Lord, exalt him as much as ye can; for even yet will he far exceed: and when ye exalt him, put forth all your strength, and be not weary; for ye can never go far enough.",
    "31": "Who hath seen him, that he might tell us? and who can magnify him as he is?",
    "32": "There are yet hid greater things than these be, for we have seen but a few of his works."
-  }
+  },
+  "wording": "King James Apocrypha, as printed with Brenton's Septuagint"
  },
  "Sirach 43:9-10": {
   "ref": "Sirach 43:9-10",
@@ -3594,7 +3538,8 @@
   "verses": {
    "10": "At the commandment of the Holy One they will stand in their order, and never faint in their watches.",
    "9": "the beauty of heaven, the glory of the stars, an ornament giving light in the highest places of the Lord."
-  }
+  },
+  "wording": "King James Apocrypha, as printed with Brenton's Septuagint"
  },
  "Wisdom 13:1-3": {
   "ref": "Wisdom 13:1-3",
@@ -3610,7 +3555,8 @@
    "1": "Surely vain are all men by nature, who are ignorant of God, and could not out of the good things that are seen know him that is: neither by considering the works did they acknowledge the workmaster;",
    "2": "but deemed either fire, or wind, or the swift air, or the circle of the stars, or the violent water, or the lights of heaven, to be the gods which govern the world.",
    "3": "With whose beauty if they being delighted took them to be gods; let them know how much better the Lord of them is: for the first author of beauty hath created them."
-  }
+  },
+  "wording": "King James Apocrypha, as printed with Brenton's Septuagint"
  },
  "Wisdom 13:1-4": {
   "ref": "Wisdom 13:1-4",
@@ -3628,7 +3574,8 @@
    "2": "but deemed either fire, or wind, or the swift air, or the circle of the stars, or the violent water, or the lights of heaven, to be the gods which govern the world.",
    "3": "With whose beauty if they being delighted took them to be gods; let them know how much better the Lord of them is: for the first author of beauty hath created them.",
    "4": "But if they were astonished at their power and virtue, let them understand by them, how much mightier he is that made them."
-  }
+  },
+  "wording": "King James Apocrypha, as printed with Brenton's Septuagint"
  },
  "Wisdom 13:1-5": {
   "ref": "Wisdom 13:1-5",
@@ -3648,7 +3595,8 @@
    "3": "With whose beauty if they being delighted took them to be gods; let them know how much better the Lord of them is: for the first author of beauty hath created them.",
    "4": "But if they were astonished at their power and virtue, let them understand by them, how much mightier he is that made them.",
    "5": "For by the greatness and beauty of the creatures proportionably the maker of them is seen."
-  }
+  },
+  "wording": "King James Apocrypha, as printed with Brenton's Septuagint"
  },
  "Wisdom 13:1-9": {
   "ref": "Wisdom 13:1-9",
@@ -3676,7 +3624,8 @@
    "7": "For being conversant in his works they search him diligently, and believe their sight: because the things are beautiful that are seen.",
    "8": "Howbeit neither are they to be pardoned.",
    "9": "For if they were able to know so much, that they could aim at the world; how did they not sooner find out the Lord thereof?"
-  }
+  },
+  "wording": "King James Apocrypha, as printed with Brenton's Septuagint"
  },
  "Wisdom 13:5": {
   "ref": "Wisdom 13:5",
@@ -3688,7 +3637,8 @@
   "translation": "lxx",
   "verses": {
    "5": "For by the greatness and beauty of the creatures proportionably the maker of them is seen."
-  }
+  },
+  "wording": "King James Apocrypha, as printed with Brenton's Septuagint"
  },
  "Wisdom 13:6-9": {
   "ref": "Wisdom 13:6-9",
@@ -3706,7 +3656,8 @@
    "7": "For being conversant in his works they search him diligently, and believe their sight: because the things are beautiful that are seen.",
    "8": "Howbeit neither are they to be pardoned.",
    "9": "For if they were able to know so much, that they could aim at the world; how did they not sooner find out the Lord thereof?"
-  }
+  },
+  "wording": "King James Apocrypha, as printed with Brenton's Septuagint"
  },
  "Wisdom 1:7": {
   "ref": "Wisdom 1:7",
@@ -3718,7 +3669,8 @@
   "translation": "lxx",
   "verses": {
    "7": "For the Spirit of the Lord filleth the world: and that which containeth all things hath knowledge of the voice."
-  }
+  },
+  "wording": "King James Apocrypha, as printed with Brenton's Septuagint"
  },
  "Wisdom 7:17-22": {
   "ref": "Wisdom 7:17-22",
@@ -3740,7 +3692,8 @@
    "20": "the natures of living creatures, and the furies of wild beasts: the violence of winds, and the reasonings of men: the diversities of plants, and the virtues of roots:",
    "21": "and all such things as are either secret or manifest, them I know.",
    "22": "For wisdom, which is the worker of all things, taught me: for in her is an understanding spirit, holy, one only, manifold, subtil, lively, clear, undefiled, plain, not subject to hurt, loving the thing that is good, quick, which cannot be letted, ready to do good,"
-  }
+  },
+  "wording": "King James Apocrypha, as printed with Brenton's Septuagint"
  },
  "Wisdom 7:22-30": {
   "ref": "Wisdom 7:22-30",
@@ -3768,7 +3721,8 @@
    "28": "For God loveth none but him that dwelleth with wisdom.",
    "29": "For she is more beautiful than the sun, and above all the order of stars: being compared with the light, she is found before it.",
    "30": "For after this cometh night: but vice shall not prevail against wisdom."
-  }
+  },
+  "wording": "King James Apocrypha, as printed with Brenton's Septuagint"
  },
  "Wisdom 7:25-30": {
   "ref": "Wisdom 7:25-30",
@@ -3790,7 +3744,8 @@
    "28": "For God loveth none but him that dwelleth with wisdom.",
    "29": "For she is more beautiful than the sun, and above all the order of stars: being compared with the light, she is found before it.",
    "30": "For after this cometh night: but vice shall not prevail against wisdom."
-  }
+  },
+  "wording": "King James Apocrypha, as printed with Brenton's Septuagint"
  },
  "Wisdom 9:13-18": {
   "ref": "Wisdom 9:13-18",
@@ -3812,6 +3767,7 @@
    "16": "And hardly do we guess aright at things that are upon earth, and with labour do we find the things that are before us: but the things that are in heaven who hath searched out?",
    "17": "And thy counsel who hath known, except thou give wisdom, and send thy Holy Spirit from above?",
    "18": "For so the ways of them which lived on the earth were reformed, and men were taught the things that are pleasing unto thee, and were saved through wisdom."
-  }
+  },
+  "wording": "King James Apocrypha, as printed with Brenton's Septuagint"
  }
 }

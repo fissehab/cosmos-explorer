@@ -9,6 +9,10 @@ Scripture reference, the RSV quotation limit, the style and theology rules, and 
 Quotations: every <blockquote> and every <q> must carry data-src="rsv:Book C:V-V" or data-src="q:<id>" (an entry in
 glory/quotes.json). Their text (verse numbers <sup class="v">, footnote marks <sup class="fn">, <footer> and
 .fnote removed) must equal the stored source; "…" marks an omission, and then each part must appear in the source, in order.
+References: every RSV quotation has its book, chapter and verse in the page's visible text (not only in data-src or under Sources), and every
+visible reference the Greek numbers otherwise shows that number: "Psalm 19:4–6 (Greek 18:5–7)", inside brackets "(Psalm 74:17, Greek 73:17)".
+Questions: each option is a <span class="c-opt">; over all pages no letter is right more than 50% of the time, and the right option is the
+longest in at most 45%.
 Store sources with tools/glory_fetch.py. Exit code 1 on any ERROR.
 """
 import glob, html, json, os, re, sys
@@ -127,6 +131,47 @@ def check_quotes(p):
         else: E.append("unknown data-src " + s)
     return E, rsv_used
 
+MAX_LETTER, MAX_LONGEST = .50, .45
+
+def visible_text(src):
+    """The page's words as a reader sees them, without Sources and "More from Scripture"."""
+    m = src[src.find("<main"):]
+    m = re.sub(r'(?s)<!-- scripture:begin.*?<!-- scripture:end -->|<section class="sources".*?</section>', "", m)
+    return m, norm(re.sub(r"\s+([,;:.?!)])", r"\1", html.unescape(re.sub(r"<[^>]+>", " ", m))))
+
+def check_refs(src):
+    """Every RSV quotation has a visible reference; every reference shows its Greek number where that differs."""
+    import glory_verses as gv
+    E = []; m, t = visible_text(src)
+    t = t.replace("Wisdom of Solomon", "Wisdom").replace("Song of the Three Young Men 1:", "Song 1:")
+    seen = {v for _, vs in gv.refs_in(t) for v in vs}
+    if "Song 1:" in t: seen |= {("Song of the Three Young Men", 1, int(v)) for v in re.findall(r"Song 1:(\d+)", t)}
+    for ref in dict.fromkeys(re.findall(r'<(?:q|blockquote)[^>]*data-src="rsv:([^"]+)"', m)):
+        if not rsv_verses(ref) & seen: E.append(f"RSV {ref} is quoted without a visible reference: add ({ref.replace('-', '–')}) after it")
+    if os.path.exists(os.path.join(gv.CACHE, gv.SRC["lxx"][0] + "_usfm.zip")):   # needs Brenton's text (tools/glory_verses.py downloads it)
+        for mm in gv.REF.finditer(t):
+            g = gv.greek_ref(mm.group(0).replace("–", "-"))
+            if g and not re.match(r"(?:, | \()" + re.escape(g), t[mm.end():]): E.append(f"{mm.group(0)}: show the Greek number ({g})")
+    return E
+
+def check_quiz(src):
+    """The questions' markup. Returns (errors, [(right letter, right option is the single longest)…])."""
+    E, Q = [], []
+    for n, (summ, ans) in enumerate(re.findall(r"(?s)<details><summary>(.*?)</summary>(.*?)</details>", src[src.find('class="co check"'):]), 1):
+        opts = [norm(re.sub(r"<[^>]+>", "", o)) for o in re.findall(r'(?s)<span class="c-opt">(.*?)</span>', summ)]
+        if len(opts) < 3 or [o[:4] for o in opts] != [f"({c}) " for c in "abcdef"[:len(opts)]] or re.search(r"\([a-f]\)", re.sub(r'(?s)<span class="c-opt">.*?</span>', "", summ)):
+            E.append(f'question {n}: each option must be its own <span class="c-opt">(a) …</span>, in order'); continue
+        m = re.search(r"<p><strong>\(([a-f])\)\.</strong>", ans)
+        if not m or m.group(1) not in "abcdef"[:len(opts)]: E.append(f"question {n}: the answer must open with <strong>(letter).</strong>"); continue
+        right = m.group(1); size = [len(o) for o in opts]; k = "abcdef".index(right)
+        for no in re.findall(r"Not quite ((?:\([a-f]\)(?:,| or| and)? ?)+)", ans):
+            for c in re.findall(r"\(([a-f])\)", no):
+                if c == right or c not in "abcdef"[:len(opts)]: E.append(f"question {n}: “Not quite ({c})”, but ({right}) is the right answer")
+        Q.append((right, size[k] == max(size) and size.count(size[k]) == 1))
+    return E, Q
+
+QUIZ = []
+
 def lint(path):
     src = open(path, encoding="utf-8").read(); slug = os.path.basename(path)[:-5]
     E, W = [], []
@@ -148,6 +193,8 @@ def lint(path):
     if not 2 <= nchk <= 4: E.append(f"{nchk} check questions (want 2-4)")
     # quotations
     qe, rsv_used = check_quotes(p); E += qe
+    E += check_refs(src)
+    ze, zq = check_quiz(src); E += ze; QUIZ.extend(zq)
     # references
     for href, cls, txt in p.links:
         if "sref" in cls:
@@ -205,6 +252,11 @@ def main(argv):
     if "--count" in argv or not [a for a in argv if a.endswith(".html")]:
         print(f"RSV verses quoted across the site (Natural Contemplation and the course): {len(rsv)} (limit without written permission: 500)")
         if len(rsv) > 500: print("   ERROR over the RSV limit"); tot += 1
+    if QUIZ and "--count" not in argv and len(files) > 3:
+        n = len(QUIZ); by = {c: sum(q[0] == c for q in QUIZ) for c in sorted({q[0] for q in QUIZ} | set("abc"))}; lg = sum(q[1] for q in QUIZ)
+        print(f"Questions: {n}. Right answer: " + ", ".join(f"({c}) {k}" for c, k in by.items()) + f"; the longest option in {lg} ({lg / n:.0%})")
+        if max(by.values()) > MAX_LETTER * n: print(f"   ERROR one letter is right in more than {MAX_LETTER:.0%} of the questions"); tot += 1
+        if lg > MAX_LONGEST * n: print(f"   ERROR the right option is the longest in more than {MAX_LONGEST:.0%} of the questions"); tot += 1
     bad = 0
     if "--links" in argv:
         import asyncio, course_check
