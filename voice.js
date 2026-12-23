@@ -9,7 +9,7 @@
   const score=v=>{const n=v.name;let s=VBAD.test(n)?-100:0;
     if(/Natural|Neural/i.test(n))s+=60;if(/Premium/i.test(n))s+=55;if(/Enhanced/i.test(n))s+=45;if(/Siri/i.test(n))s+=40;if(/^Google/i.test(n))s+=35;if(/Online/i.test(n))s+=20;
     // the user's choice (2026-12-23): a soft, young American woman's voice, whatever else the device has; after those, other women's voices
-    const us=/^en[-_]US/i.test(v.lang),k=SOFT.findIndex(w=>new RegExp("\\b"+w+"\\b","i").test(n));if(us&&k>=0)s+=100-k;else if(us&&/\bfemale\b|^Google US English/i.test(n))s+=45;
+    const us=/^en[-_]US/i.test(v.lang),k=SOFT.findIndex(w=>new RegExp("\\b"+w+"\\b","i").test(n));if(us&&k>=0)s+=140-k;else if(us&&/\bfemale\b|^Google US English/i.test(n))s+=45;
     else if(/\bfemale\b|\b(Karen|Moira|Serena|Tessa|Martha|Catherine|Libby|Sonia|Kate|Stephanie|Matilda|Fiona|Natasha|Clara|Emily|Hazel|Susan)\b/i.test(n))s+=20;
     if(us)s+=6;else if(/^en[-_](CA|GB|AU|IE|NZ)/i.test(v.lang))s+=3;else if(/^en[-_](IN|ZA)/i.test(v.lang))s+=2;return s+(v.default?1:0);};
   let voice=null;const english=()=>SS?SS.getVoices().filter(v=>/^en([-_]|$)/i.test(v.lang)):[];
