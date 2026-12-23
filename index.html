@@ -37,8 +37,13 @@ button[aria-pressed="true"]{background:#2a2412;border-color:var(--sun);color:var
 /* top right: tools and their popovers */
 #tools{position:fixed;z-index:6;top:calc(var(--st) + 10px);right:var(--sr);display:flex;gap:6px}
 #tools button{min-width:36px;height:34px}
-#bCourse{display:inline-flex;align-items:center;justify-content:center;gap:5px;box-sizing:border-box;min-width:36px;height:34px;padding:5px 9px;color:var(--ink);background:#151828;border:1px solid var(--line);border-radius:6px;text-decoration:none}
-#bCourse:hover{border-color:#4a4f70} #bCourse:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+#bCourse,#bGlory{display:inline-flex;align-items:center;justify-content:center;gap:5px;box-sizing:border-box;min-width:36px;height:34px;padding:5px 9px;color:var(--ink);background:#151828;border:1px solid var(--line);border-radius:6px;text-decoration:none}
+#bCourse:hover,#bGlory:hover{border-color:#4a4f70} #bCourse:focus-visible,#bGlory:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+#bLearn{display:none} #pLearn{width:280px} #pLearn .learn{display:flex;gap:12px;align-items:center;min-height:52px;padding:8px 10px;border-radius:8px;color:var(--ink);text-decoration:none;line-height:1.35}
+#pLearn .learn:hover,#pLearn .learn:focus-visible{background:#151828} #pLearn .learn span{font-size:13px;color:var(--dim)} #pLearn .learn b{font-size:15px;color:var(--ink);font-weight:500}
+@media (max-width:1280px){#bCourse .lbl,#bGlory .lbl{display:none}}   /* icons only, so the Back pill always fits between brand and tools */
+@media (min-width:761px) and (max-width:1080px){body #retPill{left:164px;transform:none}}
+@media (max-width:480px){#bCourse,#bGlory{display:none} #bLearn{display:inline-flex;align-items:center;justify-content:center} body #railPill{max-width:calc(100vw - var(--sl) - var(--sr) - 252px)}}
 /* "Back to lesson", shown when the course opened this view (ret= in the link) */
 #retPill{position:fixed;z-index:7;top:calc(var(--st) + 12px);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:2px;background:var(--panel);border:1px solid var(--sun);border-radius:999px;padding:0 4px 0 12px;backdrop-filter:blur(6px)}
 #retPill a{color:var(--sun);text-decoration:none;font:500 14px var(--display);min-height:34px;display:inline-flex;align-items:center;padding:0 4px}
@@ -133,7 +138,7 @@ button:disabled,button[aria-disabled="true"]{opacity:.45;cursor:default}
 body.playing #toast{display:none}
 /* touch screens: 40-44 px targets */
 @media (pointer:coarse){#cap button,#zoomer button,.pl,#pPlay input{min-height:44px} #cap button,#zoomer button{min-width:44px}
-  #tools button,#railPill,#bCourse{height:40px;min-width:40px} #retPill a,#retPill button{min-height:40px} .pop{top:calc(var(--st) + 58px)} #time button{min-height:40px;min-width:40px} #time #date{min-height:24px}
+  #tools button,#railPill,#bCourse,#bGlory{height:40px;min-width:40px} #retPill a,#retPill button{min-height:40px} .pop{top:calc(var(--st) + 58px)} #time button{min-height:40px;min-width:40px} #time #date{min-height:24px}
   #cardToggle,#cardSay{min-height:36px;min-width:40px} .rung{padding:7px 10px 7px 4px}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* compact chrome: phones, small tablets in portrait, and any short (landscape phone) screen */
@@ -184,7 +189,7 @@ body.playing #toast{display:none}
 }
 @media (max-width:420px){
   #railNum{display:none} #tools{gap:4px}
-  #railPill{max-width:calc(100vw - var(--sl) - var(--sr) - 252px);white-space:normal;line-height:1.1;font-size:12px;text-align:left;padding:3px 8px}
+  #railPill{max-width:calc(100vw - var(--sl) - var(--sr) - 300px);white-space:normal;line-height:1.1;font-size:12px;text-align:left;padding:3px 8px}
   #foot{gap:8px;padding-left:10px;padding-right:10px} #ruler{max-width:100px;font-size:11px}
   #zoomer{display:grid;grid-template-columns:auto auto} #chip{font-size:10px;padding:3px 7px;white-space:nowrap}
 }
@@ -209,12 +214,15 @@ body.playing #toast{display:none}
   </ol>
 </nav>
 <div id="tools">
-  <a id="bCourse" href="course/" aria-label="Course" title="Course: How We Know the Cosmos"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.6C6.5 2.4 4.3 2.1 2 2.4v10.4c2.3-.3 4.5 0 6 1.2 1.5-1.2 3.7-1.5 6-1.2V2.4C11.7 2.1 9.5 2.4 8 3.6zM8 3.6V14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="lbl">Course</span></a>
   <button id="bPlay" aria-expanded="false" aria-controls="pPlay">Play</button>
   <button id="bSearch" aria-expanded="false" aria-controls="pSearch" title="Search ( / )"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="vertical-align:-2px"><circle cx="6.5" cy="6.5" r="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 10.5 15 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="lbl"> Search</span></button>
   <button id="bView" aria-expanded="false" aria-controls="pView">View<span class="lbl"> ▾</span></button>
+  <a id="bCourse" target="_blank" rel="noopener" href="course/" aria-label="Course" title="Course: How We Know the Cosmos"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.6C6.5 2.4 4.3 2.1 2 2.4v10.4c2.3-.3 4.5 0 6 1.2 1.5-1.2 3.7-1.5 6-1.2V2.4C11.7 2.1 9.5 2.4 8 3.6zM8 3.6V14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="lbl">Course</span></a>
+  <a id="bGlory" target="_blank" rel="noopener" href="glory/" aria-label="Natural Contemplation" title="Natural Contemplation: God's glory in creation"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2c1.5 1.8 1.9 2.9 1.9 3.8A1.9 1.9 0 0 1 8 6.9 1.9 1.9 0 0 1 6.1 5c0-.9.4-2 1.9-3.8z" fill="currentColor"/><rect x="5.6" y="8.2" width="4.8" height="6.6" rx=".8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="lbl">Contemplation</span></a>
+  <button id="bLearn" aria-expanded="false" aria-controls="pLearn" aria-label="Course and Natural Contemplation" title="Course and Natural Contemplation"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.6C6.5 2.4 4.3 2.1 2 2.4v10.4c2.3-.3 4.5 0 6 1.2 1.5-1.2 3.7-1.5 6-1.2V2.4C11.7 2.1 9.5 2.4 8 3.6zM8 3.6V14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
   <button id="about" aria-label="Sources, dates and what is real" title="Sources, dates and what is real">ⓘ</button>
 </div>
+<div id="pLearn" class="pop" hidden><a class="learn" href="course/" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.6C6.5 2.4 4.3 2.1 2 2.4v10.4c2.3-.3 4.5 0 6 1.2 1.5-1.2 3.7-1.5 6-1.2V2.4C11.7 2.1 9.5 2.4 8 3.6zM8 3.6V14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span><b>Course</b><br>How We Know the Cosmos</span></a><a class="learn" href="glory/" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2c1.5 1.8 1.9 2.9 1.9 3.8A1.9 1.9 0 0 1 8 6.9 1.9 1.9 0 0 1 6.1 5c0-.9.4-2 1.9-3.8z" fill="currentColor"/><rect x="5.6" y="8.2" width="4.8" height="6.6" rx=".8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span><b>Natural Contemplation</b><br>God's glory in creation</span></a></div>
 <div id="pSearch" class="pop" hidden>
   <input id="q" type="search" placeholder="Search planets, stars, galaxies, myths…" aria-label="Search every level" autocomplete="off">
   <button id="qMyth" aria-pressed="false" title="List every object with a name story, grouped by culture">Myths and names</button>
@@ -355,6 +363,9 @@ body.playing #toast{display:none}
   </ul>
   <h3>Pictures, shapes and measurements, one by one</h3>
   <ul id="visCredits"><li>Loading…</li></ul>
+  <h3>Course and Natural Contemplation</h3>
+  <ul><li>The course "How We Know the Cosmos" (course/) cites its sources at the end of each lesson; its pictures are screenshots of this explorer.</li>
+    <li>Natural Contemplation (glory/): meditations that join views of the explorer with Scripture and the Church Fathers. Science, Scripture and reflection are tagged and kept apart; the science comes from this explorer. Scripture quotations are from the Revised Standard Version of the Bible, copyright © 1946, 1952, and 1971 the Division of Christian Education of the National Council of the Churches of Christ in the United States of America. Used by permission. All rights reserved. 1 Enoch and Jubilees: R. H. Charles (1917; 1913), public domain. The further passages shown on each page: Brenton's Septuagint (1851) and the American Standard Version (1901), public domain, from eBible.org. The Fathers and liturgical texts: public-domain translations (mainly the Nicene and Post-Nicene and Ante-Nicene Fathers, 1885-1900, as printed on ccel.org), named on each page. Every quotation is checked against its stored source by tools/glory_check.py.</li></ul>
   <div class="row"><button id="dlgClose">Close</button></div>
 </dialog>
 
@@ -813,8 +824,7 @@ const nf=(x,d)=>x.toLocaleString("en-US",{maximumFractionDigits:d,minimumFractio
 // weak gravity reads as a fraction of Earth's, never as "0.00 g"
 const gTxt=g=>{const x=g/9.81;if(x>=.01)return nf(x,2)+" g";const k=1/x,p=Math.pow(10,Math.floor(Math.log10(k))-1);return"1/"+nf(Math.round(k/p)*p,0)+" of Earth's";};
 function fmtDist(au){const km=au*AU_KM;return km<.95?nf(km*1000,km<.01?1:0)+" m":km<10?nf(km,1)+" km":km<1e6?nf(km,0)+" km":km<1e7?nf(km/1e6,2)+" million km":au<10?nf(au,3)+" AU":nf(au,2)+" AU";}
-function fmtLight(s){if(s<1)return nf(s*1000,0)+" ms";if(s<60)return nf(s,1)+" s";if(s<3600)return Math.floor(s/60)+" min "+Math.round(s%60)+" s";
-  if(s<86400*2)return Math.floor(s/3600)+" h "+Math.round(s%3600/60)+" min";return nf(s/86400,1)+" days";}
+function fmtLight(s){if(s<1)return nf(s*1000,0)+" ms";if(s<59.95)return nf(s,1)+" s";const t=Math.round(s),m=Math.round(s/60);if(t<3600)return Math.floor(t/60)+" min "+t%60+" s";if(s<86400*2)return Math.floor(m/60)+" h "+m%60+" min";return nf(s/86400,1)+" days";}
 const spinH=b=>b.retro?-Math.abs(b.rotH):b.rotH;
 function fmtRot(h){const a=Math.abs(h),t=a<48?nf(a,1)+" hours":nf(a/24,1)+" days";return t+(h<0?", backwards":"");}
 
@@ -1005,13 +1015,13 @@ function railSync(){document.querySelectorAll(".rung").forEach(r=>{const c=+r.da
   $("#railName").textContent=LNAME[level];$("#railNum").textContent=level+"/6";}
 let railF=-1;function railProgress(){const lo=level===1?1e-5:deep[level].min*.2,hi=level===1?3000:deep[level].max,f=Math.max(0,Math.min(1,Math.log(dist/lo)/Math.log(hi/lo)));
   if(Math.abs(f-railF)>.004){railF=f;const r=$(".rung.cur");if(r)r.style.setProperty("--f",f.toFixed(3));}}
-const POPS=["pSearch","pView","pPlay"];
+const POPS=["pSearch","pView","pPlay","pLearn"];
 const openPop=()=>POPS.some(id=>!$("#"+id).hidden)||$("#rail").classList.contains("open");
 function closePops(){for(const id of POPS){$("#"+id).hidden=true;$("#b"+id.slice(1)).setAttribute("aria-expanded","false");}
   $("#rail").classList.remove("open");$("#railPill").setAttribute("aria-expanded","false");}
 function togglePop(id,force){const el=$("#"+id),show=force!=null?force:el.hidden;closePops();el.hidden=!show;$("#b"+id.slice(1)).setAttribute("aria-expanded",String(show));if(show&&id==="pPlay")renderPlay();
   if(show&&id==="pSearch"){$("#q").value="";runSearch();setTimeout(()=>$("#q").focus(),0);}}
-$("#bSearch").onclick=()=>togglePop("pSearch");$("#bView").onclick=()=>togglePop("pView");
+$("#bSearch").onclick=()=>togglePop("pSearch");$("#bView").onclick=()=>togglePop("pView");$("#bLearn").onclick=()=>togglePop("pLearn");
 const norm=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 function runSearch(){const q=norm($("#q").value.trim()),out=$("#results"),nav=$("#nav"),myth=$("#qMyth").getAttribute("aria-pressed")==="true";nav.hidden=!!q||myth;
   if(!q&&!myth){out.innerHTML="";return;}
@@ -2137,8 +2147,11 @@ function zoneGo(l,name){const L=deep[l],nm=name.toLowerCase(),zs=L.objs.filter(o
   const off=V.sub(z.dpos||z.p,L.home.dpos);if(V.len(off)>.4*dist)panOff=off;homeMark();
   const e=z.label&&z.label.e;if(e){e.classList.add("pulse");setTimeout(()=>e.classList.remove("pulse"),3000);}toast(z.full||z.name);say(z.full||z.name);}
 function retPill(r){if(!r||!/^[a-z0-9-]{1,80}(\.f\d{1,2})?$/.test(r))return;const[sl,f]=r.split("."),a=document.createElement("div");a.id="retPill";
-  a.innerHTML='<a href="course/'+sl+'.html'+(f?"#"+f:"")+'">← Back to lesson</a><button type="button" aria-label="Hide the Back to lesson button">✕</button>';
-  a.querySelector("button").onclick=()=>{a.remove();document.body.classList.remove("ret");};document.body.appendChild(a);document.body.classList.add("ret");}
+  const nc=sl.startsWith("nc-");a.innerHTML='<a href="'+(nc?"glory/":"course/")+sl+'.html'+(f?"#"+f:"")+'">← Back to '+(nc?"meditation":"lesson")+'</a><button type="button" aria-label="Hide the Back button">✕</button>';
+  a.querySelector("button").onclick=()=>{a.remove();document.body.classList.remove("ret");};
+  /* lessons and meditations open the explorer in a new tab: Back closes this tab and returns to the page (falls back to a link) */
+  a.querySelector("a").onclick=e=>{if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||history.length>1)return;e.preventDefault();const h=e.currentTarget.href;window.close();setTimeout(()=>{location.href=h;},250);};
+  document.body.appendChild(a);document.body.classList.add("ret");}
 $("#bLink").onclick=()=>{const u=linkHere();(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{toast("Link copied");say("Link copied");},()=>{const i=$("#linkOut");i.value=u;i.hidden=false;i.select();});};
 /* go to a date */
 $("#date").onclick=()=>{const i=$("#dateIn");i.value=new Date(simMs).toISOString().slice(0,10);try{i.showPicker();}catch(e){i.classList.remove("vh");i.tabIndex=0;i.focus();}};

@@ -207,6 +207,65 @@ main.lesson.reading-on p,main p{cursor:auto} body.reading-on main :is(p,li,h2,h3
 [data-lesson="glossary"] main dd{margin:0 0 .6em;padding-left:14px;border-left:2px solid var(--line)}
 [data-lesson="glossary"] main dd p{margin:0 0 .3em} [data-lesson="glossary"] main dd .small{color:var(--dim)}
 
+/* Natural Contemplation (glory/): three voices kept apart. Science keeps the outlined provenance tags; the two faith voices get filled tags,
+   so a measurement never looks like a meditation. Scripture is set in a book face, quotations from the Fathers in a quieter block. */
+:root{--word:#e6d3a3;--reflect:#b9c7de;--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
+.tag.scripture{background:var(--word);border-color:var(--word);color:#1d170a}
+.tag.reflect{background:var(--reflect);border-color:var(--reflect);color:#121722}
+[data-series="nc"] .kicker{color:var(--word)}
+.nc-sec{margin:2.4em 0 0}
+.nc-sec>h2{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:var(--h3);margin:0 0 .6em;padding-top:.4em;border-top:1px solid var(--line)}
+.nc-sec>h2 .tag{font-size:12px;font-weight:500;letter-spacing:0}
+div.nc-look{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:1.2em 0}
+div.nc-look p{margin:0 0 .8em;color:var(--dim);font-size:var(--small)}
+.nc-see .know-row{display:grid;gap:8px;margin-top:1em;font-size:var(--small)}
+.nc-see .know-row p{margin:0;padding:10px 14px;background:var(--surface);border-radius:8px;border-left:3px solid var(--data)}
+.nc-see .know-row p strong{display:block;font:500 12px/1.6 var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--data)}
+blockquote{margin:1.2em 0;padding:0}
+blockquote.word{font-family:var(--serif);font-size:calc(var(--fs) * 1.08);line-height:1.75;color:var(--ink);border-left:3px solid var(--word);padding:6px 0 6px 20px}
+blockquote.word p{margin:0 0 .7em}
+blockquote.word sup.v{font:500 .62em var(--mono);color:var(--word);margin-right:.2em;vertical-align:.45em}
+blockquote.word sup.fn,blockquote.father sup.fn{font-size:.65em;color:var(--dim)}
+blockquote.word .fnote{font:400 13px/1.5 var(--sans);color:var(--dim);margin-top:.4em}
+.nc-ref{font:500 13px var(--mono);color:var(--word);margin:-.4em 0 .4em;letter-spacing:.02em}
+.nc-more{font-size:var(--small);color:var(--dim)}
+.nc-tr{font-size:var(--small);color:var(--dim);margin:0 0 1em}
+.vv{margin:0 0 1.1em;scroll-margin-top:80px}
+.vv:target blockquote.word{background:rgba(230,211,163,.07)}
+.vref{margin:0 0 .2em;font:500 var(--small)/1.4 var(--mono);color:var(--word)}
+.vref .tr{color:var(--dim);font-weight:400;margin-left:.6em}
+blockquote.word.pd{font-size:var(--fs);line-height:1.65;border-left-width:2px;border-left-color:rgba(230,211,163,.45);margin:0}
+a.sref[href^="#"]{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}
+.nc-more a{white-space:normal}
+blockquote.father{border-left:3px solid var(--reflect);background:var(--surface);border-radius:0 8px 8px 0;padding:12px 16px;font-style:italic;color:var(--ink)}
+blockquote.father p{margin:0 0 .6em}
+blockquote.father footer,blockquote.word footer{font:400 13px/1.5 var(--sans);font-style:normal;color:var(--dim)}
+blockquote.father footer cite,blockquote.word footer cite{font-style:italic}
+div.nc-ponder{background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:14px 18px}
+.nc-ponder ul{list-style:none;padding:0;margin:0} .nc-ponder li{margin:.5em 0;font-family:var(--serif);font-size:calc(var(--fs) * 1.05);color:var(--ink)}
+.nc-prayer{text-align:center;margin:2.6em auto 1em;max-width:52ch}
+.nc-prayer blockquote{border:0;padding:0;font-family:var(--serif);font-size:calc(var(--fs) * 1.12);line-height:1.8;color:var(--ink)}
+.nc-prayer blockquote::before{content:"☩";display:block;color:var(--word);font-size:20px;margin-bottom:.5em;font-style:normal}
+.nc-prayer footer{font:400 13px var(--sans);color:var(--dim)}
+.co.check summary:has(.q){display:grid;grid-template-columns:1.2em minmax(0,1fr);column-gap:10px;align-items:start;padding:6px 0}
+.co.check summary:has(.q)>span{grid-column:2}
+.co.check summary .opt{display:block;font-weight:400;color:var(--text);margin-top:.25em}
+.co.check summary .q{display:block}
+.nc-voices{display:grid;gap:8px;margin:1em 0;font-size:var(--small)} .nc-voices p{margin:0}
+.c-quiet{min-width:44px;font:600 15px var(--serif);background:var(--raised);color:var(--ink);border:1px solid var(--line);border-radius:8px;min-height:44px;cursor:pointer}
+.c-quiet[aria-pressed="true"]{border-color:var(--word);color:var(--word)}
+/* quiet reading: larger text, more air, no callout icons */
+body.quiet{--fs:clamp(19px,calc(18px + .28vw),20.5px);--small:clamp(16.5px,calc(16px + .14vw),17.5px)}
+body.quiet main{line-height:1.8}
+body.quiet main p,body.quiet main li{margin-bottom:1.15em}
+body.quiet .nc-sec{margin-top:3.2em}
+body.quiet .co .co-k::first-letter{font-size:0}
+@media (min-width:1081px){body.quiet main{max-width:calc(62ch + 112px)}}
+.srefs{columns:2 18rem;font-size:var(--small)} .srefs li{break-inside:avoid}
+@media print{blockquote.father{background:none}}
+
+.sources a{overflow-wrap:anywhere}
+.btn-3d{max-width:100%;text-align:left;white-space:normal}
 /* print: paper colours */
 @media print{
   :root{--paper:#f6f3ea;--surface:#fff;--raised:#efebe0;--line:#cfc9b8;--text:#1c1d26;--ink:#111218;--dim:#4b4d5e;--link:#1f5f99;--scaf:#55576b;--grid:#b8b3a3;
