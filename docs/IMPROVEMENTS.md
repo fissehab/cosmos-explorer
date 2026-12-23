@@ -204,3 +204,13 @@ Open:
 - Open: a reader's review by Orthodox clergy (Eastern and Oriental) before wider sharing; written permission from the NCC if the RSV quotations ever pass 500 verses.
 - Self-contained pages (user): every passage a meditation mentions is shown in full in its "More from Scripture" section (before the prayer), with RSV for the meditation's own quotations (159 verses, limit 500) and Brenton's Septuagint (1851) / ASV (1901) for the rest (`tools/glory_verses.py`, matched to RSV numbering by word comparison; the weak matches were checked by eye). References in the text link to their passage.
 - Reviews: two independent theology reviewers and one science/UX reviewer; their fixes are in the pages. Open for a human reader: the Septuagint renders some verses quite differently from the Hebrew-based RSV (e.g. Psalm 131:2, Job 38:7); that is the Greek text the Orthodox Church reads, shown as such.
+
+## Bookmarks (2026-12-22)
+Built (the user's brief, items 2 and 3 only, plus a plain Save button): the Bookmarks panel (thumbnail, name, level, date, note; open, rename, note, reorder, delete with Undo, copy link, Open at today's date on level 1) and rename in place (double-click, long press, Rename button, F2, screen-reader labels). Links and bookmarks now share one capture (`viewQ`) and one restore (`applyView`); links gained `run`, `lab`, `s=t`, `card=0`, and `alt` and the `d` floor were fixed. Round trip checked on all six levels.
+
+Not built yet (by the user's choice):
+- Item 1, the full Save control: an always-visible ☆ button with a name box (suggested name selected, Enter accepts). Today Save sits in the View menu and saves at once under the suggested name.
+- Item 4, the smooth flight across levels: within a level the trip is flown; a change of level still jumps.
+- Item 6 (search and filter in the panel); item 7 (Export and import between devices, with the panel line "Use Export to copy them to another device"); item 8 (bookmarks from course lessons).
+- Settings links still cannot restore: a move off the object (`panOff`), level 6 "See the observable universe from here" (`L6.obs`), the second picture of the EHT black holes and PDS 70, and a zone framed with `z=` (a bookmark of a zone view reopens the level home at the same camera).
+
