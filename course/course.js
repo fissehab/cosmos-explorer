@@ -136,40 +136,54 @@ if(SS&&mainEl&&here&&here!=="scripture"){
     mainEl.querySelectorAll("[data-said]").forEach(x=>delete x.dataset.said);return out;};
   const RATES=[.85,1,1.15,1.3],rm=matchMedia("(prefers-reduced-motion: reduce)");
   let L=[],i=0,on=false,paused=false,gen=0,rate=RATES.includes(st.rate)?st.rate:1;
+  /* the place reached on each page, on this device only: the passage's number and its first words, so an edited page still finds it */
+  const PK="cosmos.listen.v1",places=()=>{try{const o=JSON.parse(localStorage.getItem(PK));return plain(o)?o:{};}catch(e){return{};}},pid=(isNC?"nc:":"")+here;
+  const keep=()=>{try{const o=places();if(i>0&&i<L.length)o[pid]={i,t:L[i].t.slice(0,60)};else delete o[pid];localStorage.setItem(PK,JSON.stringify(o));}catch(e){}};
+  const place=X=>{const p=places()[pid];if(!plain(p)||!Number.isInteger(p.i)||typeof p.t!=="string")return 0;const hit=X.map((x,k)=>x.t.slice(0,60)===p.t?k:-1).filter(k=>k>=0);
+    return hit.length?hit.sort((a,b)=>Math.abs(a-p.i)-Math.abs(b-p.i))[0]:0;};
   /* UI: the Listen button under the title, and a player bar while reading */
   const words=items().reduce((n,x)=>n+x.t.split(/\s+/).length,0),mins=Math.max(1,Math.round(words/150));
   const row=document.createElement("div");row.className="listen-row";
-  row.innerHTML='<button class="listen" type="button" aria-describedby="listen-n"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Listen</span></button><span class="listen-n" id="listen-n">about '+mins+" min</span>";
+  row.innerHTML='<button class="listen" type="button" aria-describedby="listen-n"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Listen</span></button><span class="listen-n" id="listen-n">about '+mins+' min</span><button class="listen-again" type="button" hidden>Start again</button>';
   const h1=mainEl.querySelector("h1");(h1||mainEl.firstChild).after(row);
   const bar=document.createElement("div");bar.id="reader";bar.hidden=true;bar.setAttribute("role","region");bar.setAttribute("aria-label","Read aloud");
-  bar.innerHTML='<button type="button" data-a="back" aria-label="Previous passage">⏮</button><button type="button" data-a="play" class="rp" aria-label="Pause">❚❚</button><button type="button" data-a="next" aria-label="Next passage">⏭</button>'+
+  bar.innerHTML='<div class="rs"><input type="range" min="0" max="0" value="0" step="1" aria-label="Place in the page"><span class="rt" aria-hidden="true"></span></div><button type="button" data-a="back" aria-label="Previous passage">⏮</button><button type="button" data-a="play" class="rp" aria-label="Pause">❚❚</button><button type="button" data-a="next" aria-label="Next passage">⏭</button>'+
     '<button type="button" data-a="rate" class="rr" aria-label="Reading speed">1×</button><span class="rw" aria-live="polite"></span><button type="button" data-a="stop" aria-label="Stop reading">✕</button>';
   document.body.appendChild(bar);
-  const pb=bar.querySelector(".rp"),rb=bar.querySelector(".rr"),rw=bar.querySelector(".rw"),lb=row.querySelector(".listen");
+  const pb=bar.querySelector(".rp"),rb=bar.querySelector(".rr"),rw=bar.querySelector(".rw"),lb=row.querySelector(".listen"),ab=row.querySelector(".listen-again"),ln=row.querySelector(".listen-n"),sl=bar.querySelector("input"),rt=bar.querySelector(".rt");
+  let sliding=false;const wc=x=>x.t.split(/\s+/).length,minsTo=k=>L.slice(0,k).reduce((n,x)=>n+wc(x),0)/150/rate,mmss=m=>{const s=Math.round(m*60);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");};
+  const slide=k=>{sl.max=Math.max(0,L.length-1);if(!sliding)sl.value=k;sl.style.setProperty("--p",(L.length>1?k/(L.length-1)*100:0)+"%");const now=mmss(minsTo(k)),all=mmss(minsTo(L.length));rt.textContent=now+" / "+all;sl.setAttribute("aria-valuetext","about "+now+" of "+all);};
   const fmtRate=()=>{rb.textContent=(rate===1?"1":String(rate))+"×";rb.setAttribute("aria-label","Reading speed "+rate+" times");};fmtRate();
-  const mark=()=>{mainEl.querySelectorAll(".reading").forEach(x=>x.classList.remove("reading"));const it=L[i];if(!it)return;it.e.classList.add("reading");
-    const r=it.e.getBoundingClientRect();if(r.top<80||r.bottom>innerHeight-90)it.e.scrollIntoView({block:"center",behavior:rm.matches?"auto":"smooth"});
+  const mark=()=>{mainEl.querySelectorAll(".reading").forEach(x=>x.classList.remove("reading"));const it=L[i];if(!it)return;it.e.classList.add("reading");slide(i);keep();
+    const r=it.e.getBoundingClientRect();if(r.top<80||r.bottom>innerHeight-140)it.e.scrollIntoView({block:"center",behavior:rm.matches?"auto":"smooth"});
     const sec=it.e.closest("section")&&it.e.closest("section").querySelector("h2");rw.textContent=sec?sec.textContent:(h1?h1.textContent:"");};
-  const speakItem=()=>{const g=++gen;SS.cancel();if(i>=L.length){stop();return;}if(!CV){voiceP.then(()=>{if(g===gen)speakItem();},()=>{if(g===gen)stop();});return;}mark();const parts=CV.chunks(L[i].t);
+  const speakItem=()=>{const g=++gen;SS.cancel();if(i>=L.length){i=0;keep();stop();return;}if(!CV){voiceP.then(()=>{if(g===gen)speakItem();},()=>{if(g===gen)stop();});return;}mark();const parts=CV.chunks(L[i].t);
     setTimeout(()=>{if(g!==gen)return;   // Chrome can drop a speak() issued in the same tick as cancel()
       parts.forEach((p,k)=>{const u=CV.say(p,rate);
         if(k===parts.length-1)u.onend=()=>{if(g===gen&&on&&!paused){i++;speakItem();}};
         u.onerror=e=>{if(g===gen&&e.error!=="interrupted"&&e.error!=="canceled"&&k===parts.length-1){i++;speakItem();}};SS.speak(u);});},60);};
   const sync=()=>{bar.hidden=!on;document.body.classList.toggle("reading-on",on);pb.textContent=paused?"▶":"❚❚";pb.setAttribute("aria-label",paused?"Resume":"Pause");
-    lb.querySelector("span").textContent=on?(paused?"Resume":"Pause"):"Listen";lb.setAttribute("aria-pressed",String(on&&!paused));};
+    const at=on?0:place(items());lb.querySelector("span").textContent=on?(paused?"Resume":"Pause"):at?"Continue listening":"Listen";ab.hidden=!at;lb.setAttribute("aria-pressed",String(on&&!paused));};
   function start(from){L=items();i=from||0;on=true;paused=false;sync();speakItem();}
   function stop(){gen++;SS.cancel();on=false;paused=false;mainEl.querySelectorAll(".reading").forEach(x=>x.classList.remove("reading"));sync();}
-  const toggle=()=>{if(!on)return start(0);paused=!paused;sync();if(paused){gen++;SS.cancel();}else speakItem();};
-  lb.onclick=toggle;
+  const toggle=()=>{if(!on)return start(place(items()));paused=!paused;sync();if(paused){gen++;SS.cancel();}else speakItem();};
+  lb.onclick=toggle;ab.onclick=()=>{start(0);lb.focus();};
+  /* the slider: dragging shows where it will land, letting go moves there (and stays paused if it was paused) */
+  const seek=k=>{i=Math.max(0,Math.min(L.length-1,k));gen++;SS.cancel();if(paused)mark();else speakItem();};
+  sl.addEventListener("input",()=>{sliding=true;slide(+sl.value);const s=L[+sl.value]&&L[+sl.value].e.closest("section"),h=s&&s.querySelector("h2");rw.textContent=h?h.textContent:h1?h1.textContent:"";});
+  sl.addEventListener("change",()=>{sliding=false;seek(+sl.value);});
   bar.onclick=e=>{const a=e.target.closest("button");if(!a)return;const k=a.dataset.a;
     if(k==="play")toggle();else if(k==="stop"){stop();lb.focus();}
     else if(k==="back"){i=Math.max(0,i-1);paused=false;sync();speakItem();}else if(k==="next"){i=Math.min(L.length-1,i+1);paused=false;sync();speakItem();}
-    else if(k==="rate"){rate=RATES[(RATES.indexOf(rate)+1)%RATES.length];st.rate=rate;save();fmtRate();if(on&&!paused)speakItem();}};
+    else if(k==="rate"){rate=RATES[(RATES.indexOf(rate)+1)%RATES.length];st.rate=rate;save();fmtRate();slide(i);if(on&&!paused)speakItem();}};
   /* while reading, a click on a paragraph reads from there */
   mainEl.addEventListener("click",e=>{if(!on||e.target.closest("a,button,summary,input"))return;const k=L.findIndex(x=>x.e===e.target.closest("h1,h2,h3,p,li,dd,.eq,figcaption,summary"));if(k>=0){i=k;paused=false;sync();speakItem();}});
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&on){stop();}});
-  addEventListener("pagehide",()=>SS.cancel());
-  window.COURSE.reader={items:()=>items().map(x=>x.t),ready:voiceP,ear:t=>CV?CV.ear(t):t,chunks:t=>CV?CV.chunks(t):[t],state:()=>({on,paused,i,n:L.length,rate,voice:CV&&CV.voice&&CV.voice.name}),start,stop};
+  /* a refresh with the player open brings it back, paused at the same passage (browsers let a page speak only after a press) */
+  const OPEN="cosmos.listen.open";addEventListener("pagehide",()=>{SS.cancel();try{if(on)sessionStorage.setItem(OPEN,pid);else sessionStorage.removeItem(OPEN);}catch(e){}});
+  let was="";try{was=sessionStorage.getItem(OPEN);sessionStorage.removeItem(OPEN);}catch(e){}
+  if(was===pid){L=items();i=place(L);on=paused=true;sync();requestAnimationFrame(()=>{if(on&&paused)mark();});}else sync();
+  window.COURSE.reader={items:()=>items().map(x=>x.t),seek,ready:voiceP,ear:t=>CV?CV.ear(t):t,chunks:t=>CV?CV.chunks(t):[t],state:()=>({on,paused,i,n:L.length,rate,voice:CV&&CV.voice&&CV.voice.name}),start,stop};
 }
 /* Links that leave these pages, into the explorer or to another site, open in a new tab, so the reader keeps their place
    (the user's rule, 2026-12-22). Moving between lessons or meditations stays in the same tab. The explorer's gold Back button

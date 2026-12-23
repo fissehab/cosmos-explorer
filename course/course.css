@@ -194,8 +194,18 @@ caption{caption-side:bottom;text-align:left;color:var(--dim);font-size:14px;padd
 #reader button{min-width:44px;min-height:44px;border:0;border-radius:999px;background:none;color:var(--ink);font:500 16px var(--display);cursor:pointer;padding:0 8px}
 #reader button:hover{background:var(--line)} #reader .rp{color:var(--sun)} #reader .rr{font:500 14px var(--mono);min-width:52px}
 #reader .rw{font-size:13px;color:var(--dim);max-width:30ch;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px}
-@media (max-width:520px){#reader .rw{display:none}}
-body.reading-on main{padding-bottom:120px}
+#reader{flex-wrap:wrap;justify-content:center;border-radius:22px}
+#reader .rs{flex:1 0 100%;display:flex;align-items:center;gap:10px;padding:2px 10px 0}
+#reader input{flex:1;min-width:0;height:36px;margin:0;background:none;-webkit-appearance:none;appearance:none;cursor:pointer;touch-action:none}
+#reader input::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:linear-gradient(90deg,var(--sun) var(--p,0%),var(--line) var(--p,0%))}
+#reader input::-moz-range-track{height:5px;border-radius:3px;background:var(--line)} #reader input::-moz-range-progress{height:5px;border-radius:3px;background:var(--sun)}
+#reader input::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-6.5px;border-radius:50%;background:var(--sun);border:0}
+#reader input::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--sun);border:0}
+#reader .rt{font:400 13px var(--mono);color:var(--dim);white-space:nowrap}
+.listen-again{min-height:44px;padding:8px 10px;border:0;background:none;color:var(--dim);font:500 14px var(--display);text-decoration:underline;text-underline-offset:3px;cursor:pointer} .listen-again[hidden]{display:none} .listen-again:hover{color:var(--sun)}
+@media (forced-colors:active){#reader input{-webkit-appearance:auto;appearance:auto}}
+@media (max-width:520px){#reader .rw{display:none} #reader{width:calc(100vw - 24px)}}
+body.reading-on main{padding-bottom:160px}
 .reading{background:rgba(242,198,106,.09);box-shadow:0 0 0 6px rgba(242,198,106,.09);border-radius:4px;transition:background .3s}
 main.lesson.reading-on p,main p{cursor:auto} body.reading-on main :is(p,li,h2,h3,figcaption,dd){cursor:pointer}
 @media print{.listen-row,#reader{display:none!important}}

@@ -8,7 +8,7 @@
 
 COSMOS_BASE sets the address (default http://localhost:8000). Needs Python Playwright.
 Parts run side by side, each in its own browser: sky (planet positions against JPL Horizons), levels, search, play,
-marks (bookmarks), links (shared links there and back, odd links), back (Back, reload, Continue), storage (damaged and blocked), failures (missing files,
+marks (bookmarks), links (shared links there and back, odd links), back (Back, reload, Continue), listen (the read-aloud player), storage (damaged and blocked), failures (missing files,
 no 3D), phone (sizes and overlaps). Any page error or request to another server is a failure.
 """
 import json, os, sys, time
@@ -239,6 +239,28 @@ def back(t):
     t.ck("a drag cancels a waiting link", g.evaluate("__cosmos.level") == 6, title(g))
 
 
+def listen(t):
+    """The course's read-aloud player: the slider, and the place kept across a refresh."""
+    fake = "window.__s=[];speechSynthesis.speak=u=>{__s.push(u.text)};speechSynthesis.cancel=()=>{};"
+    for page, w in (("course/m1-l1-six-zooms.html", 1280), ("glory/nc-01-heavens.html", 390)):
+        g = t.open(t.ctx(w, 800, init=fake), page, need=False)
+        g.wait_for_function("window.CosmosVoice")
+        st = lambda: g.evaluate("COURSE.reader.state()")
+        g.click(".listen")
+        r = g.locator("#reader input").bounding_box()
+        g.mouse.click(r["x"] + r["width"] / 2, r["y"] + r["height"] / 2)
+        g.wait_for_timeout(200)
+        k = st()["i"]
+        t.ck(f"{page}: the slider moves to the middle", abs(k / st()["n"] - .5) < .06, st())
+        g.reload()
+        g.wait_for_function("window.CosmosVoice")
+        g.wait_for_timeout(600)
+        t.ck(f"{page}: a refresh brings the player back at the same place", g.is_visible("#reader") and st()["paused"] and st()["i"] == k, st())
+        g.click("[data-a=play]")
+        g.wait_for_timeout(200)
+        t.ck(f"{page}: Play goes on from there", st()["i"] == k and g.evaluate("__s.length") > 0, st())
+
+
 def storage(t):
     for k, v in (("cosmos.v1", "[1]"), ("cosmos.v1", "{bad"), ("cosmos.v1", '{"found":5,"age":"x"}'), ("cosmos.last.v1", "7"), ("cosmos.bookmarks.v1", "{bad"), ("cosmos.bookmarks.v1", '{"v":99,"list":[]}'), ("cosmos.bookmarks.v1", "5")):
         c = t.ctx(init=f"localStorage.setItem({json.dumps(k)},{json.dumps(v)})")
@@ -294,7 +316,7 @@ def phone(t):
         c.close()
 
 
-PARTS = {f.__name__: f for f in (sky, levels, search, play, marks, links, back, storage, failures, phone)}
+PARTS = {f.__name__: f for f in (sky, levels, search, play, marks, links, back, listen, storage, failures, phone)}
 
 
 def run(job):
