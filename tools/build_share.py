@@ -14,7 +14,9 @@ Facebook links a post to og:url, which would drop the view.
 
 Also writes share/og-cosmos.jpg (the site-wide card used by index.html), share/manifest.json, and the
 slug map between /*share:begin*/ and /*share:end*/ in index.html. At the end it lists the pages whose
-tags changed, to refresh in Facebook's Sharing Debugger (https://developers.facebook.com/tools/debug/).
+tags changed. Nothing needs doing for them: a shared link nearly always carries its own camera, so Facebook
+treats it as a new address and reads the new card. Only a link shared before, letter for letter, keeps its
+old card until Facebook looks again (about a month); the Debugger link printed for each page updates it now.
 
 Needs Python Playwright (Chromium) and Pillow. Pictures use only imagery already credited in CREDITS.md.
 """
@@ -256,9 +258,11 @@ def main():
     size = sum(os.path.getsize(os.path.join(dp, f)) for dp, _, fs in os.walk(OUT) for f in fs)
     print(f"{len(pages)} pages, {size / 1e6:.1f} MB in share/")
     if changed:
-        print(f"{len(changed)} pages changed; refresh them in the Sharing Debugger (Scrape Again):")
+        from urllib.parse import quote
+        print(f"{len(changed)} preview cards changed. Nothing needs doing: new shares show the new card.")
+        print("Optional, only for a link already posted: open its line below and press Scrape Again.")
         for s in changed:
-            print("  " + a.site + "share/" + s + "/")
+            print("  https://developers.facebook.com/tools/debug/?q=" + quote(a.site + "share/" + s + "/", safe=""))
 
 
 if __name__ == "__main__":

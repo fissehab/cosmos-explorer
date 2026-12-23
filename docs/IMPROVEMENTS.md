@@ -231,4 +231,4 @@ Limits and ideas:
 - A preview picture of the sender's exact camera is impossible on a static site: the card shows the object, the link restores the view, Save picture posts the exact view.
 - Objects without a page (most level-2 stars, level-4 dwarf galaxies, zones) share the plain app link and the site-wide card. A small "which share pages" list in the build tool decides; add names to `FAMOUS` there.
 - Whatever links cannot restore (see Bookmarks above: `panOff`, `L6.obs`, second pictures, zones) cannot be shared either.
-- The Sharing Debugger caches cards; after `build_share.py` reports changed pages, press Scrape Again on each.
+- Facebook keeps a card for an address it has seen. Shared links carry their own camera, so almost every share is a new address with a fresh card; only a link already posted keeps its old card until Facebook looks again (about a month). `build_share.py` prints a Debugger link for each changed card, for that rare case.
