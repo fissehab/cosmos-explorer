@@ -47,6 +47,7 @@ hr{border:0;border-top:1px solid var(--line);margin:2em 0}
 .c-toc-btn:hover,.c-app:hover{border-color:var(--sun)}
 @media (max-width:520px){.c-app .lbl,.c-home .full{display:none}}
 @media (min-width:521px){.c-home .short{display:none}}
+@media (max-width:360px){.c-top{gap:6px;padding-inline:10px}.c-home{font-size:13px}.c-top .c-toc-btn,.c-top .c-app,.c-top .c-quiet{padding-inline:9px;font-size:14px;min-width:40px}}
 
 /* layout: one reading column; on desktop a sticky contents column on the left */
 .wrap{display:block}

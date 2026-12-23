@@ -155,6 +155,10 @@ def links(t):
         near = lambda k: k in ("d", "el", "az") and abs(float(a.get(k, 0)) - float(z.get(k, 0))) <= max(.2, .01 * abs(float(a.get(k, 0))))
         t.ck(f"{v}: same view there and back", all(a.get(k) == z.get(k) or near(k) for k in set(a) | set(z)), (a, z))
         h.close()
+    for w, h in ((1280, 800), (390, 844)):                        # the zodiac lessons ask readers to find this label
+        z = t.open(t.ctx(w, h, w < 500), "#l=2&o=Zodiac&v=zod", 3500)
+        r = z.evaluate("(()=>{const e=[...document.querySelectorAll('#labels>*')].find(e=>/^Sun today/.test(e.textContent)&&!e.hidden);if(!e)return null;const r=e.getBoundingClientRect();return[r.left,r.right,r.top]})()")
+        t.ck(f"zodiac link shows today's Sun at {w}", r and r[0] >= 0 and r[1] <= w and r[2] > 0, r)
     for v in ("#play=constructor", "#play=__proto__", "#play=find:9", "#l=9&o=x", "#l=1&o=__proto__", "#l=1&o=earth&t=-200000-01-01T00:00", "?l=2&o=%3Cimg%20src=x%20onerror=window.__pwn=1%3E", "?l=3&d=1e999&el=NaN", "#l=1&ret=//evil.example", "?fbclid=abc"):
         g = t.open(c, v, 300)
         t.ck("odd link " + v, g.evaluate("!window.__pwn&&!document.querySelector('img[src=x]')&&!!document.querySelector('.rung.cur')&&__cosmos.hash()!=null&&![...document.querySelectorAll('a')].some(a=>/evil/.test(a.href))"))

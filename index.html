@@ -150,7 +150,7 @@ button:disabled,button[aria-disabled="true"]{opacity:.45;cursor:default}
 #pad [data-d=u]{grid-area:u} #pad [data-d=l]{grid-area:l} #pad [data-d=r]{grid-area:r} #pad [data-d=d]{grid-area:d}
 #time #date{padding:0 2px;border:0;background:none;font:500 12px var(--mono);color:var(--sun)} #time #date.warn{color:var(--radar)}
 body.playing #toast{display:none}
-@media (min-width:1081px) and (min-height:501px){#card{width:360px} #cap,#shPill{right:calc(var(--sr) + 406px)!important}}
+@media (min-width:1081px) and (min-height:501px){#card{width:360px} body:has(#card:not([hidden])) #toast{max-width:min(520px,calc(100% - 2*var(--sr) - 844px))} #cap,#shPill{right:calc(var(--sr) + 406px)!important}}
 /* high-contrast modes: what is on must still look on */
 @media (forced-colors:active){[aria-pressed=true],[aria-selected=true],.rung.cur{forced-color-adjust:none;background:Highlight;color:HighlightText}}
 /* touch screens: 40-44 px targets */
@@ -1352,7 +1352,7 @@ function buildStars(cat,posBuf,colBuf){
   for(const s of cat.stars){let nm=(RENAME[s.n]||s.n).replace(/\s+/g," ");if(seen[nm])continue;seen[nm]=1;const dpc=s.d/PC_LY,ms=4.83+5*Math.log10(dpc/10);
     addObj(L2,{bd:1,name:nm,mk:"s:"+s.n.replace(/\s+/g," "),d:s.d,m:s.m,cls:"moon",prio:1+Math.max(0,s.m+2)/10+(s.d<16?-.35:0),p:s.p,group:s.d<=17?"Nearest stars":"Brightest stars",aka:RENAME[s.n]?[s.n.replace(/\s+/g," ")]:undefined,kind:"Star"+(s.con?" in "+(CONS[s.con]||s.con):""),tag:["data","Measured: parallax distance"],
       rows:[["Distance",nf(s.d,s.d<100?2:0)+" light-years"],["The light you see left in",s.d<1500?"about "+Math.round(1970+Date.now()/315576e5-s.d):fmtYears(s.d)+" ago"],["Brightness from Earth","magnitude "+nf(s.m,2)],
-        ["Visible light output",s.M==null?"–":(lv=>lv<.01?"1/"+n3(1/lv)+" of the Sun":n3(lv)+" × the Sun")(Math.pow(10,.4*(4.83-s.M)))],["Spectral type",s.sp||"–"],
+        ["Visible light output",s.M==null?"–":(lv=>lv<.01?"1/"+n3(1/lv)+" of the Sun":n3(lv)+" × the Sun")(Math.pow(10,.4*(4.83-s.M)))],["Spectral type",(s.sp||"–").replace(/[+.]*\.{2,}$/,"").replace(/\s+e$/,"e")],
         ["The Sun seen from here","magnitude "+nf(ms,1)+(ms<6?", visible to the eye":", too faint to see")]],
       how:(HOSTS[nm]?HOSTS[nm]+" ":"")+"Distance comes from parallax: the star's tiny yearly shift against the background as Earth orbits the Sun.",
       unk:s.d>300?(s.e?"Its exact distance: the parallax is uncertain by about "+(s.e<10?nf(s.e,1):Math.round(s.e))+"%, so it could sit "+(s.e<5?"a little":"noticeably")+" nearer or farther along your line of sight.":"At this range the distance is less certain, sometimes by 10% or more."):"Whether it has planets we have not yet detected. Most stars do."});}
@@ -1825,9 +1825,10 @@ function buildFigures(F){FIG=F;const S=F.stars,P=i=>[S[i][1],S[i][2],S[i][3]],by
   const ring=[];for(let i=0;i<=360;i+=2)ring.push(V.mul(eclDir(i),ZR));const rp=[];for(let i=0;i<ring.length-1;i++)rp.push(ring[i],ring[i+1]);
   L2.zring=segLines(L2,rp,0xd9b35f,.55);
   L2.sunDir={name:"",p:[0,0,0],cls:"zone",zone:1,prio:2,cond:()=>showZod};L2.sunDir.dpos=L2.sunDir.p;{const save=labels;labels=L2.labels;L2.sunDir.label=mkLabel("","k-star",L2.sunDir,2,false);labels=save;L2.sunDir.label.e.hidden=true;}
-  L2.zodObj=addObj(L2,{name:"Zodiac",mk:"c:Zodiac",cls:"con",prio:2.4,p:V.mul(eclDir(90),ZR*1.08),group:"Zodiac",kind:"The band of sky the Sun, Moon and planets cross",tag:["data","Dates computed from the planets' orbits"],cond:()=>showZod,
+  L2.zodObj=addObj(L2,{name:"Zodiac",mk:"c:Zodiac",cls:"con",prio:2.4,p:[0,0,ZR],fromSun:1,group:"Zodiac",kind:"The band of sky the Sun, Moon and planets cross",tag:["data","Dates computed from the planets' orbits"],cond:()=>showZod,
     how:"The planets orbit in nearly one plane, so from Earth the Sun, Moon and planets all cross the same band of stars. With the official boundaries of 1930 the Sun passes 13 constellations, including Ophiuchus. Star-sign dates were fixed about 2,000 years ago; Earth's axis has wobbled since, shifting them by about a month. Star signs are a tradition, not science.",
     unk:"Nothing about the band itself: it is geometry. The dates are for the year on the clock and can move by a day from year to year."});
+  L2.zodAim=()=>{const a=eclDir(sunLon(simMs)),x=eclDir(0),y=eclDir(90),n=[x[1]*y[2]-x[2]*y[1],x[2]*y[0]-x[0]*y[2],x[0]*y[1]-x[1]*y[0]],q=V.mul(V.norm(V.add(a,V.mul(n,n[0]*a[1]-n[1]*a[0]>0?.12:-.12))),ZR);q.forEach((v,i)=>{L2.zodObj.p[i]=v;});};L2.zodAim();   // the band's name stands 7° from today's Sun, on the side that keeps the gold Sun label left of it and on a phone's screen
   Object.defineProperty(L2.zodObj,"rows",{get:()=>[["Seen from Earth, the Sun is now in front of",conName(zodAt(sunLon(simMs)))],["Constellations the Sun crosses","13"]]});
   L2.zodObj.more=()=>{const y=new Date(simMs).getUTCFullYear(),d=zodDates(y);return d.map((x,i)=>[conName(x[0]),fmtDay(x[1])+" to "+fmtDay(i+1<d.length?d[i+1][1]:d[0][1]+365.25*864e5)]).map(r=>r).concat([["",y+", from the planets' orbits"]]);};
   L2.figHi=null;}
@@ -2054,7 +2055,7 @@ function setArt(on){showArt=!!on;if(!showArt)artOne=null;$("#tArt").setAttribute
   return artNeed().then(()=>{if(showArt&&ART&&level===2){const rc=camera.position.distanceTo(L2.root.position);if(rc>.6&&!fly)toast("The figures fit the stars only from the Sun. Pick a constellation, or zoom in to the Sun.");}if(level===2)renderCard();});}
 function artShow(k){k=artKey(k);if(artOn(k)){if(showArt)setArt(false);else{artOne=null;artNeed();}}else{artOne=k;artNeed().then(()=>{if(level===2)renderCard();});}}
 /* ---------- level engine ---------- */
-function deepSelect(o,jump,quiet){hush();if(!quiet){userMove();if(SHEET.matches&&o!==sel)moreOpen=false;}sel=o;if(!quiet){cardOpen=true;padOpen(false);}const L=deep[level],target=o===L.home?L.start:o.fromSun?V.len(o.p):Math.max(o.view||L.view,o.near||L.min*.2);if(o.model)attachDeep(o);if(o.photo)attachPhoto(o);
+function deepSelect(o,jump,quiet){hush();if(!quiet){userMove();if(SHEET.matches&&o!==sel)moreOpen=false;}sel=o;if(level===2&&o===L2.zodObj)L2.zodAim();if(!quiet){cardOpen=true;padOpen(false);}const L=deep[level],target=o===L.home?L.start:o.fromSun?V.len(o.p):Math.max(o.view||L.view,o.near||L.min*.2);if(o.model)attachDeep(o);if(o.photo)attachPhoto(o);
   figSel=o.ids?o:null;o.side=false;if(FIG&&level===2)figHighlight();
   if(jump){focus=o.dpos.slice();dist=target;fly=null;panOff=[0,0,0];}else fly={from:focus.slice(),fromDist:dist,to:o,toDist:target,t:0,dur:RM.matches?.6:2};
   if(o.fromHome||o.fromSun){const d=t3(V.mul(o.p,-1)).normalize(),k=o.fromSun?0:1,te=Math.asin(d.y)+.12*k;let ta=Math.atan2(d.x,d.z)+.1*k;ta=az+((ta-az+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;
