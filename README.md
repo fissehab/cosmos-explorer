@@ -11,7 +11,7 @@ python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
-No build step. Everything is in `index.html`, using three.js r128.
+No build step, and nothing is loaded from other servers. The explorer is `index.html` with three.js r128 (`vendor/`), the data in `data/`, pictures in `tex/` and 3D models in `models/`. The course is in `course/`, Natural Contemplation in `glory/`, the pages behind shared links in `share/`, and the scripts that build and check it all in `tools/`.
 
 ## Data and image credits
 

@@ -16,6 +16,7 @@ Constellation illustrations by Johan Meuris, from the Stellarium western sky cul
 ## Attribution (CC BY)
 
 - Planet textures: Solar System Scope, CC BY 4.0.
+- Io (CC BY 4.0), Ganymede and Triton (CC BY 3.0) maps: Celestia project contributors, from NASA/JPL-Caltech/USGS data.
 - Andromeda and Triangulum photos: NOIRLab, CC BY 4.0.
 - Orion Nebula: NASA, ESA, M. Robberto (STScI/ESA) and the Hubble Space Telescope Orion Treasury Project Team, CC BY 4.0.
 - Ring Nebula: ESA/Webb, NASA, CSA, M. Barlow, N. Cox, R. Wesson, CC BY 4.0.
@@ -170,7 +171,7 @@ The preview pictures in `share/img/` and `share/og-cosmos.jpg` are screenshots o
 
 - Scripture quotations are from the Revised Standard Version of the Bible, copyright © 1946, 1952, and 1971 the Division of Christian Education of the National Council of the Churches of Christ in the United States of America. Used by permission. All rights reserved. (The copyright notice requires written approval from the National Council of Churches for quotations of more than 500 verses; `python3 tools/glory_check.py --count` keeps the total under that.)
 - 1 Enoch and Jubilees: R. H. Charles, *The Book of Enoch* (SPCK, 1917) and *The Book of Jubilees* in *The Apocrypha and Pseudepigrapha of the Old Testament* (Clarendon Press, 1913), public domain.
-- Further passages on each page: the Septuagint in Sir Lancelot C. L. Brenton's translation (1851) and the American Standard Version (1901), both public domain, from eBible.org's USFM files.
+- Further passages on each page. Old Testament: *The Septuagint Version of the Old Testament*, tr. Sir Lancelot C. L. Brenton (London: Samuel Bagster and Sons, 1851). Wisdom, Sirach and Baruch: the King James Apocrypha, as printed with Brenton's Septuagint; these are not Brenton's own translation. New Testament, and the verses of Jeremiah 33 that the Septuagint lacks: American Standard Version (1901). All public domain, from eBible.org's USFM files (https://ebible.org/eng-Brenton/ and https://ebible.org/eng-asv/).
 - The Church Fathers and liturgical texts: public-domain translations (Nicene and Post-Nicene Fathers, Ante-Nicene Fathers, 1885-1900, and others published before 1929), each named with its translator and edition on the page that quotes it.
 
 ## Texts in the course side module "Stars, omens and fate" (`course/sf-*`)
@@ -182,3 +183,5 @@ The preview pictures in `share/img/` and `share/og-cosmos.jpg` are screenshots o
 ## Code
 
 - three.js r128, MIT licence (`vendor/`), including its GLTF and Draco loaders.
+- The Draco decoder in `vendor/draco/` is Google's, under the Apache License 2.0 (a copy is in `vendor/draco/LICENSE`).
+- Fonts in `fonts/`: Inter, Space Grotesk and JetBrains Mono, SIL Open Font License 1.1 (a copy of each licence is beside them).

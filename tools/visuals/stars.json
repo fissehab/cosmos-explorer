@@ -2358,7 +2358,7 @@
    "name": "neutron star",
    "R_km": 12,
    "R": 1.7e-05,
-   "note": "About 12 km across a city-sized ball, 700 times smaller than Sirius B. NICER X-ray timing gives about 12-13 km for PSR J0030+0451 and J0740+6620 (Riley et al. 2019, 2021; Miller et al. 2019, 2021).",
+   "note": "A city-sized ball, about 470 times smaller than Sirius B. NICER X-ray timing gives about 12-13 km for PSR J0030+0451 and J0740+6620 (Riley et al. 2019, 2021; Miller et al. 2019, 2021).",
    "uncertainty": "11-14 km"
   },
   "lineup_note": "WOH G64 (LMC) is left out: its radius (about 1,500 Rsun) comes from luminosity and temperature, not a measured disc, and in 2024 it was reported to be changing into a hotter yellow hypergiant (Munoz-Sanchez et al. 2024). Ohnaka et al. 2024 imaged its dusty cocoon with VLTI/GRAVITY.",

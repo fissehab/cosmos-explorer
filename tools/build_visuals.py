@@ -139,6 +139,8 @@ def main():
         return
     js = json.dumps(out, ensure_ascii=False, separators=(",", ":"))
     open(os.path.join(ROOT, "data", "visuals.json"), "w").write(js)
+    bad = [p["name"] for p in out["photos"] if p.get("lv") == 6 and not (p.get("angw") or 0) > 0]   # without a width the picture never shows
+    if bad: raise SystemExit("level 6 pictures without a width (angw): " + ", ".join(bad))
     print(f"data/visuals.json: {len(js)/1024:.0f} KB; {len(out['photos'])} photos, {len(out['discs'])} galaxies, {len(out['stars'])} stars, "
           f"{len(out['dwarfs'])} dwarf shapes, {len(out['orbits'])} orbits, {len(out['credits'])} credits")
 
