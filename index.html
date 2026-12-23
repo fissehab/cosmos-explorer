@@ -68,6 +68,8 @@ body:has(.pop:not([hidden])) #retPill{display:none}
 #card h3{font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:12px 0 3px}
 #card p{margin:0 0 6px}
 #card .more>summary{margin-top:4px}
+#card a.wiki{display:inline-block;padding:6px 0;margin-top:4px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--dim);text-underline-offset:3px}
+#card a.wiki:hover{text-decoration-color:currentColor}#card a.wiki:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
 #cardToggle{float:right;padding:2px 9px;font-size:15px;line-height:1.2}
 .tag{display:inline-block;font:500 11px var(--mono);padding:2px 7px;border-radius:4px;border:1px solid currentColor;margin:2px 0 8px}
 .tag.story{color:#e2c48e}.lb.k-con{color:#d9c48c;font-style:italic}.lb.k-ast{color:#c9b6e8;font-style:italic}.src a{color:inherit}#qMyth{margin:6px 0 2px}#results h3{margin:8px 8px 2px}
@@ -1704,13 +1706,16 @@ function buildFigures(F){FIG=F;const S=F.stars,P=i=>[S[i][1],S[i][2],S[i][3]],by
       actions:f.seg.length?[{label:x=>x.side?"Back to the view from the Sun":"Fly sideways",fn:flySide}]:null},o));
     if(ob.cls==="con"){ob.artK=key;ob.actions=(ob.actions||[]).concat([{label:()=>"Show the figure",pressed:x=>artOn(x.artK),fn:x=>{if(x.side)flySide(x);artShow(x.artK);}}]);}
     if(o.kindF)Object.defineProperty(ob,"kind",{get:o.kindF});return ob;};
+  // Wikipedia article titles, each checked on 2026-12-23 to open the constellation's own article (Cetus alone is a disambiguation page)
+  const WIKI_C=new Set("And Aqr Aql Ara Ari Cnc Cas Cep Cet Crv Crt Cyg Dra Gem Her Hya Leo Lep Lib Lup Ori Peg Per Psc Sgr Tau Vir".split(" "));
   const starRows=o=>[...o.ids].filter(i=>S[i][0]).sort((a,b)=>S[a][4]-S[b][4]).map(i=>[RENAME[S[i][0]]||S[i][0],nf(S[i][4],S[i][4]<100?1:0)+" light-years"]);
   for(const k of Object.keys(F.con)){const f=F.con[k];
     const o=fig(k,f,{name:f.n,cls:"con",group:"Constellations",fromSun:1,cond:()=>showCon||showZod&&zk(k),
       kindF:()=>{const m=MYTH&&MYTH.c[k];return(f.z?"Constellation of the zodiac":k==="Argo"?"Constellation of Ptolemy, now split in three":"Constellation")+(m&&m.english?": "+m.english.replace(/^The /,"the "):"");},
       how:"A constellation is a pattern seen from Earth. The lines (Stellarium's western sky culture) join real stars, placed at their measured distances from the HYG catalogue."+(k==="Argo"?" Lacaille split Argo into Carina, Puppis and Vela in the 1750s; it is drawn here whole, as Ptolemy knew it.":"")+(k==="Cru"?" Crux was part of Centaurus for Ptolemy and became its own constellation around 1600.":""),
       unk:"Exact distances to its farthest stars: beyond about 1,500 light-years they are uncertain by tens of percent."});
-    o.rows=[["Stars in the figure",String(o.ids.size)],["Their distances",figRange(o)+" light-years"]];o.more=()=>starRows(o);}
+    o.rows=[["Stars in the figure",String(o.ids.size)],["Their distances",figRange(o)+" light-years"]];o.more=()=>starRows(o);
+    o.wiki="https://en.wikipedia.org/wiki/"+encodeURIComponent((k==="Boo"?"Boötes":WIKI_C.has(k)?f.n+" (constellation)":f.n).replace(/ /g,"_"));}
   const parts={"Big Dipper":"UMa","Orion's Belt":"Ori","Summer Triangle":"Lyr, Cyg and Aql","Winter Hexagon":"CMa, CMi, Gem, Aur, Tau and Ori","Southern Cross":"Cru","Great Square of Pegasus":"Peg and And","Teapot":"Sgr","Sickle":"Leo","Northern Cross":"Cyg"};
   for(const k of Object.keys(F.ast)){const f=F.ast[k];const o=fig(k,f,{name:k,cls:"ast",group:"Star patterns",fromSun:1,cond:()=>showCon&&labMode!==0,
       kind:"Star pattern in "+parts[k].split(/, | and /).map(conName).join(", ").replace(/, ([^,]*)$/," and $1"),
@@ -1973,6 +1978,7 @@ function goLevel(n,dir){if(n<1||n>6||n===level)return;hush();bodyDrop();if(beam)
 function renderDeepCard(){const c=$("#card"),o=sel,L=deep[level];
   const rr=(o.rows||[]).concat(o.ids||o===L2.zodObj?[]:deepTravel(o));let h='<button id="cardToggle">✕</button><h2>'+o.name.replace(" (you are here)","")+'</h2><div class="kind">'+(o.kind||"")+'</div><span class="tag '+o.tag[0]+'">'+o.tag[1]+'</span>'+dlHtml(rr.slice(0,2))+(o.rel?'<p>'+o.rel+'</p>':'');
   if(o.actions)h+='<div class="row">'+o.actions.map((a,i)=>'<button data-act="'+i+'"'+(a.pressed?' aria-pressed="'+!!a.pressed(o)+'"':'')+'>'+a.label(o)+'</button>').join("")+'</div>';
+  if(o.wiki)h+='<p><a class="wiki" href="'+o.wiki+'" target="_blank" rel="noopener noreferrer">'+esc(o.name)+' on Wikipedia ↗<span class="vh"> (opens in a new tab)</span></a></p>';
   if(o.artK&&artOn(o.artK))h+='<span class="tag illus">Figure: a modern drawing in the classical tradition by Johan Meuris, not an ancient image</span><p>'+(o.side?'From this side the drawing no longer fits the stars, so it fades out. The lines show where the stars really are.':'The figure is an artist\'s drawing. It fits the stars only from here.')+(o.artK==="Tau"&&!o.side?' The small ring marks the Pleiades, on the bull\'s shoulder.':'')+'</p>';
   h+='<details class="more"'+(moreOpen?' open':'')+'><summary>More</summary>'+dlHtml(rr.slice(2))+(o.more?'<h3>'+(o===L2.zodObj?"When the Sun is in front of each":"Named stars, nearest first")+'</h3>'+dlHtml(o.more()):'')+
     (o.planets?'<h3>Known planets</h3>'+dlHtml(o.planets)+(o.planetNote?'<p>'+o.planetNote+'</p>':''):'')+(o.how?'<h3>How we know</h3><p>'+o.how+'</p>':'')+(o.unk?'<h3>Still unknown</h3><p>'+o.unk+'</p>':'')+(o.artK?FIGS_HOW:'')+mythHtml(o)+'</details>';

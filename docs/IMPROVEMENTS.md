@@ -232,3 +232,8 @@ Limits and ideas:
 - Objects without a page (most level-2 stars, level-4 dwarf galaxies, zones) share the plain app link and the site-wide card. A small "which share pages" list in the build tool decides; add names to `FAMOUS` there.
 - Whatever links cannot restore (see Bookmarks above: `panOff`, `L6.obs`, second pictures, zones) cannot be shared either.
 - Facebook keeps a card for an address it has seen. Shared links carry their own camera, so almost every share is a new address with a fresh card; only a link already posted keeps its old card until Facebook looks again (about a month). `build_share.py` prints a Debugger link for each changed card, for that rare case.
+
+## Wikipedia links on constellation cards (2026-12-23)
+
+- Each constellation card (all 49: Ptolemy's 48 with Argo whole, plus Crux) has a "<Name> on Wikipedia ↗" link under its buttons. It opens in a new tab (`target=_blank`, `rel=noopener noreferrer`), so the app stays where it was. The titles were checked against Wikipedia on 2026-12-23. Read-aloud does not speak the link.
+- Not yet: asterisms, the zodiac band and stars. Asterism titles need care ("Sickle (asterism)", "Teapot (asterism)" and so on).
