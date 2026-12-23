@@ -24,17 +24,17 @@ From a five-reviewer audit on 2026-12-21. The reviewers were graphics/performanc
 
 ## Tier 2: Foundations
 - ✅ git + CLAUDE.md
-- ⬜ Self-host the fonts and load `vendor/three.min.js` directly (drop the CDN-first `document.write`).
-- ⬜ Golden tests through `window.__cosmos`, compared against JPL Horizons snapshots.
+- ✅ (2026-12-23) Self-host the fonts and load `vendor/three.min.js` directly (drop the CDN-first `document.write`).
+- ✅ (2026-12-23) Golden tests through `window.__cosmos`, compared against JPL Horizons snapshots: `tools/app_check.py`.
 - ⬜ Reproducible data pipeline: `tools/build_data.py` plus `data/README.md`. Optionally ship `stars.bin` instead of base64.
-- ⬜ `LICENSE` and `CREDITS.md` (the Pluto/Charon textures are non-commercial).
+- ✅ `CREDITS.md`; ⬜ a `LICENSE` for the project's own code and text (the owner's choice) (the Pluto/Charon textures are non-commercial).
 - ⬜ Make label ownership explicit (`addObj` currently swaps the global `labels`).
 
 ## Tier 3: Features
-1. ✅ Shareable deep links (`#l=…&o=…&t=…`, `#play=tour`). Still open: Back-button history.
+1. ✅ Shareable deep links (`#l=…&o=…&t=…`, `#play=tour`). Back-button history done 2026-12-23.
 2. Continuous level transitions: use `physLy` at `:686`, add a crossfade and a scale ladder.
 3. ✅ Guided "Journey out" tour (see Play below). Still open: presenter mode. It also gives first-run onboarding, which phone users currently don't get.
-4. Render on demand, and lazy-load textures by on-screen size.
+4. ✅ (2026-12-23) Draws about 10 times a second when nothing moves; level-1 maps load when level 1 is shown. Still open: picking a map's size by its size on screen.
 5. Real Moon (Meeus ch. 47) and real moon phases and spin angles (Meeus ch. 44/46, IAU WGCCRE).
 6. ✅ "Getting there" rows, object search, light-birthday star.
 7. Events and time jumps (oppositions, conjunctions), spacecraft from Horizons state vectors.
@@ -237,3 +237,10 @@ Limits and ideas:
 
 - Each constellation card (all 49: Ptolemy's 48 with Argo whole, plus Crux) has a "<Name> on Wikipedia ↗" link under its buttons. It opens in a new tab (`target=_blank`, `rel=noopener noreferrer`), so the app stays where it was. The titles were checked against Wikipedia on 2026-12-23. Read-aloud does not speak the link.
 - Not yet: asterisms, the zodiac band and stars. Asterism titles need care ("Sickle (asterism)", "Teapot (asterism)" and so on).
+
+## Seven-reviewer review (2026-12-23)
+103 findings, all worked through; `docs/REVIEW-2026-12.md` keeps the list, the evidence and what was done. Still open, because they need the owner or new sources:
+- ⬜ A licence for the project's own code and text.
+- ⬜ A priest's or theologian's reading of the reworded meditation passages (nc-03, 04, 08, 09, 14, 16).
+- ⬜ A scan of the 1851 Brenton volume, to confirm the King James Apocrypha label.
+- ⬜ Published distances for the star-forming clouds still marked "estimated".
