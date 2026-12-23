@@ -8,7 +8,7 @@
 
 COSMOS_BASE sets the address (default http://localhost:8000). Needs Python Playwright.
 Parts run side by side, each in its own browser: sky (planet positions against JPL Horizons), levels, search, play,
-marks (bookmarks), links (shared links there and back, odd links), storage (damaged and blocked), failures (missing files,
+marks (bookmarks), links (shared links there and back, odd links), back (Back, reload, Continue), storage (damaged and blocked), failures (missing files,
 no 3D), phone (sizes and overlaps). Any page error or request to another server is a failure.
 """
 import json, os, sys, time
@@ -165,6 +165,80 @@ def links(t):
         g.close()
 
 
+def back(t):
+    """Back, reload and Continue: the visitor's place is never lost."""
+    c = t.ctx()
+    g = t.open(c, "#l=1&o=saturn")
+    still(g)
+    g.evaluate("__cosmos.select('jupiter')")
+    still(g)
+    g.evaluate("__cosmos.time=Date.UTC(2030,5,1)")
+    g.evaluate("__cosmos.select('mars')")
+    still(g)
+    g.go_back()
+    still(g)
+    t.ck("Back returns to Jupiter, in 2030", title(g) == "Jupiter" and g.evaluate("new Date(__cosmos.state.simMs).getUTCFullYear()") == 2030, title(g))
+    g.go_back()
+    still(g)
+    t.ck("Back again returns to Saturn, now", title(g) == "Saturn" and abs(g.evaluate("__cosmos.state.simMs-Date.now()")) < 3e5, (title(g), g.evaluate("new Date(__cosmos.state.simMs).toISOString()")))
+    g.evaluate("__cosmos.play('tour')")
+    g.wait_for_timeout(1200)
+    g.evaluate("__cosmos.next()")
+    g.wait_for_timeout(1200)
+    g.go_back()
+    g.wait_for_timeout(600)
+    still(g)
+    t.ck("Back in a tour closes it, on Saturn", title(g) == "Saturn" and not g.evaluate("__cosmos.playState.on"), title(g))
+    g.evaluate("__cosmos.time=Date.UTC(2030,5,1)")
+    g.evaluate("(__cosmos.zoom(1.5),__cosmos.zoom(1.5))")
+    g.wait_for_timeout(400)
+    d = g.evaluate("__cosmos.state.dist")
+    g.reload()
+    g.wait_for_function("window.__cosmos")
+    g.wait_for_timeout(800)
+    still(g)
+    t.ck("reload keeps date and zoom", title(g) == "Saturn" and g.evaluate("new Date(__cosmos.state.simMs).getUTCFullYear()") == 2030 and abs(g.evaluate("__cosmos.state.dist") / d - 1) < .02, (title(g), d, g.evaluate("[__cosmos.state.dist,new Date(__cosmos.state.simMs).toISOString()]")))
+    g.close()
+    g = c.new_page()
+    g.goto(BASE + "course/")
+    g.goto(BASE)
+    g.wait_for_function("window.__cosmos")
+    g.wait_for_timeout(500)
+    g.click("#hello .go")
+    still(g)
+    t.ck("Continue opens Saturn", title(g) == "Saturn", title(g))
+    g.go_back()
+    g.wait_for_timeout(900)
+    t.ck("Back after Continue stays in the app", g.url == BASE and g.evaluate("__cosmos.level") == 6, g.url)
+    g.close()
+    g = t.open(c, "#l=1&o=moon&ret=m1-l5-moon")
+    g.evaluate("__cosmos.select('mars')")
+    still(g)
+    n = g.evaluate("history.length")
+    g.reload()
+    g.wait_for_function("window.__cosmos")
+    g.wait_for_timeout(800)
+    still(g)
+    t.ck("reload in a lesson's tab keeps Mars and the way back", title(g) == "Mars" and g.locator("#retPill").count() == 1 and g.evaluate("history.length") == n, title(g))
+    g.close()
+    g = c.new_page()                                           # a link still waiting for its file gives way to a drag
+    held = []
+    g.route("**/data/stars.json", lambda r: held.append(r))
+    g.goto(BASE + "?l=2&o=Sirius")
+    g.wait_for_function("window.__cosmos")
+    g.wait_for_timeout(500)
+    g.mouse.move(330, 600)
+    g.mouse.down()
+    g.mouse.move(430, 600, steps=6)
+    g.mouse.up()
+    g.wait_for_timeout(200)
+    for x in held:
+        x.continue_()
+    g.evaluate("__cosmos.ready")
+    g.wait_for_timeout(700)
+    t.ck("a drag cancels a waiting link", g.evaluate("__cosmos.level") == 6, title(g))
+
+
 def storage(t):
     for k, v in (("cosmos.v1", "[1]"), ("cosmos.v1", "{bad"), ("cosmos.v1", '{"found":5,"age":"x"}'), ("cosmos.last.v1", "7"), ("cosmos.bookmarks.v1", "{bad"), ("cosmos.bookmarks.v1", '{"v":99,"list":[]}'), ("cosmos.bookmarks.v1", "5")):
         c = t.ctx(init=f"localStorage.setItem({json.dumps(k)},{json.dumps(v)})")
@@ -182,7 +256,7 @@ def storage(t):
 def failures(t):
     c = t.ctx()
     said = "(()=>{const f=document.querySelector('#fail');return f&&!f.hidden?f.innerText:''})()"
-    for block, link in (("**/data/stars.json", "#l=2"), ("**/data/catalog.json", "#l=2"), ("**/data/quasars.json", "#l=6"), ("**/data/myths.json", "#l=1&o=saturn&more=1"), ("**/models/comet_67p.glb", "#l=1&o=comet67p"), ("**/vendor/draco/**", "#l=1&o=voyager1")):
+    for block, link in (("**/data/stars.json", "#l=2"), ("**/data/catalog.json", "#l=2"), ("**/data/quasars.json", "#l=6"), ("**/data/myths.json", "#l=1&o=saturn&more=1"), ("**/models/comet_67p.glb", "#l=1&o=comet67p"), ("**/vendor/draco/**", "#l=1&o=voyager1"), ("**/data/constellations.json", "#l=2&o=Orion&v=con,art")):
         for st in (None, 404):
             g = t.open(c, link, 0, need=False, block=block, status=st)
             try:
@@ -192,6 +266,13 @@ def failures(t):
                 ok = False
             t.ck(f"says so when {block[3:]} is {'missing' if st else 'unreachable'}", ok)
             g.close()
+    g = t.open(c, "#l=1&o=mars", block="**/voice.js")
+    g.click("#cardSay")
+    g.wait_for_timeout(200)
+    t.ck("says so when the reading voice is missing", "voice" in (g.evaluate(said) or "") and g.get_attribute("#cardSay", "aria-pressed") == "false")
+    g = t.open(c, "?l=2&o=Orion", block="**/data/figures.json")
+    pill = g.inner_text("#shPill")
+    t.ck("a missing list is not taken for another object", "Nebula" not in pill, pill)
     g = t.open(c, "", 0, need=False, block="**/three.min.js")
     g.wait_for_timeout(600)
     t.ck("no 3D library: links to the pages that work", g.locator("#card a").count() >= 2 and "3D view" in title(g), title(g))
@@ -213,7 +294,7 @@ def phone(t):
         c.close()
 
 
-PARTS = {f.__name__: f for f in (sky, levels, search, play, marks, links, storage, failures, phone)}
+PARTS = {f.__name__: f for f in (sky, levels, search, play, marks, links, back, storage, failures, phone)}
 
 
 def run(job):
@@ -244,9 +325,21 @@ def main(argv):
     if unknown:
         print("no such part:", ", ".join(unknown), "· parts:", ", ".join(PARTS))
         return 2
+    from playwright.sync_api import sync_playwright            # first: does it start at all? If not, say why and stop
+    with sync_playwright() as p:
+        b = p.chromium.launch(args=GPU) if engine == "chromium" else getattr(p, engine).launch()
+        g, errs = b.new_page(), []
+        g.on("pageerror", lambda e: errs.append(str(e)[:300]))
+        try:
+            g.goto(BASE)
+            g.wait_for_function("window.__cosmos", timeout=6000)
+        except Exception as e:
+            print("The app does not start at", BASE, "|", errs or repr(e)[:200])
+            return 1
+        b.close()
     bad = n = 0
     with ProcessPoolExecutor(4) as ex:                         # four browsers at once: more would slow each other down
-        for name, out, secs in ex.map(run, [(x, engine) for x in sorted(names, key=lambda x: x not in ("links", "failures"))]):
+        for name, out, secs in ex.map(run, [(x, engine) for x in sorted(names, key=lambda x: x not in ("links", "failures", "back"))]):
             wrong = [o for o in out if not o[0]]
             n += len(out)
             bad += len(wrong)

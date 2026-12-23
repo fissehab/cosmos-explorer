@@ -11,7 +11,8 @@ usage: python3 tools/fix_distances.py          (safe to run again: it changes no
 3. data/exo_notable.json. `tr` marks planets that cross their star (tran_flag in the NASA Exoplanet Archive, pscomppars,
    23 December 2026), so their size is measured whatever way they were found.
 """
-import base64, json, math, os, struct
+import base64, json, math, os, struct, sys
+if len(sys.argv) > 1: sys.exit(__doc__)
 D = os.path.join(os.path.dirname(__file__), "..", "data", "")
 PC = 3.26156
 def load(n): return json.load(open(D + n, encoding="utf-8"))

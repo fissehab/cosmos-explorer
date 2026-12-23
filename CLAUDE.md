@@ -35,6 +35,7 @@ A static, zero-build 3D explorer of space in six levels: (1) the solar system at
 
 ## Starting, failing and idling
 - Only what the opened view needs is loaded: level 1's maps when level 1 is shown, each deep level's files when that level is. A link opens as soon as its own data is ready.
+- Back, Forward and reload: each object, level or activity chosen is a history step (`step1`, key `hk`, the view in `history.state.q`). The view held while leaving also goes to sessionStorage `cosmos.step`, because Chromium drops a `replaceState` made then. No steps in a tab a lesson opened (`ret`), so its Back pill can close it.
 - The last view is kept in localStorage `cosmos.last.v1` for "Continue: …" on a visit without a link and after a lost graphics context. Read anything from storage only through the plain-object checks.
 - Whatever cannot be loaded calls `fail(what)`: one list in `#fail`, never cleared by a later success, with Try again. New loaders must do the same.
 - `resting()`: after 2 s with no input, flight, sound or running clock the scene is drawn about 10 times a second instead of 60. Anything that animates by itself must keep it awake, and must use the elapsed time, not a count of frames.
@@ -128,7 +129,7 @@ A static, zero-build 3D explorer of space in six levels: (1) the solar system at
 - New 3D models: keep each under about 3 MB, put real sizes and orientation notes in the object, tag what is real (spacecraft shape data, simulations fitted to data, models from engineering drawings), and lazy-load. Deep-level objects with a model set `near` (closest zoom, level units) and `view`; galaxies with a disc set `fromHome` so the camera first shows them as seen from Earth.
 
 ## Testing
-`python3 tools/app_check.py` (`COSMOS_BASE=http://localhost:<port>`; `--browser webkit` for Safari's engine) checks the app in a real browser in about a minute: planet distances against JPL Horizons, every level, search, Play, bookmarks, links there and back, damaged storage, missing files and small screens. Run it, `course_check.py` and `glory_check.py` before pushing. By eye:
+`python3 tools/app_check.py` (`COSMOS_BASE=http://localhost:<port>`; `--browser webkit` for Safari's engine) checks the app in a real browser in about a minute: planet distances against JPL Horizons, every level, search, Play, bookmarks, links there and back, Back and reload, damaged storage, missing files and small screens. Run it, `course_check.py` and `glory_check.py` before pushing. By eye:
 1. Each of the six levels loads; zoom out across every level boundary and back in.
 2. Level 1: View menu (True scale, Orbits, Labels Key/All/None), time pill (slower/backwards, pause, faster, Today), Ride a sunbeam (Sun or Earth card), Compare.
 3. Select objects by tapping the scene, clicking labels, the Search list, and searching across levels (for example "andro").

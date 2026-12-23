@@ -73,7 +73,7 @@ body:has(.pop:not([hidden])) #retPill{display:none}
 #card .more>summary:hover{color:var(--sun)} summary:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
 #card a.wiki{display:inline-block;padding:6px 0;margin-top:4px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--dim);text-underline-offset:3px}
 #card a.wiki:hover{text-decoration-color:currentColor}#card a.wiki:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
-#cardToggle{float:right;padding:2px 9px;font-size:15px;line-height:1.2} #cardToggle,#cardSay{position:sticky;top:0;z-index:2}   /* the way out stays in view on a long card */
+#cardToggle{float:right;padding:2px 9px;font-size:15px;line-height:1.2} #cardToggle,#cardSay{position:sticky;top:0;z-index:2;background-color:#141726;box-shadow:0 0 5px 5px rgba(11,13,22,.88)}   /* the way out stays in view on a long card */
 .tag{display:inline-block;font:500 12px var(--mono);padding:2px 7px;border-radius:4px;border:1px solid currentColor;margin:2px 0 8px}
 .tag.story{color:#e2c48e}.lb.k-con{color:#d9c48c;font-style:italic}.lb.k-ast{color:#c9b6e8;font-style:italic}.src a{color:inherit}#qMyth{margin:6px 0 2px}#results h3{margin:8px 8px 2px}
 .tag.photo{color:var(--photo)}.tag.radar{color:var(--radar)}.tag.illus{color:var(--illus)}.tag.data{color:var(--data)}
@@ -942,7 +942,7 @@ let chrome=[],chromeT=0,offY=0,offTo=0;
 function chromeLook(now){if(now-chromeT<100)return;chromeT=now;chrome=[];const H=innerHeight;let hid=H;
   for(const id of["rungs","railPill","tools","time","zoomer","ruler","chip","card","cap","shPill","hello","brand"]){const e=$("#"+id);if(!e||e.hidden)continue;const b=e.getBoundingClientRect();if(!b.width||!b.height)continue;chrome.push([b.left-2,b.top-1,b.right+2,b.bottom+1]);
     if(id==="cap"||SHEET.matches&&(id==="card"||id==="time"))hid=Math.min(hid,b.top);}
-  offTo=COMPACT.matches&&!$("#cap").hidden||SHEET.matches&&!$("#card").hidden?Math.max(0,Math.min(H*.3,(H-hid-58)/2)):0;}
+  offTo=COMPACT.matches&&!$("#cap").hidden||SHEET.matches&&!$("#card").hidden?Math.max(0,Math.min(H*.38,(H-hid-58)/2)):0;}
 function viewShift(dt){const to=picWant||thumbWant?0:offTo;offY=RM.matches||picWant||thumbWant||Math.abs(to-offY)<.5?to:offY+(to-offY)*(1-Math.exp(-dt*10));
   if(offY)camera.setViewOffset(innerWidth,innerHeight,0,offY,innerWidth,innerHeight);else if(camera.view&&camera.view.enabled)camera.clearViewOffset();}
 const keyPrio=()=>level===1?3:level===3?4:3;
@@ -1006,7 +1006,7 @@ function renderCard(){const c=$("#card");if(level!==1)return renderDeepCard();
   h+=dlHtml(rows.filter(isKey))+'<div id="live"></div>';const you=youRows(b);
   if(you.length)h+='<h3>You here</h3>'+dlHtml(you)+'<p class="dim" style="font-size:12px">'+YOU_NOTE+'</p>';
   if(b.id==="sun"||b.id==="earth")h+='<div class="row"><button id="bBeam">Ride a sunbeam to Earth</button></div>';
-  h+='<details class="more"'+(moreOpen?' open':'')+'>'+moreLab(b,"compare")+dlHtml(rows.filter(r=>!isKey(r)))+'<h3>Right now</h3><div id="liveMore"></div><p class="dim">1 AU is the distance from Earth to the Sun, about 150 million km.</p>'+(b.kind==="star"?'':'<h3>'+(b.id==="earth"?"Getting to the Sun":"Getting there from Earth")+'</h3><div id="travel"></div><p class="dim" style="font-size:12px">'+TRAVEL_NOTE+'</p>')+'<h3>How we know</h3><p>'+b.how+'</p><h3>Still unknown</h3><p>'+b.unk+'</p>'+mythHtml(b)+
+  h+='<details class="more"'+(moreOpen?' open':'')+'>'+moreLab(b,"compare")+dlHtml(rows.filter(r=>!isKey(r)))+'<h3>Right now</h3><div id="liveMore"></div><p class="dim">1 AU is the average distance from Earth to the Sun, about 150 million km.</p>'+(b.kind==="star"?'':'<h3>'+(b.id==="earth"?"Getting to the Sun":"Getting there from Earth")+'</h3><div id="travel"></div><p class="dim" style="font-size:12px">'+TRAVEL_NOTE+'</p>')+'<h3>How we know</h3><p>'+b.how+'</p><h3>Still unknown</h3><p>'+b.unk+'</p>'+mythHtml(b)+
     '<h3>Compare</h3><div class="row"><select id="cmpSel" aria-label="Compare with"><option value="">Compare with…</option>'+B.filter(x=>x.r&&x!==b).map(x=>'<option value="'+x.id+'"'+(cmp===x?" selected":"")+'>'+x.name+'</option>').join("")+'</select></div><div id="cmpOut"></div></details>';
   cardSet(h);$("#cmpSel").onchange=e=>{cmp=byId[e.target.value]||null;renderCmp();};
   if(b.alt)$("#vAlt").onclick=()=>{setVenusAlt(!venusAlt);renderCard();};
@@ -1921,7 +1921,8 @@ let glowT=null;function glowTex(){if(glowT)return glowT;const c=document.createE
   for(let j=0;j<128;j++)for(let i=0;i<128;i++){const r=Math.hypot(i-63.5,j-63.5)/16,a=Math.exp(-1.68*r)*Math.max(0,Math.min(1,(4-r)/.6));im.data.set([a*255,a*248,a*235,255],(j*128+i)*4);}   // exponential profile, r in half-light radii, 4 r½ to the edge
   x.putImageData(im,0,0);glowT=new THREE.CanvasTexture(c);glowT.encoding=THREE.sRGBEncoding;return glowT;}
 function visDwarfs(L){const D=VIS.dwarfs||{};for(const o of L.objs){const s=o.k&&D[o.k];if(!s||o.photo||o.disc)continue;const[rh,e,pa]=s,[ra,dec]=raDecOf(o.p),ly=rh*3.2616,ax=Math.max(.15,1-(e||0));
-    o.photo={glow:o.mv==null?.08:Math.max(.05,Math.min(.45,.06+(-o.mv-6)*.035)),ra,dec,ly:ly*8*ax,h:1/ax,rot:pa||0};   // brighter galaxies glow brighter (absolute magnitude)o.rows=o.rows.concat([["Half its light within",fmtLy(ly)+" of the centre"]]);
+    o.photo={glow:o.mv==null?.08:Math.max(.05,Math.min(.45,.06+(-o.mv-6)*.035)),ra,dec,ly:ly*8*ax,h:1/ax,rot:pa||0};   // brighter galaxies glow brighter (absolute magnitude)
+    o.rows=o.rows.concat([["Half its light within",fmtLy(ly)+" of the centre"]]);
     o.tag=["model","Measured position, size and shape; the smooth glow is a model, no detail drawn"];o.view=Math.max(o.view||0,ly*6/1e6);o.near=ly*.3/1e6;o.fromHome=1;}delete L.photos;}
 function visDeep(){for(const s of VIS.photos||[])if(s.lv>2)visPhoto(s);visDiscs(L5);visDwarfs(L4);build6();}
 function visNear(){for(const S of VIS.orbits||[])if(S.ra!=null){const c=S.c[0],nm=S.sys.split(" (")[0].replace(/ AB$/,""),ex=L2.objs.find(o=>!o.zone&&(o.name===nm||(o.aka||[]).includes(nm)));if(!VIS.stars[nm])VIS.stars[nm]={R:[c.R,c.R],T:[c.T,c.T],m:"L+T",unc:1,src:c.src};if(ex){ex.sysIn=[S,1];continue;}addObj(L2,{name:nm,cls:"star",prio:2.8,p:galRD(S.ra,S.dec,3261.56/S.plx),d:3261.56/S.plx,group:"Double stars",kind:"Double star",tag:MEAS,sysIn:[S,1],
@@ -2039,14 +2040,14 @@ function artFree(){if(!ART||!ART.group)return;for(const k in ART.figs){const f=A
   ART.pleiades.geometry.dispose();ART.pleiades.material.dispose();L2.root.remove(ART.group);ART.group=null;ART.figs=null;}
 function artNeed(){if(!showArt&&!artOne){artFree();return Promise.resolve();}
   const go=()=>{artBuild();};if(ART){go();return Promise.resolve();}
-  return fetchJ("data/constellations.json").then(d=>{ART={data:d,group:null};go();}).catch(e=>{console.warn("art",e);toast("The constellation art could not be loaded.");});}
-const artFr=new THREE.Frustum(),artPM=new THREE.Matrix4();
+  return fetchJ("data/constellations.json").then(d=>{ART={data:d,group:null};go();}).catch(e=>{console.warn("art",e);fail("the constellation art");});}
+let artT=0;const artFr=new THREE.Frustum(),artPM=new THREE.Matrix4();
 function artTick(){if(!ART||!ART.group)return;const rc=camera.position.distanceTo(L2.root.position);
   artPM.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);artFr.setFromProjectionMatrix(artPM);ART.group.updateMatrixWorld();
-  let tauOp=0;
+  let tauOp=0;const tN=performance.now(),k1=1-Math.exp(-Math.min(1,(tN-artT)/1000)*7.7);artT=tN;   // by the clock, not by the frame: the scene rests at ten frames a second
   for(const k in ART.figs){const f=ART.figs[k],want=showArt||artOne===k;
     // fit from here: camera offset from the Sun compared with the nearest anchor star; full under 1% (about 0.6°), gone by 5% (about 3°)
-    const fit=Math.max(0,Math.min(1,(.05-rc/f.dmin)/.04)),target=want?fit*.35:0;f.op+=(target-f.op)*.12;if(Math.abs(f.op-target)<.003)f.op=target;
+    const fit=Math.max(0,Math.min(1,(.05-rc/f.dmin)/.04)),target=want?fit*.35:0;f.op+=(target-f.op)*k1;if(Math.abs(f.op-target)<.003)f.op=target;
     const vis=f.op>.002&&artFr.intersectsObject(f.mesh);
     if(vis&&!f.ld){f.ld=true;new THREE.TextureLoader().load("tex/constellations/"+f.f,t=>{if(!ART.figs||ART.figs[k]!==f){t.dispose();return;}t.format=THREE.LuminanceFormat;t.encoding=THREE.sRGBEncoding;t.needsUpdate=true;f.tex=t;f.mat.map=t;f.mat.visible=true;f.mat.needsUpdate=true;});}
     f.mesh.visible=vis&&!!f.tex;f.mat.opacity=f.op;if(k==="Tau")tauOp=f.op;}
@@ -2087,7 +2088,7 @@ const save=()=>{try{localStorage.setItem("cosmos.v1",JSON.stringify(store));}cat
 const DFd=new Intl.DateTimeFormat("en-GB",{timeZone:"UTC",day:"numeric",month:"short",year:"numeric"}),DFt=new Intl.DateTimeFormat("en-GB",{timeZone:"UTC",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}),DF={format:d=>DFd.format(d)+", "+DFt.format(d)};   // joined here: some browsers write "at" between them
 const SPK_SVG='<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="vertical-align:-2px"><path d="M2 6h3l4-3v10l-4-3H2z" fill="currentColor"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.5 3.5a6 6 0 0 1 0 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
 /* read-aloud: voice.js picks the voice and tidies the text (the course and Natural Contemplation use it too) */
-function speakNow(t,end){const CV=window.CosmosVoice;if(!window.speechSynthesis||!CV)return;hush();const parts=CV.chunks(t);if(!parts.length){if(end)end();return;}
+function speakNow(t,end){const CV=window.CosmosVoice;if(!window.speechSynthesis||!CV){if(!CV)fail("the reading voice");if(end)end();return;}hush();const parts=CV.chunks(t);if(!parts.length){if(end)end();return;}
   parts.forEach((p,i)=>{const u=CV.say(p);
     if(end){if(i===parts.length-1)u.onend=end;u.onerror=e=>{if(e.error!=="interrupted"&&e.error!=="canceled"||i===parts.length-1)end();};}speechSynthesis.speak(u);});}
 const speak=t=>{if(store.say)speakNow(t);};
@@ -2219,7 +2220,8 @@ async function goTo(ref,o,tok){o=o||{};const n=+ref[0];
   finally{driving=false;}
   if(COMPACT.matches&&!o.card){cardOpen=false;$("#card").hidden=true;}}
 function setDay(md){const y=new Date(simMs).getUTCFullYear();simMs=Date.UTC(y,md[0],md[1],12);paused=true;setRate();compute(simMs);buildOrbits();P.timeTouched=true;}
-function playStart(key){if(P.on)playExit();dropLink();closePops();noteOpen(false);if(beam){stopBeam(true);sel=byId.earth;}
+function playStart(key){if(!P.on&&histOn&&HIST&&!moving&&(/^find:/.test(key)||Object.prototype.hasOwnProperty.call(ACT,key)))try{const q=viewEnd().toString();step1(q);step1(q,1);}catch(e){}
+  if(P.on)playExit();dropLink();closePops();noteOpen(false);if(beam){stopBeam(true);sel=byId.earth;}
   const f=/^find:(\d)$/.exec(key);
   if(f){Object.assign(P,{on:true,kind:"find",key,seq:null,i:0,m:+f[1]%FIND.length,found:false,saved:null,ask:null});setBusy(false);$("#cap").hidden=false;document.body.classList.add("playing");showFind();return;}
   const A=Object.prototype.hasOwnProperty.call(ACT,key)&&ACT[key];if(!A)return;
@@ -2462,7 +2464,7 @@ function shareUrl(q){q=shareQ(q);const hm=q.get("l")!=="1"&&deep[q.get("l")]&&de
   return SITE+"?"+qText(q);}
 const missSafe=m=>/“/.test(m)?(/^the level/.test(m)?"the level it names":/^the page/.test(m)?"the page it names":"the object it names"):m;   // a link's own words are never shown: anyone can write one
 function shareName(q){const l=/^[1-6]$/.test(q.get("l"))?+q.get("l"):level,o=q.get("o");if(l===1){const b=byId[o];return b?b.name:"The solar system";}
-  return o?(resolve(l+":"+o)||{name:LNAME[l]}).name.replace(" (you are here)",""):LNAME[l];}
+  const x=o&&resolve(l+":"+o);return x&&!(l===2&&x.name!==o&&!(x.aka||[]).includes(o)&&failed.length)?x.name.replace(" (you are here)",""):LNAME[l];}
 /* the panel (Neptic Fathers' pattern): the device's own share sheet gets the link only, so no app drops it; the picture is its own button */
 let shQ=null,shBlob=null,shFile="";
 function shareOpen(q,label){q=new URLSearchParams(q||viewQ());shQ=q;const cur=!label,nm=shareName(q),l=+q.get("l");
@@ -2533,20 +2535,24 @@ function openLink(q,shared){const l=/^[1-6]$/.test(q.get("l"))?+q.get("l"):1,o=q
   else farIn.then(()=>{if(l===3&&o&&!resolve("3:"+o))loadHII().then(go);else go();});
   setTimeout(()=>{if(linkWait!==tk)return;const t="Opening "+(o&&SHARE_PAGES[l+":"+o]?o:play?"the sky stories":LNAME[l])+"…";toast(t,true);say(t);},250);}
 /* history: one step for each object or level chosen, so Back goes back; the address stays as it is, the view lives in history.state (a reload uses it too) */
+let hk="";const SS0=()=>{try{const v=JSON.parse(sessionStorage.getItem("cosmos.step"));return v&&typeof v.q==="string"&&typeof v.k==="string"?v:null;}catch(e){return null;}};
+function step1(q,add){if(add||!hk)hk=Date.now().toString(36)+Math.random().toString(36).slice(2,8);history[add?"pushState":"replaceState"]({cosmos:1,q,k:hk},"");}   // hk: which step this is; the view held while leaving is kept beside it (some browsers drop a state set then)
 const viewEnd=()=>{const q=viewQ();if(fly){q.set("d",+fly.toDist.toPrecision(6));if(fly.toEl!=null)q.set("el",+(fly.toEl/D2R).toFixed(2));if(fly.toAz!=null)q.set("az",+(((fly.toAz/D2R)%360+360)%360).toFixed(2));}
   if(level===1&&q.get("run")==="1"&&Math.abs(simMs-Date.now())<12e4)q.delete("t");return q;};   // "now" stays now
-function keepView(){if(P.on||!linkDone())return;try{const q=viewEnd().toString();history.replaceState({cosmos:1,q},"");
-    localStorage.setItem("cosmos.last.v1",JSON.stringify({q,name:selName()||LNAME[level],l:level,home:level!==1&&sel===deep[level].home}));}catch(e){}}
+function keepView(){if(P.on||!linkDone())return;try{const q=viewEnd().toString();step1(q);sessionStorage.setItem("cosmos.step",JSON.stringify({k:hk,q}));
+    if(level!==6||sel!==L6.home)localStorage.setItem("cosmos.last.v1",JSON.stringify({q,name:selName()||LNAME[level],l:level,home:level!==1&&sel===deep[level].home}));}catch(e){}}
 const linkDone=()=>histOn&&!linkWait;
 function userMove(){dropLinkByUser();if(!histOn||!HIST||moving||P.on||driving||histT)return;
-  try{history.replaceState({cosmos:1,q:viewEnd().toString()},"");history.pushState({cosmos:1,q:""},"");}catch(e){}
-  histT=setTimeout(()=>{histT=0;try{history.replaceState({cosmos:1,q:viewEnd().toString()},"");}catch(e){}},0);}
+  try{const q=viewEnd().toString();step1(q);step1(q,1);}catch(e){}
+  histT=setTimeout(()=>{histT=0;try{step1(viewEnd().toString());}catch(e){}},0);}
 function dropLinkByUser(){if(linkWait&&!moving&&!driving)dropLink();const h=$("#hello");if(h&&!h.hidden&&!moving&&histOn){h.hidden=true;if(!store.howto){store.howto=1;save();}}}
 // the first drag or wheel turn puts the panel away and says how to move
-for(const[ev,far]of[["pointermove",1],["wheel",0]])addEventListener(ev,e=>{const h=$("#hello");if(h.hidden||!far&&!(e.target===canvas||labRoot.contains(e.target))||far&&!(ptrs.size&&(!tap0||Math.hypot(e.clientX-tap0[0],e.clientY-tap0[1])>8)))return;h.hidden=true;howto();},{passive:true,capture:true});
-addEventListener("popstate",e=>{const s=e.state;if(!s||!s.cosmos||!s.q)return;document.querySelectorAll("dialog[open]").forEach(d=>d.close());if(P.on)playExit(true);closePops();
-  moving=true;try{applyView(new URLSearchParams(s.q),true);}catch(err){console.warn(err);}finally{moving=false;}say("Back to "+(selName()||LNAME[level]));});
-addEventListener("hashchange",()=>{if(location.hash.length>1){if(P.on)playExit(true);openLink(new URLSearchParams(location.hash.slice(1)),false);}});
+for(const[ev,far]of[["pointermove",1],["wheel",0]])addEventListener(ev,e=>{const h=$("#hello");if(h.hidden&&!linkWait||!far&&!(e.target===canvas||labRoot.contains(e.target))||far&&!(ptrs.size&&(!tap0||Math.hypot(e.clientX-tap0[0],e.clientY-tap0[1])>8)))return;dropLink();if(!h.hidden){h.hidden=true;howto();}},{passive:true,capture:true});
+$("#zoomer").addEventListener("click",dropLink,true);addEventListener("keydown",e=>{if(linkWait&&/^(Arrow|[-+=]$|Home$)/.test(e.key)&&!/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName))dropLink();},true);
+const nowIf=q=>{if(q.get("l")==="1"&&!q.has("t")){simMs=Date.now();compute(simMs);buildOrbits();}};   // a view kept without a date is a view of now
+addEventListener("popstate",e=>{const s=e.state;hk=s&&typeof s.k==="string"?s.k:"";if(!s||!s.cosmos||!s.q)return;clearTimeout(histT);histT=0;document.querySelectorAll("dialog[open]").forEach(d=>d.close());if(P.on)playExit(true);closePops();
+  moving=true;try{const q=new URLSearchParams(s.q);nowIf(q);applyView(q,true);}catch(err){console.warn(err);}finally{moving=false;}say("Back to "+(selName()||LNAME[level]));});
+addEventListener("hashchange",()=>{if(location.hash.length>1){hk="";if(P.on)playExit(true);openLink(new URLSearchParams(location.hash.slice(1)),false);}});
 addEventListener("pagehide",keepView);document.addEventListener("visibilitychange",()=>{if(document.hidden)keepView();});
 /* the opening view with no link: a first visitor gets the name, one line and two ways to start; later visits can carry on where they were */
 function hello(){const h=$("#hello"),off=()=>{h.hidden=true;};let L=null;
@@ -2558,7 +2564,7 @@ function hello(){const h=$("#hello"),off=()=>{h.hidden=true;};let L=null;
   howto();
   if(L&&typeof L==="object"&&typeof L.q==="string"&&typeof L.name==="string"&&!(L.l===6&&L.home)){const q=new URLSearchParams(L.q.slice(0,2000));
     on("","",[["Continue: "+L.name.slice(0,60),()=>openLast(q),"go"]]);h.classList.add("small");}}
-function openLast(q){const l=+q.get("l");linkWait=null;(l===2?ready:l===1?Promise.resolve():farIn).then(()=>l===3?loadHII():0).then(()=>{moving=true;try{applyView(q,true);}finally{moving=false;}focusCard();});}
+function openLast(q){const l=+q.get("l");linkWait=null;(l===2?ready:l===1?Promise.resolve():farIn).then(()=>l===3?loadHII():0).then(()=>{if(HIST)try{step1(viewEnd().toString());step1(q.toString(),1);}catch(e){}moving=true;try{applyView(q,true);}finally{moving=false;}focusCard();});}
 /* go to a date */
 $("#date").onclick=()=>{const i=$("#dateIn");i.value=new Date(simMs).toISOString().slice(0,10);try{i.showPicker();}catch(e){i.classList.remove("vh");i.tabIndex=0;i.focus();}};
 $("#dateIn").onchange=e=>{const v=e.target.value;if(!v)return;const[y,m,d]=v.split("-").map(Number);simMs=Date.UTC(y,m-1,d,12);compute(simMs);buildOrbits();say("Date set to "+DF.format(new Date(simMs))+" UTC");};
@@ -2590,8 +2596,8 @@ const LINK0=location.hash.length>1?new URLSearchParams(location.hash.slice(1)):n
 histOn=true;
 const HIST=!(LINKQ&&LINKQ.has("ret"));   // no history steps in a tab a lesson opened: its Back pill can close the tab only while there is one entry
 requestAnimationFrame(frame);
-try{const st=history.state;
-  if(st&&st.cosmos&&st.q){if(LINKQ)retPill(LINKQ.get("ret"));openLink(new URLSearchParams(st.q),0);}   // a reload: back to where you were
+try{let st=history.state;const kept=SS0();if(st&&st.cosmos&&typeof st.k==="string"){hk=st.k;if(kept&&kept.k===hk)st={cosmos:1,q:kept.q};}else step1("");
+  if(st&&st.cosmos&&st.q&&(LINKQ||store.howto)){if(LINKQ)retPill(LINKQ.get("ret"));openLink(new URLSearchParams(st.q),0);}   // a reload: back to where you were
   else if(LINKQ)openLink(LINKQ,!LINK0);else hello();}catch(e){console.warn("link",e);}
 window.__cosmos={get scene(){return{scene:level===1?scene:deep[level].scene,camera};},get bin(){const o=bodyOn;if(!o||!o.bin)return null;const g=o.bin.ln.geometry;g.computeBoundingSphere();return{c:g.boundingSphere.center.toArray(),r:g.boundingSphere.radius,star:t3(o.p).toArray(),cmp:o.bin.m.position.toArray(),sys:o.sys.sys,dist:camera.position.distanceTo(o.bodyMesh.getWorldPosition(new THREE.Vector3()))};},get shapes5(){return{loaded:!!SHP,drawn:L5.gm?L5.gm.size:0,cap:SHAPE_CAP};},get gl(){const i=renderer.info;return{calls:i.render.calls,tris:i.render.triangles,points:i.render.points,lines:i.render.lines,tex:i.memory.textures,geo:i.memory.geometries};},B,byId,compute,select,goLevel,deep,deepSelect,cosmo,get level(){return level;},zoom,get state(){return{simMs,dist,compressed,rateIdx,paused,sel:sel&&(sel.id||sel.name),cardOpen};},set time(ms){simMs=ms;},
   ready,birthday,resolve,play:playStart,exit:playExit,next:()=>$("#capNext").click(),answer:j=>choose(j),hash:linkHere,moonNode,applyView,share:{link:q=>shareUrl(q),q:q=>qText(shareQ(q)),open:shareOpenUrl,panel:q=>shareOpen(q),pic:()=>sharePic("test").then(b=>b&&{size:b.size,type:b.type}),pages:()=>SHARE_PAGES},
