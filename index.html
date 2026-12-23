@@ -258,7 +258,7 @@ body.playing #toast{display:none}
   <div class="l1"><h3>Solar system</h3><div class="row"><button id="scale" aria-pressed="true" title="Switch between true scale and an enlarged, compressed view">True scale</button><button id="tOrb" aria-pressed="true">Orbits</button></div></div>
   <div class="l2"><h3>Nearby stars</h3><div class="row"><button id="tCon" aria-pressed="false">Constellations</button><button id="tZod" aria-pressed="false">Zodiac band</button><button id="tExo" aria-pressed="false">Planet hosts</button><button id="tArt" aria-pressed="false" title="Classical figures drawn by Johan Meuris (Stellarium), fitted to the stars as seen from the Sun">Constellation art</button><button id="tSizes" title="Stars side by side at their true relative sizes, from a white dwarf to a red supergiant">Star sizes</button></div></div>
   <div class="l6"><h3>Observable universe</h3><div class="row"><button id="tCmb" aria-pressed="false" title="WMAP's map of the oldest light, drawn on the edge in false colour">Background light map</button></div></div>
-  <div class="l3"><h3>Milky Way</h3><div class="row"><button id="tArms" aria-pressed="true" title="Spiral arms where masers have measured them (Reid et al. 2019)">Measured arms</button></div></div>
+  <div class="l3"><h3>Milky Way</h3><div class="row"><button id="tArms" aria-pressed="false" title="Spiral arms where masers have measured them (Reid et al. 2019)">Measured arms</button></div></div>
   <h3>Labels</h3><div class="row" role="group" aria-label="Labels"><button data-lab="0" aria-pressed="true">Key</button><button data-lab="1" aria-pressed="false">All</button><button data-lab="2" aria-pressed="false">None</button></div>
   <h3>Bookmarks</h3><div class="row"><button id="bSaveV" title="Save exactly what you see, to come back to later">☆ Save this view</button><button id="bBm" aria-haspopup="dialog">Your bookmarks</button></div>
 </div>
@@ -793,7 +793,7 @@ const orbGroup=new THREE.Group();scene.add(orbGroup);
 function buildOrbits(){clearGroup(orbGroup);
   for(const b of B){if(b.parent||b.kind==="star"||b.craft)continue;const o=elemsAt(b,simMs),pts=[];
     for(let i=0;i<512;i++)pts.push(t3(mapD(orbitPoint(o.a,o.e,o.i,o.O,o.w,i/512*2*Math.PI))));
-    const l=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:b.kind==="dwarf"?0x6b5a8c:b.kind==="small"?0x5f6878:0x4a5578,transparent:true,opacity:.75}));
+    const l=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:b.kind==="dwarf"?0x6b5a8c:b.kind==="small"?0x5f6878:0x4a5578,transparent:true,opacity:.45}));
     orbGroup.add(l);b.orbL=l;}
   orbGroup.add(heliosphere(116,1,[.85,.7,.5,.3]));orbGroup.add(heliosphere(90.5,.5,[.85,.7]));
   const cp=[];for(const c of CROSS){const v=t3(mapD(c.pos));cp.push(v.x,v.y,v.z);}
@@ -809,7 +809,7 @@ const CROSS=[{name:"Voyager 1 reached the termination shock (2004)",pos:lbr(253,
 function heliosphere(R0,op,rings){const t=V.mul(NOSE,-1),bs=basis(t),pos=[],col=[];
   const P=th=>th>Math.PI-1e-4?R0:R0*(Math.PI-th)/Math.sin(th);
   const pt=(th,ph)=>{const r=P(th),s=Math.sin(th);return[V.add(V.mul(t,r*Math.cos(th)),V.add(V.mul(bs.ex,r*s*Math.cos(ph)),V.mul(bs.ey,r*s*Math.sin(ph)))),r];};
-  const add=(a,b)=>{for(const[p,r]of[a,b]){const v=t3(mapD(p));pos.push(v.x,v.y,v.z);const k=.55*op*Math.max(0,Math.min(1,(350-r)/170));col.push(.52*k,.56*k,.72*k);}};
+  const add=(a,b)=>{for(const[p,r]of[a,b]){const v=t3(mapD(p));pos.push(v.x,v.y,v.z);const k=.2*op*Math.max(0,Math.min(1,(350-r)/170));col.push(.52*k,.56*k,.72*k);}};
   for(let m=0;m<8;m++){const ph=m/8*2*Math.PI;let prev=pt(Math.PI,ph);for(let i=1;i<=80;i++){const th=Math.PI*(1-i/80*.8),q=pt(th,ph);if(q[1]>350)break;add(prev,q);prev=q;}}
   for(const f of rings){const th=f*Math.PI;let prev=pt(th,0);for(let i=1;i<=96;i++){const q=pt(th,i/96*2*Math.PI);add(prev,q);prev=q;}}
   const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));g.setAttribute("color",new THREE.Float32BufferAttribute(col,3));
@@ -818,7 +818,7 @@ function heliosphere(R0,op,rings){const t=V.mul(NOSE,-1),bs=basis(t),pos=[],col=
 function buildTrails(){if(!PATHS)return;for(const b of B){if(!b.craft||!b.craft.path)continue;const P=PATHS.xyz[b.craft.path],n=P.length/3,a=new Float32Array((n+1)*3);
     for(let i=0;i<n;i++){const v=t3(mapD([P[i*3],P[i*3+1],P[i*3+2]]));a[i*3]=v.x;a[i*3+1]=v.y;a[i*3+2]=v.z;}
     const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.BufferAttribute(a,3));g.setDrawRange(0,0);
-    const l=new THREE.Line(g,new THREE.LineBasicMaterial({color:0x7fa7c9,transparent:true,opacity:.55}));l.frustumCulled=false;orbGroup.add(l);b.trail={l,a,P,n,k:-1};}}
+    const l=new THREE.Line(g,new THREE.LineBasicMaterial({color:0x7fa7c9,transparent:true,opacity:.32}));l.frustumCulled=false;orbGroup.add(l);b.trail={l,a,P,n,k:-1};}}
 function updateTrails(){if(!PATHS)return;for(const b of B){const tr=b.trail;if(!tr)continue;const f=(simMs/864e5+2440587.5-PATHS.jd0[b.craft.path])/PATHS.step_d;
   if(f<0){tr.l.geometry.setDrawRange(0,0);continue;}const i=Math.min(tr.n-1,Math.floor(f)),k=i+1,a=tr.a;
   if(tr.k>=0&&tr.k<tr.n){const v=t3(mapD([tr.P[tr.k*3],tr.P[tr.k*3+1],tr.P[tr.k*3+2]]));a[tr.k*3]=v.x;a[tr.k*3+1]=v.y;a[tr.k*3+2]=v.z;}
@@ -827,7 +827,7 @@ function updateTrails(){if(!PATHS)return;for(const b of B){const tr=b.trail;if(!
 function updateOrbTrails(){if(!ORBS)return;const jd=jdOf(simMs);
   for(const b of B){const c=b.craft;if(!c||!c.orb)continue;const R=ORBS[c.orb],r=orbRow(R,jd);let t=b.otr;
     if(!t){const g=new THREE.BufferGeometry(),a=new Float32Array(301*3);g.setAttribute("position",new THREE.BufferAttribute(a,3));
-      const l=new THREE.Line(g,new THREE.LineBasicMaterial({color:0x7fa7c9,transparent:true,opacity:.55}));l.frustumCulled=false;scene.add(l);t=b.otr={l,a,jd:-1e9,cmp:null};}
+      const l=new THREE.Line(g,new THREE.LineBasicMaterial({color:0x7fa7c9,transparent:true,opacity:.32}));l.frustumCulled=false;scene.add(l);t=b.otr={l,a,jd:-1e9,cmp:null};}
     if(!r||b.pre){t.l.visible=false;continue;}const cen=r[8]?byId.jupiter:null;
     t.l.visible=showOrb&&level===1&&dist>(cen?1e-4:compressed?.5:.02)&&(c.tr==="orbit"||b===sel||!!(fly&&fly.to===b));if(!t.l.visible)continue;
     const span=Math.min(jd-R[0][0],c.tr==="orbit"?360/r[7]:1e9);t.l.position.copy(t3(V.sub(cen?cen.dpos:[0,0,0],focus)));
@@ -1256,7 +1256,7 @@ L2.radioRim=(()=>{   // seen from outside: the sphere's edge as a dashed band ab
   const m=new THREE.ShaderMaterial({uniforms:{uR:{value:100},uW:{value:1}},transparent:true,depthTest:false,depthWrite:false,side:THREE.DoubleSide,
     vertexShader:"attribute float side;uniform float uR,uW;void main(){gl_Position=projectionMatrix*modelViewMatrix*vec4(position.xy*(uR+(side-.5)*uW),0.,1.);}",
     fragmentShader:"void main(){gl_FragColor=vec4(.62,.85,1.,.95);}"});
-  const l=new THREE.Mesh(g,m);l.renderOrder=3;l.frustumCulled=false;L2.root.add(l);return l;})();L2.limit=ringSet(L2,[0,0,0],3261.6,0xe8a65a,.45,true);
+  const l=new THREE.Mesh(g,m);l.renderOrder=3;l.frustumCulled=false;L2.root.add(l);return l;})();L2.limit=ringSet(L2,[0,0,0],3261.6,0xe8a65a,.18,true);
 addObj(L2,{name:"Oort cloud (inferred)",full:"Oort cloud: inferred, never observed (illustrative points)",zone:1,cls:"zone",prio:6,p:[0,.7,.3],showMax:9});
 L2.radioLab=addObj(L2,{name:"Our radio reach",full:"About 100 light-years: as far as our radio broadcasts have reached",zone:1,cls:"zone",prio:1,p:[0,100,0],showMin:60,showMax:1500});
 addObj(L2,{name:"Catalogue limit",full:"The catalogue ends here: a survey limit, not an edge",zone:1,cls:"zone",prio:2,p:[0,-3261.6,0],showMin:1500});
@@ -1315,7 +1315,7 @@ function binDrop(o){if(!o||!o.bin)return;L2.root.remove(o.bin.g);o.bin.m.materia
 function binTick(o,op){if(!o.sys)return;if(!o.bin)binMake(o);const B=o.bin,q=V.add(o.p,binVec(o,binRel(o.sys,simMs,o.sysRole)));B.m.position.copy(t3(q));B.pt.position.copy(t3(q));B.pt.geometry.attributes.position.needsUpdate=false;
   const d=Math.max(1e-30,camera.position.distanceTo(B.m.getWorldPosition(_bw))),px=B.R*R_SUN_LY/d*innerHeight/(2*Math.tan(camera.fov*D2R/2)),o2=Math.max(0,Math.min(1,(px-1.5)/5));
   const oa=o.sys.a*3261.56/o.sys.plx/206264.806/Math.max(1e-30,camera.position.distanceTo(o.bodyMesh.getWorldPosition(_bw)))*innerHeight/(2*Math.tan(camera.fov*D2R/2)),ob=Math.max(op,Math.max(0,Math.min(1,(oa-12)/30)));   // shown once the orbit is a few dozen pixels wide
-  B.m.material.uniforms.uOp.value=ob*o2;B.m.visible=ob*o2>0;B.pt.material.opacity=ob*(1-o2);B.ln.material.opacity=.35*ob;}
+  B.m.material.uniforms.uOp.value=ob*o2;B.m.visible=ob*o2>0;B.pt.material.opacity=ob*(1-o2);B.ln.material.opacity=.16*ob;}
 const HOWR={interferometry:"Measured: its width on the sky, by interferometry, which with its distance gives its true size; and its surface temperature from its light.",
   SED:"Its size is worked out from its brightness, colour and distance (not measured directly), so it is less certain; the surface temperature comes from its light.",
   "L+T":"Its size is worked out from its brightness and surface temperature (not measured directly), so it is less certain.",
@@ -1337,7 +1337,7 @@ function starBodies(){STARBODY=VIS.stars||{};const SYS={};for(const S of VIS.orb
     [["Radius",(b.Rb?"about "+nf(Math.round(b.R[0]/10)*10,0)+" to "+solR(Math.round(b.Rb[0]/10)*10)+" (the distance is uncertain)":(b.unc?"about ":"")+solR(b.R[0])+(b.unc?" (uncertain by more than a fifth)":""))+", "+fmtLy(2*R)+" across"],["Surface temperature","about "+nf(Math.round(b.T[0]/10)*10,0)+" K"]]);
   o.rows=rows.concat(o.rows||[]);
   o.how=(b.how||(HOWR[b.m]||HOWR.SED)+" Filled in by the model: the colour from that temperature and the darkening towards the edge, from theory. No surface detail is drawn, because none is known.")+(b.surf?" "+b.surf.how:"")+" Source: "+b.src+(b.Rb?". The larger size is "+b.Rb[1]:"")+". Distance comes from parallax."+(o.binHow||"")+(o.exo&&o.exo.some(q=>q.R&&q.a)?" Its planets are drawn as plain grey spheres at their measured size and orbit size, an illustration: their colours, the tilt of their orbits and where each one is along its orbit are not known.":"");}}
-{const t2=L2.tick;L2.tick=()=>{t2();bodyTick();photoTick(L2);};}
+{const t2=L2.tick;L2.tick=()=>{t2();bodyTick();photoTick(L2);if(L2.wave)L2.wave.material.opacity=sel&&sel.name==="Radcliffe Wave"?.8:.3;};}   // the Wave's model line stays quiet unless the Wave is picked
 
 /* ---------- level 3: the Milky Way ---------- */
 const L3=mkLevel(3,{name:"The Milky Way",unit:"kly",unitLy:1e3,min:6,max:400,start:150,view:12,
@@ -1410,7 +1410,7 @@ function buildGroup4(cat){const big=[["Andromeda (M31)",galRD(10.6847,41.2688,2.
   for(const b of big){p.push(...b[1]);c.push(1,.9,.7);}p.push(0,0,0);c.push(1,.9,.7);
   addPoints(L4,new Float32Array(p),new Float32Array(c),3,.95);
   const bp=[],bc=[];for(const b of[[0,0,0],...big.map(x=>x[1])]){bp.push(...b);bc.push(1,.85,.55);}addPoints(L4,new Float32Array(bp),new Float32Array(bc),9,.9);
-  ringSet(L4,bary,3.26,0x7db7e8,.4,true);
+  ringSet(L4,bary,3.26,0x7db7e8,.11,true);
   addObj(L4,{name:"Local Group edge",full:"Edge of the Local Group: inside, gravity beats cosmic expansion",zone:1,cls:"zone",prio:3,p:V.add(bary,[0,0,3.3]),showMin:3});
   visDiscs(L4);
   L4.home.rows.push(["Known galaxies in the Local Group",(L4.count+3)+" (catalogue of 21 Dec 2026)"]);}
@@ -1496,7 +1496,7 @@ addObj(L2,{name:"Helix Nebula (NGC 7293)",cls:"dwarf",prio:2.9,p:galRD(337.4106,
 // the Radcliffe Wave: a 9,000-light-year ripple of gas clouds near the Sun (Alves et al. 2020); best-fit model of Konietzka et al. 2024 (CC0)
 {const W=[[-995,-930,0],[-951,-896,-13],[-907,-858,-30],[-863,-818,-49],[-819,-774,-71],[-775,-727,-94],[-731,-677,-119],[-687,-623,-142],[-644,-567,-162],[-600,-507,-177],[-556,-445,-185],[-512,-379,-184],[-468,-310,-173],[-424,-238,-154],[-380,-163,-127],[-336,-84,-93],[-293,-3,-55],[-249,82,-16],[-205,170,20],[-161,260,48],[-117,354,62],[-73,452,55],[-29,552,25],[15,655,-18],[58,762,-40],[102,872,-7],[146,984,31],[190,1100,-23],[234,1220,24],[278,1342,7],[321,1465,4]].map(p=>V.mul(p,PC_LY));
   const cv=new THREE.CatmullRomCurve3(W.map(p=>t3(p))),pts=cv.getPoints(300),near=Math.min(...pts.map(v=>v.length()));
-  L2.wave=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0xff9a5c,transparent:true,opacity:.95,depthTest:false,depthWrite:false}));L2.wave.frustumCulled=false;L2.wave.renderOrder=3;L2.root.add(L2.wave);
+  L2.wave=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0xff9a5c,transparent:true,opacity:.3,depthTest:false,depthWrite:false}));L2.wave.frustumCulled=false;L2.wave.renderOrder=3;L2.root.add(L2.wave);
   addObj(L2,{name:"Radcliffe Wave",cls:"dwarf",prio:3.3,p:W[15],group:"Structures",kind:"A long wave of gas clouds and young stars",tag:["data","Measured with Gaia; the line is a fitted model"],view:2500,showMin:150,
     rows:[["Length","about 9,000 light-years"],["Rises and falls","about 500 light-years above and below the disc"],["Closest to the Sun","about "+nf(Math.round(near/10)*10,0)+" light-years"]],
     how:"Found in 2020 by mapping the distances of dust clouds with Gaia (Alves et al. 2020). The Orion clouds sit on it. Star motions show the whole wave is also moving up and down (Konietzka et al. 2024). The line is their best-fit model.",
@@ -1542,7 +1542,7 @@ const CL=[ // name, l, b, distance Mly (Cosmicflows-4 group distances where meas
       rows:[["Distance","about "+fmtLy(a[3]*1e6)],["Seen as it was","about "+fmtYears(a[3]*1e6)+" ago"]],how:a[7]+" The points around it are real galaxies from the 2MASS Redshift Survey.",unk:"Distances at this range carry errors of 2 to 15%. The depth of each galaxy inside a cluster is not measured, so it is spread out for display."});}
   L5.clouds=addPoints(L5,new Float32Array(p),new Float32Array(c),1.6,.6);
   const zp=new THREE.Mesh(new THREE.RingGeometry(14,1500,96,1),new THREE.MeshBasicMaterial({color:0x8a6a3a,transparent:true,opacity:.06,side:THREE.DoubleSide,depthWrite:false}));zp.rotation.x=-Math.PI/2;L5.root.add(zp);
-  const ga=galLB(307,9,220);ringSet(L5,V.mul(ga,.95),260,0x7db7e8,.3,true);
+  const ga=galLB(307,9,220);ringSet(L5,V.mul(ga,.95),260,0x7db7e8,.18,true);
   const Z=[["Great Attractor",ga,1.2,"Great Attractor (hidden behind the Milky Way)"],["Laniakea",V.add(V.mul(ga,.95),[0,0,262]),2,"Laniakea: our supercluster; its boundary is a definition, not a wall"],
     ["Zone of avoidance",galLB(60,0,520),2.2,"Zone of avoidance: hidden by our Galaxy's dust, not empty"],["Local Void",galLB(45,11,75),2.6,"Local Void (approximate)"],["Boötes Void",galRD(222.5,46,700),2.4,"Boötes Void, about 330 million light-years across"],
     ["Sloan Great Wall",galRD(195,3,1100),2.4,"Sloan Great Wall, about 1.1 billion light-years away"],["Catalogue limit",galLB(200,-30,37),3,"Real dwarf galaxies end here: the catalogue's limit"]];
@@ -1555,7 +1555,7 @@ function load2MRS(){if(mrsReq)return;mrsReq=true;fetch("data/galaxies_2mrs.json"
   for(let i=0;i<n;i++){const k=i+j.nNear;p[i*3]=q[k*3]*j.q;p[i*3+1]=q[k*3+1]*j.q;p[i*3+2]=q[k*3+2]*j.q;const t=typ[k]&127,b=.45+.55*Math.min(1,lum[k]/170),w=t>=1&&t<=6;
     c.set(w?[1*b,.78*b,.55*b]:t?[.6*b,.74*b,1*b]:[.8*b,.8*b,.85*b],i*3);}
   L5.mrs=addPoints(L5,p,c,1.5,.85);L5.clouds.visible=false;L5.gp=p;L5.gt=typ.subarray(j.nNear);L5.gk0=j.nNear;loadShapes5();}).catch(err=>{failed.push("2MRS galaxies");loadMsg();console.warn(err);});}
-{const ho=galLB(85.1,81.0,815);ringSet(L5,ho,500,0xc9a0f0,.28,true);
+{const ho=galLB(85.1,81.0,815);ringSet(L5,ho,500,0xc9a0f0,.18,true);
   addObj(L5,{name:"Ho'oleilana",full:"Ho'oleilana: a claimed giant shell of galaxies (debated)",cls:"planet",prio:3.2,p:ho,group:"Clusters and superclusters",kind:"Claimed shell of galaxies, about 1 billion light-years across",tag:["radar","Claimed structure, debated"],
     rows:[["Distance to its centre","about 820 million light-years"],["Radius","about 500 million light-years"]],
     how:"Found in 2023 in galaxy-distance surveys (Tully, Howlett and Pomarède). It may be a single imprint of sound waves from the early universe, frozen in place. The ring drawn here marks its claimed size; the name is Hawaiian.",
@@ -1597,12 +1597,12 @@ ZONE6.forEach(z=>z.o=addObj(L6,{name:z[0],full:z[3],zone:1,cls:"zone",prio:z[2],
   L6.web=new THREE.Group();L6.root.add(L6.web);addPoints(L6,p,c,1.3,.6,L6.web);L6.hor=new THREE.Group();L6.root.add(L6.hor);L6.obs=L6.home;})();
 function build6(){const H0=L6.H0,cm=cosmo(1089,H0),c0=cosmo(0,H0);L6.cm=cm;
   L6.hor.children.slice().forEach(ch=>{if(ch.material===L6.cmbMat){L6.hor.remove(ch);ch.geometry.dispose();}});clearGroup(L6.hor);
-  const sph=new THREE.Mesh(new THREE.SphereGeometry(cm.dc,48,32),new THREE.MeshBasicMaterial({color:0xe8a65a,wireframe:true,transparent:true,opacity:.07,depthWrite:false}));L6.hor.add(sph);L6.wire=sph;
+  const sph=new THREE.Mesh(new THREE.SphereGeometry(cm.dc,36,24),new THREE.MeshBasicMaterial({color:0xe8a65a,wireframe:true,transparent:true,opacity:.028,depthWrite:false}));L6.hor.add(sph);L6.wire=sph;
   // the real cosmic microwave background (WMAP 9-year map) on the edge, seen from inside; only true for our own position, so it gives way to the wireframe when the view moves to another galaxy
   if(!L6.cmbMat)L6.cmbMat=new THREE.MeshBasicMaterial({side:THREE.BackSide,transparent:true,opacity:.8,depthWrite:false,visible:false});
   const cmb=new THREE.Mesh(new THREE.SphereGeometry(cm.dc,96,48),L6.cmbMat);L6.hor.add(cmb);L6.cmb=cmb;
   if(L6.qso)L6.qso.scale.setScalar(67.4/H0);
-  ringSet(L6,[0,0,0],cm.dc,0xe8a65a,.5,false,L6.hor);ringSet(L6,[0,0,0],cm.DH,0x7fd1a6,.45,true,L6.hor);ringSet(L6,[0,0,0],cm.eh,0xb79cf0,.45,true,L6.hor);
+  ringSet(L6,[0,0,0],cm.dc,0xe8a65a,.22,false,L6.hor);ringSet(L6,[0,0,0],cm.DH,0x7fd1a6,.24,true,L6.hor);ringSet(L6,[0,0,0],cm.eh,0xb79cf0,.24,true,L6.hor);
   L6.web.scale.setScalar(cm.dc);L6.hor.position.copy(t3(L6.obs.p));
   ZONE6[0].o.p=ZONE6[0].o.dpos=[0,0,cm.dc*1.02];ZONE6[1].o.p=ZONE6[1].o.dpos=[0,cm.DH,0];ZONE6[2].o.p=ZONE6[2].o.dpos=[0,-cm.eh,0];
   for(const o of L6.objs){if(o.z==null)continue;const k=cosmo(o.z,H0);o.p=o.dpos=galRD(o.ra,o.dec,k.dc);
@@ -1629,7 +1629,7 @@ L6.tick=()=>{loadQSO();photoTick(L6);if(showCmb)lazyMap(L6.cmbMat,"cmb_wmap");co
 
 /* ---------- the sky's figures and their stories (data/figures.json, data/myths.json; stories are culture, not science) ---------- */
 // Constellations are patterns seen from Earth, not groups in space. The lines join real stars at their measured distances, so flying sideways pulls a figure apart.
-let showCmb=false,FIG=null,MYTH=null,mythP=null,showCon=false,showZod=false,showExo=false,showArms=true,figSel=null;
+let showCmb=false,FIG=null,MYTH=null,mythP=null,showCon=false,showZod=false,showExo=false,showArms=false,figSel=null;
 const esc=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 const fetchJ=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+" (HTTP "+r.status+")");return r.json();});
 function loadMyths(){return mythP||(mythP=fetchJ("data/myths.json").then(j=>{MYTH=j;if(cardOpen)renderCard();if(!$("#pSearch").hidden)runSearch();return j;}).catch(e=>{console.warn("myths",e);}));}
@@ -1713,7 +1713,7 @@ function buildFigures(F){FIG=F;const S=F.stars,P=i=>[S[i][1],S[i][2],S[i][3]],by
   L2.zodObj.more=()=>{const y=new Date(simMs).getUTCFullYear(),d=zodDates(y);return d.map((x,i)=>[conName(x[0]),fmtDay(x[1])+" to "+fmtDay(i+1<d.length?d[i+1][1]:d[0][1]+365.25*864e5)]).map(r=>r).concat([["",y+", from the planets' orbits"]]);};
   L2.figHi=null;}
 function figHighlight(){if(L2.figHi){L2.root.remove(L2.figHi);L2.figHi.geometry.dispose();L2.figHi.material.dispose();L2.figHi=null;}
-  if(figSel&&figSel.f&&figSel.f.seg.length){const S=FIG.stars;L2.figHi=segLines(L2,figSel.f.seg.map(i=>[S[i][1],S[i][2],S[i][3]]),0xe8f0ff,.9);}}
+  if(figSel&&figSel.f&&figSel.f.seg.length){const S=FIG.stars;L2.figHi=segLines(L2,figSel.f.seg.map(i=>[S[i][1],S[i][2],S[i][3]]),0xc8d8f2,.5);}}
 function figTick(){if(!FIG)return;const zodOn=showZod||showCon;L2.conAll.visible=showCon;L2.conZod.visible=zodOn;
   for(const m of [L2.conAll.material,L2.conZod.material]){if(m.userData.op==null)m.userData.op=m.opacity;m.opacity=figSel&&figSel.f?m.userData.op*.25:m.userData.op;}   // the chosen figure stands out
   L2.conZod.material.color.setHex(showZod?0xe0b860:0x7f95c0);L2.zring.visible=showZod;
@@ -1880,7 +1880,7 @@ function buildArms(){const g=new THREE.Group(),s=RSUN/8.15;
   for(const a of[[5,54,18,4.46,-1,19.5],[0,104,23,4.91,14.1,12.1],[2,97,24,6.04,17.1,1],[-8,34,9,8.26,11.4,11.4],[-23,115,40,8.87,10.3,8.7],[-16,71,18,12.24,3,9.4]]){
     const pt=b=>{const R=a[3]*Math.exp(-(b-a[2])*D2R*Math.tan((b<a[2]?a[4]:a[5])*D2R))*s;return t3([(RSUN-R*Math.cos(b*D2R))*PC_LY,R*Math.sin(b*D2R)*PC_LY,-.065]);};
     const run=(b0,b1,dash)=>{const p=[];for(let b=b0;b<=b1+1e-9;b+=1)p.push(pt(b));const geo=new THREE.BufferGeometry().setFromPoints(p);
-      const l=new THREE.Line(geo,dash?new THREE.LineDashedMaterial({color:0x9fd0ff,transparent:true,opacity:.3,dashSize:.6,gapSize:.5,depthWrite:false}):new THREE.LineBasicMaterial({color:0x9fd0ff,transparent:true,opacity:.6,depthWrite:false}));
+      const l=new THREE.Line(geo,dash?new THREE.LineDashedMaterial({color:0x9fd0ff,transparent:true,opacity:.12,dashSize:.6,gapSize:.5,depthWrite:false}):new THREE.LineBasicMaterial({color:0x9fd0ff,transparent:true,opacity:.28,depthWrite:false}));
       if(dash)l.computeLineDistances();g.add(l);};
     run(a[0]-40,a[0],1);run(a[0],a[1],0);run(a[1],a[1]+40,1);}
   L3.root.add(g);L3.arms=g;}
@@ -2362,7 +2362,7 @@ railSync();setRate();renderCard();loadMsg();
 {const touch=matchMedia("(pointer:coarse)").matches,how=touch?"Drag to turn · pinch to zoom in, all the way down to Earth · two fingers to move · the compass brings you back":"Drag to turn · scroll to zoom in, all the way down to Earth · Shift-drag to move · the compass or Home brings you back";
  if(!store.howto){store.howto=1;save();toast(how);say(how);}else toast(touch?"Drag to turn · pinch to zoom in, all the way down to Earth":"Drag to turn · scroll to zoom in, all the way down to Earth");}document.documentElement.lang="en";
 if(location.hash.length>1){const q=new URLSearchParams(location.hash.slice(1));(+q.get("l")>1)?ready.then(applyHash):applyHash();}
-window.__cosmos={get bin(){const o=bodyOn;if(!o||!o.bin)return null;const g=o.bin.ln.geometry;g.computeBoundingSphere();return{c:g.boundingSphere.center.toArray(),r:g.boundingSphere.radius,star:t3(o.p).toArray(),cmp:o.bin.m.position.toArray(),sys:o.sys.sys,dist:camera.position.distanceTo(o.bodyMesh.getWorldPosition(new THREE.Vector3()))};},get shapes5(){return{loaded:!!SHP,drawn:L5.gm?L5.gm.size:0,cap:SHAPE_CAP};},get gl(){const i=renderer.info;return{calls:i.render.calls,tris:i.render.triangles,points:i.render.points,lines:i.render.lines,tex:i.memory.textures,geo:i.memory.geometries};},B,byId,compute,select,goLevel,deep,deepSelect,cosmo,get level(){return level;},zoom,get state(){return{simMs,dist,compressed,rateIdx,paused,sel:sel&&(sel.id||sel.name),cardOpen};},set time(ms){simMs=ms;},
+window.__cosmos={get scene(){return{scene:level===1?scene:deep[level].scene,camera};},get bin(){const o=bodyOn;if(!o||!o.bin)return null;const g=o.bin.ln.geometry;g.computeBoundingSphere();return{c:g.boundingSphere.center.toArray(),r:g.boundingSphere.radius,star:t3(o.p).toArray(),cmp:o.bin.m.position.toArray(),sys:o.sys.sys,dist:camera.position.distanceTo(o.bodyMesh.getWorldPosition(new THREE.Vector3()))};},get shapes5(){return{loaded:!!SHP,drawn:L5.gm?L5.gm.size:0,cap:SHAPE_CAP};},get gl(){const i=renderer.info;return{calls:i.render.calls,tris:i.render.triangles,points:i.render.points,lines:i.render.lines,tex:i.memory.textures,geo:i.memory.geometries};},B,byId,compute,select,goLevel,deep,deepSelect,cosmo,get level(){return level;},zoom,get state(){return{simMs,dist,compressed,rateIdx,paused,sel:sel&&(sel.id||sel.name),cardOpen};},set time(ms){simMs=ms;},
   ready,birthday,resolve,play:playStart,exit:playExit,next:()=>$("#capNext").click(),answer:j=>choose(j),hash:linkHere,moonNode,applyView,
   marks:{save:bmSave,list:()=>BM.list.map(b=>({...b,thumb:b.thumb?b.thumb.length:0})),open:bmOpen,rename:bmRename,remove:bmDelete,undo:bmUndo,panel:bmPanel,suggest:bmSuggest,view:()=>viewQ().toString(),get msg(){return bmMsg;}},
   tour:async n=>{if(!P.on||P.key!=="tour")playStart("tour");await show(n);},
