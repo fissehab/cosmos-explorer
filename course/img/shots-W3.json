@@ -18,10 +18,10 @@
   ],
   "alt": "Sirius's card: 8.60 light-years away, magnitude −1.44 from Earth, 22 times the Sun's visible light.",
   "mustShow": "Sirius card with distance and brightness rows",
-  "taken": "2026-12-22",
+  "taken": "2026-12-23",
   "bytes": {
-   "1280": 113818,
-   "720": 33240
+   "1280": 115520,
+   "720": 34234
   }
  },
  {
@@ -43,10 +43,10 @@
   ],
   "alt": "Betelgeuse's card: spectral type M2Ib, 498 light-years away, 13,170 times the Sun's visible light.",
   "mustShow": "card rows: spectral type, distance, light output",
-  "taken": "2026-12-22",
+  "taken": "2026-12-23",
   "bytes": {
-   "1280": 99034,
-   "720": 29220
+   "1280": 101344,
+   "720": 30596
   }
  },
  {
@@ -68,10 +68,10 @@
   ],
   "alt": "The Ring Nebula, Webb's infrared picture, with its card and red infrared tag.",
   "mustShow": "Ring Nebula picture and its infrared tag",
-  "taken": "2026-12-22",
+  "taken": "2026-12-23",
   "bytes": {
-   "1280": 31612,
-   "720": 10010
+   "1280": 33500,
+   "720": 10978
   }
  },
  {
@@ -93,10 +93,10 @@
   ],
   "alt": "The Crab Nebula's 3D model of its X-ray ring and jets, with the card's illustration tag.",
   "mustShow": "Crab 3D model and IL tag",
-  "taken": "2026-12-22",
+  "taken": "2026-12-23",
   "bytes": {
-   "1280": 14144,
-   "720": 5678
+   "1280": 15546,
+   "720": 6204
   }
  },
  {
@@ -118,10 +118,10 @@
   ],
   "alt": "The Milky Way model with its spiral arms labelled and the caveat chip saying it is a model.",
   "mustShow": "disc, arm labels, caveat chip",
-  "taken": "2026-12-22",
+  "taken": "2026-12-23",
   "bytes": {
-   "1280": 60770,
-   "720": 19174
+   "1280": 70444,
+   "720": 22008
   }
  },
  {
@@ -143,10 +143,10 @@
   ],
   "alt": "Andromeda as seen from Earth, with its card: about 2.5 million light-years, approaching at about 110 km/s.",
   "mustShow": "Andromeda disc from Earth, card rows",
-  "taken": "2026-12-22",
+  "taken": "2026-12-23",
   "bytes": {
-   "1280": 32804,
-   "720": 13678
+   "1280": 36180,
+   "720": 15516
   }
  },
  {
@@ -168,10 +168,10 @@
   ],
   "alt": "Level 5 seen edge-on: real galaxies above and below a dark band along our Galaxy's plane, where dust hides the view.",
   "mustShow": "dark band of the zone of avoidance, edge-on",
-  "taken": "2026-12-22",
+  "taken": "2026-12-23",
   "bytes": {
-   "1280": 191700,
-   "720": 71368
+   "1280": 191956,
+   "720": 71502
   }
  }
 ]

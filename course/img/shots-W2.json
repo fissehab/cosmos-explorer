@@ -18,10 +18,10 @@
   ],
   "alt": "A dashed ring around the Sun marks how far our radio signals have travelled, about 100 light-years.",
   "mustShow": "dashed radio-reach band and its label, camera past 110 ly",
-  "taken": "2026-12-22",
+  "taken": "2026-12-23",
   "bytes": {
-   "1280": 217116,
-   "720": 79200
+   "1280": 218500,
+   "720": 79424
   }
  },
  {
@@ -43,10 +43,10 @@
   ],
   "alt": "Proxima Centauri's card: 4.23 light-years away, so the light we see left it in about 2023.",
   "mustShow": "card with Distance and 'The light you see left in' rows",
-  "taken": "2026-12-22",
+  "taken": "2026-12-23",
   "bytes": {
-   "1280": 111148,
-   "720": 30524
+   "1280": 121400,
+   "720": 36330
   }
  },
  {
@@ -68,10 +68,10 @@
   ],
   "alt": "From the Sun, Orion's stick figure and Johan Meuris's drawing of the hunter fit the stars.",
   "mustShow": "lines and art aligned",
-  "taken": "2026-12-22",
+  "taken": "2026-12-23",
   "bytes": {
-   "1280": 134392,
-   "720": 41660
+   "1280": 127748,
+   "720": 40298
   }
  },
  {
@@ -93,10 +93,10 @@
   ],
   "alt": "Seen from the side, Orion's lines stretch into a long zigzag and the drawing fades away.",
   "mustShow": "lines distorted, art faded",
-  "taken": "2026-12-22",
+  "taken": "2026-12-23",
   "bytes": {
-   "1280": 64972,
-   "720": 18024
+   "1280": 62062,
+   "720": 17046
   }
  },
  {
@@ -118,11 +118,11 @@
   ],
   "alt": "The zodiac band crosses the Milky Way. A label marks the Sun's place today, in front of Sagittarius.",
   "mustShow": "the band, with today's constellation",
-  "taken": "2026-12-22",
+  "taken": "2026-12-23",
   "time": "2026-12-22T12:00Z",
   "bytes": {
-   "1280": 110934,
-   "720": 34508
+   "1280": 109904,
+   "720": 34386
   }
  },
  {
@@ -144,10 +144,10 @@
   ],
   "alt": "Comet 67P near the Sun. Its off-centre orbit loops from near Earth's path out beyond Jupiter's.",
   "mustShow": "the whole ellipse",
-  "taken": "2026-12-22",
+  "taken": "2026-12-23",
   "bytes": {
-   "1280": 158118,
-   "720": 47650
+   "1280": 125960,
+   "720": 37692
   }
  },
  {
@@ -169,10 +169,10 @@
   ],
   "alt": "Jupiter's card shows a surface gravity of 2.53 g, set by its mass and size.",
   "mustShow": "the Surface gravity row",
-  "taken": "2026-12-22",
+  "taken": "2026-12-23",
   "bytes": {
-   "1280": 122158,
-   "720": 41760
+   "1280": 104540,
+   "720": 34734
   }
  },
  {
@@ -194,10 +194,10 @@
   ],
   "alt": "TRAPPIST-1's card lists seven planets about Earth's size, all found by transits in 2016 and 2017.",
   "mustShow": "the planet table",
-  "taken": "2026-12-22",
+  "taken": "2026-12-23",
   "bytes": {
-   "1280": 120234,
-   "720": 35278
+   "1280": 115342,
+   "720": 34750
   }
  },
  {
@@ -219,10 +219,10 @@
   ],
   "alt": "Nearby stars seen from far outside. A green plume of planet hosts streams out toward Lyra and Cygnus, top right.",
   "mustShow": "the host points, especially the Kepler-field plume",
-  "taken": "2026-12-22",
+  "taken": "2026-12-23",
   "bytes": {
-   "1280": 192624,
-   "720": 77484
+   "1280": 190622,
+   "720": 76476
   }
  }
 ]

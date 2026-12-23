@@ -17,9 +17,9 @@
   ],
   "alt": "On a phone: the book-shaped Course button sits in the top row, and Venus's card shows its tag, Cloud tops, as a camera sees them.",
   "mustShow": "top bar with Course button; card tag chip",
-  "taken": "2026-12-22",
+  "taken": "2026-12-23",
   "bytes": {
-   "780": 45368
+   "780": 46022
   }
  },
  {
@@ -41,10 +41,10 @@
   ],
   "alt": "The Milky Way's disc seen from far above, with the chip in the corner saying Model.",
   "mustShow": "disc and the Model caveat chip",
-  "taken": "2026-12-22",
+  "taken": "2026-12-23",
   "bytes": {
-   "1280": 60770,
-   "720": 19174
+   "1280": 70298,
+   "720": 21946
   }
  },
  {
@@ -66,10 +66,10 @@
   ],
   "alt": "True scale: Earth and the Moon are two tiny dots, with a wide gap of empty space between them.",
   "mustShow": "Earth and Moon small, far apart",
-  "taken": "2026-12-22",
+  "taken": "2026-12-23",
   "bytes": {
-   "1280": 137340,
-   "720": 41544
+   "1280": 106798,
+   "720": 30138
   }
  },
  {
@@ -91,10 +91,10 @@
   ],
   "alt": "Enlarged sizes: Earth and the Moon look big and close together, the way most books draw them.",
   "mustShow": "Earth and Moon enlarged and close",
-  "taken": "2026-12-22",
+  "taken": "2026-12-23",
   "bytes": {
-   "1280": 136726,
-   "720": 42638
+   "1280": 111132,
+   "720": 32758
   }
  },
  {
@@ -116,10 +116,10 @@
   ],
   "alt": "Voyager 1's card on 22 Dec 2026: a signal takes 24 h 3 min to reach it from Earth.",
   "mustShow": "the A signal takes row",
-  "taken": "2026-12-22",
+  "taken": "2026-12-23",
   "bytes": {
-   "1280": 134464,
-   "720": 41388
+   "1280": 108278,
+   "720": 33188
   }
  },
  {
@@ -150,10 +150,10 @@
   ],
   "alt": "A flash of sunlight seconds after leaving the Sun. The card counts its time and distance; Mercury's orbit is minutes away.",
   "mustShow": "the beam in flight",
-  "taken": "2026-12-22",
+  "taken": "2026-12-23",
   "bytes": {
-   "1280": 143740,
-   "720": 46076
+   "1280": 120150,
+   "720": 36532
   }
  },
  {
@@ -175,10 +175,10 @@
   ],
   "alt": "Earth's card on 3 January 2027: From the Sun now, 0.983 AU. This is the closest Earth gets.",
   "mustShow": "From the Sun now row, Jan",
-  "taken": "2026-12-22",
+  "taken": "2026-12-23",
   "bytes": {
-   "1280": 114674,
-   "720": 38258
+   "1280": 95052,
+   "720": 30068
   }
  },
  {
@@ -200,10 +200,10 @@
   ],
   "alt": "Earth's card on 5 July 2027: From the Sun now, 1.017 AU. This is the farthest Earth gets.",
   "mustShow": "From the Sun now row, Jul",
-  "taken": "2026-12-22",
+  "taken": "2026-12-23",
   "bytes": {
-   "1280": 114944,
-   "720": 37676
+   "1280": 94928,
+   "720": 29204
   }
  },
  {
@@ -262,10 +262,10 @@
   ],
   "alt": "Enlarged view at first quarter, 15 Jan 2027: the Sun lights the left half of Earth and the left half of the Moon.",
   "mustShow": "Earth and Moon each half lit, lit halves facing the same way",
-  "taken": "2026-12-22",
+  "taken": "2026-12-23",
   "bytes": {
-   "1280": 119614,
-   "720": 37222
+   "1280": 93106,
+   "720": 26566
   }
  },
  {
@@ -287,10 +287,10 @@
   ],
   "alt": "Venus with its clouds peeled away by radar. The card's tag says Radar map, colour added.",
   "mustShow": "radar surface and RA tag",
-  "taken": "2026-12-22",
+  "taken": "2026-12-23",
   "bytes": {
-   "1280": 123562,
-   "720": 41632
+   "1280": 103104,
+   "720": 33038
   }
  },
  {
@@ -301,7 +301,7 @@
   "steps": [
    [
     "eval",
-    "document.querySelector('#cmpOut').scrollIntoView({block:'end'})"
+    "document.querySelector('#card').scrollTop=0"
    ],
    [
     "wait",
@@ -321,10 +321,10 @@
   ],
   "alt": "Jupiter's card compares it with Earth: two discs to scale, and the words Jupiter is 11.0 times wider.",
   "mustShow": "Earth beside Jupiter in Compare",
-  "taken": "2026-12-22",
+  "taken": "2026-12-23",
   "bytes": {
-   "1280": 119976,
-   "720": 41626
+   "1280": 99696,
+   "720": 33060
   }
  },
  {
@@ -346,10 +346,10 @@
   ],
   "alt": "Ceres, the biggest body in the asteroid belt, shown as one dot. No other asteroid is anywhere in sight.",
   "mustShow": "Ceres with no neighbour",
-  "taken": "2026-12-22",
+  "taken": "2026-12-23",
   "bytes": {
-   "1280": 139158,
-   "720": 42994
+   "1280": 110246,
+   "720": 32594
   }
  },
  {
@@ -371,10 +371,10 @@
   ],
   "alt": "Voyager 1 beside Jupiter on 5 March 1979. Its trail bends where Jupiter's pull swung it onward.",
   "mustShow": "Voyager trail at Jupiter",
-  "taken": "2026-12-22",
+  "taken": "2026-12-23",
   "bytes": {
-   "1280": 135752,
-   "720": 41420
+   "1280": 107920,
+   "720": 31048
   }
  }
 ]

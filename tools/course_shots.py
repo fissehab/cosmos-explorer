@@ -20,10 +20,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MANS = sorted(glob.glob(os.path.join(ROOT, "course", "img", "shots-*.json")))
 OUT = os.path.join(ROOT, "course", "img")
 CAPS = {1280: 220_000, 720: 80_000, 780: 160_000}         # bytes per width (dense star fields are noise to an encoder)
-HIDE = {"scene": "#tools,#rail,#brand,#foot,#time,#toast,#cap,#card,#retPill,#railPill,#load",
-        "card": "#tools,#rail,#brand,#foot,#time,#toast,#cap,#retPill,#railPill,#load",
-        "scene+foot": "#tools,#rail,#brand,#time,#toast,#cap,#card,#retPill,#zoomer,#load",
-        "ui": "#toast,#load"}
+HIDE = {"scene": "#tools,#rail,#brand,#foot,#time,#toast,#cap,#card,#retPill,#railPill,#load,#hello,#fail,#skip",
+        "card": "#tools,#rail,#brand,#foot,#time,#toast,#cap,#retPill,#railPill,#load,#hello,#fail,#skip",
+        "scene+foot": "#tools,#rail,#brand,#time,#toast,#cap,#card,#retPill,#zoomer,#load,#hello,#fail,#skip",
+        "ui": "#toast,#load,#hello,#fail,#skip"}
 
 def webp(png, out, width, q0):
     cap = CAPS.get(width, 120_000)
