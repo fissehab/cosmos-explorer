@@ -2,7 +2,7 @@
  {
   "id": "provenance-tag",
   "term": "Provenance tag",
-  "def": "A short label on every picture saying where it came from: a photo, radar, an illustration or data. It tells you how far to trust what you see.",
+  "def": "A short label on every picture saying where it came from: a photo, infrared, radar, data, a model or an illustration. It tells you how far to trust what you see.",
   "lesson": "m1-l1-six-zooms"
  },
  {

@@ -42,32 +42,36 @@ const LESSONS=[
 /* Natural Contemplation (glory/): the same pages, contents and progress, with their own list and store */
 const NC_PARTS={1:"Earth and its lights",2:"Order, distance and the stars",3:"Galaxies, the unseen and the edge",4:"Christ, the Word and the Light"};
 const NC=[
- ["nc-01-heavens","The heavens are telling",1,16],
- ["nc-02-earth-home","Earth, a home made to be lived in",1,25],
- ["nc-03-lights-seasons","Lights for signs and seasons",1,25],
+ ["nc-01-heavens","The heavens are telling",1,17],
+ ["nc-02-earth-home","Earth, a home made to be lived in",1,26],
+ ["nc-03-lights-seasons","Lights for signs and seasons",1,26],
  ["nc-04-moon-times","The moon and the appointed times",1,31],
- ["nc-05-order-law","Order and law in the heavens",2,26],
- ["nc-06-scale-voyager","Emptiness and scale",2,27],
+ ["nc-05-order-law","Order and law in the heavens",2,27],
+ ["nc-06-scale-voyager","Emptiness and scale",2,28],
  ["nc-07-stars-by-name","He calls the stars by name",2,24],
  ["nc-08-pleiades-orion","The Pleiades and Orion",2,20],
- ["nc-09-light-time","Light and time: seeing the past",2,19],
+ ["nc-09-light-time","Light and time: seeing the past",2,20],
  ["nc-10-milky-way","The Milky Way and our smallness",3,24],
  ["nc-11-galaxies","Galaxies beyond counting",3,22],
  ["nc-12-unseen","What cannot be seen",3,23],
- ["nc-13-edge","The edge of what can be seen",3,28],
- ["nc-14-hold-together","All things hold together",4,24],
+ ["nc-13-edge","The edge of what can be seen",3,29],
+ ["nc-14-hold-together","All things hold together",4,25],
  ["nc-15-star-bethlehem","The star and the Sun of righteousness",4,23],
- ["nc-16-tabor-light","Created light and the light of Tabor",4,31]
+ ["nc-16-tabor-light","Created light and the light of Tabor",4,32]
 ].map(([slug,title,module,min])=>({slug,title,track:"N",module,min}));
 const isNC=document.body.dataset.series==="nc";
 const LIST=isNC?NC:LESSONS,MODS=isNC?NC_PARTS:MODULES,TRK=isNC?{N:"Meditations"}:TRACKS;
 window.COURSE={LESSONS,MODULES,TRACKS,NC,NC_PARTS};
 const KEY=isNC?"cosmos.nc.v1":"cosmos.course.v1";
-const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{};}catch(e){return{};}};
-const st=load();st.done=st.done||{};
+/* saved progress counts only as a plain object ({done:{slug:time}, last, rate, quiet}); anything else in the store is treated as empty */
+const plain=o=>o!==null&&typeof o==="object"&&!Array.isArray(o);
+const load=()=>{try{const o=JSON.parse(localStorage.getItem(KEY));return plain(o)?o:{};}catch(e){return{};}};
+const st=load();if(!plain(st.done))st.done={};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
 const $=s=>document.querySelector(s);
 const here=document.body.dataset.lesson||"";
+/* Natural Contemplation on a narrow phone: the bar has room for "Contemplation" only; the link keeps its full name for screen readers */
+if(isNC){const hm=$(".c-home");if(hm){const n=hm.textContent.trim();hm.setAttribute("aria-label",n);hm.innerHTML='<span class="full">Natural Contemplation</span><span class="short">Contemplation</span>';}}
 const esc=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;");
 if(here&&LIST.some(l=>l.slug===here)){st.last=here;save();}
 
@@ -116,8 +120,8 @@ if(SS&&mainEl&&here&&here!=="scripture"){
   let voice=null;const pick=()=>{const vs=SS.getVoices().filter(v=>/^en([-_]|$)/i.test(v.lang));voice=vs.length?vs.sort((a,b)=>score(b)-score(a))[0]:null;};
   pick();SS.addEventListener?SS.addEventListener("voiceschanged",pick):(SS.onvoiceschanged=pick);
   const SUP={"⁰":"0","¹":"1","²":"2","³":"3","⁴":"4","⁵":"5","⁶":"6","⁷":"7","⁸":"8","⁹":"9","⁻":"minus "};
-  const BOOK="(?:[1-4] )?(?:[A-Z][a-z]+)(?: of [A-Z][a-z]+)?";   // "Psalm 19 (18):1–6" → "Psalm 19, verses 1 to 6"
-  const refs=t=>t.replace(new RegExp("\\b("+BOOK+") (\\d+)(?: \\(\\d+\\))?:(\\d+)\\s*[–-]\\s*(\\d+)","g"),"$1 $2, verses $3 to $4")
+  const BOOK="(?:[1-4] )?(?:[A-Z][a-z]+)(?: of [A-Z][a-z]+)?";   // "Psalm 19:1–6 (Greek 18:2–7)" and the older "Psalm 19 (18):1–6" → "Psalm 19, verses 1 to 6"
+  const refs=t=>t.replace(/ \(Greek \d+(?::\d+(?:\s*[–-]\s*\d+)?)?\)/g,"").replace(new RegExp("\\b("+BOOK+") (\\d+)(?: \\(\\d+\\))?:(\\d+)\\s*[–-]\\s*(\\d+)","g"),"$1 $2, verses $3 to $4")
     .replace(new RegExp("\\b("+BOOK+") (\\d+)(?: \\(\\d+\\))?:(\\d+)","g"),"$1 $2, verse $3").replace(/\b([1-4]) (Enoch|Kings|Samuel|Chronicles|Corinthians|Thessalonians|Timothy|Peter|John|Esdras|Maccabees)\b/g,(m,n,b)=>["","First","Second","Third","Fourth"][n]+" "+b);
   const ear=t=>(" "+refs(t)+" ")
     .replace(/([⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g,m=>{const n=[...m].map(c=>SUP[c]).join("");return n==="2"?" squared ":n==="3"?" cubed ":" to the power "+n+" ";})
@@ -134,7 +138,7 @@ if(SS&&mainEl&&here&&here!=="scripture"){
   const chunks=t=>{const out=[];let cur="";for(const p of ear(t).replace(/([.!?])\s+(?=[A-Z"'(“])/g,"$1\u0001").split("\u0001")){if(cur&&cur.length+p.length>200){out.push(cur);cur=p;}else cur=cur?cur+" "+p:p;}if(cur)out.push(cur);return out;};
   /* what to read, in page order */
   const SKIP=".vh,.fnote,.nc-more,.sources,.pn,.done-btn,.dg-text,svg,table,.tbl,dl.where,.worked .num-only,.listen-row,#reader,nav,.co.maths details:not([open]),.co.check details>:not(summary),.kicker";
-  const clean=e=>{const c=e.cloneNode(true);c.querySelectorAll(".tag,.open3d,.vh,sup.ref,sup.v,sup.fn,.co-k,svg").forEach(x=>x.remove());c.querySelectorAll((e.closest(".know-row")?"strong,":"")+".q,.opt").forEach(x=>x.append(". "));return c.textContent.replace(/\[\d+(?:[,–-]\d+)*\]/g,"").replace(/\?\. /g,"? ").replace(/\s+([.,;:])/g,"$1").replace(/\s+/g," ").trim();};
+  const clean=e=>{const c=e.cloneNode(true);c.querySelectorAll(".tag,.open3d,.vh,sup.ref,sup.v,sup.fn,.co-k,svg").forEach(x=>x.remove());c.querySelectorAll((e.closest(".know-row")?"strong,":"")+".q,.opt,.c-opt").forEach(x=>x.append(". "));return c.textContent.replace(/\[\d+(?:[,–-]\d+)*\]/g,"").replace(/([?.])\. /g,"$1 ").replace(/\s+([.,;:])/g,"$1").replace(/\s+/g," ").trim();};
   const items=()=>{const out=[];
     mainEl.querySelectorAll("h1,h2,h3,p,li,dd,.eq,figcaption,summary,blockquote>footer").forEach(e=>{
       if(e.closest(SKIP)||e.matches(".co-k"))return;

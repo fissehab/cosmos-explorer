@@ -1,13 +1,13 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Kepler's laws, live · How We Know the Cosmos</title><meta name="description" content="Orbits are ellipses, swept at changing speed, with periods set by their size. Check Kepler's three laws against the app's own orbits.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="../fonts/fonts.css" rel="stylesheet">
 <link rel="stylesheet" href="course.css"><script src="course.js" defer></script></head>
 <body data-lesson="m4-l1-kepler">
 <a class="skip" href="#main">Skip to lesson</a>
 <header class="c-top"><a class="c-home" href="./">How We Know the Cosmos</a><button class="c-toc-btn" type="button" aria-controls="toc" aria-expanded="false">Contents</button><a class="c-app" href="../"><span aria-hidden="true">✦</span><span class="lbl">Open the 3D explorer</span></a></header>
 <nav id="toc" aria-label="Contents"></nav>
 <main id="main" class="lesson">
- <p class="kicker">Intermediate · Module 4 · Lesson 1 · 30 min</p>
+ <p class="kicker">Intermediate · Module 4 · Lesson 1 · 30 min with the 3D views</p>
  <h1>Kepler's laws, live</h1>
  <section class="goals" aria-label="Goals"><h2 class="vh">Goals</h2><p>You will be able to:</p><ul><li>describe an orbit by its size <var>a</var> and its eccentricity <var>e</var>;</li><li>explain why a comet races near the Sun and dawdles far away;</li><li>use <var>P</var>² = <var>a</var>³ to predict a period, and check it against the app.</li></ul></section>
  <aside class="co predict"><p class="co-k">◇ Predict</p><p>Mercury's distance from the Sun changes during its 88-day year. Does it move at the same speed all the way round? If not, where is it fastest?</p></aside>
@@ -54,11 +54,11 @@
 
  <section><h2>Law 3: bigger orbits take longer</h2>
   <p>Ten years later, in 1619, Kepler found a rule linking an orbit's size to its period. For anything orbiting the Sun:</p>
-  <div class="eq" role="math" aria-label="P squared equals a cubed"><var>P</var><sup>2</sup> = <var>a</var><sup>3</sup></div>
+  <div class="eq" tabindex="0" role="math" aria-label="P squared equals a cubed"><var>P</var><sup>2</sup> = <var>a</var><sup>3</sup></div>
   <dl class="where"><dt>P</dt><dd>orbital period, in years</dd><dt>a</dt><dd>semi-major axis, in AU</dd></dl>
   <div class="worked"><p><strong>Worked example: Mars.</strong> The app's elements (from JPL) give Mars <var>a</var> = <span class="num">1.5237&nbsp;AU</span>. Then <var>a</var><sup>3</sup> = <span class="num">3.5376</span>, so <var>P</var> = √3.5376 = <span class="num">1.8808&nbsp;yr</span>. Multiply by 365.25 to get <span class="num">687.0&nbsp;days</span>. Mars's card says "One orbit of the Sun: 687.0 days". They match.</p></div>
   <p>The law works across the whole solar system. Here it is against the app's cards:</p>
-  <div class="tbl"><table>
+  <div class="tbl" tabindex="0" role="region" aria-label="Table: Semi-major axis and eccentricity from the app&#x27;s elements"><table>
    <caption>Semi-major axis and eccentricity from the app's elements; card periods read 22 Dec 2026.</caption>
    <thead><tr><th>Body</th><th class="num"><var>a</var> (AU)</th><th class="num"><var>e</var></th><th class="num"><var>P</var> = <var>a</var><sup>1.5</sup></th><th class="num">Card says</th></tr></thead>
    <tbody>
@@ -84,29 +84,28 @@
   <p>Comet 67P was 4.49&nbsp;AU from the Sun on the same date. It passed aphelion, 5.68&nbsp;AU, in 2025 and is now falling back in. It spends most of its 6.44 years out there, moving slowly. It rushes through its perihelion pass in just a few months.</p>
  </section>
 
- <aside class="co try"><p class="co-k">▶ Try it in 3D</p><ol><li>Open Mercury and read "From the Sun now" under More.</li><li>Open the date picker and move forward 44 days. Read the distance again.</li><li>Open comet 67P, seen from above the orbits. Find its lopsided loop.</li><li>Open Sedna and compare its card period with 543.7<sup>1.5</sup>.</li></ol><a class="btn-3d" href="../#l=1&amp;o=mercury&amp;t=2026-12-22T12:00&amp;more=1&amp;ret=m4-l1-kepler">Open in 3D </a>
-  <p>More: <a href="../#l=1&amp;o=comet67p&amp;t=2021-12-28T12:00&amp;d=9&amp;el=60&amp;ret=m4-l1-kepler">Comet 67P from above</a> · <a href="../#l=1&amp;o=sedna&amp;t=2026-12-22T12:00&amp;ret=m4-l1-kepler">Sedna</a></p></aside>
+ <aside class="co try"><p class="co-k">▶ Try it in 3D</p><ol><li>Open Mercury and read "From the Sun now" under More.</li><li>Open the date picker and move forward 44 days. Read the distance again.</li><li>Open <a href="../#l=1&amp;o=comet67p&amp;t=2021-12-28T12:00&amp;d=9&amp;el=60&amp;ret=m4-l1-kepler">comet 67P</a>, seen from above the orbits. Find its lopsided loop.</li><li>Open <a href="../#l=1&amp;o=sedna&amp;t=2026-12-22T12:00&amp;ret=m4-l1-kepler">Sedna</a> and compare its card period with 543.7<sup>1.5</sup>.</li></ol><a class="btn-3d" href="../#l=1&amp;o=mercury&amp;t=2026-12-22T12:00&amp;more=1&amp;ret=m4-l1-kepler">Open in 3D </a></aside>
 
  <section class="co check" aria-labelledby="chk"><h2 id="chk"><span class="co-k">? Check</span></h2>
   <!-- targets: orbits are circles at constant speed -->
-  <details><summary>Where does comet 67P move fastest? (a) at aphelion, 5.68 AU (b) at perihelion, 1.24 AU (c) at the same speed everywhere</summary><p><strong>(b).</strong> Equal areas in equal times force the comet to move fastest where its line to the Sun is shortest. Not quite (a): far out, it crawls. Not quite (c): only a perfect circle gives a steady speed. (Targets "orbits are circles at constant speed".)</p></details>
+  <details><summary>Where does comet 67P move fastest? <span class="c-opt">(a) at perihelion, 1.24 AU</span> <span class="c-opt">(b) at aphelion, 5.68 AU</span> <span class="c-opt">(c) at the same speed everywhere</span></summary><p><strong>(a).</strong> Equal areas in equal times force the comet to move fastest where its line to the Sun is shortest. Not quite (b): far out, it crawls. Not quite (c): only a perfect circle gives a steady speed.</p></details>
   <!-- targets: orbits are circles at constant speed -->
-  <details><summary>An asteroid has a = 4 AU. What is its period? (a) 4 years (b) 8 years (c) 16 years</summary><p><strong>(b).</strong> <var>a</var><sup>3</sup> = 64, and √64 = 8 years. Not quite (a): period grows faster than distance. Not quite (c): that would be <var>P</var> = <var>a</var><sup>2</sup>. Its shape does not matter, only <var>a</var>. (Targets "orbits are circles at constant speed", the belief that size alone fixes speed.)</p></details>
+  <details><summary>An asteroid has a = 4 AU. What is its period? <span class="c-opt">(a) 4 years</span> <span class="c-opt">(b) 8 years</span> <span class="c-opt">(c) 16 years</span></summary><p><strong>(b).</strong> <var>a</var><sup>3</sup> = 64, and √64 = 8 years. Not quite (a): period grows faster than distance. Not quite (c): that would be <var>P</var> = <var>a</var><sup>2</sup>. Its shape does not matter, only <var>a</var>.</p></details>
   <!-- targets: orbits are circles at constant speed -->
-  <details><summary>Mercury is at 0.307 AU on one date and 0.467 AU 44 days later. Why? (a) its orbit is an ellipse (b) Earth moved (c) the Sun moved</summary><p><strong>(a).</strong> With <var>e</var> = 0.206, Mercury's distance swings between <var>a</var>(1 − <var>e</var>) and <var>a</var>(1 + <var>e</var>). Not quite (b): "From the Sun" ignores Earth. Not quite (c): the Sun barely moves. (Targets "orbits are circles".)</p></details>
+  <details><summary>Mercury is at 0.307 AU on one date and 0.467 AU 44 days later. Why? <span class="c-opt">(a) Earth moved, so the distance changed</span> <span class="c-opt">(b) the Sun moved</span> <span class="c-opt">(c) its orbit is an ellipse</span></summary><p><strong>(c).</strong> With <var>e</var> = 0.206, Mercury's distance swings between <var>a</var>(1 − <var>e</var>) and <var>a</var>(1 + <var>e</var>). Not quite (a): "From the Sun" ignores Earth. Not quite (b): the Sun barely moves.</p></details>
  </section>
 
  <section class="know"><h2>How we know</h2><p>Kepler found his laws in Tycho Brahe's naked-eye records of Mars. Today, radar ranging and spacecraft tracking measure orbits to within metres. The app uses JPL's orbital elements, which are fitted to all those observations.</p><h2>What we don't know</h2><p>Comet orbits change at every pass, as escaping gas pushes them and Jupiter pulls them. The app's 67P orbit is from 2015, so its position today is approximate. Nobody knows yet what flung Sedna onto its huge, stretched orbit.</p></section>
  <section class="sources"><h2>Sources</h2><ol>
-  <li>JPL Solar System Dynamics, "Approximate positions of the planets" (E. M. Standish, Keplerian elements 1800–2050), used in the app's <code>B[]</code>. <a href="https://ssd.jpl.nasa.gov/planets/approx_pos.html">ssd.jpl.nasa.gov</a></li>
+  <li>JPL Solar System Dynamics, "Approximate positions of the planets" (E. M. Standish, Keplerian elements 1800–2050), used in the app's planet table (the list B in <a href="https://github.com/fissehab/cosmos-explorer/blob/main/index.html">index.html</a>). <a href="https://ssd.jpl.nasa.gov/planets/approx_pos.html">ssd.jpl.nasa.gov</a></li>
   <li>JPL Small-Body Database: 67P/Churyumov–Gerasimenko (epoch 2015 Oct 10: <var>a</var> = 3.46&nbsp;AU, <var>e</var> = 0.641, <var>q</var> = 1.24&nbsp;AU, <var>Q</var> = 5.68&nbsp;AU) and 90377 Sedna (<var>a</var> = 544&nbsp;AU, <var>e</var> = 0.86), queried 22 Dec 2026. <a href="https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html">ssd.jpl.nasa.gov</a></li>
   <li>JPL Horizons, Sedna barycentric osculating elements for 22 Dec 2026: <var>a</var> = 506.4&nbsp;AU, period about 11,390 years. <a href="https://ssd.jpl.nasa.gov/horizons/">ssd.jpl.nasa.gov</a></li>
   <li>NASA Goddard, Mercury Fact Sheet (maximum and minimum orbital velocity, 58.97 and 38.86&nbsp;km/s). <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html">nssdc.gsfc.nasa.gov</a></li>
   <li>IAU 2012 Resolution B2: the astronomical unit is 149,597,870,700&nbsp;m exactly. <a href="https://syrte.obspm.fr/IAU_resolutions/IAUResol_2012_0.html">text at Paris Observatory</a></li>
-  <li>Cosmos Explorer cards for Mercury, Mars, Jupiter, 67P and Sedna, read 22 Dec 2026 and 28 Dec 2021 (67P: 1.277&nbsp;AU from the Sun).</li>
+  <li>Cosmos explorer cards for Mercury, Mars, Jupiter, 67P and Sedna, read 22 Dec 2026 and 28 Dec 2021 (67P: 1.277&nbsp;AU from the Sun).</li>
  </ol></section>
  <button class="done-btn" type="button">Mark as read</button>
  <nav class="pn" aria-label="Lesson"><a rel="prev" href="m3-l3-zodiac.html">← The Sun's path and the zodiac</a><a rel="next" href="m4-l2-weighing-worlds.html">Newton: weighing worlds →</a></nav>
 </main>
-<footer class="c-foot">Part of <a href="../">Cosmos Explorer</a>. Pictures are taken from the explorer; credits on the <a href="./#cred">course home</a>.</footer>
+<footer class="c-foot">Part of <a href="../">Cosmos explorer</a>. Pictures are taken from the explorer; credits on the <a href="./#cred">course home</a>.</footer>
 </body></html>

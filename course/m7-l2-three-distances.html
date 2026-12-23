@@ -1,13 +1,13 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Lookback time and three distances · How We Know the Cosmos</title><meta name="description" content="Why the most distant galaxy has three honest distances, and why the edge of what we see is about 45 to 46 billion light-years away, not 13.8.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="../fonts/fonts.css" rel="stylesheet">
 <link rel="stylesheet" href="course.css"><script src="course.js" defer></script></head>
 <body data-lesson="m7-l2-three-distances">
 <a class="skip" href="#main">Skip to lesson</a>
 <header class="c-top"><a class="c-home" href="./">How We Know the Cosmos</a><button class="c-toc-btn" type="button" aria-controls="toc" aria-expanded="false">Contents</button><a class="c-app" href="../"><span aria-hidden="true">✦</span><span class="lbl">Open the 3D explorer</span></a></header>
 <nav id="toc" aria-label="Contents"></nav>
 <main id="main" class="lesson">
- <p class="kicker">Advanced · Module 7 · Lesson 2 · 40 min</p>
+ <p class="kicker">Advanced · Module 7 · Lesson 2 · 40 min with the 3D views</p>
  <h1>Lookback time and three distances</h1>
  <section class="goals" aria-label="Goals"><h2 class="vh">Goals</h2><p>You will be able to:</p><ul>
   <li>tell apart lookback time, light-travel distance, distance today and distance when the light left;</li>
@@ -17,7 +17,7 @@
  <aside class="co predict"><p class="co-k">◇ Predict</p><p>Light from the galaxy JADES-GS-z14-0 travelled for 13.5 billion years to reach Webb. How far away is that galaxy now: about 13.5 billion light-years, less, or more?</p></aside>
 
  <section><h2>Looking out is looking back</h2>
-  <p>Light takes time to cross space, so every look outward is a look into the past. The time the light spent in flight is the <dfn><a href="glossary.html#lookback-time">lookback time</a></dfn>. Multiply it by the speed of light and you get the <dfn><a href="glossary.html#light-travel-distance">light-travel distance</a></dfn>: 13.5 billion years of flight gives 13.5 billion light-years (Gly).</p>
+  <p>Light takes time to cross space, so every look outward is a look into the past. The time the light spent in flight is the <dfn><a href="glossary.html#lookback-time">lookback time</a></dfn>. Multiply it by the speed of light and you get the <dfn><a href="glossary.html#light-travel-distance">light-travel distance</a></dfn>: 13.5 billion years of flight gives 13.5 billion light-years (<dfn><a href="glossary.html#gly">Gly</a></dfn>).</p>
   <p>That number is easy to say, but it is not where the galaxy is. While the light was on its way, space between us kept growing. The light had to cover ground that was being added behind it and ahead of it. So the galaxy is now much farther than 13.5 Gly, and it was much closer when the light set out.</p>
   <figure class="fig" id="f1">
    <a class="shot" href="../#l=6&amp;o=JADES-GS-z14-0&amp;more=1&amp;ret=m7-l2-three-distances.f1"><img src="img/m7-l2-jades-1280.webp" srcset="img/m7-l2-jades-720.webp 720w, img/m7-l2-jades-1280.webp 1280w" sizes="(min-width:1081px) 680px, 100vw" width="1280" height="720" alt="JADES-GS-z14-0's card: distance today 33.72 billion light-years, light travelled 13.50 billion years, seen at 290 million years." loading="eager" decoding="async"></a>
@@ -33,7 +33,7 @@
    <li><strong>Distance then</strong>: the proper distance when the light left. It equals the distance today divided by 1 + <var>z</var>.</li>
   </ul>
   <p>News stories often say a galaxy is "13.5 billion light-years away". Read that as a time: the light left 13.5 billion years ago. As a distance it matches neither the galaxy's position then nor its position now. In this course, "distance" with no qualifier means distance today, as on the app's cards.</p>
-  <div class="eq" role="math" aria-label="D then equals D now over 1 plus z"><var>D</var><sub>then</sub> = <span class="frac"><span><var>D</var><sub>now</sub></span><span>1 + <var>z</var></span></span></div>
+  <div class="eq" tabindex="0" role="math" aria-label="D then equals D now over 1 plus z"><var>D</var><sub>then</sub> = <span class="frac"><span><var>D</var><sub>now</sub></span><span>1 + <var>z</var></span></span></div>
   <dl class="where"><dt>D<sub>then</sub></dt><dd>proper distance when the light was emitted, in Gly</dd><dt>D<sub>now</sub></dt><dd>proper distance today, in Gly</dd><dt>z</dt><dd>measured redshift (no unit)</dd></dl>
   <div class="worked"><p><strong>Worked example.</strong> JADES-GS-z14-0 has <var>z</var> = <span class="num">14.18</span> and a distance today of <span class="num">33.72&nbsp;Gly</span> in the app. When its light left, it was 33.72 / 15.18 ≈ <span class="num">2.2&nbsp;Gly</span> away. That light then took <span class="num">13.50</span> billion years to cover a gap that grew fifteen-fold on the way.</p></div>
   <figure class="fig" id="f2">
@@ -72,14 +72,14 @@
    <text class="dg-lbl-e t-light" x="380" y="191">Light-travel 13.8</text>
    <text class="dg-lbl-s t-model" x="106" y="225">When it left: peak 5.8</text>
    </svg>
-   <figcaption>The three distances against redshift, computed from the app's own model (flat, Ω<sub>m</sub> = 0.315, <var>H</var><sub>0</sub> = 67.4). <span class="tag data">Computed from a model</span> <a class="open3d" href="../#l=6&amp;o=GN-z11&amp;ret=m7-l2-three-distances.f2">Open GN-z11 →</a></figcaption>
-   <details class="dg-text"><summary>Text version</summary><p>At small redshift all three curves start together. Distance today (gold) climbs steadily, to 11.1 Gly at <var>z</var> = 1, 31.8 at <var>z</var> = 10.6 and 45.2 at <var>z</var> = 1089. Light-travel distance (blue) rises fast, then flattens toward 13.8, the age of the universe. Distance when the light left (violet) peaks at about 5.8 Gly near <var>z</var> = 1.6. It then falls, to 2.2 Gly at <var>z</var> = 14 and 0.04 Gly at <var>z</var> = 1089. Computed by tools/course_fig_cosmo.py.</p></details>
+   <figcaption>The three distances against redshift, computed from the app's own model (flat, Ω<sub>m</sub> = 0.315, <var>H</var><sub>0</sub> = 67.4). <span class="tag model">Computed from a model</span> <a class="open3d" href="../#l=6&amp;o=GN-z11&amp;ret=m7-l2-three-distances.f2">Open GN-z11 →</a></figcaption>
+   <details class="dg-text"><summary>Text version</summary><p>At small redshift all three curves start together. Distance today (gold) climbs steadily, to 11.1 Gly at <var>z</var> = 1, 31.8 at <var>z</var> = 10.6 and 45.2 at <var>z</var> = 1089. Light-travel distance (blue) rises fast, then flattens toward 13.8, the age of the universe. Distance when the light left (violet) peaks at about 5.8 Gly near <var>z</var> = 1.6. It then falls, to 2.2 Gly at <var>z</var> = 14 and 0.04 Gly at <var>z</var> = 1089. Computed by this site's own script [5].</p></details>
   </figure>
   <p>The violet curve holds a surprise. Galaxies at <var>z</var> = 14 were closer to us when their light left than galaxies at <var>z</var> = 1.6. Early on, everything was close together; the light simply needed a very long time to win the race against expansion.</p>
  </section>
 
  <section><h2>The same rows, for real objects</h2>
-  <div class="tbl"><table><caption>From the app's level-6 cards, 22 Dec 2026, at H<sub>0</sub> = 67.4; "then" is distance today ÷ (1 + z). The last row is the cosmic background.</caption>
+  <div class="tbl" tabindex="0" role="region" aria-label="Table: The three distances for objects in the app"><table><caption>From the app's level-6 cards, 22 Dec 2026, at H<sub>0</sub> = 67.4; "then" is distance today ÷ (1 + z). The last row is the cosmic background.</caption>
    <thead><tr><th>Object</th><th class="num">z</th><th class="num">Light travelled (Gyr)</th><th class="num">Today (Gly)</th><th class="num">Then (Gly)</th><th class="num">Universe's age then</th></tr></thead>
    <tbody>
     <tr><td><a href="../#l=6&amp;o=3C%20273&amp;ret=m7-l2-three-distances">3C 273</a></td><td class="num">0.158</td><td class="num">2.05</td><td class="num">2.20</td><td class="num">1.90</td><td class="num">11.7 Gyr</td></tr>
@@ -129,7 +129,7 @@
   <p>Light moves at <var>c</var> through space that keeps stretching. Adding up each step, scaled to today, gives the distance today: <var>D</var><sub>now</sub> = <var>c</var>&nbsp;∫<sub>0</sub><sup><var>z</var></sup>&nbsp;d<var>z</var>′/<var>H</var>(<var>z</var>′).</p>
   <p>The lookback time sums the time spent in each redshift interval: <var>t</var><sub>L</sub> = ∫<sub>0</sub><sup><var>z</var></sup>&nbsp;d<var>z</var>′/[(1+<var>z</var>′)&nbsp;<var>H</var>(<var>z</var>′)]. The extra 1 + <var>z</var> makes the integral converge, so <var>t</var><sub>L</sub> levels off at the age of the universe while <var>D</var><sub>now</sub> keeps growing.</p>
   <p>In a flat universe, <var>D</var><sub>then</sub> is also the angular-diameter distance. Its peak near <var>z</var> = 1.6 means a galaxy beyond that redshift looks <em>larger</em> on the sky than an identical one nearer to us. This is a real prediction of the model, not an illusion.</p>
-  <p>The app evaluates the integrals with Simpson's rule in ln <var>a</var> (index.html, <code>cosmo()</code>). The same code, in Python, drew the figure above [5].</p>
+  <p>The app evaluates the integrals with Simpson's rule in ln <var>a</var>. The same code, in Python, drew the figure above [5].</p>
  </details></aside>
 
  <aside class="co try"><p class="co-k">▶ Try it in 3D</p><ol>
@@ -140,9 +140,9 @@
   <a class="btn-3d" href="../#play=find:5&amp;ret=m7-l2-three-distances">Open in 3D </a></aside>
 
  <section class="co check" aria-labelledby="chk"><h2 id="chk"><span class="co-k">? Check</span></h2>
-  <details><summary>The oldest light has travelled for 13.8 billion years. Where is the gas that sent it now? (a) 13.8 billion ly away. (b) About 41 million ly away. (c) About 45–46 billion ly away.</summary><!-- targets R13 --><p><strong>(c).</strong> Space stretched by a factor of 1,090 during the trip, so the source is now about 45–46 Gly away. Not quite (a): 13.8 billion ly is the light-travel distance, a time of flight in disguise. Not quite (b): 41 million ly was its distance when the light left, not now.</p></details>
-  <details><summary>Galaxy X sits at z = 1.6 and galaxy Y at z = 14. When their light set out, which was closer to us? (a) X. (b) Y. (c) They were equally far.</summary><!-- targets R13 --><p><strong>(b).</strong> Distance then peaks at about 5.8 Gly near <var>z</var> = 1.6 and falls to about 2.2 Gly at <var>z</var> = 14. Not quite (a): X is closer today, but the early universe was much smaller. Not quite (c): the two "then" distances differ by more than a factor of two.</p></details>
-  <details><summary>Why does every distance in the table shrink by about 8% at H₀ = 73.5? (a) The galaxies moved. (b) The distances are computed from redshift through a model that scales with 1/H₀. (c) The redshifts change.</summary><!-- targets R13 --><p><strong>(b).</strong> Redshifts are measured and stay fixed; the model turns them into distances, and all model distances scale as 1/<var>H</var><sub>0</sub>. Not quite (a): nothing moved; only our assumption changed. Not quite (c): a spectrum does not depend on our choice of <var>H</var><sub>0</sub>.</p></details>
+  <details><summary>The oldest light has travelled for 13.8 billion years. Where is the gas that sent it now? <span class="c-opt">(a) About 41 million ly away.</span> <span class="c-opt">(b) 13.8 billion ly away.</span> <span class="c-opt">(c) About 45–46 billion ly away.</span></summary><!-- targets R13 --><p><strong>(c).</strong> Space stretched by a factor of 1,090 during the trip, so the source is now about 45–46 Gly away. Not quite (a): 41 million ly was its distance when the light left, not now. Not quite (b): 13.8 billion ly is the light-travel distance, a time of flight in disguise.</p></details>
+  <details><summary>Galaxy X sits at z = 1.6 and galaxy Y at z = 14. When their light set out, which was closer to us? <span class="c-opt">(a) X.</span> <span class="c-opt">(b) Y.</span> <span class="c-opt">(c) They were equally far.</span></summary><!-- targets R13 --><p><strong>(b).</strong> Distance then peaks at about 5.8 Gly near <var>z</var> = 1.6 and falls to about 2.2 Gly at <var>z</var> = 14. Not quite (a): X is closer today, but the early universe was much smaller. Not quite (c): the two "then" distances differ by more than a factor of two.</p></details>
+  <details><summary>Why does every distance in the table shrink by about 8% at H₀ = 73.5? <span class="c-opt">(a) The distances are computed from redshift through a model that scales with 1/H₀.</span> <span class="c-opt">(b) The galaxies moved.</span> <span class="c-opt">(c) The redshifts change.</span></summary><!-- targets R13 --><p><strong>(a).</strong> Redshifts are measured and stay fixed; the model turns them into distances, and all model distances scale as 1/<var>H</var><sub>0</sub>. Not quite (b): nothing moved; only our assumption changed. Not quite (c): a spectrum does not depend on our choice of <var>H</var><sub>0</sub>.</p></details>
  </section>
 
  <section class="know"><h2>How we know</h2><p>The redshift comes from a spectrum. For MoM-z14, Webb's NIRSpec saw a sharp break where intergalactic hydrogen absorbs, plus several faint emission lines, all at <var>z</var> = 14.44 [1]. For JADES-GS-z14-0, ALMA caught the 88-micron line of doubly ionised oxygen [2]. The step from redshift to distance uses a model, ΛCDM, whose parameters come from the cosmic background, galaxy clustering and supernovae [3]. The model's distances agree with independent checks, such as supernova brightness out to <var>z</var> ≈ 2.</p>
@@ -152,10 +152,10 @@
   <li>Carniani, S. et al. (2025). The eventful life of a luminous galaxy at <var>z</var> = 14. <i>A&amp;A</i>, April 2025; arXiv:2409.20533 (<var>z</var> = 14.1796). Schouws, S. et al. (2025). arXiv:2409.20549. Earlier: Carniani, S. et al. (2024). <i>Nature</i> 633, 318.</li>
   <li>Planck Collaboration (2020). Planck 2018 results VI: cosmological parameters. <i>A&amp;A</i> 641, A6.</li>
   <li>Oesch, P. A. et al. (2016). <i>ApJ</i> 819, 129 (GN-z11 found). Bunker, A. J. et al. (2023). <i>A&amp;A</i> 677, A88 (GN-z11, <var>z</var> = 10.60). Wang, F. et al. (2021). <i>ApJL</i> 907, L1 (J0313−1806, <var>z</var> = 7.64).</li>
-  <li>Davis, T. M. &amp; Lineweaver, C. H. (2004). Expanding confusion. <i>PASA</i> 21, 97. Model values: the app's level-6 cards and tools/course_fig_cosmo.py, 22 Dec 2026.</li>
+  <li>Davis, T. M. &amp; Lineweaver, C. H. (2004). Expanding confusion. <i>PASA</i> 21, 97. Model values: the app's level-6 cards, 22 Dec 2026. The app's sums are the function cosmo in <a href="https://github.com/fissehab/cosmos-explorer/blob/main/index.html">index.html</a>; the figure was drawn by <a href="https://github.com/fissehab/cosmos-explorer/blob/main/tools/course_fig_cosmo.py">tools/course_fig_cosmo.py</a>.</li>
  </ol></section>
  <button class="done-btn" type="button">Mark as read</button>
  <nav class="pn" aria-label="Lesson"><a rel="prev" href="m7-l1-hubble-law.html">← Redshift, Hubble's law and the ladder</a><a rel="next" href="m7-l3-cmb-horizons.html">The oldest light and the horizons →</a></nav>
 </main>
-<footer class="c-foot">Part of <a href="../">Cosmos Explorer</a>. Pictures are taken from the explorer; credits on the <a href="./#cred">course home</a>.</footer>
+<footer class="c-foot">Part of <a href="../">Cosmos explorer</a>. Pictures are taken from the explorer; credits on the <a href="./#cred">course home</a>.</footer>
 </body></html>

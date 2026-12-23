@@ -2,7 +2,7 @@
 :root{
   --paper:#0b0d16; --surface:#0d0f1a; --raised:#151828; --line:#262a3d;
   --text:#e3dfd3; --ink:#ece8dc; --dim:#a3a4b8;
-  --sun:#f2c66a; --link:#8cc4f0; --photo:#7fd1a6; --data:#7db7e8; --illus:#b79cf0; --radar:#e8a65a; --myth:#f08a7e; --story:#e2c48e;
+  --sun:#f2c66a; --link:#8cc4f0; --photo:#7fd1a6; --data:#7db7e8; --illus:#b79cf0; --radar:#e8a65a; --myth:#f08a7e; --story:#e2c48e; --model:#e7b4d4; --ir:#f0a08c;
   --scaf:#7a7e9c; --grid:#3a3f5c;
   --display:"Space Grotesk",system-ui,sans-serif; --sans:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
   --math:"STIX Two Math","Cambria Math","Latin Modern Math","Times New Roman",serif;
@@ -45,7 +45,8 @@ hr{border:0;border-top:1px solid var(--line);margin:2em 0}
 .c-toc-btn{background:var(--raised);color:var(--ink);border:1px solid var(--line)}
 .c-app{background:transparent;color:var(--sun);border:1px solid var(--sun)}
 .c-toc-btn:hover,.c-app:hover{border-color:var(--sun)}
-@media (max-width:520px){.c-app .lbl{display:none}}
+@media (max-width:520px){.c-app .lbl,.c-home .full{display:none}}
+@media (min-width:521px){.c-home .short{display:none}}
 
 /* layout: one reading column; on desktop a sticky contents column on the left */
 .wrap{display:block}
@@ -63,7 +64,7 @@ main{max-width:calc(66ch + var(--gut) + var(--gutR));margin:0 auto;padding:24px 
   body.has-toc .c-top{grid-column:1/-1}
   body.has-toc #toc{display:block;position:sticky;top:65px;align-self:start;height:calc(100vh - 65px);overflow:auto;border-bottom:0;border-right:1px solid var(--line)}
   body.has-toc main{grid-column:2;margin:0;padding-left:56px;max-width:calc(66ch + 112px)}
-  body.has-toc .c-foot{grid-column:1/-1}
+  body.has-toc .c-foot{grid-column:2;padding-left:56px}
 }
 
 /* goals */
@@ -104,7 +105,7 @@ section.co.check h2{margin:0 0 .3em;font-size:inherit;font-family:inherit} secti
 .fig.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px} .fig.pair figcaption{grid-column:1/-1}
 @media (max-width:520px){.fig.pair{grid-template-columns:1fr}}
 .tag{display:inline-block;font:500 12px var(--mono);padding:1px 7px;border-radius:4px;border:1px solid currentColor;margin:0 4px 0 0;vertical-align:1px}
-.tag.photo{color:var(--photo)} .tag.data{color:var(--data)} .tag.illus{color:var(--illus)} .tag.radar{color:var(--radar)} .tag.story{color:var(--story)}
+.tag.photo{color:var(--photo)} .tag.data{color:var(--data)} .tag.illus{color:var(--illus)} .tag.radar{color:var(--radar)} .tag.story{color:var(--story)} .tag.model{color:var(--model)} .tag.ir{color:var(--ir)}
 /* voices in the module on stars, omens and fate: history, reasoning, and (faith perspective) Scripture and Church teaching */
 .tag.history{color:var(--data)} .tag.reason{color:var(--photo)} .tag.church{background:#b9c7de;border-color:#b9c7de;color:#121722}
 h2 .tag{font:500 12px var(--mono);letter-spacing:0;vertical-align:3px}
@@ -124,14 +125,14 @@ svg.dg{font-family:var(--sans);overflow:visible}
 .dg .dg-light{stroke:var(--data);stroke-width:2;fill:none} .dg .dg-ah-light{fill:var(--data)}
 .dg .dg-obs{stroke:var(--photo);stroke-width:2;fill:none} .dg .dg-ah-obs{fill:var(--photo)}
 .dg .dg-model{stroke:var(--illus);stroke-width:2;fill:none} .dg .dg-ah-model{fill:var(--illus)}
-.dg .dg-wrong{stroke:var(--myth);stroke-width:2;fill:none;stroke-dasharray:6 4} .dg .dg-ah-wrong{fill:var(--myth)}
+.dg .dg-wrong{stroke:var(--myth);stroke-width:2;fill:none;stroke-dasharray:6 4}
 .dg .dg-line{stroke:var(--scaf);stroke-width:2;fill:none} .dg .dg-ah{fill:var(--scaf)}
 .dg .dg-dash{stroke-dasharray:6 4}
 .dg .dg-focus circle,.dg .dg-focus rect,.dg .dg-focus ellipse,.dg circle.dg-focus,.dg rect.dg-focus{fill:var(--sun);stroke:var(--sun)}
 .dg .dg-focus text,.dg text.dg-focus{fill:var(--sun)}
-.dg path.dg-focus,.dg line.dg-focus{stroke:var(--sun);stroke-width:2;fill:none} .dg .dg-ah-focus{fill:var(--sun)}
+.dg path.dg-focus,.dg line.dg-focus{stroke:var(--sun);stroke-width:2;fill:none}
 .dg .dg-fill-obs{fill:var(--photo);fill-opacity:.18;stroke:var(--photo);stroke-width:1.5}
-.dg .dg-fill-model{fill:var(--illus);fill-opacity:.16;stroke:var(--illus);stroke-width:1.5}
+.dg .dg-fill-model{fill:var(--illus);fill-opacity:.16;stroke:var(--illus);stroke-width:1.5} .dg .dg-fill-mtag{fill:var(--model);fill-opacity:.18;stroke:var(--model);stroke-width:1.5}
 .dg .dg-fill-light{fill:var(--data);fill-opacity:.16;stroke:var(--data);stroke-width:1.5}
 .dg .dg-fill-focus{fill:var(--sun);fill-opacity:.18;stroke:var(--sun);stroke-width:1.5}
 .dg .t-light{fill:var(--data)} .dg .t-obs{fill:var(--photo)} .dg .t-model{fill:var(--illus)} .dg .t-wrong{fill:var(--myth)} .dg .t-focus{fill:var(--sun)}
@@ -250,10 +251,11 @@ div.nc-ponder{background:var(--surface);border:1px dashed var(--line);border-rad
 .nc-prayer blockquote{border:0;padding:0;font-family:var(--serif);font-size:calc(var(--fs) * 1.12);line-height:1.8;color:var(--ink)}
 .nc-prayer blockquote::before{content:"☩";display:block;color:var(--word);font-size:20px;margin-bottom:.5em;font-style:normal}
 .nc-prayer footer{font:400 13px var(--sans);color:var(--dim)}
-.co.check summary:has(.q){display:grid;grid-template-columns:1.2em minmax(0,1fr);column-gap:10px;align-items:start;padding:6px 0}
-.co.check summary:has(.q)>span{grid-column:2}
-.co.check summary .opt{display:block;font-weight:400;color:var(--text);margin-top:.25em}
+/* check questions: the question, then each option (.c-opt) on its own line with a hanging letter */
+.co.check summary{display:block;position:relative;padding:9px 0 9px calc(1.2em + 10px)}
+.co.check summary::before{position:absolute;left:0;top:9px}
 .co.check summary .q{display:block}
+.co.check summary .c-opt,.co.check summary .opt{display:block;font-weight:400;color:var(--text);margin-top:.35em;padding-left:2.2em;text-indent:-1.6em}
 .nc-voices{display:grid;gap:8px;margin:1em 0;font-size:var(--small)} .nc-voices p{margin:0}
 .c-quiet{min-width:44px;font:600 15px var(--serif);background:var(--raised);color:var(--ink);border:1px solid var(--line);border-radius:8px;min-height:44px;cursor:pointer}
 .c-quiet[aria-pressed="true"]{border-color:var(--word);color:var(--word)}
@@ -272,7 +274,7 @@ body.quiet .co .co-k::first-letter{font-size:0}
 /* print: paper colours */
 @media print{
   :root{--paper:#f6f3ea;--surface:#fff;--raised:#efebe0;--line:#cfc9b8;--text:#1c1d26;--ink:#111218;--dim:#4b4d5e;--link:#1f5f99;--scaf:#55576b;--grid:#b8b3a3;
-    --sun:#8a5a00;--photo:#1d6b47;--data:#1f5f99;--illus:#5b3fa0;--radar:#8a4b0b;--myth:#a23a2e;--story:#6e5418}
+    --sun:#8a5a00;--photo:#1d6b47;--data:#1f5f99;--illus:#5b3fa0;--radar:#8a4b0b;--myth:#a23a2e;--story:#6e5418;--model:#8a2f6a;--ir:#a03c22}
   .c-top,#toc,.c-toc-btn,.btn-3d,.done-btn,.pn,.skip,.shot::after{display:none!important}
   body{display:block!important} main{max-width:none;padding:0} details{border:0} details>:not(summary){display:block}
   a{color:var(--link)} .fig{break-inside:avoid}

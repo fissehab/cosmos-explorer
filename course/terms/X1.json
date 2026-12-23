@@ -1,0 +1,178 @@
+[
+ {
+  "id": "galaxy",
+  "term": "Galaxy",
+  "def": "A huge collection of stars, gas and dust, held together by gravity. Ours is the Milky Way.",
+  "lesson": "m1-l1-six-zooms",
+  "src": {
+   "title": "NASA Space Place, \"What Is a Galaxy?\"",
+   "url": "https://spaceplace.nasa.gov/galaxy/en/",
+   "read": "23 Dec 2026"
+  }
+ },
+ {
+  "id": "milky-way",
+  "term": "Milky Way",
+  "def": "Our home galaxy: a spiral galaxy with a disc more than 100,000 light-years wide. From Earth it looks like a faint, milky band across the sky.",
+  "lesson": "m1-l1-six-zooms",
+  "src": {
+   "title": "NASA Science, \"Galaxies\"",
+   "url": "https://science.nasa.gov/universe/galaxies/",
+   "read": "23 Dec 2026"
+  }
+ },
+ {
+  "id": "local-group",
+  "term": "Local Group",
+  "def": "The small group of galaxies that includes the Milky Way, Andromeda and more than 50 others.",
+  "lesson": "m1-l1-six-zooms",
+  "src": {
+   "title": "NASA Science, \"Large Scale Structures\"",
+   "url": "https://science.nasa.gov/universe/galaxies/large-scale-structures/",
+   "read": "23 Dec 2026"
+  }
+ },
+ {
+  "id": "infrared",
+  "term": "Infrared",
+  "def": "Light our eyes cannot see, with waves longer than those of red light. We can feel it as heat.",
+  "lesson": "m1-l1-six-zooms",
+  "src": {
+   "title": "NASA Science, \"Universe Glossary\"",
+   "url": "https://science.nasa.gov/universe/glossary/",
+   "read": "23 Dec 2026"
+  }
+ },
+ {
+  "id": "black-hole",
+  "term": "Black hole",
+  "def": "A great amount of matter packed into a tiny space. Its gravity is so strong that nothing can escape, not even light.",
+  "lesson": "m4-l2-weighing-worlds",
+  "src": {
+   "title": "NASA Science, \"Black Hole Basics\"",
+   "url": "https://science.nasa.gov/universe/black-holes/",
+   "read": "23 Dec 2026"
+  }
+ },
+ {
+  "id": "red-dwarf",
+  "term": "Red dwarf",
+  "def": "A small, cool, dim star. Red dwarfs are the most common stars in our galaxy, about three in every four.",
+  "lesson": "m4-l3-exoplanets",
+  "src": {
+   "title": "NASA Science, \"Star Types\"",
+   "url": "https://science.nasa.gov/universe/stars/types/",
+   "read": "23 Dec 2026"
+  }
+ },
+ {
+  "id": "neutrino",
+  "term": "Neutrino",
+  "def": "A tiny particle with no electric charge and almost no mass. Neutrinos almost never interact with other matter, so they pass through it.",
+  "lesson": "m5-l3-star-lives",
+  "src": {
+   "title": "US Department of Energy, \"DOE Explains...Neutrinos\"",
+   "url": "https://www.energy.gov/science/doe-explainsneutrinos",
+   "read": "23 Dec 2026"
+  }
+ },
+ {
+  "id": "quasar",
+  "term": "Quasar",
+  "def": "The very bright centre of a distant galaxy, powered by a giant black hole that is pulling in matter.",
+  "lesson": "m7-l1-hubble-law",
+  "src": {
+   "title": "NASA Science, \"Universe Glossary\"",
+   "url": "https://science.nasa.gov/universe/glossary/",
+   "read": "23 Dec 2026"
+  }
+ },
+ {
+  "id": "hubble-flow",
+  "term": "Hubble flow",
+  "def": "The movement of galaxies away from us that is caused by the expansion of the universe. Real galaxies depart from it a little, because the universe is lumpy.",
+  "lesson": "m7-l1-hubble-law",
+  "src": {
+   "title": "NASA/IPAC Extragalactic Database, Level 5 glossary, letter H",
+   "url": "https://ned.ipac.caltech.edu/level5/Glossary/Glossary_H.html",
+   "read": "23 Dec 2026"
+  }
+ },
+ {
+  "id": "cepheid",
+  "term": "Cepheid",
+  "def": "A star that swells and shrinks, and brightens and fades, in a regular cycle. The length of the cycle tells its true brightness, and so its distance.",
+  "lesson": "m7-l1-hubble-law",
+  "src": {
+   "title": "NASA Science, \"Universe Glossary\"",
+   "url": "https://science.nasa.gov/universe/glossary/",
+   "read": "23 Dec 2026"
+  }
+ },
+ {
+  "id": "type-ia-supernova",
+  "term": "Type Ia supernova",
+  "def": "The explosion of a white dwarf that has a companion star. These supernovae reach about the same true brightness, so they help to measure distances between galaxies.",
+  "lesson": "m7-l1-hubble-law",
+  "src": {
+   "title": "NASA Science, \"Universe Glossary\"",
+   "url": "https://science.nasa.gov/universe/glossary/",
+   "read": "23 Dec 2026"
+  }
+ },
+ {
+  "id": "big-bang",
+  "term": "Big Bang",
+  "def": "The hot, dense beginning of the universe about 13.8 billion years ago. The universe has been expanding and cooling ever since.",
+  "lesson": "m7-l1-hubble-law",
+  "src": {
+   "title": "NASA Science, \"Universe Glossary\"",
+   "url": "https://science.nasa.gov/universe/glossary/",
+   "read": "23 Dec 2026"
+  }
+ },
+ {
+  "id": "lambda-cdm",
+  "term": "ΛCDM (Lambda-CDM)",
+  "def": "The standard model of the universe. It includes a cosmological constant (Λ, a form of dark energy) and cold dark matter (CDM).",
+  "lesson": "m7-l1-hubble-law",
+  "src": {
+   "title": "NASA LAMBDA, \"Graphic History to Cosmology\"",
+   "url": "https://lambda.gsfc.nasa.gov/education/graphic_history/index.html",
+   "read": "23 Dec 2026"
+  }
+ },
+ {
+  "id": "gly",
+  "term": "Gly (gigalight-year)",
+  "def": "A billion light-years. \"Giga\" means a billion.",
+  "lesson": "m7-l1-hubble-law",
+  "src": {
+   "title": "NIST, \"Metric (SI) Prefixes\"",
+   "url": "https://www.nist.gov/pml/owm/metric-si-prefixes",
+   "read": "23 Dec 2026"
+  }
+ },
+ {
+  "id": "dark-energy",
+  "term": "Dark energy",
+  "def": "The name for whatever is making the expansion of the universe speed up. It makes up about 70% of the universe, and nobody knows what it is.",
+  "lesson": "m7-l1-hubble-law",
+  "src": {
+   "title": "NASA Science, \"Dark Energy\"",
+   "url": "https://science.nasa.gov/dark-energy/",
+   "read": "23 Dec 2026"
+  }
+ },
+ {
+  "id": "desi",
+  "term": "DESI",
+  "def": "The Dark Energy Spectroscopic Instrument, on a 4-metre telescope at Kitt Peak in Arizona. It maps millions of galaxies in 3D to measure how the universe has expanded.",
+  "lesson": "m7-l1-hubble-law",
+  "src": {
+   "title": "DESI, Lawrence Berkeley National Laboratory",
+   "url": "https://www.desi.lbl.gov/",
+   "read": "23 Dec 2026"
+  }
+ }
+]

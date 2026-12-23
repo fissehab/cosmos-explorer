@@ -5,14 +5,77 @@
   python3 tools/course_check.py course/m3-l2-constellations.html
   python3 tools/course_check.py --links [files]         # also open each ../#… link (needs: python3 -m http.server 8765)
 
-Exit code 1 on any ERROR. WARN lines are for the writer to judge.
+Exit code 1 on any ERROR. WARN lines are for the writer to judge. A full run (no file names) also counts the check questions of all
+lessons together: which letter is right, and how often the right answer is the longest one. The right letter is read from the answer,
+which must start with it: <strong>(b).</strong>
 """
 import asyncio, glob, html, json, os, re, sys
 from html.parser import HTMLParser
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 C = os.path.join(ROOT, "course")
+QUIZ = []   # every check question of the run, for balance()
 MAXW = {"Beginner": 15, "Intermediate": 20, "Advanced": 25, "Capstone": 20}
+
+# words that belong to the author or the code, never on the page (file names only in Sources, linked to GitHub)
+BAN = ["(Targets", "here's what we see", "here’s what we see", ".py", "index.html", "__cosmos"]
+
+def visible(src):
+    """The words a reader sees outside Sources: no tags, comments, scripts or attributes."""
+    s = re.sub(r"(?s)<!--.*?-->|<script.*?</script>|<style.*?</style>", " ", src)
+    s = re.sub(r'(?s)<section class="sources".*?</section>', " ", s)
+    return html.unescape(re.sub(r"<[^>]+>", " ", s))
+
+def words_of(t): return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", t))).strip()
+
+def quiz(src, E):
+    """The check questions with options: [(number of options, right letter, is the right one longer than every other)]."""
+    out = []
+    for box in re.findall(r'(?s)<(section|aside) class="co check"(.*?)</\1>', src):
+        for q, a in re.findall(r"(?s)<details>\s*(?:<!--.*?-->)?\s*<summary>(.*?)</summary>(.*?)</details>", box[1]):
+            opts = dict(re.findall(r'(?s)<span class="c-opt">\(([a-d])\) (.*?)</span>(?=\s*(?:<span class="c-opt">|$))', q))
+            name = words_of(q)[:50]
+            if re.search(r"\([a-d]\)", re.sub(r'(?s)<span class="c-opt">.*', "", q)) or len(opts) != q.count('class="c-opt"'):
+                E('check options must each be <span class="c-opt">(a) …</span>: ' + name); continue
+            if not opts: continue   # an open question
+            if "".join(opts) != "abcd"[:len(opts)] or len(opts) < 2: E("check options must run (a), (b), (c) in order: " + name); continue
+            m = re.match(r"\s*(?:<!--.*?-->)?\s*<p><strong>\(([a-d])\)", a)
+            if not m or m.group(1) not in opts: E("the answer must start with the right letter, <strong>(b).</strong>: " + name); continue
+            if set(re.findall(r"\(([a-d])\)", words_of(a))) - set(opts): E("the answer names an option that is not there: " + name)
+            r = m.group(1); n = {k: len(words_of(v)) for k, v in opts.items()}
+            if re.search(r"Not (?:quite )?\(" + r + r"\)", words_of(a)): E("the answer calls its own right letter 'Not quite': " + name)
+            out.append((len(opts), r, all(n[r] > n[k] for k in n if k != r)))
+    return out
+
+def balance(qs):
+    """Over all lessons: no letter right more than half the time, the right answer longest in at most 45% (questions with 3 or 4 options)."""
+    q3 = [q for q in qs if q[0] > 2]; errs = []
+    if not q3: return errs
+    c = {k: sum(q[1] == k for q in q3) for k in "abcd"}; lg = sum(q[2] for q in q3); n = len(q3)
+    print(f"\nCheck questions: {len(qs)}, of which {n} with 3 or 4 options. Right letter: " + ", ".join(f"{k} {v}" for k, v in c.items() if v) + f". Right answer is the longest: {lg} ({100 * lg / n:.0f}%).")
+    for k, v in c.items():
+        if v > .5 * n: errs.append(f"({k}) is right in {100 * v / n:.0f}% of the questions (at most 50%)")
+    if lg > .45 * n: errs.append(f"the right answer is the longest in {100 * lg / n:.0f}% of the questions (at most 45%)")
+    return errs
+
+def common(src, E):
+    """Checks that also hold for the course home and the glossary."""
+    v = visible(src)
+    for b in BAN:
+        if b.lower() in v.lower(): E(f"'{b}' in the text outside Sources")
+    if "<table" in src:
+        if len(re.findall(r'<div class="tbl" tabindex="0" role="region" aria-label="[^"]+">\s*<table', src)) != src.count("<table"):
+            E('every table needs <div class="tbl" tabindex="0" role="region" aria-label="…"> around it, so the keyboard can scroll it')
+    for t in re.findall(r'<div class="eq"[^>]*>', src):
+        if 'tabindex="0"' not in t or 'role="math"' not in t or not re.search(r'aria-label="[^"]+"', t): E("equation needs tabindex=0, role=math and aria-label: " + t[:80])
+
+def home(path):
+    src = open(path, encoding="utf-8").read(); errs = []
+    common(src, errs.append)
+    v = visible(src)
+    if re.search(r"\bwrong\b", v, re.I): errs.append("the word 'wrong'")
+    if "!" in v: errs.append("'!' in the text")
+    return errs
 
 class P(HTMLParser):
     def __init__(s):
@@ -48,6 +111,7 @@ def lint(path):
     runs = re.findall(r"“([^”]+)”", plain) + [x for i, x in enumerate(plain.split('"')) if i % 2 and len(x) < 300]
     for x in runs:
         if len(x.split()) >= 6 and slug.startswith("sf-"): W('quoted words outside <q data-src> (verify, or mark as a quotation): "' + x.strip()[:60] + '"')
+    common(src, E); QUIZ.extend(quiz(src, E))
     p = P(); p.feed(re.sub(r"(?s)(<(blockquote|q)\b[^>]*>).*?(</\2>)", r"\1\3", src))
     m = re.search(r'<body data-lesson="([^"]+)"', src)
     if not m or m.group(1) != slug: E("body data-lesson must equal the file slug")
@@ -68,7 +132,7 @@ def lint(path):
     mx = MAXW.get(track, 20)
     body = re.sub(r"<[^>]+>", " ", " ".join(p.text)); body = html.unescape(body)
     if "!" in body.replace("!=", ""): E("'!' in lesson text")
-    if re.search(r"\bwrong\b", body, re.I): E("the word 'wrong' (use 'Not quite: here's what we see')")
+    if re.search(r"\bwrong\b", body, re.I): E("the word 'wrong' (use 'Not quite (a): …')")
     long = []
     for para in p.text:
         t = html.unescape(re.sub(r"\s+", " ", para)).strip()
@@ -149,6 +213,12 @@ def main(argv):
         print(f"== {os.path.basename(f)} ({track}, {words} words): {len(e)} error(s), {len(w)} warning(s)")
         for x in e: print("   ERROR", x)
         for x in w: print("   WARN ", x)
+    if not [a for a in argv if a.endswith(".html")]:
+        e = home(os.path.join(C, "index.html")); tot_e += len(e)
+        print(f"== index.html (course home): {len(e)} error(s)")
+        for x in e: print("   ERROR", x)
+        e = balance(QUIZ); tot_e += len(e)
+        for x in e: print("   ERROR", x)
     bad = asyncio.run(links(urls)) if "--links" in argv else 0
     print(f"\n{len(files)} file(s), {tot_e} error(s)" + (f", {bad} bad link(s) of {len(urls)}" if "--links" in argv else ""))
     return 1 if tot_e or bad else 0
