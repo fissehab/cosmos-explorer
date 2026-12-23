@@ -1094,7 +1094,8 @@ function step(now){const dt=Math.max(0,Math.min(.1,(now-last)/1000));last=now;
     sunLight.position.copy(t3(V.sub(byId.sun.dpos,focus)));const d=(simMs-J2000)/864e5;
     const pxs=innerHeight/(2*Math.tan(camera.fov*D2R/2));
     for(const b of B){if(!b.grp)continue;b.grp.position.copy(t3(V.sub(b.dpos,focus)));
-      if(b.model){const sz=b.r?radAU(b):b.model.m/AU_M,px=sz/Math.max(1e-30,camera.position.distanceTo(b.grp.position))*pxs;if(px>1.2||b===sel&&!fly)attachModel(b);
+      if(b.model){const sz=b.r?radAU(b):b.model.m/AU_M,px=sz/Math.max(1e-30,camera.position.distanceTo(b.grp.position))*pxs;if(px>(b.r?8:1.2)||b===sel&&!fly)attachModel(b);
+        if(b.r&&b.mobj){const lod=px>5||b===sel;b.mobj.visible=lod;b.mesh.material.visible=!lod;}   // a shape model only when it is over 5 px wide; the plain sphere stands in below that
         if(b.model.on){b.grp.visible=false;if(b.mobj)b.mobj.visible=!b.pre;continue;}
         if(!b.r){b.grp.visible=!b.pre&&px>.3;if(b.grp.visible)craftPose(b);continue;}}
       b.grp.scale.setScalar(radAU(b));
@@ -1791,9 +1792,9 @@ function sizesDraw(){const c=$("#szC"),L=(VIS.lineup||[]).slice().sort((a,b)=>a.
     else{const g=x.createRadialGradient(X0,base-r,0,X0,base-r,r);g.addColorStop(0,`rgb(${col})`);g.addColorStop(.85,`rgb(${col.map(v=>Math.round(v*.62))})`);g.addColorStop(1,`rgb(${col.map(v=>Math.round(v*.42))})`);
       x.fillStyle=g;x.beginPath();x.arc(X0,base-r,r,0,7);x.fill();}
     if(r>2.5||i===pick){x.fillStyle=st.name==="Sun"?"#f2c66a":"#ece8dc";x.font=`${Math.round(H*.05)}px sans-serif`;x.fillText(st.name,X0,Math.min(base-2*r-8,base-H*.06));}}
-  const st=L[pick];$("#szNow").textContent=st.name+": "+solR(st.R)+(st.unc?" (uncertain)":"")+", about "+nf(Math.round(st.T/100)*100,0)+" K. "+(st.note||"");}
+  const st=L[pick];$("#szNow").textContent=st.name+": "+(st.R_km?"about "+st.R_km+" km":solR(st.R)+(st.unc?" (uncertain)":"")+", about "+nf(Math.round(st.T/100)*100,0)+" K")+". "+(st.note||"");}   // the neutron star has no single temperature here: drawn white
 function sizesOpen(){const L=(VIS.lineup||[]).slice().sort((a,b)=>a.R-b.R);$("#szList").innerHTML="";
-  for(const st of L){const li=document.createElement("li");li.textContent=st.name+": "+solR(st.R)+(st.unc?", uncertain":"")+". Source: "+st.src+".";$("#szList").append(li);}
+  for(const st of L){const li=document.createElement("li");li.textContent=st.name+": "+(st.R_km?"about "+st.R_km+" km":solR(st.R))+(st.unc?", uncertain":"")+(st.R_km?". "+st.note:". Source: "+st.src+".");$("#szList").append(li);}
   const k=L.findIndex(x=>x.name==="Sun");$("#szZ").value=k<0?0:Math.round(k/(L.length-1)*1000);$("#szDlg").showModal();requestAnimationFrame(sizesDraw);}
 $("#tSizes").onclick=()=>{closePops();sizesOpen();};$("#szZ").oninput=sizesDraw;$("#szClose").onclick=()=>$("#szDlg").close();
 // level 3: the spiral arms where they have been measured (Reid et al. 2019, masers in star-forming regions): solid over the measured stretch, dashed where extrapolated

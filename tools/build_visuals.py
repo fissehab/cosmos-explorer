@@ -102,7 +102,7 @@ def main():
             out["xstars"].append({"name": x["name"], "ra": x["ra"], "dec": x["dec"], "dist_ly": x["dist_ly"], "kind": "Red giant star", "note": x.get("note", ""),
                                   "unk": "How its giant convection cells come and go, and how it loses its outer layers."})
         if st.get("lineup"):
-            out["lineup"] += st["lineup"] + ([dict(st["lineup_neutron_star"], T=600000, kind="neutron star")] if st.get("lineup_neutron_star") else [])
+            out["lineup"] += st["lineup"] + ([dict(st["lineup_neutron_star"], T=12000, kind="neutron star")] if st.get("lineup_neutron_star") else [])
         for o in st.get("orbits", []):
             el = dict(o["elements"])
             if o["system"].startswith("Capella"):    # ORB6 lists the primary's omega (342.6); the secondary-relative orbit needs +180 (stars.notes)
