@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><meta name="description" content="A 3D explorer of space in six levels, from the planets at true scale to the edge of the observable universe."><meta property="og:type" content="website"><meta property="og:site_name" content="Cosmos explorer"><meta property="og:title" content="Cosmos explorer"><meta property="og:description" content="A 3D explorer of space in six levels, from the planets at true scale to the edge of the observable universe."><meta property="og:image" content="https://fissehab.github.io/cosmos-explorer/share/og-cosmos.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The observable universe as shown in Cosmos explorer"><meta name="twitter:card" content="summary_large_image"></head><body>
 <title>Cosmos explorer</title>
 <meta name="claude:search" content="A realistic 3D explorer of space in six levels: the solar system at true scale, 109,000 real nearby stars, the Milky Way, the Local Group of galaxies, the local universe and the observable universe out to the cosmic microwave background. Zoom continuously between levels, fly to labelled objects, read fact cards that say how each thing is known, compare planets and ride a sunbeam. Dark space view; also called an orrery, planetarium or atlas of the universe.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -43,7 +43,8 @@ button[aria-pressed="true"]{background:#2a2412;border-color:var(--sun);color:var
 #pLearn .learn:hover,#pLearn .learn:focus-visible{background:#151828} #pLearn .learn span{font-size:13px;color:var(--dim)} #pLearn .learn b{font-size:15px;color:var(--ink);font-weight:500}
 @media (max-width:1280px){#bCourse .lbl,#bGlory .lbl{display:none}}   /* icons only, so the Back pill always fits between brand and tools */
 @media (min-width:761px) and (max-width:1080px){body #retPill{left:164px;transform:none}}
-@media (max-width:480px){#bCourse,#bGlory{display:none} #bLearn{display:inline-flex;align-items:center;justify-content:center} body #railPill{max-width:calc(100vw - var(--sl) - var(--sr) - 252px)}}
+#pLearn button.learn{width:100%;background:none;border:0;font:inherit;text-align:left;cursor:pointer} #pLearn .learnAbout{display:none} #pLearn .learn .ii{width:15px;text-align:center;font-size:15px}
+@media (max-width:480px){#bCourse,#bGlory,#about{display:none} #pLearn .learnAbout{display:flex} #bLearn{display:inline-flex;align-items:center;justify-content:center} body #railPill{max-width:calc(100vw - var(--sl) - var(--sr) - 252px)}}
 /* "Back to lesson", shown when the course opened this view (ret= in the link) */
 #retPill{position:fixed;z-index:7;top:calc(var(--st) + 12px);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:2px;background:var(--panel);border:1px solid var(--sun);border-radius:999px;padding:0 4px 0 12px;backdrop-filter:blur(6px)}
 #retPill a{color:var(--sun);text-decoration:none;font:500 14px var(--display);min-height:34px;display:inline-flex;align-items:center;padding:0 4px}
@@ -223,6 +224,17 @@ body.playing #toast{display:none}
 #bmStat{min-height:1.3em;font-size:13px;margin:8px 0 0} #bmStat:empty{margin:0;min-height:0}
 @media (max-height:500px){#bmDlg[open]{padding-top:calc(var(--st) + 8px);padding-bottom:calc(var(--sb) + 6px)} .bmPriv{margin-top:4px} #bmList li{padding:6px 2px}} #bmStat input{width:100%;box-sizing:border-box;cursor:text;margin-top:4px} #bmStat button{font-size:13px;padding:2px 10px}
 @media (pointer:coarse){.bmAct button,#bmStat button,#bmClose,#bmSaveP{min-height:40px;min-width:40px}}
+/* sharing: the panel (a small dialog; a bottom sheet on portrait phones) and the quiet line shown on arrival */
+#shDlg{width:min(460px,calc(100% - 32px));box-sizing:border-box} #shDlg .bmTop h2{margin:0 auto 0 0;font:600 18px var(--display)} #shWhat{margin:4px 0 10px;overflow-wrap:anywhere}
+#shUrl{width:100%;box-sizing:border-box;cursor:text;font:13px var(--mono,monospace);padding:8px;background:#151828;color:var(--ink);border:1px solid var(--line);border-radius:6px}
+.shBtns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px} .shBtns button{flex:1 1 auto;min-height:40px} #shPrep:empty,#shStat:empty{display:none} #shPrep,#shStat{margin:4px 0}
+.shApps{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px} .shApps a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:6px;color:var(--ink);text-decoration:none;background:#151828}
+.shApps a:hover{border-color:#4a4f70} .shApps a:focus-visible{outline:2px solid var(--sun);outline-offset:2px} #shDlg .bmPriv{font-size:13px;margin:10px 0 0}
+#shPill{position:fixed;z-index:6;left:calc(var(--sl) + 190px);right:calc(var(--sr) + 346px);margin:0 auto;width:fit-content;top:calc(var(--st) + 58px);max-width:560px;flex-wrap:wrap;box-sizing:border-box;display:flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 4px 6px 14px;font:500 14px/1.4 var(--display);color:var(--ink);backdrop-filter:blur(6px)}
+#shPill[hidden]{display:none} #shPill span{flex:1 1 260px} #shPill button{flex:none;min-height:34px;font-size:13px} #shPillX{border:0;background:none;color:var(--dim);min-width:34px}
+@media (pointer:coarse){#shPill button,.shApps a{min-height:40px} #shPillX{min-width:40px}}
+@media (max-width:760px) and (min-height:501px){#shDlg[open]{position:fixed;inset:auto 0 0 0;margin:0;width:100vw;max-width:100vw;border-radius:12px 12px 0 0;border-width:1px 0 0;padding-bottom:calc(var(--sb) + 14px)} #shPill{top:calc(var(--st) + 60px);left:12px;right:12px;font-size:13px}}
+@media (max-height:500px){#shPill{top:calc(var(--st) + 52px);left:var(--sl);right:calc(var(--sr) + 298px);font-size:13px} #shDlg[open]{max-height:calc(100dvh - 16px);padding:12px 16px} #shDlg .bmPriv{display:none}}
 @media (max-width:760px) and (min-height:501px){#bmDlg[open]{inset:auto 0 0 0;width:100vw;height:auto;max-height:88dvh;border-radius:12px 12px 0 0;border-width:1px 0 0;padding-top:12px}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto;transition:none!important} .lb.pulse{animation:none}}
 </style>
@@ -244,10 +256,11 @@ body.playing #toast{display:none}
   <button id="bView" aria-expanded="false" aria-controls="pView">View<span class="lbl"> ▾</span></button>
   <a id="bCourse" target="_blank" rel="noopener" href="course/" aria-label="Course" title="Course: How We Know the Cosmos"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.6C6.5 2.4 4.3 2.1 2 2.4v10.4c2.3-.3 4.5 0 6 1.2 1.5-1.2 3.7-1.5 6-1.2V2.4C11.7 2.1 9.5 2.4 8 3.6zM8 3.6V14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="lbl">Course</span></a>
   <a id="bGlory" target="_blank" rel="noopener" href="glory/" aria-label="Natural Contemplation" title="Natural Contemplation: God's glory in creation"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2c1.5 1.8 1.9 2.9 1.9 3.8A1.9 1.9 0 0 1 8 6.9 1.9 1.9 0 0 1 6.1 5c0-.9.4-2 1.9-3.8z" fill="currentColor"/><rect x="5.6" y="8.2" width="4.8" height="6.6" rx=".8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="lbl">Contemplation</span></a>
-  <button id="bLearn" aria-expanded="false" aria-controls="pLearn" aria-label="Course and Natural Contemplation" title="Course and Natural Contemplation"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.6C6.5 2.4 4.3 2.1 2 2.4v10.4c2.3-.3 4.5 0 6 1.2 1.5-1.2 3.7-1.5 6-1.2V2.4C11.7 2.1 9.5 2.4 8 3.6zM8 3.6V14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+  <button id="bLearn" aria-expanded="false" aria-controls="pLearn" aria-label="Course, Natural Contemplation and About" title="Course, Natural Contemplation and About"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.6C6.5 2.4 4.3 2.1 2 2.4v10.4c2.3-.3 4.5 0 6 1.2 1.5-1.2 3.7-1.5 6-1.2V2.4C11.7 2.1 9.5 2.4 8 3.6zM8 3.6V14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+  <button id="bShare" aria-haspopup="dialog" aria-label="Share this view" title="Share this view"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" style="vertical-align:-2px"><path d="M8 10.5V1.8M4.9 4.6 8 1.5l3.1 3.1M3.5 7.5v6.8h9V7.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl"> Share</span></button>
   <button id="about" aria-label="About, sources and what is real" title="About, sources and what is real">ⓘ</button>
 </div>
-<div id="pLearn" class="pop" hidden><a class="learn" href="course/" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.6C6.5 2.4 4.3 2.1 2 2.4v10.4c2.3-.3 4.5 0 6 1.2 1.5-1.2 3.7-1.5 6-1.2V2.4C11.7 2.1 9.5 2.4 8 3.6zM8 3.6V14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span><b>Course</b><br>How We Know the Cosmos</span></a><a class="learn" href="glory/" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2c1.5 1.8 1.9 2.9 1.9 3.8A1.9 1.9 0 0 1 8 6.9 1.9 1.9 0 0 1 6.1 5c0-.9.4-2 1.9-3.8z" fill="currentColor"/><rect x="5.6" y="8.2" width="4.8" height="6.6" rx=".8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span><b>Natural Contemplation</b><br>God's glory in creation</span></a></div>
+<div id="pLearn" class="pop" hidden><a class="learn" href="course/" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.6C6.5 2.4 4.3 2.1 2 2.4v10.4c2.3-.3 4.5 0 6 1.2 1.5-1.2 3.7-1.5 6-1.2V2.4C11.7 2.1 9.5 2.4 8 3.6zM8 3.6V14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span><b>Course</b><br>How We Know the Cosmos</span></a><a class="learn" href="glory/" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2c1.5 1.8 1.9 2.9 1.9 3.8A1.9 1.9 0 0 1 8 6.9 1.9 1.9 0 0 1 6.1 5c0-.9.4-2 1.9-3.8z" fill="currentColor"/><rect x="5.6" y="8.2" width="4.8" height="6.6" rx=".8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span><b>Natural Contemplation</b><br>God's glory in creation</span></a><button class="learn learnAbout" id="bAbout2"><span class="ii" aria-hidden="true">ⓘ</span><span><b>About</b><br>Sources and what is real</span></button></div>
 <div id="pSearch" class="pop" hidden>
   <input id="q" type="search" placeholder="Search planets, stars, galaxies, myths…" aria-label="Search every level" autocomplete="off">
   <button id="qMyth" aria-pressed="false" title="List every object with a name story, grouped by culture">Myths and names</button>
@@ -278,8 +291,7 @@ body.playing #toast{display:none}
   <div class="row"><label for="age">Your age</label><input id="age" type="number" min="0" max="3000" step="1" inputmode="numeric" placeholder="10" style="width:6em;cursor:text"><button id="bBday" disabled>Light-birthday star</button></div>
   <p class="dim">Adds "You here" to planet cards. Your age stays on this device and is never sent anywhere. Clear the box to forget it.</p>
   <h3>Share</h3>
-  <button class="pl" id="bLink">Copy a link to this view</button>
-  <input id="linkOut" readonly hidden aria-label="Link to this view" style="width:100%;cursor:text">
+  <button class="pl" id="bLink" aria-haspopup="dialog">Share this view…</button>
 </div>
 <div id="time" class="l1" role="group" aria-label="Time">
   <button id="tSlow" aria-label="Slower, then backwards" title="Slower / backwards">◀◀</button>
@@ -311,6 +323,17 @@ body.playing #toast{display:none}
   <div id="load">Loading imagery…</div>
 </footer>
 
+<dialog id="shDlg" aria-labelledby="shH">
+  <div class="bmTop"><h2 id="shH">Share this view</h2><button id="shClose" aria-label="Close sharing">✕</button></div>
+  <p id="shWhat" class="dim"></p>
+  <label for="shUrl" class="vh">Link to this view</label><input id="shUrl" readonly>
+  <div class="shBtns"><button id="shSheet" hidden>Share…</button><button id="shCopy">Copy link</button><button id="shPic" disabled aria-describedby="shPrep">Save picture</button></div>
+  <p id="shPrep" class="dim"></p>
+  <div id="shApps" class="shApps" hidden><a id="shFb" target="_blank" rel="noopener noreferrer">Facebook</a><a id="shWa" target="_blank" rel="noopener noreferrer">WhatsApp</a><a id="shTg" target="_blank" rel="noopener noreferrer">Telegram</a><a id="shX" target="_blank" rel="noopener noreferrer">X</a><a id="shMail">Email</a><span class="vh"> (each opens a new tab)</span></div>
+  <p id="shStat" role="status"></p>
+  <p class="dim bmPriv">The preview a site shows is a picture of the object. The link opens your exact view. To post your exact view as an image, use Save picture.</p>
+</dialog>
+<div id="shPill" role="status" hidden><span id="shPillT"></span><button id="shToday" hidden>Today's date</button><button id="shPillX" aria-label="Hide this note">✕</button></div>
 <dialog id="bmDlg" aria-labelledby="bmH">
   <div class="bmTop"><h2 id="bmH">Your bookmarks</h2><button id="bmSaveP">☆ Save this view</button><button id="bmClose" aria-label="Close bookmarks">✕</button></div>
   <p class="dim bmPriv">Saved on this device only. Nothing is sent anywhere.</p>
@@ -344,7 +367,7 @@ body.playing #toast{display:none}
       <p>Everything is drawn at true size and distance unless the bar at the bottom says otherwise. Every picture says what it is: a photo, radar, infrared, data, a model built from measurements, or an illustration. Anything approximate is marked as approximate, and facts that change carry their date.</p>
       <p><button id="toSrc">Sources and what is real</button></p></section>
     <section class="acard"><h3>Free for everyone</h3>
-      <p>Cosmos explorer is free for everyone, with no ads, no account and no tracking. Your age (if you enter it in Play), your course progress and your bookmarks stay in your own browser and are never uploaded.</p>
+      <p>Cosmos explorer is free for everyone, with no ads, no account and no tracking. Your age (if you enter it in Play), your course progress and your bookmarks stay in your own browser and are never uploaded. Share sends nothing by itself: it gives you a link or a picture to pass on, and the Facebook, WhatsApp, Telegram, X and Email buttons are plain links to those sites.</p>
       <p>You’re welcome to use all of it, and to share it with anyone who is curious, children and adults alike.</p></section>
     <section class="acard wide"><h3>Learn more</h3><div class="about-cols">
       <div><p><b>How We Know the Cosmos</b> is a free course of short lessons, from beginner to advanced: how astronomers measure distances, sizes and ages, and what the universe is made of. “Try it in 3D” buttons open each view here.</p>
@@ -1139,7 +1162,7 @@ new ResizeObserver(sheetSync).observe($("#card"));SHEET.addEventListener("change
 function dlgTab(id,focus){for(const[t,p]of[["tAbout","pAbout"],["tSrc","pSrc"]]){const on=t===id,b=$("#"+t);b.setAttribute("aria-selected",String(on));b.tabIndex=on?0:-1;$("#"+p).hidden=!on;}$("#dlg").scrollTop=0;if(focus)$("#"+id).focus();}
 $("#tAbout").onclick=()=>dlgTab("tAbout");$("#tSrc").onclick=()=>dlgTab("tSrc");$("#toSrc").onclick=()=>dlgTab("tSrc",true);$("#dlgX").onclick=()=>$("#dlg").close();
 $("#dlgTabs").onkeydown=e=>{if(!/^(ArrowLeft|ArrowRight|Home|End)$/.test(e.key)||e.target.getAttribute("role")!=="tab")return;e.preventDefault();dlgTab(e.key==="Home"?"tAbout":e.key==="End"?"tSrc":e.target.id==="tAbout"?"tSrc":"tAbout",true);};
-$("#about").onclick=()=>{dlgTab("tAbout");$("#dlg").showModal();$("#tAbout").focus();};
+$("#about").onclick=$("#bAbout2").onclick=()=>{closePops();dlgTab("tAbout");$("#dlg").showModal();$("#tAbout").focus();};
 $("#chip").onclick=()=>{const n=$("#note"),c=$("#chip");n.hidden=!n.hidden;c.setAttribute("aria-expanded",String(!n.hidden));};
 ["pointerdown","wheel","keydown"].forEach(t=>addEventListener(t,()=>{if(performance.now()>1500)hideToast();},{passive:true}));$("#dlgClose").onclick=()=>$("#dlg").close();
 const HEAD={1:"Almost all empty: sunlight needs hours to reach the outer planets.",2:"Our Sun is one ordinary star. The next is 4.2 light-years away.",3:"We live inside this disc and have never seen it from outside.",
@@ -1191,7 +1214,7 @@ function step(now){const dt=Math.max(0,Math.min(.1,(now-last)/1000));last=now;
     if(now-lastLive>500){lastLive=now;updateLive();}
   }else{const L=deep[level];L.root.position.copy(t3(V.mul(focus,-1)));if(L.tick)L.tick();renderer.render(L.scene,camera);
     $("#ruler").hidden=false;const ly=len*L.unitLy;$("#rulerT").textContent=fmtLy(ly)+(level===6&&innerWidth>420?" (today)":"");$("#ruler").title=(level===6?"Distance today. ":"")+"Light crosses this bar in "+fmtYears(ly);}
-  railProgress();placeLabels();compassTick();if(thumbWant)thumbGrab();}
+  railProgress();placeLabels();compassTick();if(thumbWant)thumbGrab();if(picWant)picGrab();}
 
 /* =====================  LEVELS 2 to 6  (galactic coordinates: x to the galactic centre, z to the north galactic pole)  ===================== */
 const LY_PER_AU=1/63241.077, PC_LY=3.26156, deep={};
@@ -2171,7 +2194,7 @@ $("#capShow").onclick=showMe;
 /* the Play popover */
 function renderPlay(){const fd=store.found||[],w=$("#finds");w.innerHTML="";
   FIND.forEach((M,i)=>{const b=document.createElement("button"),f=fd.includes(M.k);b.className="pl";b.innerHTML='<span aria-hidden="true">'+(f?"✓":"○")+'</span> '+M.label+(f?'<span class="vh">, found</span>':'');b.onclick=()=>playStart("find:"+i);w.appendChild(b);});
-  $("#findReset").hidden=!fd.length;$("#age").value=store.age??"";$("#bBday").disabled=store.age==null;$("#linkOut").hidden=true;}
+  $("#findReset").hidden=!fd.length;$("#age").value=store.age??"";$("#bBday").disabled=store.age==null;}
 $("#bPlay").onclick=()=>togglePop("pPlay");
 document.querySelectorAll("#pPlay [data-play]").forEach(b=>b.onclick=()=>playStart(b.dataset.play));
 $("#age").oninput=e=>{const v=e.target.value.trim(),n=Math.round(+v);if(v===""||!isFinite(n)||n<0||n>3000)delete store.age;else store.age=n;save();
@@ -2190,15 +2213,15 @@ function viewQ(){const q=new URLSearchParams();q.set("l",level);const o=level===
   if(!cardOpen)q.set("card","0");else if(moreOpen)q.set("more","1");return q;}
 function linkHere(){return location.origin+location.pathname+"#"+viewQ();}
 function setVenusAlt(on){const b=byId.venus;if(!b||!!on===venusAlt)return;venusAlt=!!on;b.mesh.material.map=tex(venusAlt?b.alt:b.tex);b.mesh.material.needsUpdate=true;}
-function applyHash(){const q=new URLSearchParams(location.hash.slice(1)),pl=q.get("play");
+function applyHash(q){q=q||new URLSearchParams(location.hash.slice(1));const pl=q.get("play");
   retPill(q.get("ret"));
-  if(pl==="bday"){togglePop("pPlay",true);setTimeout(()=>$("#age").focus(),60);return;}   // the age itself never travels in a link
-  if(pl&&(ACT[pl]||/^find:\d$/.test(pl)))return playStart(pl);
-  applyView(q);}
+  if(pl==="bday"){togglePop("pPlay",true);setTimeout(()=>$("#age").focus(),60);return[];}   // the age itself never travels in a link
+  if(pl&&(ACT[pl]||/^find:\d$/.test(pl))){playStart(pl);return[];}
+  try{return applyView(q);}catch(e){console.warn(e);return["part of the view"];}}
 /* restore a view. Links at load: what a link leaves out stays as it is. full (bookmarks): what is left out goes back to its default, and the trip is flown.
    Returns the parts that could not be restored, in words; never throws on odd input. */
-function applyView(q,full){const miss=[],l=+q.get("l")||1,o=q.get("o"),t=Date.parse((q.get("t")||"")+"Z"),smooth=!!full;
-  if(l===1){if(level!==1)goLevel(1,"jump");if(isFinite(t)){simMs=t;compute(simMs);buildOrbits();}
+function applyView(q,full){const miss=[],lq=q.get("l"),l=lq===null?1:/^[1-6]$/.test(lq)?+lq:(miss.push("the level “"+lq.slice(0,20)+"”"),level),o=q.get("o"),t=Date.parse((q.get("t")||"")+"Z"),smooth=!!full;
+  if(l===1){if(level!==1)goLevel(1,"jump");if(isFinite(t)){simMs=t;compute(simMs);buildOrbits();}else if(q.get("t"))miss.push("the date");
     const s=q.get("s");if(s==="e"&&!compressed||s==="t"&&compressed)setCompressed(s==="e");
     const r=q.get("run");if(r==="0"){paused=true;setRate();}else if(r!==null){const k=RATES.indexOf(+r);if(k>=0){rateIdx=k;paused=false;setRate();}}
     const b=o&&byId[o];if(b&&KIND[b.kind])select(o);else{if(o)miss.push("the object “"+o+"”");if(full)select("sun");}
@@ -2239,7 +2262,6 @@ function retPill(r){if(!r||!/^[a-z0-9-]{1,80}(\.f\d{1,2})?$/.test(r))return;cons
   /* lessons and meditations open the explorer in a new tab: Back closes this tab and returns to the page (falls back to a link) */
   a.querySelector("a").onclick=e=>{if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||history.length>1)return;e.preventDefault();const h=e.currentTarget.href;window.close();setTimeout(()=>{location.href=h;},250);};
   document.body.appendChild(a);document.body.classList.add("ret");}
-$("#bLink").onclick=()=>{const u=linkHere();(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{toast("Link copied");say("Link copied");},()=>{const i=$("#linkOut");i.value=u;i.hidden=false;i.select();});};
 /* ---------- bookmarks: saved views (localStorage "cosmos.bookmarks.v1"; never sent anywhere) ---------- */
 const BM_KEY="cosmos.bookmarks.v1",BM_VER=1,BM_MAX=500,BM_Q=/^(l|o|t|s|run|cmp|alt|v|lab|d|el|az|card|more|h0|z|side)$/,MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const dShort=ms=>{const d=new Date(ms);return d.getUTCDate()+" "+MON[d.getUTCMonth()]+" "+d.getUTCFullYear();};
@@ -2310,7 +2332,7 @@ function bmRender(focusId,focusSel){const ul=$("#bmList");ul.textContent="";bmEd
     btn("✎ Rename","Rename",()=>bmStartRename(b.id),"bmRen");btn(b.note?"Edit note":"Add note",b.note?"Edit the note on":"Add a note to",()=>bmStartNote(b.id),"bmNoteB");
     if(lv===1)btn("Open at today's date","Open at today's date:",()=>bmOpen(b.id,true));
     btn("↑","Move up:",()=>bmMove(b.id,-1),"bmUp").disabled=BM.list[0]===b;btn("↓","Move down:",()=>bmMove(b.id,1),"bmDn").disabled=BM.list[BM.list.length-1]===b;
-    btn("Copy link","Copy a link to",()=>bmLink(b));btn("Delete","Delete",()=>{const nx=li.nextElementSibling||li.previousElementSibling;bmDelete(b.id);bmStatus("Deleted “"+b.name+"”.",true);bmRender(nx&&nx.dataset.id);},"bmDel");
+    btn("Share","Share",()=>shareOpen(new URLSearchParams(b.q),b.name),"bmShare");btn("Delete","Delete",()=>{const nx=li.nextElementSibling||li.previousElementSibling;bmDelete(b.id);bmStatus("Deleted “"+b.name+"”.",true);bmRender(nx&&nx.dataset.id);},"bmDel");
     li.append(im,main,act);ul.append(li);
     /* one click opens, a double-click renames and never opens: the open waits out the double-click time */
     nb.onclick=e=>{if(nb.dataset.lp){delete nb.dataset.lp;return;}if(e.detail===0)return bmOpen(b.id);if(e.detail>1)return;clearTimeout(bmClick);bmClick=setTimeout(()=>bmOpen(b.id),400);};
@@ -2320,8 +2342,6 @@ function bmRender(focusId,focusSel){const ul=$("#bmList");ul.textContent="";bmEd
     li.onkeydown=e=>{if(e.key==="F2"&&!bmEdit){e.preventDefault();bmStartRename(b.id);}};}
   if(focusId){const li=ul.querySelector('[data-id="'+focusId+'"]');const x=li&&li.querySelector(focusSel||".bmName");if(x&&!x.disabled)x.focus();else if(li)li.querySelector(".bmName").focus();}}
 function bmMove(id,k){const i=BM.list.findIndex(x=>x.id===id),j=i+k;if(i<0||j<0||j>=BM.list.length)return;[BM.list[i],BM.list[j]]=[BM.list[j],BM.list[i]];bmWrite();bmRender(id,k<0?".bmUp":".bmDn");say("Moved "+(k<0?"up":"down"));}
-function bmLink(b){const u=location.origin+location.pathname+"#"+b.q;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{bmStatus("Link to “"+b.name+"” copied.");},()=>{
-  const s=$("#bmStat"),i=document.createElement("input");i.readOnly=true;i.value=u;i.setAttribute("aria-label","Link to "+b.name);s.textContent="Copy this link: ";s.append(i);i.select();});}
 function bmStartRename(id){const li=$("#bmList").querySelector('[data-id="'+id+'"]'),b=BM.list.find(x=>x.id===id);if(!li||!b||bmEdit)return;
   const nb=li.querySelector(".bmName"),inp=document.createElement("input");inp.className="bmIn";inp.value=b.name;inp.maxLength=120;inp.setAttribute("aria-label","New name for “"+b.name+"”. Enter saves, Escape cancels");
   bmEdit={id,inp};nb.replaceWith(inp);inp.focus();inp.select();let done=false;
@@ -2339,6 +2359,75 @@ function bmPanel(){closePops();bmStatus("");const w=$("#bmWarn");w.textContent=b
 $("#bmDlg").addEventListener("cancel",e=>{if(bmEdit)e.preventDefault();});   // Escape while renaming cancels the rename, not the panel
 $("#bmClose").onclick=()=>$("#bmDlg").close();$("#bmSaveP").onclick=()=>bmSave();
 $("#bSaveV").onclick=()=>{closePops();bmSave();};$("#bBm").onclick=bmPanel;bmCount();
+/* ---------- sharing: one link for a view (the same viewQ/applyView as bookmarks), the share panel, the picture ---------- */
+/* objects with their own share page (share/<slug>.html, with a preview picture): written by tools/build_share.py */
+const SHARE_PAGES=/*share:begin*/{"1:apollo11":"apollo-11-lander-eagle","1:ariel":"ariel","1:arrokoth":"arrokoth","1:bennu":"bennu","1:callisto":"callisto","1:ceres":"ceres","1:charon":"charon","1:comet67p":"67p-churyumov-gerasimenko","1:deimos":"deimos","1:didymos":"didymos","1:dimorphos":"dimorphos","1:dione":"dione","1:earth":"earth","1:enceladus":"enceladus","1:eris":"eris","1:eros":"eros","1:europa":"europa","1:europaclipper":"europa-clipper","1:ganymede":"ganymede","1:gaspra":"gaspra","1:gonggong":"gonggong","1:halley":"1p-halley","1:hartley2":"103p-hartley-2","1:haumea":"haumea","1:hubble":"hubble-space-telescope","1:iapetus":"iapetus","1:ida":"ida","1:io":"io","1:iss":"international-space-station","1:itokawa":"itokawa","1:juice":"juice","1:juno":"juno","1:jupiter":"jupiter","1:jwst":"james-webb-space-telescope","1:kleopatra":"kleopatra","1:lucy":"lucy","1:lutetia":"lutetia","1:makemake":"makemake","1:mars":"mars","1:mercury":"mercury","1:mimas":"mimas","1:miranda":"miranda","1:moon":"moon","1:neptune":"neptune","1:newhorizons":"new-horizons","1:oberon":"oberon","1:orcus":"orcus","1:parker":"parker-solar-probe","1:phobos":"phobos","1:pioneer10":"pioneer-10","1:pioneer11":"pioneer-11","1:pluto":"pluto","1:proteus":"proteus","1:psyche":"psyche","1:psychecraft":"psyche-spacecraft","1:quaoar":"quaoar","1:rhea":"rhea","1:ryugu":"ryugu","1:saturn":"saturn","1:sedna":"sedna","1:steins":"teins","1:sun":"sun","1:tempel1":"9p-tempel-1","1:tethys":"tethys","1:titan":"titan","1:titania":"titania","1:toutatis":"toutatis","1:triton":"triton","1:umbriel":"umbriel","1:uranus":"uranus","1:venus":"venus","1:vesta":"vesta","1:voyager1":"voyager-1","1:voyager2":"voyager-2","1:wild2":"81p-wild-2","2:":"nearby-stars","2:51 Eridani b (Webb)":"51-eridani-b-webb","2:51 Pegasi":"51-pegasi","2:55 Cnc":"55-cnc","2:61 Cyg":"61-cyg","2:70 Ophiuchi":"70-ophiuchi","2:AF Leporis b":"af-leporis-b","2:Achernar":"achernar","2:Acrux":"acrux","2:Adhara":"adhara","2:Albireo":"albireo","2:Alcyone":"alcyone","2:Aldebaran":"aldebaran","2:Algol":"algol","2:Alnilam":"alnilam","2:Alpha Centauri A":"alpha-centauri-a","2:Alpha Centauri B":"alpha-centauri-b","2:Altair":"altair","2:Andromeda":"andromeda","2:Antares":"antares","2:Aquarius":"aquarius","2:Aquila":"aquila","2:Ara":"ara","2:Arcturus":"arcturus","2:Argo Navis":"argo-navis","2:Aries":"aries","2:Asterope":"asterope","2:Auriga":"auriga","2:Barnard's Star":"barnards-star","2:Beta Pictoris b and disc":"beta-pictoris-b-and-disc","2:Betelgeuse":"betelgeuse","2:Big Dipper":"big-dipper","2:Bootes":"bootes","2:Cancer":"cancer","2:Canis Major":"canis-major","2:Canis Minor":"canis-minor","2:Canopus":"canopus","2:Capella":"capella","2:Capricornus":"capricornus","2:Cassiopeia":"cassiopeia","2:Castor":"castor","2:Celaeno":"celaeno","2:Centaurus":"centaurus","2:Cepheus":"cepheus","2:Cetus":"cetus","2:Corona Australis":"corona-australis","2:Corona Borealis":"corona-borealis","2:Corvus":"corvus","2:Crater":"crater","2:Crux":"crux","2:Cygnus":"cygnus","2:Cygnus Loop":"cygnus-loop","2:Delphinus":"delphinus","2:Deneb":"deneb","2:Draco":"draco","2:Dubhe":"dubhe","2:Electra":"electra","2:Epsilon Eridani":"epsilon-eridani","2:Equuleus":"equuleus","2:Eridanus":"eridanus","2:Fomalhaut":"fomalhaut","2:Fomalhaut dust belts (Webb)":"fomalhaut-dust-belts-webb","2:Gacrux":"gacrux","2:Gemini":"gemini","2:Great Square of Pegasus":"great-square-of-pegasus","2:HD 209458":"hd-209458","2:HR 8799":"hr-8799","2:HR 8799 planets (Webb)":"hr-8799-planets-webb","2:Hadar":"hadar","2:Helix Nebula (NGC 7293)":"helix-nebula-ngc-7293","2:Hercules":"hercules","2:Horsehead Nebula (Barnard 33)":"horsehead-nebula-barnard-33","2:Hyades":"hyades","2:Hydra":"hydra","2:K2-18":"k2-18","2:Kepler-16":"kepler-16","2:Kepler-186":"kepler-186","2:Kepler-22":"kepler-22","2:Kepler-452":"kepler-452","2:Kepler-90":"kepler-90","2:Leo":"leo","2:Lepus":"lepus","2:Libra":"libra","2:Lupus":"lupus","2:Lyra":"lyra","2:Maia":"maia","2:Merope":"merope","2:Mimosa":"mimosa","2:Mira":"mira","2:Mizar":"mizar","2:Northern Cross":"northern-cross","2:Ophiuchus":"ophiuchus","2:Orion":"orion","2:Orion Nebula (M42)":"orion-nebula-m42","2:Orion's Belt":"orions-belt","2:PDS 70":"pds-70","2:PDS 70 b, a forming planet":"pds-70-b-a-forming-planet","2:PSR B1257+12":"psr-b1257-12","2:Pegasus":"pegasus","2:Perseus":"perseus","2:Pisces":"pisces","2:Piscis Austrinus":"piscis-austrinus","2:Pleiades (M45)":"pleiades-m45","2:Pleione":"pleione","2:Polaris":"polaris","2:Pollux":"pollux","2:Procyon":"procyon","2:Proxima Centauri":"proxima-centauri","2:R Doradus":"r-doradus","2:Radcliffe Wave":"radcliffe-wave","2:Regulus":"regulus","2:Rho Ophiuchi cloud core":"rho-ophiuchi-cloud-core","2:Rigel":"rigel","2:Ring Nebula (M57)":"ring-nebula-m57","2:Sagitta":"sagitta","2:Sagittarius":"sagittarius","2:Scorpius":"scorpius","2:Serpens":"serpens","2:Shaula":"shaula","2:Sickle":"sickle","2:Sirius":"sirius","2:Southern Cross":"southern-cross","2:Southern Ring Nebula (NGC 3132)":"southern-ring-nebula-ngc-3132","2:Spica":"spica","2:Summer Triangle":"summer-triangle","2:TOI-700":"toi-700","2:TRAPPIST-1":"trappist-1","2:Tau Ceti":"tau-ceti","2:Taurus":"taurus","2:Taygeta":"taygeta","2:Teapot":"teapot","2:Teegarden's Star":"teegardens-star","2:Thuban":"thuban","2:Triangulum":"triangulum","2:Ursa Major":"ursa-major","2:Ursa Minor":"ursa-minor","2:Vega":"vega","2:Vela supernova remnant (part)":"vela-supernova-remnant-part","2:Virgo":"virgo","2:W Hydrae":"w-hydrae","2:WASP-39":"wasp-39","2:Winter Hexagon":"winter-hexagon","2:Wolf 359":"wolf-359","2:Zodiac":"zodiac","2:bet Pic":"bet-pic","2:pi1 Gruis":"pi1-gruis","2:xi Ursae Majoris":"xi-ursae-majoris","2:zeta Herculis":"zeta-herculis","3:":"milky-way","3:47 Tucanae":"47-tucanae","3:Bubble Nebula (NGC 7635)":"bubble-nebula-ngc-7635","3:Butterfly Nebula (NGC 6302)":"butterfly-nebula-ngc-6302","3:Carina Nebula":"carina-nebula","3:Cassiopeia A":"cassiopeia-a","3:Cat's Eye Nebula (NGC 6543)":"cats-eye-nebula-ngc-6543","3:Cat's Paw Nebula (NGC 6334)":"cats-paw-nebula-ngc-6334","3:Cosmic Cliffs (NGC 3324)":"cosmic-cliffs-ngc-3324","3:Crab Nebula":"crab-nebula","3:Crab Nebula (photo)":"crab-nebula-photo","3:Eagle Nebula (M16)":"eagle-nebula-m16","3:Eta Carinae":"eta-carinae","3:G292.0+1.8":"g292-0-1-8","3:Hercules Cluster (M13)":"hercules-cluster-m13","3:Jewel Box (NGC 4755)":"jewel-box-ngc-4755","3:Lagoon Nebula (M8)":"lagoon-nebula-m8","3:Large Magellanic Cloud":"large-magellanic-cloud","3:M13, the Hercules cluster":"m13-the-hercules-cluster","3:M4":"m4","3:NGC 6397":"ngc-6397","3:Omega Centauri":"omega-centauri","3:Omega Nebula (M17)":"omega-nebula-m17","3:Pillars of Creation (Eagle Nebula)":"pillars-of-creation-eagle-nebula","3:Pillars of Creation (photo)":"pillars-of-creation-photo","3:Prawn Nebula (IC 4628)":"prawn-nebula-ic-4628","3:Rosette Nebula (NGC 2237)":"rosette-nebula-ngc-2237","3:Sagittarius A* (the centre)":"sagittarius-a-star-the-centre","3:Sagittarius A* black hole (EHT)":"sagittarius-a-star-black-hole-eht","3:Sagittarius dwarf galaxy":"sagittarius-dwarf-galaxy","3:Small Magellanic Cloud":"small-magellanic-cloud","3:Tarantula Nebula (30 Doradus)":"tarantula-nebula-30-doradus","3:Thor's Helmet (NGC 2359)":"thors-helmet-ngc-2359","3:Trifid Nebula (M20)":"trifid-nebula-m20","3:Westerlund 2":"westerlund-2","4:":"local-group","4:Andromeda (M31)":"andromeda-m31","4:Bode's Galaxy (M81)":"bodes-galaxy-m81","4:Cigar Galaxy (M82)":"cigar-galaxy-m82","4:IC 10":"ic-10","4:IC 342":"ic-342","4:NGC 2403":"ngc-2403","4:NGC 300":"ngc-300","4:NGC 4945":"ngc-4945","4:NGC 55":"ngc-55","4:Triangulum (M33)":"triangulum-m33","5:":"local-universe","5:Antennae Galaxies (NGC 4038/4039)":"antennae-galaxies-ngc-4038-4039","5:Antlia cluster":"antlia-cluster","5:Black Eye Galaxy (M64)":"black-eye-galaxy-m64","5:Centaurus A (NGC 5128)":"centaurus-a-ngc-5128","5:Centaurus A group":"centaurus-a-group","5:Centaurus cluster":"centaurus-cluster","5:Coma cluster":"coma-cluster","5:Einstein ring in NGC 6505":"einstein-ring-in-ngc-6505","5:Fireworks Galaxy (NGC 6946)":"fireworks-galaxy-ngc-6946","5:Fornax cluster":"fornax-cluster","5:Great Barred Spiral Galaxy (NGC 1365)":"great-barred-spiral-galaxy-ngc-1365","5:Hercules cluster":"hercules-cluster","5:Ho'oleilana":"hooleilana","5:Hydra cluster":"hydra-cluster","5:Leo I group":"leo-i-group","5:Leo cluster (Abell 1367)":"leo-cluster-abell-1367","5:M106 (NGC 4258)":"m106-ngc-4258","5:M81 group":"m81-group","5:M87* black hole (EHT)":"m87-star-black-hole-eht","5:M94 (NGC 4736)":"m94-ngc-4736","5:Messier 77 (NGC 1068)":"messier-77-ngc-1068","5:NGC 1300":"ngc-1300","5:Needle Galaxy (NGC 4565)":"needle-galaxy-ngc-4565","5:Norma cluster":"norma-cluster","5:Ophiuchus cluster":"ophiuchus-cluster","5:Pavo–Indus":"pavo-indus","5:Perseus cluster":"perseus-cluster","5:Pinwheel Galaxy (M101)":"pinwheel-galaxy-m101","5:Pisces chain":"pisces-chain","5:Sculptor Galaxy (NGC 253)":"sculptor-galaxy-ngc-253","5:Sculptor group":"sculptor-group","5:Shapley supercluster":"shapley-supercluster","5:Sombrero Galaxy (M104)":"sombrero-galaxy-m104","5:Southern Pinwheel Galaxy (M83)":"southern-pinwheel-galaxy-m83","5:Stephan's Quintet":"stephans-quintet","5:Ursa Major cluster":"ursa-major-cluster","5:Virgo A (M87)":"virgo-a-m87","5:Virgo cluster":"virgo-cluster","5:Whale Galaxy (NGC 4631)":"whale-galaxy-ngc-4631","5:Whirlpool Galaxy (M51)":"whirlpool-galaxy-m51","6:":"observable-universe","6:3C 273":"3c-273","6:Abell 1689":"abell-1689","6:Abell 2744 (Pandora's Cluster)":"abell-2744-pandoras-cluster","6:Bullet Cluster":"bullet-cluster","6:Cosmic Horseshoe (LRG 3-757)":"cosmic-horseshoe-lrg-3-757","6:GHZ2":"ghz2","6:GN-z11":"gn-z11","6:Hercules–Corona Borealis Great Wall":"hercules-corona-borealis-great-wall","6:Hubble Ultra Deep Field":"hubble-ultra-deep-field","6:Hubble eXtreme Deep Field (XDF)":"hubble-extreme-deep-field-xdf","6:JADES deep field (GOODS-South)":"jades-deep-field-goods-south","6:JADES-GS-z14-0":"jades-gs-z14-0","6:MACS 0416 galaxy cluster":"macs-0416-galaxy-cluster","6:MoM-z14":"mom-z14","6:Quasar EUCL J1504+6252":"quasar-eucl-j1504-6252","6:Quasar EUCL J1729+6410":"quasar-eucl-j1729-6410","6:Quasar J0313−1806":"quasar-j0313-1806","6:SMACS 0723 (Webb's First Deep Field)":"smacs-0723-webbs-first-deep-field","6:Sloan Great Wall":"sloan-great-wall","6:UHZ1":"uhz1"}/*share:end*/;
+const SITE=location.origin+location.pathname.replace(/[^/]*$/,"");   // the app's folder, so share/ pages sit beside it
+const V_DEF={orb:1,con:0,zod:0,art:0,exo:0,arms:1,cmb:0};
+/* the short form: whatever a fresh page already has is left out (a link at load keeps what it leaves out) */
+function shareQ(q){q=new URLSearchParams(q||viewQ());
+  if(q.get("lab")==="0")q.delete("lab");if(q.get("run")==="1")q.delete("run");if(q.get("s")==="t")q.delete("s");if(q.get("h0")==="67.4")q.delete("h0");
+  const v=(q.get("v")||"").split(",").filter(k=>k&&(k[0]==="-")===!!V_DEF[k.replace(/^-/,"")]);if(v.length)q.set("v",v.join(","));else q.delete("v");
+  const n=(k,f)=>{const x=q.get(k);if(x!==null&&isFinite(+x))q.set(k,String(f(+x)));};n("d",x=>+x.toPrecision(4));n("el",x=>+x.toFixed(1));n("az",x=>+x.toFixed(1));
+  return q;}
+const qText=q=>[...q].map(([k,v])=>k+"="+encodeURIComponent(v).replace(/%3A/gi,":").replace(/%2C/gi,",").replace(/%20/g,"+")).join("&");
+function shareUrl(q){q=shareQ(q);const slug=SHARE_PAGES[q.get("l")+":"+(q.get("o")||"")];
+  if(slug){q.delete("l");q.delete("o");const r=qText(q);return SITE+"share/"+slug+"/"+(r?"?"+r:"");}
+  return SITE+"?"+qText(q);}
+function shareName(q){const l=/^[1-6]$/.test(q.get("l"))?+q.get("l"):level,o=q.get("o");if(l===1){const b=byId[o];return b?b.name:"The solar system";}
+  return o?(resolve(l+":"+o)||{name:o}).name.replace(" (you are here)",""):LNAME[l];}
+/* the panel (Neptic Fathers' pattern): the device's own share sheet gets the link only, so no app drops it; the picture is its own button */
+let shQ=null,shBlob=null,shFile="";
+function shareOpen(q,label){q=new URLSearchParams(q||viewQ());shQ=q;const cur=!label,nm=shareName(q),l=+q.get("l");
+  const when=l===1&&q.get("t")?dShort(Date.parse(q.get("t")+"Z")):"",what=label||(when?nm+", "+when:nm);
+  const u=shareUrl(q),title=nm+", seen in Cosmos explorer",text=(when?nm+" on "+when:nm)+", in a 3D explorer of space from the planets to the edge of the observable universe.";
+  closePops();$("#shWhat").textContent=what;$("#shUrl").value=u;$("#shStat").textContent="";
+  const sheet=typeof navigator.share==="function";$("#shSheet").hidden=!sheet;
+  $("#shSheet").onclick=()=>{navigator.share({title,text,url:u}).catch(e=>{if(e&&e.name!=="AbortError")shareStat("The share sheet did not open. Copy the link instead.",true);});};   // no await before share(): Safari needs the tap
+  $("#shApps").hidden=sheet&&!matchMedia("(pointer:fine)").matches;   // phones: the share sheet already reaches every app
+  const e=encodeURIComponent;$("#shFb").href="https://www.facebook.com/sharer/sharer.php?u="+e(u);$("#shWa").href="https://wa.me/?text="+e(text+" "+u);
+  $("#shTg").href="https://t.me/share/url?url="+e(u)+"&text="+e(text);$("#shX").href="https://x.com/intent/post?url="+e(u)+"&text="+e(title);$("#shMail").href="mailto:?subject="+e(title)+"&body="+e(text+"\n\n"+u);
+  const pb=$("#shPic");shBlob=null;pb.disabled=true;
+  if(cur){pb.hidden=false;pb.textContent="Save picture";$("#shPrep").textContent="Preparing the picture…";shFile="cosmos-"+(nm.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"view")+".jpg";
+    sharePic(what).then(b=>{if(shQ!==q)return;shBlob=b;$("#shPrep").textContent=b?"":"The picture could not be made on this device.";
+      if(b){pb.disabled=false;const f=new File([b],shFile,{type:"image/jpeg"});pb.textContent=navigator.canShare&&navigator.canShare({files:[f]})?"Share picture…":"Save picture";}});}
+  else{pb.hidden=true;$("#shPrep").textContent="To share a picture of this bookmark, open it first.";}
+  if(!$("#shDlg").open)$("#shDlg").showModal();$("#shCopy").focus();}
+function shareStat(t,sel){const s=$("#shStat");s.textContent="";setTimeout(()=>{s.textContent=t;},30);say(t);if(sel){const i=$("#shUrl");i.focus();i.select();}}
+function copyLink(u){const fall=()=>{const i=$("#shUrl");i.focus();i.select();let ok=false;try{ok=document.execCommand("copy");}catch(e){}return ok;};
+  return(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(u).then(()=>true,fall):Promise.resolve(fall()));}
+$("#shCopy").onclick=()=>{const b=$("#shCopy");copyLink($("#shUrl").value).then(ok=>{
+  if(!ok)return shareStat("This browser would not copy. The link is selected: press "+(/Mac|iP/.test(navigator.platform)?"⌘":"Ctrl")+"+C to copy it.",true);
+  shareStat("Link copied.");b.textContent="Copied ✓";clearTimeout(b._t);b._t=setTimeout(()=>{b.textContent="Copy link";},2000);});};
+$("#shUrl").onfocus=e=>e.target.select();
+$("#shPic").onclick=()=>{if(!shBlob)return;const f=new File([shBlob],shFile,{type:"image/jpeg"});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(e=>{if(e&&e.name!=="AbortError")shareStat("The share sheet did not open, so the picture was saved instead.");if(e&&e.name!=="AbortError")picSave(f);});}
+  else{picSave(f);shareStat("Picture saved to your downloads.");}};
+function picSave(f){const u=URL.createObjectURL(f),a=document.createElement("a");a.href=u;a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);}
+$("#shClose").onclick=()=>$("#shDlg").close();$("#shDlg").addEventListener("close",()=>{shQ=null;shBlob=null;});
+$("#bShare").onclick=()=>shareOpen();$("#bLink").onclick=()=>shareOpen();
+/* the picture: the frame as drawn (copied right after drawing, like bookmark thumbnails), at most 2048 px wide, with a caption strip */
+let picWant=null;
+function picGrab(){const cb=picWant;picWant=null;let c=null;
+  try{const W=canvas.width,H=canvas.height,k=Math.min(1,2048/W),w=Math.round(W*k),h=Math.round(H*k),cap=Math.max(36,Math.round(w/40));
+    c=document.createElement("canvas");c.width=w;c.height=h+cap;const g=c.getContext("2d");g.drawImage(canvas,0,0,w,h);
+    g.fillStyle="#0b0d17";g.fillRect(0,h,w,cap);g.fillStyle="#e8e9f0";g.font="500 "+Math.round(cap*.42)+"px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif";g.textBaseline="middle";
+    g.textAlign="left";g.fillText(cb.what,cap*.4,h+cap/2,w*.6);g.fillStyle="#9aa0b8";g.textAlign="right";g.fillText(SITE.replace(/^https?:\/\//,"").replace(/\/$/,""),w-cap*.4,h+cap/2,w*.38);}catch(e){c=null;}
+  if(!c)return cb.done(null);try{c.toBlob(b=>cb.done(b),"image/jpeg",.9);}catch(e){cb.done(null);}}
+const sharePic=what=>new Promise(r=>{let done=false;const f={what,done:b=>{if(!done){done=true;r(b);}}};picWant=f;setTimeout(()=>{if(picWant===f)picWant=null;f.done(null);},3000);});
+function shareOpenUrl(u){let x;try{x=new URL(String(u),location.href);}catch(e){return["the link"];}
+  const q=new URLSearchParams(x.hash.length>1?x.hash.slice(1):x.search),m=x.pathname.match(/\/share\/([a-z0-9-]{1,80})\/?(index\.html)?$/);
+  if(m){const k=Object.keys(SHARE_PAGES).find(k=>SHARE_PAGES[k]===m[1]);if(!k)return["the page “"+m[1]+"”"];const[l,o]=k.split(/:(.*)/);q.set("l",l);if(o)q.set("o",o);else q.delete("o");}
+  if(!q.has("l"))return["the view"];try{return applyView(q,true);}catch(e){console.warn(e);return["part of the view"];}}
+/* arriving from a shared link: the scene first, with one quiet line */
+function sharedPill(q,miss){const l=/^[1-6]$/.test(q.get("l"))?+q.get("l"):level,nm=shareName(q),t=q.get("t"),when=l===1&&t&&isFinite(Date.parse(t+"Z"))?", "+dShort(Date.parse(t+"Z")):"";
+  const touch=matchMedia("(pointer:coarse)").matches,p=$("#shPill");
+  $("#shPillT").textContent="Shared view: "+nm+when+(miss&&miss.length?" (could not find "+miss.join(" or ")+")":"")+". Explore from here: "+(touch?"drag to turn, pinch to zoom.":"drag to turn, scroll to zoom.");
+  $("#shToday").hidden=l!==1;p.hidden=false;say($("#shPillT").textContent);
+  const hide=()=>{p.hidden=true;removeEventListener("pointerdown",away,true);removeEventListener("wheel",away,true);};$("#toast").classList.add("off");
+  const away=e=>{if(!p.contains(e.target))setTimeout(hide,4000);};
+  setTimeout(()=>{addEventListener("pointerdown",away,true);addEventListener("wheel",away,{capture:true,passive:true});},800);setTimeout(hide,30000);
+  $("#shPillX").onclick=hide;$("#shToday").onclick=()=>{simMs=Date.now();compute(simMs);buildOrbits();if(cardOpen)renderCard();hide();const m="Now showing today's date.";toast(m);say(m);};}
 /* go to a date */
 $("#date").onclick=()=>{const i=$("#dateIn");i.value=new Date(simMs).toISOString().slice(0,10);try{i.showPicker();}catch(e){i.classList.remove("vh");i.tabIndex=0;i.focus();}};
 $("#dateIn").onchange=e=>{const v=e.target.value;if(!v)return;const[y,m,d]=v.split("-").map(Number);simMs=Date.UTC(y,m-1,d,12);compute(simMs);buildOrbits();say("Date set to "+DF.format(new Date(simMs))+" UTC");};
@@ -2361,9 +2450,10 @@ railSync();setRate();renderCard();loadMsg();
 // first visit: how to move, for this kind of device (also in the Sources dialog); later visits get the short line
 {const touch=matchMedia("(pointer:coarse)").matches,how=touch?"Drag to turn · pinch to zoom in, all the way down to Earth · two fingers to move · the compass brings you back":"Drag to turn · scroll to zoom in, all the way down to Earth · Shift-drag to move · the compass or Home brings you back";
  if(!store.howto){store.howto=1;save();toast(how);say(how);}else toast(touch?"Drag to turn · pinch to zoom in, all the way down to Earth":"Drag to turn · scroll to zoom in, all the way down to Earth");}document.documentElement.lang="en";
-if(location.hash.length>1){const q=new URLSearchParams(location.hash.slice(1));(+q.get("l")>1)?ready.then(applyHash):applyHash();}
+{const H=location.hash.length>1?new URLSearchParams(location.hash.slice(1)):null,S=new URLSearchParams(location.search),Q=H||(S.has("l")||S.has("play")?S:null);
+ if(Q){const go=()=>{const miss=applyHash(Q);if(!H&&!Q.has("play"))sharedPill(Q,miss);};(+Q.get("l")>1)?ready.then(go):go();}}
 window.__cosmos={get bin(){const o=bodyOn;if(!o||!o.bin)return null;const g=o.bin.ln.geometry;g.computeBoundingSphere();return{c:g.boundingSphere.center.toArray(),r:g.boundingSphere.radius,star:t3(o.p).toArray(),cmp:o.bin.m.position.toArray(),sys:o.sys.sys,dist:camera.position.distanceTo(o.bodyMesh.getWorldPosition(new THREE.Vector3()))};},get shapes5(){return{loaded:!!SHP,drawn:L5.gm?L5.gm.size:0,cap:SHAPE_CAP};},get gl(){const i=renderer.info;return{calls:i.render.calls,tris:i.render.triangles,points:i.render.points,lines:i.render.lines,tex:i.memory.textures,geo:i.memory.geometries};},B,byId,compute,select,goLevel,deep,deepSelect,cosmo,get level(){return level;},zoom,get state(){return{simMs,dist,compressed,rateIdx,paused,sel:sel&&(sel.id||sel.name),cardOpen};},set time(ms){simMs=ms;},
-  ready,birthday,resolve,play:playStart,exit:playExit,next:()=>$("#capNext").click(),answer:j=>choose(j),hash:linkHere,moonNode,applyView,
+  ready,birthday,resolve,play:playStart,exit:playExit,next:()=>$("#capNext").click(),answer:j=>choose(j),hash:linkHere,moonNode,applyView,share:{link:q=>shareUrl(q),q:q=>qText(shareQ(q)),open:shareOpenUrl,panel:q=>shareOpen(q),pic:()=>sharePic("test").then(b=>b&&{size:b.size,type:b.type}),pages:()=>SHARE_PAGES},
   marks:{save:bmSave,list:()=>BM.list.map(b=>({...b,thumb:b.thumb?b.thumb.length:0})),open:bmOpen,rename:bmRename,remove:bmDelete,undo:bmUndo,panel:bmPanel,suggest:bmSuggest,view:()=>viewQ().toString(),get msg(){return bmMsg;}},
   tour:async n=>{if(!P.on||P.key!=="tour")playStart("tour");await show(n);},
   get playState(){return{on:P.on,kind:P.kind,i:P.i,n:P.seq?P.seq.length:0,cap:$("#capT").textContent,ask:P.ask&&{opts:P.ask.opts,ok:P.ask.ok,done:P.ask.done},found:store.found||[]};},

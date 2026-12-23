@@ -219,3 +219,12 @@ Not built yet (by the user's choice):
 - Item 6 (search and filter in the panel); item 7 (Export and import between devices, with the panel line "Use Export to copy them to another device"); item 8 (bookmarks from course lessons).
 - Settings links still cannot restore: a move off the object (`panOff`), level 6 "See the observable universe from here" (`L6.obs`), the second picture of the EHT black holes and PDS 70, and a zone framed with `z=` (a bookmark of a zone view reopens the level home at the same camera).
 
+
+## Sharing (2026-12-22)
+Built (the user's brief, in Neptic Fathers' pattern): ↗ Share in the top bar (also Play → Share and each bookmark row) opens a small panel: Share… (the device's sheet, link only), Copy link, Save picture (the current frame with a caption strip, shared as a file or downloaded), and on computers plain links to Facebook, WhatsApp, Telegram, X and Email. Shared links put the view after `?` and leave out defaults; the app reads `?` and `#` (old links unchanged). Opening one shows "Shared view: …" with how to move, Today's date on level 1, and what could not be restored. 332 static share pages (17.7 MB) (`share/<slug>/`, `tools/build_share.py`) give each notable object and each level opening its own preview card, rendered from the app; index.html has a site-wide card. No og:url anywhere, so a post keeps the view.
+
+Limits and ideas:
+- A preview picture of the sender's exact camera is impossible on a static site: the card shows the object, the link restores the view, Save picture posts the exact view.
+- Objects without a page (most level-2 stars, level-4 dwarf galaxies, zones) share the plain app link and the site-wide card. A small "which share pages" list in the build tool decides; add names to `FAMOUS` there.
+- Whatever links cannot restore (see Bookmarks above: `panOff`, `L6.obs`, second pictures, zones) cannot be shared either.
+- The Sharing Debugger caches cards; after `build_share.py` reports changed pages, press Scrape Again on each.
