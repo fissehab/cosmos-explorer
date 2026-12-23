@@ -20,13 +20,13 @@ old card until Facebook looks again (about a month); the Debugger link printed f
 
 Needs Python Playwright (Chromium) and Pillow. Pictures use only imagery already credited in CREDITS.md.
 """
-import argparse, asyncio, hashlib, html, io, json, os, re, shutil, sys
+import argparse, unicodedata, asyncio, hashlib, html, io, json, os, re, shutil, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "share")
 SITE = "https://fissehab.github.io/cosmos-explorer/"
 W, H = 1200, 630
-HIDE = ("#tools,#rail,#brand,#foot,#time,#toast,#cap,#card,#retPill,#railPill,#load,#shPill,#zoomer,#pad,"
+HIDE = ("#tools,#rail,#brand,#foot,#time,#toast,#cap,#card,#retPill,#railPill,#load,#shPill,#zoomer,#pad,#hello,#fail,#skip,"
         ".pop,dialog,#capWrap{visibility:hidden!important}")
 
 LEVELS = {  # level openings: slug, title, description, extra view parameters
@@ -54,7 +54,12 @@ COLLECT = r"""()=>{const c=__cosmos,out=[];const s=t=>String(t||"").replace(/\s+
   return out;}"""
 
 
+# addresses that were shared before a page got a better name: they keep working, as copies of the page they became
+ALIAS = {"teins": "steins", "hercules-cluster-m13": "m13-the-hercules-cluster"}
+
+
 def slugify(name):
+    name = "".join(c for c in unicodedata.normalize("NFKD", name) if not unicodedata.combining(c))   # Šteins: steins, not teins
     t = name.lower().replace("’", "").replace("'", "").replace("*", "-star").replace("–", "-").replace("−", "-")
     t = re.sub(r"[^a-z0-9]+", "-", t).strip("-")
     return t[:60].strip("-") or "view"
@@ -245,13 +250,20 @@ def main():
     # the site-wide card (index.html): the observable-universe opening, the view everyone lands on
     if "observable-universe" in pages:
         shutil.copyfile(os.path.join(OUT, "img", pages["observable-universe"]["img"]), os.path.join(OUT, "og-cosmos.jpg"))
+    for was, now in ALIAS.items():
+        if now in pages:
+            os.makedirs(os.path.join(OUT, was), exist_ok=True)
+            shutil.copyfile(os.path.join(OUT, now, "index.html"), os.path.join(OUT, was, "index.html"))
+    gone = [s for s in old if s not in pages and s not in ALIAS]
+    if gone:
+        raise SystemExit("These shared addresses would stop working. Add each to ALIAS with the page it became: " + ", ".join(gone))
     # stale pictures and pages go
     keep = {v["img"] for v in pages.values()}
     for f in os.listdir(os.path.join(OUT, "img")):
         if f not in keep:
             os.remove(os.path.join(OUT, "img", f))
     for f in os.listdir(OUT):
-        if os.path.isdir(os.path.join(OUT, f)) and f != "img" and f not in pages:
+        if os.path.isdir(os.path.join(OUT, f)) and f != "img" and f not in pages and f not in ALIAS:
             shutil.rmtree(os.path.join(OUT, f))
     json.dump({"site": a.site, "pages": pages}, open(man_p, "w"), indent=1, ensure_ascii=False)
     write_map([dict(v, slug=k) for k, v in pages.items()])

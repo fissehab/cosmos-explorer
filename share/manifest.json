@@ -11,8 +11,8 @@
    },
    "name": "The solar system",
    "desc": "The Sun, planets, moons and spacecraft at true scale, where they are today.",
-   "img": "solar-system-6e7cc91b.jpg",
-   "tags": "ccd0c7c38e22"
+   "img": "solar-system-72df7d8a.jpg",
+   "tags": "30449792ac4a"
   },
   "nearby-stars": {
    "key": "2:",
@@ -51,8 +51,8 @@
    },
    "name": "The local universe",
    "desc": "Galaxy clusters and superclusters out to about a billion light-years, from real galaxy surveys.",
-   "img": "local-universe-4dabb9a1.jpg",
-   "tags": "5f4158de3540"
+   "img": "local-universe-18954edb.jpg",
+   "tags": "d1fe0ae8bfa0"
   },
   "observable-universe": {
    "key": "6:",
@@ -105,8 +105,8 @@
    },
    "name": "Earth",
    "desc": "Planet, where it is today, at true scale. Many cloud-free satellite passes stitched together.",
-   "img": "earth-29826423.jpg",
-   "tags": "e414a9a052c1"
+   "img": "earth-9f9394fc.jpg",
+   "tags": "e8fc7b44db2c"
   },
   "moon": {
    "key": "1:moon",
@@ -116,8 +116,8 @@
    },
    "name": "Moon",
    "desc": "Moon of Earth, where it is today, at true scale. Mapped completely by the Lunar Reconnaissance Orbiter since 2009.",
-   "img": "moon-e00dcacc.jpg",
-   "tags": "ddffa7d29085"
+   "img": "moon-fc522318.jpg",
+   "tags": "30b0b2088093"
   },
   "mars": {
    "key": "1:mars",
@@ -625,7 +625,7 @@
    "img": "lutetia-8b13d912.jpg",
    "tags": "50e199f3e767"
   },
-  "teins": {
+  "steins": {
    "key": "1:steins",
    "q": {
     "l": "1",
@@ -633,8 +633,8 @@
    },
    "name": "Šteins",
    "desc": "Small body, where it is today, at true scale. ESA's Rosetta flew past on 5 September 2008, on its way to comet 67P.",
-   "img": "teins-c249dcb3.jpg",
-   "tags": "ff987fae164b"
+   "img": "steins-acb13ee2.jpg",
+   "tags": "b128cd9207e8"
   },
   "ida": {
    "key": "1:ida",
@@ -852,9 +852,9 @@
     "o": "hubble"
    },
    "name": "Hubble Space Telescope",
-   "desc": "Spacecraft, where it is today, at true scale. Launched in 1990, it circles Earth about 510 km up, once every 95 minutes.",
+   "desc": "Spacecraft, where it is today, at true scale. Launched in 1990, it circles Earth about 470 km up (December 2026), once every 94 minutes, and is slowly sinking.",
    "img": "hubble-space-telescope-b4947170.jpg",
-   "tags": "833b275cfa86"
+   "tags": "925d1a63d562"
   },
   "international-space-station": {
    "key": "1:iss",
@@ -2139,9 +2139,9 @@
     "o": "Pleiades (M45)"
    },
    "name": "Pleiades (M45)",
-   "desc": "Star cluster: stars born together, among the stars near the Sun, in 3D. The 0.9-metre telescope on Kitt Peak, Arizona, took this.",
+   "desc": "Star cluster: stars born together, among the stars near the Sun, in 3D. Its stars move through space together, so they were born together from one cloud.",
    "img": "pleiades-m45-251533f9.jpg",
-   "tags": "f51f4efb47ab"
+   "tags": "2c632c24a2f8"
   },
   "hyades": {
    "key": "2:Hyades",
@@ -2150,9 +2150,9 @@
     "o": "Hyades"
    },
    "name": "Hyades",
-   "desc": "Star cluster: stars born together, among the stars near the Sun, in 3D. This wide view was made from Digitized Sky Survey 2 photographs.",
+   "desc": "Star cluster: stars born together, among the stars near the Sun, in 3D. Its stars move through space together, so they were born together from one cloud.",
    "img": "hyades-796f42d9.jpg",
-   "tags": "b82714c267b2"
+   "tags": "9cf03cd1f5c8"
   },
   "zodiac": {
    "key": "2:Zodiac",
@@ -2579,9 +2579,9 @@
     "o": "47 Tucanae"
    },
    "name": "47 Tucanae",
-   "desc": "Globular cluster, in the Milky Way, in 3D. ESO's VISTA telescope took this in near-infrared light for its Magellanic Cloud survey.",
+   "desc": "Globular cluster, in the Milky Way, in 3D. A dense ball of very old stars, visible to the eye from the south.",
    "img": "47-tucanae-f7e8038a.jpg",
-   "tags": "677d49b28fa8"
+   "tags": "726e646c6b19"
   },
   "omega-centauri": {
    "key": "3:Omega Centauri",
@@ -2590,9 +2590,9 @@
     "o": "Omega Centauri"
    },
    "name": "Omega Centauri",
-   "desc": "Globular cluster, in the Milky Way, in 3D. ESO's 2.2-metre telescope at La Silla took this.",
+   "desc": "Globular cluster, in the Milky Way, in 3D. The largest globular cluster, about 10 million stars.",
    "img": "omega-centauri-64d1916a.jpg",
-   "tags": "1d847bd4ca8d"
+   "tags": "b6cd3bb0c08d"
   },
   "m4": {
    "key": "3:M4",
@@ -2601,9 +2601,9 @@
     "o": "M4"
    },
    "name": "M4",
-   "desc": "Globular cluster, in the Milky Way, in 3D. ESO's 2.2-metre telescope at La Silla took this with its Wide Field Imager.",
+   "desc": "Globular cluster, in the Milky Way, in 3D. One of the nearest globular clusters.",
    "img": "m4-171faf18.jpg",
-   "tags": "46d8ed0131a7"
+   "tags": "3d022058e352"
   },
   "m13-the-hercules-cluster": {
    "key": "3:M13, the Hercules cluster",
@@ -2613,8 +2613,8 @@
    },
    "name": "M13, the Hercules cluster",
    "desc": "Globular cluster, in the Milky Way, in 3D. In 1974 a radio message was beamed at it from Arecibo.",
-   "img": "m13-the-hercules-cluster-9d6a5316.jpg",
-   "tags": "2b2f3eb74f70"
+   "img": "m13-the-hercules-cluster-fa58f646.jpg",
+   "tags": "7f233e264781"
   },
   "large-magellanic-cloud": {
    "key": "3:Large Magellanic Cloud",
@@ -2858,17 +2858,6 @@
    "img": "jewel-box-ngc-4755-ba42b93c.jpg",
    "tags": "6c8ea91149c2"
   },
-  "hercules-cluster-m13": {
-   "key": "3:Hercules Cluster (M13)",
-   "q": {
-    "l": "3",
-    "o": "Hercules Cluster (M13)"
-   },
-   "name": "Hercules Cluster (M13)",
-   "desc": "Globular star cluster, in the Milky Way, in 3D. The 4-metre Mayall telescope on Kitt Peak, Arizona, took this.",
-   "img": "hercules-cluster-m13-41de0181.jpg",
-   "tags": "393378979e8a"
-  },
   "ngc-6397": {
    "key": "3:NGC 6397",
    "q": {
@@ -2887,9 +2876,9 @@
     "o": "Andromeda (M31)"
    },
    "name": "Andromeda (M31)",
-   "desc": "Spiral galaxy, the nearest large one, in the Local Group, in 3D. The most distant thing visible to the unaided eye.",
+   "desc": "Spiral galaxy, the nearest large one, in the Local Group, in 3D. The most distant thing most people can see without a telescope.",
    "img": "andromeda-m31-6f47efef.jpg",
-   "tags": "18f4fcccd786"
+   "tags": "41502cd2333b"
   },
   "triangulum-m33": {
    "key": "4:Triangulum (M33)",
@@ -2997,9 +2986,9 @@
     "o": "Virgo cluster"
    },
    "name": "Virgo cluster",
-   "desc": "Galaxy cluster, the nearest big one, in the local universe, in 3D. This is a wide survey picture, stitched from many shots by the Dark Energy Camera in Chile.",
+   "desc": "Galaxy cluster, the nearest big one, in the local universe, in 3D. About 1,300 galaxies.",
    "img": "virgo-cluster-ca9668f3.jpg",
-   "tags": "9cfa42a53563"
+   "tags": "b857e80cd5de"
   },
   "fornax-cluster": {
    "key": "5:Fornax cluster",
@@ -3129,9 +3118,9 @@
     "o": "Perseus cluster"
    },
    "name": "Perseus cluster",
-   "desc": "Galaxy cluster, in the local universe, in 3D. ESA's Euclid space telescope took this in 2023, in about five hours.",
+   "desc": "Galaxy cluster, in the local universe, in 3D. One of the most massive nearby clusters, glowing in X-rays.",
    "img": "perseus-cluster-1eeeaf33.jpg",
-   "tags": "1e72a5e8bee5"
+   "tags": "3806b3170d19"
   },
   "pisces-chain": {
    "key": "5:Pisces chain",
@@ -3162,9 +3151,9 @@
     "o": "Coma cluster"
    },
    "name": "Coma cluster",
-   "desc": "Galaxy cluster, in the local universe, in 3D. The Dark Energy Camera on a 4-metre telescope in Chile took this picture.",
+   "desc": "Galaxy cluster, in the local universe, in 3D. Over 1,000 bright galaxies.",
    "img": "coma-cluster-71ec72ad.jpg",
-   "tags": "b534effff0d0"
+   "tags": "8f7fec1cfd53"
   },
   "ophiuchus-cluster": {
    "key": "5:Ophiuchus cluster",
@@ -3536,9 +3525,9 @@
     "o": "Bullet Cluster"
    },
    "name": "Bullet Cluster",
-   "desc": "Colliding galaxy clusters, in the observable universe, in 3D. Two clusters that passed through each other.",
-   "img": "bullet-cluster-d123e555.jpg",
-   "tags": "b3d35b716250"
+   "desc": "Colliding galaxy clusters, in the observable universe, in 3D. Two galaxy clusters smashed right through each other, one of the most violent events known.",
+   "img": "bullet-cluster-94ea4003.jpg",
+   "tags": "fcb3da235327"
   },
   "3c-273": {
    "key": "6:3C 273",
