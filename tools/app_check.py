@@ -8,7 +8,7 @@
 
 COSMOS_BASE sets the address (default http://localhost:8000). Needs Python Playwright.
 Parts run side by side, each in its own browser: sky (planet positions against JPL Horizons), levels, search, play,
-marks (bookmarks), links (shared links there and back, odd links), back (Back, reload, Continue), listen (the read-aloud player), sun (the Sun's video and sound), storage (damaged and blocked), failures (missing files,
+marks (bookmarks), links (shared links there and back, odd links), back (Back, reload, Continue), listen (the read-aloud player), sun (the Sun's video and sound), zodiac (level 2's date), storage (damaged and blocked), failures (missing files,
 no 3D), phone (sizes and overlaps). Any page error or request to another server is a failure.
 """
 import json, os, sys, time
@@ -281,6 +281,31 @@ def sun(t):
     c.close()
 
 
+def zodiac(t):
+    """Level 2's zodiac date: the date pill with the band on, the Sun's constellation and the traditional sign for a date, the label, the link."""
+    c = t.ctx()
+    g = t.open(c, "#l=2&o=Zodiac&v=zod", 500)
+    vis = lambda: g.evaluate("(()=>{const e=document.querySelector('#time');return !e.hidden&&e.classList.contains('dateOnly')&&getComputedStyle(document.querySelector('#tPlay')).display==='none'})()")
+    t.ck("the zodiac band shows a date pill without the speed controls", vis())
+    lab = lambda: g.evaluate("[...document.querySelectorAll('#labels *')].map(e=>e.textContent).find(x=>/^Sun (today|on)/.test(x))||''")
+    t.ck("on today's date the label says Sun today", lab().startswith("Sun today: in front of "), lab())
+    g.evaluate("v=>{const i=document.querySelector('#dateIn');i.value=v;i.dispatchEvent(new Event('change'))}", "2025-12-01")
+    g.wait_for_timeout(400)
+    r = g.evaluate("__cosmos.cardRows()")
+    t.ck("1 Dec 2025: in front of Ophiuchus, traditional sign Sagittarius", r[0] == ["Sun on 1 Dec 2025: in front of", "Ophiuchus"] and r[1][1] == "Sagittarius", r[:2])
+    t.ck("the label names the date", lab() == "Sun on 1 Dec 2025: in front of Ophiuchus", lab())
+    q = g.evaluate("__cosmos.marks.view()")
+    t.ck("the link carries the zodiac's date", "t=2025-12-01" in q, q)
+    g.evaluate("__cosmos.goLevel(1)")
+    g.wait_for_timeout(800)
+    t.ck("the date carries to the solar system", g.inner_text("#date").startswith("1 Dec 2025"), g.inner_text("#date"))
+    g.evaluate("__cosmos.goLevel(2)")
+    g.evaluate("__cosmos.setFig(false,false)")
+    g.wait_for_timeout(300)
+    t.ck("the date pill hides when the band is off", g.evaluate("document.querySelector('#time').hidden"))
+    c.close()
+
+
 def storage(t):
     for k, v in (("cosmos.v1", "[1]"), ("cosmos.v1", "{bad"), ("cosmos.v1", '{"found":5,"age":"x"}'), ("cosmos.last.v1", "7"), ("cosmos.bookmarks.v1", "{bad"), ("cosmos.bookmarks.v1", '{"v":99,"list":[]}'), ("cosmos.bookmarks.v1", "5")):
         c = t.ctx(init=f"localStorage.setItem({json.dumps(k)},{json.dumps(v)})")
@@ -336,7 +361,7 @@ def phone(t):
         c.close()
 
 
-PARTS = {f.__name__: f for f in (sky, levels, search, play, marks, links, back, listen, sun, storage, failures, phone)}
+PARTS = {f.__name__: f for f in (sky, levels, search, play, marks, links, back, listen, sun, zodiac, storage, failures, phone)}
 
 
 def run(job):

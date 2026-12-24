@@ -148,7 +148,7 @@ button:disabled,button[aria-disabled="true"]{opacity:.45;cursor:default}
 #pad .pm{display:flex;gap:2px} #zoomer #pad .pm button{width:auto;padding:0 10px;font-size:13px}
 #pad .pg{display:grid;grid-template-columns:repeat(3,auto);grid-template-areas:". u ." "l . r" ". d .";gap:4px}
 #pad [data-d=u]{grid-area:u} #pad [data-d=l]{grid-area:l} #pad [data-d=r]{grid-area:r} #pad [data-d=d]{grid-area:d}
-#time #date{padding:0 2px;border:0;background:none;font:500 12px var(--mono);color:var(--sun)} #time #date.warn{color:var(--radar)}
+#time.dateOnly :is(#tSlow,#tPlay,#tFast,#rateL){display:none} #time #date{padding:0 2px;border:0;background:none;font:500 12px var(--mono);color:var(--sun)} #time #date.warn{color:var(--radar)}
 body.playing #toast{display:none}
 @media (min-width:1081px) and (min-height:501px){#card{width:360px} body:has(#card:not([hidden])) #toast{max-width:min(520px,calc(100% - 2*var(--sr) - 844px))} #cap,#shPill{right:calc(var(--sr) + 406px)!important}}
 /* high-contrast modes: what is on must still look on */
@@ -1015,6 +1015,9 @@ const fmtFar=au=>{const km=au*AU_KM;return km<1e7?fmtDist(au):n3(km/(km<1e9?1e6:
 function fmtDist(au){const km=au*AU_KM;return km<.95?nf(km*1000,km<.01?1:0)+" m":km<10?nf(km,1)+" km":km<1e6?nf(km,0)+" km":km<1e7?nf(km/1e6,2)+" million km":au<10?nf(au,3)+" AU":nf(au,2)+" AU";}
 function fmtLight(s){if(s<1)return nf(s*1000,0)+" ms";if(s<59.95)return nf(s,1)+" s";const t=Math.round(s),m=Math.round(s/60);if(t<3600)return Math.floor(t/60)+" min "+t%60+" s";if(s<86400*2)return Math.floor(m/60)+" h "+m%60+" min";return nf(s/86400,1)+" days";}
 const spinH=b=>b.retro?-Math.abs(b.rotH):b.rotH;
+/* the date readout of the time pill: date and time on level 1; on level 2 (zodiac band on) the date alone, since the Sun moves about 1° a day */
+function dateTick(){const ds=new Date(simMs),yr=ds.getUTCFullYear(),out=!(yr>=1800&&yr<=2050),de=$("#date"),t=isFinite(ds)?(level===1?DF.format(ds)+(innerWidth>340?" UTC":""):DFd.format(ds))+(out?" ⚠":""):"";if(de.textContent!==t)de.textContent=t;
+if(de.classList.contains("warn")!==out){de.classList.toggle("warn",out);if(out)toast("Outside 1800–2050 the planet positions drift: the orbit data is only valid in that range.");de.title=out?"Planet positions use JPL elements valid from 1800 to 2050. Choose a date":"Date shown (UTC). Choose a date";}}
 /* the Sun turns by the IAU prime meridian W = 84.176° + 14.1844°·d, so its Carrington map (u = longitude/360, tools/build_sun_map.py)
    shows the right longitudes on any date: W is counted from the node of the Sun's equator on the Earth's equator, the mesh from bs.ex,
    and the sphere's u = 0 sits half a turn from its +x */
@@ -1289,7 +1292,7 @@ const rateSay=()=>{const v=RATES[rateIdx];say(paused?"Time paused":v===1?"Real t
 $("#tPlay").onclick=()=>{paused=!paused;setRate();rateSay();};
 $("#tSlow").onclick=()=>{paused=false;rateIdx=Math.max(0,rateIdx-1);setRate();rateSay();};
 $("#tFast").onclick=()=>{paused=false;rateIdx=Math.min(RATES.length-1,rateIdx+1);setRate();rateSay();};
-$("#now").onclick=()=>{simMs=Date.now();buildOrbits();paused=false;rateIdx=4;setRate();say("Today: "+DF.format(new Date(simMs))+" UTC");};
+$("#now").onclick=()=>{simMs=Date.now();paused=false;rateIdx=4;setRate();dateSet();say(level===1?"Today: "+DF.format(new Date(simMs))+" UTC":"Today. "+sunCon().text);};
 const SHEET=matchMedia("(max-width:760px) and (min-height:501px)"),COMPACT=matchMedia("(max-width:760px),(max-height:500px)");
 const sheetSync=()=>{const c=$("#card");document.documentElement.style.setProperty("--sheet",(SHEET.matches&&!c.hidden?c.offsetHeight:0)+"px");};
 new ResizeObserver(sheetSync).observe($("#card"));SHEET.addEventListener("change",sheetSync);
@@ -1356,8 +1359,7 @@ function step(now){const el0=Math.max(0,(now-last)/1000),dt=Math.min(.1,el0),dtT
     sunDirV.copy(t3(V.sub(byId.sun.dpos,byId.earth.dpos))).normalize().transformDirection(camera.matrixWorldInverse);
     sunTick(dt,pxs);orbGroup.position.copy(t3(V.mul(focus,-1)));orbGroup.visible=showOrb&&dist>(compressed?.5:.02);
     belt.pts.material.opacity=dist<.2?.25:.8;updateBelt();skyFollow(sky1,.2);renderer.render(scene,camera);
-    const ds=new Date(simMs),yr=ds.getUTCFullYear(),out=!(yr>=1800&&yr<=2050),de=$("#date");de.textContent=isFinite(ds)?DF.format(ds)+(innerWidth>340?" UTC":"")+(out?" ⚠":""):"";
-    if(de.classList.contains("warn")!==out){de.classList.toggle("warn",out);if(out)toast("Outside 1800–2050 the planet positions drift: the orbit data is only valid in that range.");de.title=out?"Planet positions use JPL elements valid from 1800 to 2050. Choose a date":"Date shown (UTC). Choose a date";}
+    dateTick();
     $("#ruler").hidden=compressed;if(!compressed){$("#rulerT").textContent=fmtDist(len);$("#ruler").title="Light crosses this bar in "+fmtLight(len*LIGHT_S_PER_AU);}
     if(now-lastLive>500){lastLive=now;updateLive();
       if(catsIn&&loaded>=toLoad&&!(navigator.connection&&navigator.connection.saveData)){const b=MAPS_FIRST.map(i=>byId[i]).find(b=>b.maps);if(b)bodyMaps(b);}}   // while level 1 is open and the line is free: the planets, one at a time
@@ -1887,18 +1889,29 @@ function buildFigures(F){FIG=F;const S=F.stars,P=i=>[S[i][1],S[i][2],S[i][3]],by
     how:"The planets orbit in nearly one plane, so from Earth the Sun, Moon and planets all cross the same band of stars. With the official boundaries of 1930 the Sun passes 13 constellations, including Ophiuchus. Star-sign dates were fixed about 2,000 years ago; Earth's axis has wobbled since, shifting them by about a month. Star signs are a tradition, not science.",
     unk:"Nothing about the band itself: it is geometry. The dates are for the year on the clock and can move by a day from year to year."});
   L2.zodAim=()=>{const a=eclDir(sunLon(simMs)),x=eclDir(0),y=eclDir(90),n=[x[1]*y[2]-x[2]*y[1],x[2]*y[0]-x[0]*y[2],x[0]*y[1]-x[1]*y[0]],q=V.mul(V.norm(V.add(a,V.mul(n,n[0]*a[1]-n[1]*a[0]>0?.12:-.12))),ZR);q.forEach((v,i)=>{L2.zodObj.p[i]=v;});};L2.zodAim();   // the band's name stands 7° from today's Sun, on the side that keeps the gold Sun label left of it and on a phone's screen
-  Object.defineProperty(L2.zodObj,"rows",{get:()=>[["Seen from Earth, the Sun is now in front of",conName(zodAt(sunLon(simMs)))],["Constellations the Sun crosses","13"]]});
-  L2.zodObj.more=()=>{const y=new Date(simMs).getUTCFullYear(),d=zodDates(y);return d.map((x,i)=>[conName(x[0]),fmtDay(x[1])+" to "+fmtDay(i+1<d.length?d[i+1][1]:d[0][1]+365.25*864e5)]).map(r=>r).concat([["",y+", from the planets' orbits"]]);};
+  Object.defineProperty(L2.zodObj,"rows",{get:()=>[[sunWhen()+": in front of",conName(zodAt(sunLon(simMs)))],["Traditional star sign "+(isToday()?"today":"that day"),signOn(simMs)],["Constellations the Sun crosses","13"]]});
+  L2.zodObj.more=()=>{const y=new Date(simMs).getUTCFullYear(),d=zodDates(y);return d.map((x,i)=>[conName(x[0]),fmtDay(x[1])+" to "+fmtDay(i+1<d.length?d[i+1][1]:d[0][1]+365.25*864e5)]).map(r=>r).concat([["",y+", from the planets' orbits. These dates shift slowly over the centuries, about a day every 72 years, because Earth's axis wobbles."],
+    ["Traditional sign dates",signDates()],["","The traditional signs keep fixed dates set about 2,000 years ago. Star signs are a tradition, not science."]]);};
   L2.figHi=null;}
 function figHighlight(){if(L2.figHi){L2.root.remove(L2.figHi);L2.figHi.geometry.dispose();L2.figHi.material.dispose();L2.figHi=null;}
   if(figSel&&figSel.f&&figSel.f.seg.length){const S=FIG.stars;L2.figHi=segLines(L2,figSel.f.seg.map(i=>[S[i][1],S[i][2],S[i][3]]),0xc8d8f2,.5);}}
 function figTick(){if(!FIG)return;const zodOn=showZod||showCon;L2.conAll.visible=showCon;L2.conZod.visible=zodOn;
   for(const m of [L2.conAll.material,L2.conZod.material]){if(m.userData.op==null)m.userData.op=m.opacity;m.opacity=figSel&&figSel.f?m.userData.op*.25:m.userData.op;}   // the chosen figure stands out
   L2.conZod.material.color.setHex(showZod?0xe0b860:0x7f95c0);L2.zring.visible=showZod;
-  const s=L2.sunDir;if(showZod){const l=sunLon(simMs),p=V.mul(eclDir(l),ZR);s.p[0]=p[0];s.p[1]=p[1];s.p[2]=p[2];const t="Sun today: in front of "+conName(zodAt(l));if(s.label.e.textContent!==t){s.label.e.textContent=t;s.label.w=0;}}
+  const s=L2.sunDir;if(showZod){const l=sunLon(simMs),p=V.mul(eclDir(l),ZR);s.p[0]=p[0];s.p[1]=p[1];s.p[2]=p[2];const t=sunWhen()+": in front of "+conName(zodAt(l));if(s.label.e.textContent!==t){s.label.e.textContent=t;s.label.w=0;}}
   if(L2.exoPts)L2.exoPts.visible=showExo;if(L2.wave)L2.wave.visible=true;}
-function setFig(con,zod){if(con!=null)showCon=con;if(zod!=null)showZod=zod;$("#tCon").setAttribute("aria-pressed",String(showCon));$("#tZod").setAttribute("aria-pressed",String(showZod));if(showCon||showZod)loadMyths();}
-function sunCon(){return{name:conName(zodAt(sunLon(simMs)))};}
+function timeVis(){const t=$("#time"),z=level===2&&showZod;t.hidden=!(level===1||z);t.classList.toggle("dateOnly",z);t.setAttribute("aria-label",z?"Date for the zodiac band":"Time");if(z)dateTick();}
+function setFig(con,zod){if(con!=null)showCon=con;if(zod!=null)showZod=zod;timeVis();$("#tCon").setAttribute("aria-pressed",String(showCon));$("#tZod").setAttribute("aria-pressed",String(showZod));if(showCon||showZod)loadMyths();}
+/* "today" only when the clock shows today's date (UTC); otherwise the date itself. sayings() asks for the today form only (sayToday) */
+let sayToday=false;const isToday=()=>sayToday||DFd.format(new Date(simMs))===DFd.format(new Date());
+const sunWhen=()=>isToday()?"Sun today":"Sun on "+DFd.format(new Date(simMs));
+function sunCon(){const name=conName(zodAt(sunLon(simMs))),today=isToday();return{name,today,date:DFd.format(new Date(simMs)),text:sunWhen()+": in front of "+name+"."};}
+/* the traditional (tropical) star sign for a date, by the fixed dates newspapers use; no meanings */
+const SIGNS=[[0,20,"Aquarius"],[1,19,"Pisces"],[2,21,"Aries"],[3,20,"Taurus"],[4,21,"Gemini"],[5,21,"Cancer"],[6,23,"Leo"],[7,23,"Virgo"],[8,23,"Libra"],[9,23,"Scorpio"],[10,22,"Sagittarius"],[11,22,"Capricorn"]];
+function signOn(ms){const d=new Date(ms),m=d.getUTCMonth(),day=d.getUTCDate();let s="Capricorn";for(const[a,b,n]of SIGNS)if(m>a||m===a&&day>=b)s=n;return s;}
+const signDates=()=>SIGNS.map(([m,d,n],i)=>{const[m2,d2]=SIGNS[(i+1)%12],end=new Date(Date.UTC(2001,m2,d2-1));return n+" "+fmtDay(Date.UTC(2001,m,d))+"–"+fmtDay(+end);}).join(", ");
+/* a new date from the time pill, Today or a shared link: everything that shows the date follows */
+function dateSet(){compute(simMs);buildOrbits();if(L2.zodAim)L2.zodAim();if(cardOpen)renderCard();dateTick();}
 // exoplanets: every known planet host within 1,000 parsecs as a point, and notable systems as objects (NASA Exoplanet Archive, 21 December 2026)
 let exoP=null;
 function loadExo(){return exoP||(exoP=fetchJ("data/exo_hosts.json").then(j=>{const n=j.rows.length,p=new Float32Array(n*3),c=new Float32Array(n*3);
@@ -2122,7 +2135,7 @@ function deepSelect(o,jump,quiet){hush();if(!quiet){userMove();if(SHEET.matches&
   document.querySelectorAll("#nav button[data-k]").forEach(x=>x.setAttribute("aria-current",String(x.dataset.k===String(L.objs.indexOf(o)))));renderCard();say(o.name.replace(" (you are here)","")+" selected");if(!quiet)onPick(o);}
 function goLevel(n,dir){if(n<1||n>6||n===level)return;hush();userMove();bodyDrop();if(beam)stopBeam(true);cardOpen=false;labels.forEach(L=>L.e.hidden=true);
   level=n;fly=null;railF=-1;panOff=[0,0,0];recentre=false;vAz=vEl=0;wheelT=performance.now();padOpen(false);
-  document.querySelectorAll(".l1").forEach(e=>e.hidden=n!==1);document.querySelectorAll(".l2").forEach(e=>e.hidden=n!==2);document.querySelectorAll(".l3").forEach(e=>e.hidden=n!==3);document.querySelectorAll(".l6").forEach(e=>e.hidden=n!==6);
+  document.querySelectorAll(".l1").forEach(e=>e.hidden=n!==1);document.querySelectorAll(".l2").forEach(e=>e.hidden=n!==2);document.querySelectorAll(".l3").forEach(e=>e.hidden=n!==3);document.querySelectorAll(".l6").forEach(e=>e.hidden=n!==6);timeVis();
   figSel=null;if(FIG)figHighlight();if(artOne&&n!==2){artOne=null;artNeed();}
   if(n===1){labels=L1labels;sel=byId.sun;cmp=null;compute(simMs);focus=sel.dpos.slice();dist=dir==="down"?2900:compressed?34:80;}
   else{const L=deep[n];labels=L.labels;sel=L.home;focus=[0,0,0];dist=dir==="up"?L.min*1.04:dir==="down"?L.max*.96:L.start;if(n===6){L6.obs=L6.home;L6.hor.position.set(0,0,0);}}
@@ -2184,7 +2197,7 @@ function travelRows(b){const km=(b.id==="earth"?V.len(b.pos):V.len(V.sub(b.pos,b
 function deepTravel(o){if(!(level===2||level===3)||o===deep[level].home||o.zone)return[];return[["At Voyager 1's speed",fmtYears(V.len(o.p)*deep[level].unitLy*299792.458/vVoy())]];}
 /* everything Play can say aloud, for tools/voice_record.py: every caption, guess (all six orders of the options), answer, mission and
    light-birthday caption, with live numbers taken every 10 days from 1980 to 2080 and for ages 0 to 130. Restores the clock. */
-function sayings(){const keep=simMs,H=L6.H0,out=new Set(),add=h=>{const d=document.createElement("div");d.innerHTML=String(h).replace(/<small>/g," <small>");const t=d.textContent.trim();if(t)out.add(t);};
+function sayings(){sayToday=true;const keep=simMs,H=L6.H0,out=new Set(),add=h=>{const d=document.createElement("div");d.innerHTML=String(h).replace(/<small>/g," <small>");const t=d.textContent.trim();if(t)out.add(t);};
   const steps=[...TOUR,...STORIES,G_SUN,...G_JUP,...G_SEA,...G_MARS],ORD=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
   const one=s=>{if(s.ask){const a=s.ask,q=val(a.q),o=a.opts(),r=a.reveal();add(q);ORD.forEach(x=>add(q+" "+x.map(j=>o[j]).join(", or ")+"?"));["","Yes. ","Not quite. Look. "].forEach(p=>add(p+r));}else add(val(s.cap));};
   const at=(t,f)=>{simMs=t;compute(t);f();},each=(a,f)=>a.forEach(x=>{try{f(x);}catch(e){out.err=out.err||e;}});
@@ -2195,7 +2208,7 @@ function sayings(){const keep=simMs,H=L6.H0,out=new Set(),add=h=>{const d=docume
       FIND.forEach(M=>{add(M.q);add("Not this one. Keep looking. <small>"+M.q+"</small>");});add("You found them all. Try the Journey out tour next.");
       add(LYDEF);["Yes.","Not quite.","Look."].forEach(add);
       each([...Array(131).keys()],A=>{const r=birthday(A);if(r)r.caps.forEach(add);});});}
-  finally{L6.H0=H;simMs=keep;compute(keep);}
+  finally{L6.H0=H;simMs=keep;compute(keep);sayToday=false;}
   if(out.err)console.warn("sayings:",out.err);return[...out];}
 /* light birthday: which named star is your birth-day light reaching? */
 function birthday(A){const S=deep[2].objs.filter(o=>o.bd)   // the catalogue's well-known stars only
@@ -2277,7 +2290,7 @@ const STORIES=[
   {fx:()=>{const o=resolve("2:Orion");if(o&&!o.side)flySide(o);},cap:()=>{const o=resolve("2:Orion");return"Seen from the side, the hunter falls apart. His stars lie "+(o?figRange(o):"at many distances")+" light-years away.";}},
   {go:"2:Pleiades",cap:"The Pleiades really are a family of stars, born together. Greek stories made them seven sisters."},
   {go:"2:Big Dipper",cap:"Five Big Dipper stars travel through space together. The other two only line up from here."},
-  {go:"2:Zodiac",fx:()=>setFig(false,true),cap:()=>"Each year the Sun seems to pass 13 constellations. Today it is in front of "+sunCon().name+"."},
+  {go:"2:Zodiac",fx:()=>setFig(false,true),cap:()=>{const c=sunCon();return"Each year the Sun seems to pass 13 constellations. "+(c.today?"Today it is in front of ":"On "+c.date+" it was in front of ")+c.name+".";}},
   {go:"2:Vega",fx:()=>setFig(true,false),cap:"In a Chinese story, Vega is the Weaver Girl. Once a year she meets the Cowherd, Altair."}];
 const ACT={tour:{kind:"tour",steps:()=>TOUR},stories:{kind:"tour",steps:()=>STORIES},"g-sun":{kind:"guess",steps:()=>[G_SUN]},"g-jup":{kind:"guess",steps:()=>G_JUP},"g-sea":{kind:"guess",steps:()=>G_SEA},"g-mars":{kind:"guess",steps:()=>G_MARS},
   bday:{kind:"bday",steps:()=>bdaySteps(store.age)}};
@@ -2373,7 +2386,7 @@ $("#findReset").onclick=()=>{store.found=[];save();renderPlay();};
 function viewQ(){const q=new URLSearchParams();q.set("l",level);const o=level===1?(sel===beam||!sel.id?byId.sun:sel):sel;
   if(level===1){q.set("o",o.id);q.set("t",new Date(simMs).toISOString().slice(0,16));q.set("s",compressed?"e":"t");q.set("run",paused?"0":String(RATES[rateIdx]));
     if(cmp&&cmp!==o)q.set("cmp",cmp.id);if(venusAlt)q.set("alt","1");}
-  else{if(o!==deep[level].home||cardOpen)q.set("o",o.name);if(level===6)q.set("h0",L6.H0);}
+  else{if(o!==deep[level].home||cardOpen)q.set("o",o.name);if(level===6)q.set("h0",L6.H0);if(level===2&&showZod)q.set("t",new Date(simMs).toISOString().slice(0,16));}
   const v=level===1?[["orb",showOrb]]:level===2?[["con",showCon],["zod",showZod],["art",showArt],["exo",showExo]]:level===3?[["arms",showArms]]:level===6?[["cmb",showCmb]]:[];
   if(v.length)q.set("v",v.map(([k,on])=>(on?"":"-")+k).join(","));
   q.set("lab",labMode);q.set("d",+dist.toPrecision(6));q.set("el",+(el/D2R).toFixed(2));q.set("az",+(((az/D2R)%360+360)%360).toFixed(2));
@@ -2396,6 +2409,7 @@ function applyView(q,full){const miss=[],lq=q.get("l"),l=lq===null?1:/^[1-6]$/.t
     const c=q.get("cmp")&&byId[q.get("cmp")];if(c&&c.r&&sel.r&&c!==sel){cmp=c;moreOpen=true;renderCard();}else if(q.get("cmp"))miss.push("the comparison");
     if(q.get("alt")==="1")setVenusAlt(true);else if(full)setVenusAlt(false);if(cardOpen)renderCard();}
   else if(l>=2&&l<=6){goLevel(l,"jump");
+    if(l===2&&q.get("t")){if(isFinite(t)&&t>=YR1&&t<=YR9){simMs=t;dateSet();}else miss.push("the date");}   // the zodiac's date
     if(l===6){const h=+q.get("h0");if((h===73.5||h===67.4)&&L6.H0!==h){L6.H0=h;build6();}}
     let x=o&&resolve(l+":"+o);if(x&&l===2&&x.name!==o&&failed.length)x=null;   // half a name, and lists are missing: not a guess
     if(x)deepSelect(x,!smooth);
@@ -2592,14 +2606,14 @@ function shareOpenUrl(u){let x;try{x=new URL(String(u),location.href);}catch(e){
   if(m){const k=Object.keys(SHARE_PAGES).find(k=>SHARE_PAGES[k]===m[1]);if(!k)return["the page “"+m[1]+"”"];const[l,o]=k.split(/:(.*)/);q.set("l",l);if(o)q.set("o",o);else q.delete("o");}
   if(!q.has("l"))return["the view"];try{return applyView(q,true);}catch(e){console.warn(e);return["part of the view"];}}
 /* arriving from a shared link: the scene first, with one quiet line */
-function sharedPill(q,miss){const l=/^[1-6]$/.test(q.get("l"))?+q.get("l"):level,nm=shareName(q),t=q.get("t"),when=l===1&&t&&isFinite(Date.parse(t+"Z"))?", "+dShort(Date.parse(t+"Z")):"";
+function sharedPill(q,miss){const l=/^[1-6]$/.test(q.get("l"))?+q.get("l"):level,nm=shareName(q),t=q.get("t"),when=(l===1||l===2)&&t&&isFinite(Date.parse(t+"Z"))?", "+dShort(Date.parse(t+"Z")):"";
   const touch=matchMedia("(pointer:coarse)").matches,p=$("#shPill");
   $("#shPillT").textContent="Shared view: "+nm+when+(miss&&miss.length?" (could not find "+miss.map(missSafe).join(" or ")+")":"")+". Explore from here: "+(touch?"drag to turn, pinch to zoom.":"drag to turn, scroll to zoom.");
-  $("#shToday").hidden=l!==1;p.hidden=false;say($("#shPillT").textContent);
+  $("#shToday").hidden=!(l===1||l===2&&t);p.hidden=false;say($("#shPillT").textContent);
   const hide=()=>{p.hidden=true;removeEventListener("pointerdown",away,true);removeEventListener("wheel",away,true);};$("#toast").classList.add("off");
   const away=e=>{if(!p.contains(e.target))setTimeout(hide,4000);};
   setTimeout(()=>{addEventListener("pointerdown",away,true);addEventListener("wheel",away,{capture:true,passive:true});},800);setTimeout(hide,30000);
-  $("#shPillX").onclick=hide;$("#shToday").onclick=()=>{simMs=Date.now();compute(simMs);buildOrbits();if(cardOpen)renderCard();hide();const m="Now showing today's date.";toast(m);say(m);};}
+  $("#shPillX").onclick=hide;$("#shToday").onclick=()=>{simMs=Date.now();dateSet();hide();const m="Now showing today's date.";toast(m);say(m);};}
 /* ---------- opening a link, coming back, the first visit ---------- */
 /* a link opens as soon as its own level's lists are in; until then one line says so, and choosing anything else drops it */
 let linkWait=null,moving=false,histOn=false,histT=0;
@@ -2650,7 +2664,7 @@ function hello(){const h=$("#hello"),off=()=>{h.hidden=true;};let L=null;
 function openLast(q){const l=+q.get("l");linkWait=null;(l===2?ready:l===1?Promise.resolve():farIn).then(()=>l===3?loadHII():0).then(()=>{if(HIST)try{step1(viewEnd().toString());step1(q.toString(),1);}catch(e){}moving=true;try{applyView(q,true);}finally{moving=false;}focusCard();});}
 /* go to a date */
 $("#date").onclick=()=>{const i=$("#dateIn");i.value=new Date(simMs).toISOString().slice(0,10);try{i.showPicker();}catch(e){i.classList.remove("vh");i.tabIndex=0;i.focus();}};
-$("#dateIn").onchange=e=>{const v=e.target.value;if(!v)return;const[y,m,d]=v.split("-").map(Number);simMs=Date.UTC(y,m-1,d,12);compute(simMs);buildOrbits();say("Date set to "+DF.format(new Date(simMs))+" UTC");};
+$("#dateIn").onchange=e=>{const v=e.target.value;if(!v)return;const[y,m,d]=v.split("-").map(Number);simMs=Date.UTC(y,m-1,d,12);dateSet();say("Date set to "+(level===1?DF.format(new Date(simMs))+" UTC":DFd.format(new Date(simMs))+". "+sunCon().text));};
 $("#dateIn").onblur=e=>{e.target.classList.add("vh");e.target.tabIndex=-1;};
 
 for(const[d,bs]of[["szDlg",["bView"]],["bmDlg",["bView"]],["dlg",["about","bLearn"]],["shDlg",["bShare"]]])$("#"+d).addEventListener("close",()=>setTimeout(()=>{const a=document.activeElement;if(a&&a!==document.body&&a.offsetParent!==null)return;
