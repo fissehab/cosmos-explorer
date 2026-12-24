@@ -1451,22 +1451,32 @@ function buildStars(cat,posBuf,colBuf){
 (function(){const R=rnd(5),n=5000,p=new Float32Array(n*3),c=new Float32Array(n*3);for(let i=0;i<n;i++){const r=.03+Math.pow(R(),1.6)*1.55,u=R()*2-1,a=R()*2*Math.PI,s=Math.sqrt(1-u*u);
     p.set([r*s*Math.cos(a),r*s*Math.sin(a),r*u],i*3);c.set([.42,.4,.6],i*3);}L2.oort=addPoints(L2,p,c,1.2,.22);})();
 L2.radio=ringSet(L2,[0,0,0],100,0x8ccfff,.55,true);   // our radio reach seen from inside: three great circles
-L2.radioRim=(()=>{   // seen from outside: the sphere's edge as a dashed band about 3 px wide at any zoom, turned to face the camera, drawn over the stars
-  const N=72,K=6,pos=[],side=[],idx=[];
+// a sphere seen from outside: its edge as a dashed band of constant pixel width, turned to face the camera, drawn over the points (rimTick sizes and turns it each frame)
+function rimMake(L,c,r,rgba){const N=72,K=6,pos=[],side=[],idx=[];
   for(let d=0;d<N;d++)for(let k=0;k<=K;k++){const a=(d+.62*k/K)/N*2*Math.PI;for(const sd of[0,1]){pos.push(Math.cos(a),Math.sin(a),0);side.push(sd);}}
   for(let d=0;d<N;d++)for(let k=0;k<K;k++){const b=(d*(K+1)+k)*2;idx.push(b,b+1,b+2,b+1,b+3,b+2);}
   const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));g.setAttribute("side",new THREE.Float32BufferAttribute(side,1));g.setIndex(idx);
-  const m=new THREE.ShaderMaterial({uniforms:{uR:{value:100},uW:{value:1}},transparent:true,depthTest:false,depthWrite:false,side:THREE.DoubleSide,
+  const m=new THREE.ShaderMaterial({uniforms:{uR:{value:r},uW:{value:1},uC:{value:new THREE.Vector4(...rgba)}},transparent:true,depthTest:false,depthWrite:false,side:THREE.DoubleSide,
     vertexShader:"attribute float side;uniform float uR,uW;void main(){gl_Position=projectionMatrix*modelViewMatrix*vec4(position.xy*(uR+(side-.5)*uW),0.,1.);}",
-    fragmentShader:"void main(){gl_FragColor=vec4(.62,.85,1.,.95);}"});
-  const l=new THREE.Mesh(g,m);l.renderOrder=3;l.frustumCulled=false;L2.root.add(l);return l;})();L2.limit=ringSet(L2,[0,0,0],3261.6,0xe8a65a,.18,true);
+    fragmentShader:"uniform vec4 uC;void main(){gl_FragColor=uC;}"});
+  const l=new THREE.Mesh(g,m);l.renderOrder=3;l.frustumCulled=false;l.position.copy(t3(c));L.root.add(l);return l;}
+// px: band width in pixels; lab: a zone label kept just outside the edge, on top (portrait screens) or on the left (landscape), so it stays in view
+function rimTick(rim,c,r,rc,px,lab){rim.lookAt(camera.position);rim.material.uniforms.uW.value=px*2*rc*Math.tan(camera.fov*D2R/2)/innerHeight;
+  if(!lab)return;const k=r*1.07,w=rim.getWorldPosition(_rw);let best=null;
+  for(const a of camera.aspect>1?RIM_A:RIM_AP){_rv.set(Math.cos(a),Math.sin(a),0).applyQuaternion(rim.quaternion);_rs.copy(_rv).multiplyScalar(k).add(w).project(camera);
+    if(_rs.z<1&&Math.abs(_rs.x)<.8&&_rs.y>-.75&&_rs.y<.85){best=a;break;}}
+  if(best===null)best=camera.aspect>1?Math.PI:Math.PI/2;_rv.set(Math.cos(best),Math.sin(best),0).applyQuaternion(rim.quaternion);const q=lab.p;q[0]=c[0]+_rv.x*k;q[1]=c[1]-_rv.z*k;q[2]=c[2]+_rv.y*k;}
+// portrait screens open level 4 farther out, so the top of the Local Group's edge (radius 3.26 Mly, 45° field of view) stays in view with its label
+const startOf=L=>L.n===4&&camera.aspect<1?Math.min(L.max*.9,10.5):L.start;
+const RIM_A=[180,90,135,225,45,270,0,315].map(x=>x*D2R),RIM_AP=[90,135,45,180,0,225,315,270].map(x=>x*D2R),_rw=new THREE.Vector3(),_rs=new THREE.Vector3();
+L2.radioRim=rimMake(L2,[0,0,0],100,[.62,.85,1,.95]);L2.limit=ringSet(L2,[0,0,0],3261.6,0xe8a65a,.18,true);
 addObj(L2,{name:"Oort cloud (inferred)",full:"Oort cloud: inferred, never observed (illustrative points)",zone:1,cls:"zone",prio:6,p:[0,.7,.3],showMax:9});
 L2.radioLab=addObj(L2,{name:"Our radio reach",full:"About 100 light-years: as far as our radio broadcasts have reached",zone:1,cls:"zone",prio:1,p:[0,100,0],showMin:60,showMax:1500});
 addObj(L2,{name:"Catalogue limit",full:"The catalogue ends here: a survey limit, not an edge",zone:1,cls:"zone",prio:2,p:[0,-3261.6,0],showMin:1500});
 L2.tick=()=>{figTick();artTick();const rc=camera.position.distanceTo(L2.root.position);   // exposure follows where the camera is: at the Sun the sky looks as it does from Earth
   L2.starMat&&(L2.starMat.uniforms.uBoost.value=Math.min(figSel?1.5:99,4*Math.log10(Math.max(1,Math.min(dist,rc)/12))));L2.oort.visible=dist<9;
   const out=rc>110;L2.radio.visible=rc>30&&!out;L2.radioRim.visible=out&&rc<3000;
-  if(out){L2.radioRim.lookAt(camera.position);L2.radioRim.material.uniforms.uW.value=3*2*rc*Math.tan(camera.fov*D2R/2)/innerHeight;_rv.set(0,1,0).applyQuaternion(L2.radioRim.quaternion);const q=L2.radioLab.p;q[0]=_rv.x*107;q[1]=-_rv.z*107;q[2]=_rv.y*107;}};   // the label rides the top of the ring
+  if(out)rimTick(L2.radioRim,[0,0,0],100,rc,3,L2.radioLab);};   // the label rides the edge of the ring
 const _rv=new THREE.Vector3();
 
 /* ---------- star bodies: a named star drawn as a sphere from its measured size, temperature and spin (a model built from measurements, never a photograph) ---------- */
@@ -1613,8 +1623,8 @@ function buildGroup4(cat){const big=[["Andromeda (M31)",galRD(10.6847,41.2688,2.
   for(const b of big){p.push(...b[1]);c.push(1,.9,.7);}p.push(0,0,0);c.push(1,.9,.7);
   addPoints(L4,new Float32Array(p),new Float32Array(c),3,.95);
   const bp=[],bc=[];for(const b of[[0,0,0],...big.map(x=>x[1])]){bp.push(...b);bc.push(1,.85,.55);}addPoints(L4,new Float32Array(bp),new Float32Array(bc),9,.9);
-  ringSet(L4,bary,3.26,0x7db7e8,.11,true);
-  addObj(L4,{name:"Local Group edge",full:"Edge of the Local Group: inside, gravity beats cosmic expansion",zone:1,cls:"zone",prio:3,p:V.add(bary,[0,0,3.3]),showMin:3});
+  L4.edge={c:bary,r:3.26,rings:ringSet(L4,bary,3.26,0x7db7e8,.3,true),rim:rimMake(L4,bary,3.26,[.49,.72,.91,.6]),
+    lab:addObj(L4,{name:"Local Group edge",full:"Edge of the Local Group: inside, gravity beats cosmic expansion",zone:1,cls:"zone",prio:3,p:V.add(bary,[0,0,3.3]),showMin:1.5})};
   visDiscs(L4);
   L4.home.rows.push(["Known galaxies in the Local Group",(L4.count+3)+" (catalogue of 21 Dec 2026)"]);}
 
@@ -1680,7 +1690,7 @@ galaxyPlane(L3,"lmc",galRD(80.894,-69.756,161.7),discBasis(80.894,-69.756,149.23
 const discTick=L=>{(L.discs||[]).forEach(m=>{if(!m.userData.lod)lazyMap(m.material,m.userData.tex);});discLod(L);};
 {const t2=L2.tick;L2.tick=()=>{t2();const r=camera.position.distanceTo(L2.root.position);skyFollow(sky2,.24*Math.max(0,Math.min(1,1-Math.log10(Math.max(1,r/300)))));};}
 L3.tick=()=>{loadHII();discTick(L3);photoTick(L3);if(L3.arms)L3.arms.visible=showArms;lazyMap(L3.mw.material,"milky_way_gaia");const face=Math.abs(camera.position.clone().normalize().y);L3.mw.material.opacity=.8*Math.pow(face,1.5);L3.pts.material.opacity=.55*(1-.55*face);};
-L4.tick=()=>{discTick(L4);photoTick(L4);lazyMap(L4.mw.material,"milky_way_gaia");L4.mw.material.opacity=.8*Math.pow(Math.abs(camera.position.clone().normalize().y),1.5);};
+const _ev=new THREE.Vector3();L4.tick=()=>{discTick(L4);photoTick(L4);if(L4.edge){const E=L4.edge,rc=camera.position.distanceTo(E.rim.getWorldPosition(_ev)),out=rc>E.r*1.15;E.rings.visible=!out;E.rim.visible=out;if(out)rimTick(E.rim,E.c,E.r,rc,2.5,E.lab);}lazyMap(L4.mw.material,"milky_way_gaia");L4.mw.material.opacity=.8*Math.pow(Math.abs(camera.position.clone().normalize().y),1.5);};
 
 // more nebulae: three photographs laid flat facing Earth (level 2), and two 3D models (level 3)
 const IRPIC=t=>["ir","Infrared image ("+t+"), a flat picture: no eye would see these colours"];
@@ -2155,7 +2165,7 @@ function setArt(on){showArt=!!on;if(!showArt)artOne=null;$("#tArt").setAttribute
   return artNeed().then(()=>{if(showArt&&ART&&level===2){const rc=camera.position.distanceTo(L2.root.position);if(rc>.6&&!fly)toast("The figures fit the stars only from the Sun. Pick a constellation, or zoom in to the Sun.");}if(level===2)renderCard();});}
 function artShow(k){k=artKey(k);if(artOn(k)){if(showArt)setArt(false);else{artOne=null;artNeed();}}else{artOne=k;artNeed().then(()=>{if(level===2)renderCard();});}}
 /* ---------- level engine ---------- */
-function deepSelect(o,jump,quiet){hush();if(!quiet){userMove();if(SHEET.matches&&o!==sel)moreOpen=false;}sel=o;if(level===2&&o===L2.zodObj)L2.zodAim();if(!quiet){cardOpen=true;padOpen(false);}const L=deep[level],target=o===L.home?L.start:o.fromSun?V.len(o.p):Math.max(o.view||L.view,o.near||L.min*.2);if(o.model)attachDeep(o);if(o.photo)attachPhoto(o);
+function deepSelect(o,jump,quiet){hush();if(!quiet){userMove();if(SHEET.matches&&o!==sel)moreOpen=false;}sel=o;if(level===2&&o===L2.zodObj)L2.zodAim();if(!quiet){cardOpen=true;padOpen(false);}const L=deep[level],target=o===L.home?startOf(L):o.fromSun?V.len(o.p):Math.max(o.view||L.view,o.near||L.min*.2);if(o.model)attachDeep(o);if(o.photo)attachPhoto(o);
   figSel=o.ids?o:null;o.side=false;if(FIG&&level===2)figHighlight();
   if(jump){focus=o.dpos.slice();dist=target;fly=null;panOff=[0,0,0];}else fly={from:focus.slice(),fromDist:dist,to:o,toDist:target,t:0,dur:RM.matches?.6:2};
   if(o.fromHome||o.fromSun){const d=t3(V.mul(o.p,-1)).normalize(),k=o.fromSun?0:1,te=Math.asin(d.y)+.12*k;let ta=Math.atan2(d.x,d.z)+.1*k;ta=az+((ta-az+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;
@@ -2166,7 +2176,7 @@ function goLevel(n,dir){if(n<1||n>6||n===level)return;hush();userMove();bodyDrop
   document.querySelectorAll(".l1").forEach(e=>e.hidden=n!==1);document.querySelectorAll(".l2").forEach(e=>e.hidden=n!==2);document.querySelectorAll(".l3").forEach(e=>e.hidden=n!==3);document.querySelectorAll(".l6").forEach(e=>e.hidden=n!==6);timeVis();
   figSel=null;if(FIG)figHighlight();if(artOne&&n!==2){artOne=null;artNeed();}
   if(n===1){labels=L1labels;sel=byId.sun;cmp=null;compute(simMs);focus=sel.dpos.slice();dist=dir==="down"?2900:compressed?34:80;}
-  else{const L=deep[n];labels=L.labels;sel=L.home;focus=[0,0,0];dist=dir==="up"?L.min*1.04:dir==="down"?L.max*.96:L.start;if(n===6){L6.obs=L6.home;L6.hor.position.set(0,0,0);}}
+  else{const L=deep[n];labels=L.labels;sel=L.home;focus=[0,0,0];dist=dir==="up"?L.min*1.04:dir==="down"?L.max*.96:startOf(L);if(n===6){L6.obs=L6.home;L6.hor.position.set(0,0,0);}}
   homeMark();buildNav();renderCard();note();resize();railSync();if(!driving)toast(HEAD[n]);say(HEAD[n]+" Level "+n+": "+LNAME[n]);
   if(!RM.matches){canvas.style.transition=labRoot.style.transition="none";canvas.style.opacity=labRoot.style.opacity="0";requestAnimationFrame(()=>requestAnimationFrame(()=>{canvas.style.transition="opacity .45s";canvas.style.opacity="1";labRoot.style.transition="opacity .3s .15s";labRoot.style.opacity="1";}));}
   canvas.setAttribute("aria-label","3D view: "+(n===1?"the solar system":deep[n].name));}
