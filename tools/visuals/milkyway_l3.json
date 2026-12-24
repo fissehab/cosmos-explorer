@@ -1,0 +1,733 @@
+{
+ "note": "Level-3 photographs added 24 Dec 2026 (Milky Way beyond about 3,260 ly, plus the Magellanic Clouds). Same record format as nebulae.json. Placements checked against Gaia DR3 (placement_check); X-ray pictures with few stars were checked against Green's SNR catalogue. Disputed distances say so in dist_text and dist_src.",
+ "photos": [
+  {
+   "name": "Westerlund 1",
+   "aliases": [
+    "Westerlund 1",
+    "Wd 1",
+    "Wd1",
+    "Westerlund1",
+    "Ara Cluster"
+   ],
+   "file": "neb_wd1.webp",
+   "ra": 251.7662,
+   "dec": -45.8513,
+   "obj_ra": 251.76,
+   "obj_dec": -45.85194,
+   "obj_src": "SIMBAD (via CDS Sesame, CfA mirror), 24 Dec 2026",
+   "dist_ly": 13210.0,
+   "dist_text": "about 13,000 light-years",
+   "dist_src": "Navarete et al. 2022, MNRAS, doi:10.1093/mnras/stac2374 (Gaia EDR3 parallaxes, 4.06 kpc) with Rocha et al. 2022, MNRAS, doi:10.1093/mnras/stac2927 (eclipsing binary W36, 4.03 kpc): weighted mean 4.05 +/- 0.20 kpc. Not listed in Hunt & Reffert 2023.",
+   "ly": 22.1,
+   "h": 0.653,
+   "rot": -75.7,
+   "fov_arcmin": [
+    5.76,
+    3.76
+   ],
+   "level": 3,
+   "kind": "One of the heaviest young star clusters in the Milky Way",
+   "facility": "Webb (NIRCam), near-infrared",
+   "false_colour": true,
+   "colours": "False colour: near-infrared light, invisible to the eye, is shown as visible colours. Shorter wavelengths are blue, longer ones red.",
+   "title": "The exotic stellar population of Westerlund 1",
+   "credit": "ESA/Webb, NASA & CSA, M. Zamani (ESA/Webb), M. G. Guarcello (INAF-OAPA) and the EWOCS team",
+   "licence": "CC BY 4.0",
+   "page": "https://esawebb.org/images/potm2409a/",
+   "url": "https://cdn.esawebb.org/archives/images/publicationjpg/potm2409a.jpg",
+   "copied": "2026-12-24",
+   "rows": [
+    [
+     "Distance",
+     "about 13,000 light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 22 light-years"
+    ],
+    [
+     "Age",
+     "about 7 to 11 million years, in several bursts"
+    ]
+   ],
+   "how": "The James Webb Space Telescope took this for the EWOCS survey, released in 2024. The cluster holds hundreds of very heavy stars, including rare red supergiants and yellow hypergiants: huge, bright stars late in their lives. Gaia measured the distance from the stars' tiny yearly shifts, and an eclipsing pair of stars gave the same answer.",
+   "unk": "How so many heavy stars formed so close together is not settled. Nor is how many of them are hidden pairs.",
+   "kb": 684,
+   "placement_check": "Gaia DR3 star match: strong at the AVM placement (191 of 300 Gaia stars on bright points vs 19 for random placements, best of 200 random 34; mirrored 10, turned 90 or 180 degrees 15-22).",
+   "processing": "python3 tools/fetch_image.py webb:potm2409a tex/neb_wd1.webp --kind publicationjpg --ly 13210 (publicationjpg 4000x2612, resized to 2048x1337 px, WebP quality 82; no crop, no rotation). AVM rotation -284.34 deg, so up is 284.3 = -75.7 deg east of north."
+  },
+  {
+   "name": "NGC 602",
+   "aliases": [
+    "NGC 602",
+    "NGC602",
+    "N90",
+    "NGC 602 cluster"
+   ],
+   "file": "neb_ngc602.webp",
+   "ra": 22.3483,
+   "dec": -73.561,
+   "obj_ra": 22.38389,
+   "obj_dec": -73.56059,
+   "obj_src": "SIMBAD (via CDS Sesame, CfA mirror), 24 Dec 2026",
+   "dist_ly": 203700.0,
+   "dist_text": "about 204,000 light-years",
+   "dist_src": "Small Magellanic Cloud: Graczyk et al. 2020, ApJ 904, 13 (eclipsing binaries), 62.44 +/- 0.47 (stat.) +/- 0.81 (syst.) kpc. The SMC is several kpc deep, so one region may differ by a few per cent.",
+   "ly": 262.0,
+   "h": 0.655,
+   "rot": 8.7,
+   "fov_arcmin": [
+    4.43,
+    2.9
+   ],
+   "level": "SMC",
+   "kind": "Young star cluster in the Small Magellanic Cloud",
+   "facility": "Webb (NIRCam and MIRI), near- and mid-infrared",
+   "false_colour": true,
+   "colours": "False colour: infrared light, invisible to the eye, is shown as visible colours. Blue is the shortest wavelength, red the longest. Orange and red show warm dust; blue-white points are young stars.",
+   "title": "NGC 602 (NIRCam and MIRI image)",
+   "credit": "ESA/Webb, NASA & CSA, P. Zeidler, E. Sabbi, A. Nota, M. Zamani (ESA/Webb)",
+   "licence": "CC BY 4.0",
+   "page": "https://esawebb.org/images/weic2425a/",
+   "url": "https://cdn.esawebb.org/archives/images/publicationjpg/weic2425a.jpg",
+   "copied": "2026-12-24",
+   "rows": [
+    [
+     "Distance",
+     "about 204,000 light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 260 light-years"
+    ],
+    [
+     "Galaxy",
+     "Small Magellanic Cloud, not the Milky Way"
+    ]
+   ],
+   "how": "The James Webb Space Telescope took this with its two infrared cameras, released in 2024. A young cluster has blown a cavity in its gas. Webb found many likely brown dwarfs here: failed stars, too small to shine like the Sun. They are among the first found outside our galaxy.",
+   "unk": "Whether stars and brown dwarfs form the same way in gas this poor in heavy elements is still open.",
+   "kb": 287,
+   "placement_check": "Gaia DR3 star match: strong at the AVM placement (39 of 72 Gaia stars on bright points vs 3 for random placements, best of 200 random 12; mirrored 3, turned 1-4). This also confirms the AVM scale (4.43 arcmin wide), not the smaller field in ESA's caption.",
+   "processing": "python3 tools/fetch_image.py webb:weic2425a tex/neb_ngc602.webp --kind publicationjpg --ly 203650 (publicationjpg 4000x2616, resized to 2048x1339 px, WebP quality 82; no crop, no rotation)."
+  },
+  {
+   "name": "V838 Monocerotis light echo",
+   "aliases": [
+    "V838 Monocerotis",
+    "V838 Mon",
+    "V838",
+    "V838 Mon light echo"
+   ],
+   "file": "neb_v838.webp",
+   "ra": 106.0214,
+   "dec": -3.8464,
+   "obj_ra": 106.02009,
+   "obj_dec": -3.8474,
+   "obj_src": "SIMBAD (via CDS Sesame, CfA mirror), 24 Dec 2026",
+   "dist_ly": 19900.0,
+   "dist_text": "about 20,000 light-years",
+   "dist_src": "Sparks et al. 2008, AJ 135, 605 (polarimetry of the light echo, a geometric method): 6.1 +/- 0.6 kpc.",
+   "ly": 13.9,
+   "h": 1.096,
+   "rot": -48.7,
+   "fov_arcmin": [
+    2.4,
+    2.63
+   ],
+   "level": 3,
+   "kind": "Light from a star's 2002 flash, echoing off dust around it",
+   "facility": "Hubble (ACS), visible and near-infrared light",
+   "false_colour": false,
+   "colours": "Close to natural colour, from blue, yellow-green and near-infrared filters.",
+   "title": "V838 Monocerotis revisited",
+   "credit": "NASA, the Hubble Heritage Team (AURA/STScI) and ESA",
+   "licence": "CC BY 4.0",
+   "page": "https://esahubble.org/images/heic0405a/",
+   "url": "https://cdn.esahubble.org/archives/images/large/heic0405a.jpg",
+   "copied": "2026-12-24",
+   "rows": [
+    [
+     "Distance",
+     "about 20,000 light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 14 light-years"
+    ],
+    [
+     "Seen",
+     "8 February 2004, two years after the flash"
+    ]
+   ],
+   "how": "In early 2002 the star in the middle suddenly grew very bright for a few weeks. Its flash then lit up dust around it, layer by layer, like an echo. Hubble took this in 2004. The echo also gave the distance. Light bounced off dust at a right angle is the most polarised (its waves line up), and that fixes the geometry.",
+   "unk": "What made the star flare up is not known. Two stars merging is the leading idea.",
+   "kb": 579,
+   "placement_check": "Gaia DR3 star match: strong at the AVM placement (34 of 48 Gaia stars on bright points vs 2.5 for random placements, best of 200 random 8; mirrored 3, turned 1-4). The file's AVM scale has a positive x sign, but the stars show the picture is not mirrored.",
+   "processing": "python3 tools/fetch_image.py hubble:heic0405a tex/neb_v838.webp --ly 19900 --quality 70 (large 2238x2448, resized to 1872x2048 px, WebP quality 70 to stay under 800 KB; no crop, no rotation).",
+   "note": "The echo changes year by year; this is how it looked in February 2004."
+  },
+  {
+   "name": "Sagittarius C",
+   "aliases": [
+    "Sagittarius C",
+    "Sgr C",
+    "SgrC"
+   ],
+   "file": "neb_sgrc.webp",
+   "ra": 266.1702,
+   "dec": -29.4478,
+   "obj_ra": 266.15125,
+   "obj_dec": -29.47028,
+   "obj_src": "SIMBAD (via CDS Sesame, CfA mirror), 24 Dec 2026",
+   "dist_ly": 26990.0,
+   "dist_text": "about 27,000 light-years",
+   "dist_src": "Same as the Galactic centre: GRAVITY Collaboration 2021, A&A 647, A59, 8.275 kpc (the app's Sagittarius A* distance). Sgr C lies about 240 ly from Sgr A* on the sky.",
+   "ly": 47.0,
+   "h": 0.379,
+   "rot": 91.6,
+   "fov_arcmin": [
+    5.99,
+    2.27
+   ],
+   "level": 3,
+   "kind": "Star-forming cloud near the centre of the Milky Way",
+   "facility": "Webb (NIRCam), near-infrared",
+   "false_colour": true,
+   "colours": "False colour: near-infrared light shown as visible colours. Cyan is glowing hydrogen gas; the dark cloud is dust so thick that even infrared light barely passes.",
+   "title": "Sagittarius C (NIRCam image)",
+   "credit": "NASA, ESA, CSA, STScI, S. Crowe (UVA)",
+   "licence": "CC BY 4.0",
+   "page": "https://esawebb.org/images/weic2328a/",
+   "url": "https://cdn.esawebb.org/archives/images/publicationjpg/weic2328a.jpg",
+   "copied": "2026-12-24",
+   "rows": [
+    [
+     "Distance",
+     "about 27,000 light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 47 light-years"
+    ],
+    [
+     "From the central black hole",
+     "about 240 light-years, as seen on the sky"
+    ]
+   ],
+   "how": "The James Webb Space Telescope took this in 2023. Dust hides the centre of our galaxy from visible light, but infrared light gets through. NASA counts about 500,000 stars in the frame. Young stars are forming inside the dark cloud.",
+   "unk": "Why so few stars form near the Galaxy's centre, despite all its dense gas, is not settled. Strong magnetic fields may hold the gas up.",
+   "kb": 570,
+   "placement_check": "Gaia DR3 star match: strong at the AVM placement (30 of 105 Gaia stars on bright points vs 6 for random placements, best of 200 random 13; mirrored 4, turned 3-12). Few Gaia stars here because dust hides most of them in visible light.",
+   "processing": "python3 tools/fetch_image.py webb:weic2328a tex/neb_sgrc.webp --kind publicationjpg --ly 26990 (publicationjpg 4000x1513, resized to 2048x775 px, WebP quality 82; no crop, no rotation)."
+  },
+  {
+   "name": "Mystic Mountain (in the Carina Nebula)",
+   "aliases": [
+    "Mystic Mountain",
+    "HH 901",
+    "HH 902",
+    "Carina pillar",
+    "Mystic Mountain Carina"
+   ],
+   "file": "neb_mystic.webp",
+   "ra": 161.0099,
+   "dec": -59.5082,
+   "obj_ra": 161.0099,
+   "obj_dec": -59.5082,
+   "obj_src": "Centre of the picture: Mystic Mountain is the pillar itself, which has no single catalogue position (the jet HH 901 at its tip is at SIMBAD's position, inside the picture)",
+   "obj_note": "A close-up inside the Carina Nebula picture, like the Pillars of Creation beside the Eagle.",
+   "dist_ly": 7800.0,
+   "dist_text": "about 7,800 light-years",
+   "dist_src": "Same as Trumpler 14, the cluster 2 arcmin away: Hunt & Reffert 2023, A&A 673, A114 (Gaia DR3 members): 2390 pc. Trumpler 16 nearby: 2297 pc.",
+   "ly": 3.15,
+   "h": 0.921,
+   "rot": -165.5,
+   "fov_arcmin": [
+    1.39,
+    1.28
+   ],
+   "level": 3,
+   "kind": "Close-up of a dusty pillar where stars form",
+   "facility": "Hubble (WFC3), visible light",
+   "false_colour": true,
+   "colours": "False colour from narrow filters: glowing oxygen is blue, hydrogen green and sulphur red.",
+   "title": "Hubble captures view of 'Mystic Mountain'",
+   "credit": "NASA, ESA, M. Livio and the Hubble 20th Anniversary Team (STScI)",
+   "licence": "CC BY 4.0",
+   "page": "https://esahubble.org/images/heic1007a/",
+   "url": "https://cdn.esahubble.org/archives/images/large/heic1007a.jpg",
+   "copied": "2026-12-24",
+   "rows": [
+    [
+     "Distance",
+     "about 7,800 light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 3 light-years"
+    ],
+    [
+     "Taken",
+     "2010, for Hubble's 20th birthday"
+    ]
+   ],
+   "how": "The Hubble Space Telescope took this in 2010. The pillar of gas and dust is about three light-years tall. Stars hidden inside it shoot out thin jets from its tips. Light from hot stars nearby is slowly eating the pillar away.",
+   "unk": "How many stars are forming inside the pillar is not known. Its dust hides them from Hubble.",
+   "kb": 470,
+   "placement_check": "Gaia DR3 star match: strong at the AVM placement (33 of 33 Gaia stars on bright points vs 3.5 for random placements, best of 200 random 8; mirrored 4, turned 2-5).",
+   "processing": "python3 tools/fetch_image.py hubble:heic1007a tex/neb_mystic.webp --ly 7795 (large 2104x1937, resized to 2048x1885 px, WebP quality 82; no crop, no rotation)."
+  },
+  {
+   "name": "WR 124 and its nebula (M1-67)",
+   "aliases": [
+    "WR 124",
+    "WR124",
+    "Wolf-Rayet 124",
+    "M1-67",
+    "M 1-67",
+    "Hen 2-427"
+   ],
+   "file": "neb_wr124.webp",
+   "ra": 287.8792,
+   "dec": 16.8604,
+   "obj_ra": 287.87865,
+   "obj_dec": 16.86061,
+   "obj_src": "SIMBAD (via CDS Sesame, CfA mirror), 24 Dec 2026",
+   "dist_ly": 14200.0,
+   "dist_text": "about 11,000 to 17,500 light-years (disputed)",
+   "dist_src": "Disputed. Expansion parallax of the nebula: Marchenko et al. 2010, ApJ 724, L90, 3.35 +/- 0.67 kpc (10,900 ly). Gaia DR3 parallax (0.157 +/- 0.014 mas, zero-point corrected by Bailer-Jones et al. 2021, AJ 161, 147): 5.36 kpc (5.02-5.74), 17,500 ly. Placed halfway, at 4.35 kpc (14,200 ly).",
+   "ly": 9.13,
+   "h": 0.986,
+   "rot": 40.6,
+   "fov_arcmin": [
+    2.21,
+    2.18
+   ],
+   "level": 3,
+   "kind": "A Wolf-Rayet star shedding its outer layers",
+   "facility": "Webb (NIRCam and MIRI), near- and mid-infrared",
+   "false_colour": true,
+   "colours": "False colour: infrared light shown as visible colours. The clumpy glow is gas and dust the star threw off; the star sits in the middle with Webb's six-pointed spikes.",
+   "title": "Wolf-Rayet 124 (NIRCam and MIRI composite image)",
+   "credit": "NASA, ESA, CSA, STScI, Webb ERO Production Team",
+   "licence": "CC BY 4.0",
+   "page": "https://esawebb.org/images/weic2307a/",
+   "url": "https://cdn.esawebb.org/archives/images/publicationjpg/weic2307a.jpg",
+   "copied": "2026-12-24",
+   "rows": [
+    [
+     "Distance",
+     "about 11,000 to 17,500 light-years (disputed)"
+    ],
+    [
+     "Width of this picture",
+     "about 7 to 11 light-years, depending on the distance"
+    ],
+    [
+     "Placed at",
+     "about 14,000 light-years, halfway between the two measurements"
+    ]
+   ],
+   "how": "The James Webb Space Telescope took this in 2022, released in 2023. A Wolf-Rayet star is a heavy star near the end of its life that blows off its outer layers. Webb's infrared light shows the dust in those layers. Two good ways of measuring its distance disagree, so it is placed halfway.",
+   "unk": "How far away it is: the nebula's growth gives about 11,000 light-years, Gaia about 17,500.",
+   "kb": 383,
+   "placement_check": "Gaia DR3 star match: strong at the AVM placement (65 of 83 Gaia stars on bright points vs 11 for random placements, best of 200 random 30; mirrored 17, turned 12-17).",
+   "processing": "python3 tools/fetch_image.py webb:weic2307a tex/neb_wr124.webp --kind publicationjpg --ly 14200 (publicationjpg 4000x3939, resized to 2048x2017 px, WebP quality 82; no crop, no rotation)."
+  },
+  {
+   "name": "SN 1006 (supernova remnant)",
+   "aliases": [
+    "SN 1006",
+    "SN1006",
+    "SN 1006 remnant",
+    "G327.6+14.6",
+    "PKS 1459-41",
+    "Lupus supernova"
+   ],
+   "file": "neb_sn1006.webp",
+   "ra": 225.7076,
+   "dec": -41.9357,
+   "obj_ra": 225.7083,
+   "obj_dec": -41.9333,
+   "obj_src": "Green 2019, J. Astrophys. Astron. 40, 36 (Catalogue of Galactic SNRs, VizieR VII/297): G327.6+14.6, 30 arcmin",
+   "dist_ly": 7080.0,
+   "dist_text": "about 7,100 light-years",
+   "dist_src": "Winkler, Gupta & Long 2003, ApJ 585, 324 (proper motion of the shock filaments with the shock speed from their spectra): 2.17 +/- 0.08 kpc.",
+   "ly": 69.2,
+   "h": 1.0,
+   "rot": 0.0,
+   "fov_arcmin": [
+    33.58,
+    33.58
+   ],
+   "level": 3,
+   "kind": "Remains of the brightest supernova in recorded history",
+   "facility": "Chandra (ACIS), X-ray",
+   "false_colour": true,
+   "colours": "False colour: X-rays, invisible to the eye. Low-energy X-rays are red, middle ones green and high-energy ones blue. The white-blue rims are where the shock wave speeds particles up.",
+   "title": "X-Ray View of A Thousand-Year-Old Cosmic Tapestry",
+   "credit": "NASA/CXC/Middlebury College/F. Winkler",
+   "licence": "Chandra image use policy (free use with credit): https://chandra.harvard.edu/photo/image_use.html",
+   "page": "https://chandra.harvard.edu/photo/2013/sn1006/",
+   "url": "https://chandra.harvard.edu/photo/2013/sn1006/sn1006_lg.jpg",
+   "copied": "2026-12-24",
+   "rows": [
+    [
+     "Distance",
+     "about 7,100 light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 69 light-years"
+    ],
+    [
+     "Explosion seen",
+     "1006, recorded in China, Japan, the Middle East and Europe"
+    ]
+   ],
+   "how": "NASA's Chandra X-ray Observatory made this from many observations, released in 2013. The explosion was seen on Earth in 1006, brighter than Venus. The distance comes from how fast the shock moves across the sky, compared with its speed measured from its light.",
+   "unk": "Whether one white dwarf exploded after taking gas from a partner, or two white dwarfs merged, is not known. No surviving partner has been found.",
+   "kb": 782,
+   "placement_check": "X-ray picture with few stars: Gaia match weak (12 of 80 stars on bright points vs 5 random). Checked instead: at the AVM scale the shell is 32 x 31 arcmin (Green's catalogue: 30 arcmin) and its centre is within 0.1 arcmin of the catalogue centre. The bright synchrotron rims fall on the north-east and south-west limbs, as known, so it is not mirrored. The AVM x-scale sign is positive but its CD matrix has east to the left.",
+   "processing": "python3 tools/fetch_image.py url:https://chandra.harvard.edu/photo/2013/sn1006/sn1006_lg.jpg tex/neb_sn1006.webp --ly 7080 (3600x3600, resized to 2048x2048 px, WebP quality 82; no crop, no rotation)."
+  },
+  {
+   "name": "Tycho's supernova remnant (SN 1572)",
+   "aliases": [
+    "Tycho's supernova remnant",
+    "Tycho's SNR",
+    "Tycho SNR",
+    "SN 1572",
+    "3C 10",
+    "G120.1+1.4",
+    "Tycho's Nova",
+    "Tycho's supernova"
+   ],
+   "file": "neb_tycho.webp",
+   "ra": 6.3289,
+   "dec": 64.1386,
+   "obj_ra": 6.325,
+   "obj_dec": 64.15,
+   "obj_src": "Green 2019, J. Astrophys. Astron. 40, 36 (VizieR VII/297): G120.1+1.4, 8 arcmin",
+   "dist_ly": 10000,
+   "dist_text": "about 8,000 to 13,000 light-years (debated)",
+   "dist_src": "Debated. Tian & Leahy 2011, ApJ 729, L15 (HI absorption, kinematic): 2.5-3.0 kpc. Hayato et al. 2010, ApJ 725, 894 (X-ray Doppler speeds with Chandra proper motions): 4 +/- 1 kpc. Placed at 10,000 ly (3.07 kpc), inside the range; Chandra uses about 10,000 ly.",
+   "ly": 45.4,
+   "h": 0.794,
+   "rot": -0.1,
+   "fov_arcmin": [
+    15.61,
+    12.39
+   ],
+   "level": 3,
+   "kind": "Remains of the supernova Tycho Brahe saw in 1572",
+   "facility": "Chandra (ACIS), X-ray, with stars in visible light from the Digitized Sky Survey",
+   "false_colour": true,
+   "colours": "False colour: X-rays, invisible to the eye. Low-energy X-rays are red, middle ones green and high-energy ones blue. The white stars are visible light from the Digitized Sky Survey.",
+   "title": "Chandra Movie Captures Expanding Debris From a Stellar Explosion",
+   "credit": "X-ray: NASA/CXC/GSFC/B. Williams et al.; Optical: DSS",
+   "licence": "Chandra image use policy (free use with credit): https://chandra.harvard.edu/photo/image_use.html",
+   "page": "https://chandra.harvard.edu/photo/2016/tycho/",
+   "url": "https://chandra.harvard.edu/photo/2016/tycho/tycho_lg.jpg",
+   "copied": "2026-12-24",
+   "rows": [
+    [
+     "Distance",
+     "about 8,000 to 13,000 light-years (debated)"
+    ],
+    [
+     "Width of this picture",
+     "about 37 to 59 light-years, depending on the distance"
+    ],
+    [
+     "Explosion seen",
+     "1572, by Tycho Brahe and others"
+    ]
+   ],
+   "how": "NASA's Chandra X-ray Observatory watched this bubble grow from 2000 to 2015; this picture was released in 2016. The star's light reached Earth in 1572 and was bright enough to see by day. Its light echo, found in 2008, shows it was a white dwarf that exploded. Different methods give different distances.",
+   "unk": "Which star was the white dwarf's partner is not known. Several candidates have been proposed and none is settled.",
+   "kb": 310,
+   "placement_check": "Gaia DR3 star match: strong at the AVM placement (289 of 300 Gaia stars on the DSS stars vs 10 for random placements, best of 200 random 17; mirrored 19, turned 7-9). The remnant measures 8.7 x 8.4 arcmin at this scale (Green's catalogue: 8 arcmin). The 2011 Chandra picture (tycho2) was not used: its AVM scale does not fit the picture.",
+   "processing": "python3 tools/fetch_image.py url:https://chandra.harvard.edu/photo/2016/tycho/tycho_lg.jpg tex/neb_tycho.webp --ly 10000 (3600x2858, resized to 2048x1626 px, WebP quality 82; no crop, no rotation)."
+  },
+  {
+   "name": "NGC 346",
+   "aliases": [
+    "NGC 346",
+    "NGC346",
+    "N66",
+    "NGC 346 cluster"
+   ],
+   "file": "neb_ngc346.webp",
+   "ra": 14.768,
+   "dec": -72.1738,
+   "obj_ra": 14.76833,
+   "obj_dec": -72.1775,
+   "obj_src": "SIMBAD (via CDS Sesame, CfA mirror), 24 Dec 2026",
+   "dist_ly": 203700.0,
+   "dist_text": "about 204,000 light-years",
+   "dist_src": "Small Magellanic Cloud: Graczyk et al. 2020, ApJ 904, 13 (eclipsing binaries), 62.44 +/- 0.47 (stat.) +/- 0.81 (syst.) kpc.",
+   "ly": 244.0,
+   "h": 1.45,
+   "rot": 5.4,
+   "fov_arcmin": [
+    4.11,
+    5.96
+   ],
+   "level": "SMC",
+   "kind": "Star-forming region in the Small Magellanic Cloud",
+   "facility": "Webb (NIRCam), near-infrared",
+   "false_colour": true,
+   "colours": "False colour: near-infrared light, invisible to the eye, is shown as visible colours. Shorter wavelengths are blue, longer ones red. Pink-orange threads are dust and glowing gas; the many points are young stars.",
+   "title": "Webb Inspects NGC 346 (NIRCam image)",
+   "credit": "NASA, ESA, CSA, STScI, A. Pagan (STScI)",
+   "licence": "CC BY 4.0",
+   "page": "https://esawebb.org/images/weic2301a/",
+   "url": "https://cdn.esawebb.org/archives/images/publicationjpg/weic2301a.jpg",
+   "copied": "2026-12-24",
+   "rows": [
+    [
+     "Distance",
+     "about 204,000 light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 240 light-years"
+    ],
+    [
+     "Galaxy",
+     "Small Magellanic Cloud, not the Milky Way"
+    ]
+   ],
+   "how": "The James Webb Space Telescope took this, released in 2023. NGC 346 is the brightest star-forming region in the Small Magellanic Cloud. Its gas holds fewer heavy elements than gas near the Sun, much like gas in the young universe. Webb sees young stars still wrapped in their dust.",
+   "unk": "How planets form in gas so poor in heavy elements is still an open question.",
+   "kb": 455,
+   "placement_check": "Gaia DR3 star match: strong at the AVM placement (233 of 300 Gaia stars on bright points vs 19 for random placements, best of 200 random 33; mirrored 25, turned 14-27).",
+   "processing": "python3 tools/fetch_image.py webb:weic2301a tex/neb_ngc346.webp --kind publicationjpg --ly 203650 (publicationjpg 2754x4000, resized to 1410x2048 px, WebP quality 82; no crop, no rotation)."
+  },
+  {
+   "name": "Pismis 24 (in the Lobster Nebula)",
+   "aliases": [
+    "Pismis 24",
+    "Pis 24",
+    "Lobster Nebula",
+    "NGC 6357",
+    "War and Peace Nebula",
+    "Pismis 24-1"
+   ],
+   "file": "neb_pismis24.webp",
+   "ra": 261.185,
+   "dec": -34.1933,
+   "obj_ra": 261.17917,
+   "obj_dec": -34.20639,
+   "obj_src": "SIMBAD (via CDS Sesame, CfA mirror), 24 Dec 2026",
+   "dist_ly": 5450.0,
+   "dist_text": "about 5,500 light-years",
+   "dist_src": "Hunt & Reffert 2023, A&A 673, A114 (Gaia DR3 members of NGC 6357, centred on Pismis 24): 1672 pc.",
+   "ly": 6.69,
+   "h": 1.382,
+   "rot": -177.3,
+   "fov_arcmin": [
+    4.22,
+    5.83
+   ],
+   "level": 3,
+   "kind": "Young star cluster in the Lobster Nebula",
+   "facility": "Webb (NIRCam), near-infrared",
+   "false_colour": true,
+   "colours": "False colour: near-infrared light, invisible to the eye, is shown as visible colours. Shorter wavelengths are blue, longer ones red. Orange and brown are dusty clouds; the brightest star near the top is Pismis 24-1.",
+   "title": "Pismis 24 (NIRCam image)",
+   "credit": "NASA, ESA, CSA, and STScI, A. Pagan (STScI)",
+   "licence": "CC BY 4.0",
+   "page": "https://esawebb.org/images/weic2518a/",
+   "url": "https://cdn.esawebb.org/archives/images/publicationjpg/weic2518a.jpg",
+   "copied": "2026-12-24",
+   "rows": [
+    [
+     "Distance",
+     "about 5,500 light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 6.7 light-years"
+    ],
+    [
+     "Released",
+     "2025"
+    ]
+   ],
+   "how": "The James Webb Space Telescope took this, released in 2025. It shows the young cluster Pismis 24 above jagged clouds of dust. Light and wind from its hottest stars carve the clouds. The Cat's Paw Nebula is a near neighbour on the sky.",
+   "unk": "How heavy Pismis 24-1 really is remains open. It was once thought to be a single giant star, but it is at least two stars.",
+   "kb": 628,
+   "placement_check": "Gaia DR3 star match: strong at the AVM placement (138 of 173 Gaia stars on bright points vs 7.5 for random placements, best of 200 random 21; mirrored 9, turned 5-7).",
+   "processing": "python3 tools/fetch_image.py webb:weic2518a tex/neb_pismis24.webp --kind publicationjpg --ly 5454 (publicationjpg 2898x4000, resized to 1484x2048 px, WebP quality 82; no crop, no rotation). AVM rotation -182.66 deg, so up is 182.7 = -177.3 deg east of north."
+  },
+  {
+   "name": "Trumpler 14",
+   "aliases": [
+    "Trumpler 14",
+    "Tr 14",
+    "Tr14"
+   ],
+   "file": "neb_tr14.webp",
+   "ra": 160.97283,
+   "dec": -59.54652,
+   "obj_ra": 160.98583,
+   "obj_dec": -59.55306,
+   "obj_src": "SIMBAD (via CDS Sesame, CfA mirror), 24 Dec 2026",
+   "dist_ly": 7800.0,
+   "dist_text": "about 7,800 light-years",
+   "dist_src": "Hunt & Reffert 2023, A&A 673, A114 (Gaia DR3 members of Trumpler 14): 2390 pc (2379-2401).",
+   "ly": 7.37,
+   "h": 1.0,
+   "rot": -31.0,
+   "fov_arcmin": [
+    3.25,
+    3.25
+   ],
+   "level": 3,
+   "kind": "Very young star cluster in the Carina Nebula",
+   "facility": "Hubble (ACS), visible and near-infrared light",
+   "false_colour": true,
+   "colours": "Mostly natural-looking colours, with near-infrared light added. Red is glowing hydrogen; dark lanes are dust.",
+   "title": "Dazzling diamonds of Trumpler 14",
+   "credit": "NASA & ESA, Jesús Maíz Apellániz (Centro de Astrobiología, CSIC-INTA, Spain)",
+   "licence": "CC BY 4.0",
+   "page": "https://esahubble.org/images/heic1601a/",
+   "url": "https://cdn.esahubble.org/archives/images/large/heic1601a.jpg",
+   "copied": "2026-12-24",
+   "rows": [
+    [
+     "Distance",
+     "about 7,800 light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 7.4 light-years"
+    ],
+    [
+     "Age",
+     "about half a million years (ESA/Hubble)"
+    ]
+   ],
+   "how": "The Hubble Space Telescope took this, released in 2016. Trumpler 14 holds some of the hottest, heaviest and brightest stars in our galaxy. It sits in the Carina Nebula, near Eta Carinae.",
+   "unk": "How the heaviest stars here gathered so much gas so quickly is not settled.",
+   "kb": 269,
+   "placement_check": "Gaia DR3 star match: strong after moving the centre 3.2 arcsec from the AVM value (233 of 300 Gaia stars on bright points vs 25 for random placements, best of 200 random 42; mirrored 28, turned 21-26). At the AVM centre itself the match failed (29 of 300); AVM rotation and scale fit.",
+   "processing": "python3 tools/fetch_image.py hubble:heic1601a tex/neb_tr14.webp --ly 7795 (large 3906x3906, resized to 2048x2048 px, WebP quality 82; no crop, no rotation). Centre moved from the AVM's RA 160.9729, Dec -59.5474 to RA 160.97283, Dec -59.54652 by the Gaia fit."
+  },
+  {
+   "name": "NGC 3603",
+   "aliases": [
+    "NGC 3603",
+    "NGC3603",
+    "HD 97950",
+    "NGC 3603 cluster"
+   ],
+   "file": "neb_ngc3603.webp",
+   "ra": 168.78554,
+   "dec": -61.26262,
+   "obj_ra": 168.78983,
+   "obj_dec": -61.26088,
+   "obj_src": "Hunt & Reffert 2023, A&A 673, A114 (cluster centre; SIMBAD's NGC 3603 position is the wider nebula, 1.5 arcmin off)",
+   "dist_ly": 22100.0,
+   "dist_text": "about 22,000 light-years",
+   "dist_src": "Hunt & Reffert 2023, A&A 673, A114 (Gaia DR3 members): 6775 pc (6679-6874). Older estimates range from about 6 to 8 kpc.",
+   "ly": 20.8,
+   "h": 1.006,
+   "rot": -61.6,
+   "fov_arcmin": [
+    3.24,
+    3.26
+   ],
+   "level": 3,
+   "kind": "One of the most massive young star clusters in the Milky Way",
+   "facility": "Hubble (ACS), visible and near-infrared light",
+   "false_colour": true,
+   "colours": "Mostly natural-looking colours, with near-infrared light shown as red. Red-orange is glowing gas; dark specks are dust.",
+   "title": "Extreme star cluster bursts into life in new Hubble image",
+   "credit": "NASA, ESA and the Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration",
+   "licence": "CC BY 4.0",
+   "page": "https://esahubble.org/images/heic0715a/",
+   "url": "https://cdn.esahubble.org/archives/images/large/heic0715a.jpg",
+   "copied": "2026-12-24",
+   "rows": [
+    [
+     "Distance",
+     "about 22,000 light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 21 light-years"
+    ],
+    [
+     "Released",
+     "2007"
+    ]
+   ],
+   "how": "The Hubble Space Telescope took this, released in 2007. The tight cluster in the middle holds some of the heaviest stars known, some more than 100 times the Sun's mass. Their light and winds have blown a cavity in the gas around them.",
+   "unk": "Whether the cluster will stay together once its gas is blown away is not known.",
+   "kb": 590,
+   "placement_check": "Gaia DR3 star match: strong after moving the centre 0.9 arcsec from the AVM value (152 of 300 Gaia stars on bright points vs 29 for random placements, best of 200 random 52; mirrored 30, turned 24-41). At the AVM centre: 86 of 300.",
+   "processing": "python3 tools/fetch_image.py hubble:heic0715a tex/neb_ngc3603.webp --ly 22100 (large 3885x3904, resized to 2038x2048 px, WebP quality 82; no crop, no rotation). Centre moved from the AVM's RA 168.7858, Dec -61.2624 to RA 168.78554, Dec -61.26262 by the Gaia fit."
+  },
+  {
+   "name": "WR 140 (dust shells)",
+   "aliases": [
+    "WR 140",
+    "WR140",
+    "Wolf-Rayet 140",
+    "HD 193793",
+    "V1687 Cyg"
+   ],
+   "file": "neb_wr140.webp",
+   "ra": 305.1171,
+   "dec": 43.8547,
+   "obj_ra": 305.11654,
+   "obj_dec": 43.85452,
+   "obj_src": "Gaia DR3 2081261372633822592 (WR 140), 24 Dec 2026",
+   "dist_ly": 4950.0,
+   "dist_text": "about 5,000 light-years",
+   "dist_src": "Thomas et al. 2021, MNRAS, doi:10.1093/mnras/stab1181 (visual plus spectroscopic orbit): 1.518 +/- 0.021 kpc. Monnier et al. 2011 (orbit): 1.67 kpc; Gaia DR2: 1.64 kpc.",
+   "ly": 1.37,
+   "h": 0.895,
+   "rot": -86.7,
+   "fov_arcmin": [
+    0.95,
+    0.85
+   ],
+   "level": 3,
+   "kind": "Pair of stars that makes a new shell of dust every eight years",
+   "facility": "Webb (MIRI), mid-infrared",
+   "false_colour": true,
+   "colours": "False colour: mid-infrared light, invisible to the eye, shown as visible colours. The rings are warm dust; the spikes come from the telescope, not the stars.",
+   "title": "Wolf-Rayet 140 (MIRI image) - September 2023",
+   "credit": "NASA, ESA, CSA, STScI, E. Lieb (University of Denver), R. Lau (NSF NOIRLab), J. Hoffman (University of Denver)",
+   "licence": "CC BY 4.0",
+   "page": "https://esawebb.org/images/weic2501d/",
+   "url": "https://cdn.esawebb.org/archives/images/large/weic2501d.jpg",
+   "copied": "2026-12-24",
+   "rows": [
+    [
+     "Distance",
+     "about 5,000 light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 1.4 light-years"
+    ],
+    [
+     "New shell every",
+     "7.93 years, when the two stars swing closest"
+    ]
+   ],
+   "how": "The James Webb Space Telescope took this in September 2023. WR 140 is two heavy stars on a long oval orbit. Each time they pass closest, their winds collide and make dust, which flies outward as a new shell. Webb sees more than 17 shells, and saw them move outward in 14 months.",
+   "unk": "How much of this dust survives to help build new stars and planets is not known.",
+   "kb": 50,
+   "placement_check": "Few stars in this mid-infrared picture: 8 of 22 Gaia stars land on point sources (random mean 2.7, best of 200 random 9; mirrored 4, turned 1-6). The 9 nearest pairs fit with 0.45 arcsec scatter and a mean offset of 1.1 arcsec, and the bright centre lies 1.0 arcsec from WR 140's Gaia position. Placement good to about 1-2 arcsec, about 2-3% of the picture's width.",
+   "processing": "python3 tools/fetch_image.py webb:weic2501d tex/neb_wr140.webp --ly 4951 (large 1093x982, no resize, WebP quality 82; no crop, no rotation). No publicationjpg exists; the picture stays sharp only to about 1,000 px."
+  }
+ ]
+}

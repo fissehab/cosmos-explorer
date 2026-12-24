@@ -1,0 +1,790 @@
+{
+ "note": "Galaxy photographs for levels 4 and 5 (task 'galaxies_l45', 2026-12-24), record format copied from galaxies.json. Every picture was placed from its AVM and checked against Gaia DR3; commands are recorded per entry. Redshift-only distances say approximate.",
+ "galaxies": [
+  {
+   "name": "Arp 273 (UGC 1810 and UGC 1813)",
+   "aliases": [
+    "Arp 273",
+    "UGC 1810",
+    "UGC 1813",
+    "Rose Galaxy",
+    "Galactic rose"
+   ],
+   "file": "gal_arp273.webp",
+   "obj_ra": 35.3696411,
+   "obj_dec": 39.375591,
+   "obj_pos_src": "NED preferred position of UGC 1810 (2013wise.rept....1C); UGC 1813 is at 35.38573, +39.35675",
+   "dist_mly": 339.5,
+   "dist_text": "about 340 million light-years (approximate)",
+   "dist_src": "Tully-Fisher distance modulus 35.09 ± 0.50 for UGC 1810, so about 104 Mpc ± 25% (Cosmicflows-4 (Tully et al. 2023, ApJ 944, 94; VizieR J/ApJ/944/94)); its CMB-frame redshift (NED cz 7563 km/s) gives about 104 Mpc at H0 = 70 too",
+   "level": 5,
+   "ra": 35.3766,
+   "dec": 39.3644,
+   "rot": -33.8,
+   "processing": "python3 tools/fetch_image.py hubble:heic1107a tex/gal_arp273.webp --max 2048 (resized only), AVM placement",
+   "d25_arcmin": 2.19,
+   "diam_text": "about 220,000 light-years (UGC 1810, to the standard faint edge, D25)",
+   "d25_src": "RC3 (de Vaucouleurs et al. 1991, VizieR VII/155)",
+   "type": "Interacting galaxies",
+   "facility": "Hubble Space Telescope (WFC3), visible and near-ultraviolet light",
+   "false_colour": false,
+   "colours": "Near-ultraviolet, blue and red filters shown as blue, green and red. The colours are close to natural; blue knots are young star clusters.",
+   "title": "A rose made of galaxies",
+   "credit": "NASA, ESA and the Hubble Heritage Team (STScI/AURA)",
+   "licence": "CC BY 4.0",
+   "page": "https://esahubble.org/images/heic1107a/",
+   "url": "https://cdn.esahubble.org/archives/images/large/heic1107a.jpg",
+   "rows": [
+    [
+     "Width of this picture",
+     "about 260,000 light-years"
+    ],
+    [
+     "Width of the galaxy",
+     "about 220,000 light-years"
+    ],
+    [
+     "Distance range",
+     "about 270 to 430 million light-years, from how fast the big galaxy spins (approximate)"
+    ]
+   ],
+   "how": "This is a Hubble Space Telescope picture from 2011. Two galaxies are pulling on each other, so there is no single disc; it is shown as a picture facing Earth. The distance comes from how fast the big galaxy spins, so it is approximate.",
+   "unk": "Whether the small galaxy passed right through the big one's disc, or only brushed past it, is not known.",
+   "kb": 128,
+   "placement_check": "Gaia DR3 star match (23 stars in the frame, G < 21, tolerance 25.6 px): 17 matched at the placement used, vs 0.94 on average (max 4) at 200 random offsets; mirrored, 90°, 180° and 270° fits give at most 3. Similarity fit to 21 of 24 stars: rms 0.26 arcsec, scale within 0.1%, rot -33.85, centre shift 0.7 arcsec: strong at the AVM placement",
+   "mode": "facing",
+   "w_mly": 0.25973,
+   "h": 1.011,
+   "w_ly_text": "about 260,000 light-years",
+   "copied": "2026-12-24"
+  },
+  {
+   "name": "Spindle Galaxy (NGC 5866)",
+   "aliases": [
+    "NGC 5866",
+    "Spindle Galaxy",
+    "Caldwell 53",
+    "M102",
+    "UGC 9723"
+   ],
+   "file": "gal_ngc5866.webp",
+   "obj_ra": 226.6229117,
+   "obj_dec": 55.76321333,
+   "obj_pos_src": "NED preferred position (2005ApJ...627..674A)",
+   "dist_mly": 48.8,
+   "dist_text": "about 49 million light-years",
+   "dist_src": "Surface brightness fluctuation distance modulus 30.87 ± 0.12, so 15.0 Mpc (Cosmicflows-4 (Tully et al. 2023, ApJ 944, 94; VizieR J/ApJ/944/94)); planetary nebulae give 14.1 Mpc (Ciardullo et al. 2002)",
+   "level": 5,
+   "ra": 226.6264,
+   "dec": 55.7602,
+   "rot": -79.9,
+   "processing": "python3 tools/fetch_image.py hubble:opo0624a tex/gal_ngc5866.webp --max 2048 (resized only), AVM placement",
+   "pa_info": 128,
+   "inc_info": 85,
+   "i_src": "PA 128 (RC3); seen almost exactly edge-on (the dust lane is straight and thin). Shown facing, not as a disc",
+   "d25_arcmin": 4.68,
+   "diam_text": "about 66,000 light-years (to the standard faint edge, D25)",
+   "d25_src": "RC3 (de Vaucouleurs et al. 1991, VizieR VII/155)",
+   "type": "Lenticular galaxy",
+   "facility": "Hubble Space Telescope (ACS), visible light",
+   "false_colour": false,
+   "colours": "Blue, green and red filters. The colours are close to natural; the thin dark line is dust in the disc, seen edge-on.",
+   "title": "ACS image of NGC 5866",
+   "credit": "NASA, ESA, and The Hubble Heritage Team (STScI/AURA)",
+   "licence": "CC BY 4.0",
+   "page": "https://esahubble.org/images/opo0624a/",
+   "url": "https://cdn.esahubble.org/archives/images/large/opo0624a.jpg",
+   "rows": [
+    [
+     "Width of this picture",
+     "about 38,000 light-years"
+    ],
+    [
+     "Width of the galaxy",
+     "about 66,000 light-years"
+    ],
+    [
+     "Also called",
+     "possibly M102, one of Messier's objects (his notes are unclear)"
+    ]
+   ],
+   "how": "This is a Hubble Space Telescope picture from 2006. We see the galaxy almost exactly edge-on, so it is shown as a picture facing Earth. Its distance comes from how grainy its smooth starlight looks (surface brightness fluctuations).",
+   "unk": "How a galaxy with so little new star formation kept such a thin, sharp lane of dust is not known.",
+   "kb": 86,
+   "placement_check": "Gaia DR3 star match (6 stars in the frame, G < 21, tolerance 21.8 px): 3 matched at the placement used, vs 0.07 on average (max 1) at 200 random offsets; mirrored, 90°, 180° and 270° fits give at most 0. Similarity fit to all 10 stars at G < 21: rms 0.44 arcsec, scale within 0.2%, rot -80.1, centre shift 0.3 arcsec: strong at the AVM placement",
+   "note": "The name Spindle Galaxy is also used for NGC 3115; NGC 5866 is the usual one in the north. Picture width at 48.8 Mly.",
+   "mode": "facing",
+   "w_mly": 0.03776,
+   "h": 1.177,
+   "w_ly_text": "about 38,000 light-years",
+   "copied": "2026-12-24"
+  },
+  {
+   "name": "NGC 2207 and IC 2163",
+   "aliases": [
+    "NGC 2207",
+    "IC 2163",
+    "NGC 2207 and IC 2163"
+   ],
+   "file": "gal_ngc2207.webp",
+   "obj_ra": 94.091856,
+   "obj_dec": -21.3726645,
+   "obj_pos_src": "NED preferred position of NGC 2207 (2013wise.rept....1C); IC 2163 is at 94.11664, -21.37579",
+   "dist_mly": 133,
+   "dist_text": "about 130 million light-years (approximate)",
+   "dist_src": "Estimated from the redshift only: NED cz 2751 km/s (2005ApJS..160..149S), 2863 km/s in the CMB frame, 39-42 Mpc for H0 = 73-67.4; with a typical 300 km/s peculiar motion, about 120-150 Mly. No standard-candle distance in Cosmicflows-4. ESA/NASA quote about 114 Mly",
+   "level": 5,
+   "ra": 94.1052,
+   "dec": -21.3748,
+   "rot": 11.9,
+   "processing": "python3 tools/fetch_image.py hubble:heic2414a tex/gal_ngc2207.webp --max 2048 (resized only), AVM placement",
+   "d25_arcmin": 4.27,
+   "diam_text": "about 170,000 light-years (NGC 2207, to the standard faint edge, D25)",
+   "d25_src": "RC3 (de Vaucouleurs et al. 1991, VizieR VII/155)",
+   "type": "Interacting galaxies",
+   "facility": "Hubble Space Telescope (WFPC2) and James Webb Space Telescope (MIRI), visible and mid-infrared light",
+   "false_colour": true,
+   "colours": "Blue, white and green show Hubble's visible light. Red and orange show Webb's mid-infrared light from warm dust, which our eyes cannot see, so the colours are partly false.",
+   "title": "Galaxies IC 2163 and NGC 2207 (Webb and Hubble image)",
+   "credit": "NASA, ESA, CSA, STScI",
+   "licence": "CC BY 4.0",
+   "page": "https://esahubble.org/images/heic2414a/",
+   "url": "https://cdn.esahubble.org/archives/images/large/heic2414a.jpg",
+   "rows": [
+    [
+     "Width of this picture",
+     "about 190,000 light-years"
+    ],
+    [
+     "Width of the galaxy",
+     "about 170,000 light-years"
+    ],
+    [
+     "Distance range",
+     "about 120 to 150 million light-years, from the redshift (approximate)"
+    ]
+   ],
+   "how": "This picture combines Hubble's visible light with Webb's mid-infrared light (released in 2024). The smaller galaxy, IC 2163, is swinging past behind NGC 2207, so there is no single disc; it is shown as a picture facing Earth. The distance comes from the redshift, so it is approximate.",
+   "unk": "Whether the two galaxies will merge on their next pass, or move apart again, is not known.",
+   "kb": 259,
+   "placement_check": "Gaia DR3 star match (40 stars in the frame, G < 21, tolerance 14.2 px): 22 matched at the placement used, vs 1.46 on average (max 7) at 200 random offsets; mirrored, 90°, 180° and 270° fits give at most 4. Similarity fit to 62 of 68 stars at G < 21: rms 0.39 arcsec, scale within 0.2%, rot 11.84, centre shift 0.1 arcsec: strong at the AVM placement",
+   "note": "Picture width at 133 Mly.",
+   "mode": "facing",
+   "w_mly": 0.18609,
+   "h": 0.47,
+   "w_ly_text": "about 190,000 light-years",
+   "copied": "2026-12-24"
+  },
+  {
+   "name": "Hoag's Object",
+   "aliases": [
+    "Hoag's Object",
+    "Hoags Object",
+    "PGC 54559",
+    "PRC D-51"
+   ],
+   "file": "gal_hoag.webp",
+   "obj_ra": 229.3100495,
+   "obj_dec": 21.5855379,
+   "obj_pos_src": "NED preferred position (2013wise.rept....1C)",
+   "dist_mly": 594,
+   "dist_text": "about 600 million light-years (approximate)",
+   "dist_src": "Estimated from the redshift only: NED z = 0.04242 (SDSS), 12,871 km/s in the CMB frame, 175-189 Mpc for H0 = 73-67.4 (570-620 Mly). ESA quotes 600 Mly",
+   "level": 5,
+   "ra": 229.3106,
+   "dec": 21.5856,
+   "rot": -19.3,
+   "processing": "python3 tools/fetch_image.py hubble:opo0221a tex/gal_hoag.webp --max 2048 (WebP only; the source is 1521 px), AVM placement",
+   "diam_text": "about 140,000 light-years across the outer ring (measured on this picture)",
+   "type": "Ring galaxy",
+   "facility": "Hubble Space Telescope (WFPC2), visible light",
+   "false_colour": false,
+   "colours": "Blue, green and near-infrared filters. The colours are close to natural: the blue ring is young stars, the yellow core is old ones.",
+   "title": "A Wheel within a Wheel",
+   "credit": "NASA/ESA and The Hubble Heritage Team (STScI/AURA)",
+   "licence": "CC BY 4.0",
+   "page": "https://esahubble.org/images/opo0221a/",
+   "url": "https://cdn.esahubble.org/archives/images/large/opo0221a.jpg",
+   "rows": [
+    [
+     "Width of this picture",
+     "about 220,000 light-years"
+    ],
+    [
+     "Distance range",
+     "about 570 to 620 million light-years, from the redshift (approximate)"
+    ],
+    [
+     "Through the gap",
+     "a smaller, much more distant ring galaxy can be seen"
+    ]
+   ],
+   "how": "This is a Hubble Space Telescope picture from 2001. The ring is seen almost face-on but is not a flat spiral disc, so it is shown as a picture facing Earth. Its distance comes only from its redshift, so it is approximate.",
+   "unk": "How the ring formed is not known. A collision long ago and gas slowly falling in are both proposed.",
+   "kb": 280,
+   "placement_check": "Only one Gaia DR3 star (G < 21) falls in this 1.3 arcmin frame, so a star match is not possible. Checked instead: the galaxy's core in the picture lies 0.34 arcsec from its NED position at the AVM placement (the frame is 76 arcsec wide)",
+   "note": "Picture width at 594 Mly. No D25 in RC3; the ring size is measured on this picture.",
+   "mode": "facing",
+   "w_mly": 0.21771,
+   "h": 0.976,
+   "w_ly_text": "about 220,000 light-years",
+   "copied": "2026-12-24"
+  },
+  {
+   "name": "Tadpole Galaxy (UGC 10214)",
+   "aliases": [
+    "UGC 10214",
+    "Tadpole Galaxy",
+    "Arp 188",
+    "VV 29"
+   ],
+   "file": "gal_tadpole.webp",
+   "obj_ra": 241.5163132,
+   "obj_dec": 55.4254822,
+   "obj_pos_src": "NED preferred position (2013wise.rept....1C)",
+   "dist_mly": 433,
+   "dist_text": "about 430 million light-years (approximate)",
+   "dist_src": "Estimated from the redshift only: NED z = 0.03111 (SDSS), 9350 km/s in the CMB frame, 127-138 Mpc for H0 = 73-67.4 (415-450 Mly). ESA quotes 420 Mly",
+   "level": 5,
+   "ra": 241.55136,
+   "dec": 55.43139,
+   "rot": -142.3,
+   "processing": "python3 tools/fetch_image.py hubble:heic0206e tex/gal_tadpole.webp --max 2048 (resized only). Placement: AVM rot and scale, centre moved 2.6 arcsec by the Gaia DR3 fit (AVM centre 241.5503, 55.4318)",
+   "d25_arcmin": 3.63,
+   "diam_text": "about 460,000 light-years including the tail (D25)",
+   "d25_src": "RC3 (de Vaucouleurs et al. 1991, VizieR VII/155)",
+   "type": "Interacting galaxy",
+   "facility": "Hubble Space Telescope (ACS), visible light",
+   "false_colour": false,
+   "colours": "Blue, orange and near-infrared filters. The colours are roughly natural; blue knots along the tail are young star clusters.",
+   "title": "UGC 10214 (ACS Full Field Image)",
+   "credit": "NASA, H. Ford (JHU), G. Illingworth (UCSC/LO), M. Clampin (STScI), G. Hartig (STScI), the ACS Science Team, and ESA",
+   "licence": "CC BY 4.0",
+   "page": "https://esahubble.org/images/heic0206e/",
+   "url": "https://cdn.esahubble.org/archives/images/large/heic0206e.jpg",
+   "rows": [
+    [
+     "Width of this picture",
+     "about 490,000 light-years"
+    ],
+    [
+     "Width of the galaxy",
+     "about 460,000 light-years including the tail"
+    ],
+    [
+     "Distance range",
+     "about 410 to 450 million light-years, from the redshift (approximate)"
+    ],
+    [
+     "Behind it",
+     "thousands of far more distant galaxies fill the background"
+    ]
+   ],
+   "how": "This picture was taken with Hubble's Advanced Camera for Surveys in 2002. A small galaxy passed close by and its pull drew out the long tail, so it is shown as a picture facing Earth. Its distance comes only from its redshift, so it is approximate.",
+   "unk": "Whether the small galaxy that made the tail is still bound to the Tadpole, or escaping, is not known.",
+   "kb": 309,
+   "placement_check": "Gaia DR3 star match (10 stars in the frame, G < 21, tolerance 12.2 px): 5 matched at the placement used, vs 0.04 on average (max 1) at 200 random offsets; mirrored, 90°, 180° and 270° fits give at most 0. At the raw AVM centre only 1 star matched within 2 arcsec; a similarity fit to 10 of 12 stars gave rms 0.44 arcsec, scale within 0.3%, rot -142.3 and a 2.6 arcsec centre shift, which is applied. The galaxy core then lies 0.5 arcsec from its NED position (tolerance here 1.5 arcsec)",
+   "note": "Picture width at 433 Mly.",
+   "mode": "facing",
+   "w_mly": 0.48996,
+   "h": 1.08,
+   "w_ly_text": "about 490,000 light-years",
+   "copied": "2026-12-24"
+  },
+  {
+   "name": "The Mice (NGC 4676)",
+   "aliases": [
+    "The Mice",
+    "Mice Galaxies",
+    "NGC 4676",
+    "NGC 4676A",
+    "NGC 4676B",
+    "Arp 242"
+   ],
+   "file": "gal_mice.webp",
+   "obj_ra": 191.5420129,
+   "obj_dec": 30.7320112,
+   "obj_pos_src": "NED preferred position of NGC 4676A (2013wise.rept....1C); NGC 4676B is at 191.54693, +30.72273",
+   "dist_mly": 316,
+   "dist_text": "about 320 million light-years (approximate)",
+   "dist_src": "Estimated from the redshift only: NED z = 0.0219 (2016ApJ...819...63R), 6817 km/s in the CMB frame, 93-101 Mpc for H0 = 73-67.4 (300-330 Mly). ESA quotes 300 Mly",
+   "level": 5,
+   "ra": 191.5455,
+   "dec": 30.7291,
+   "rot": 63.0,
+   "processing": "python3 tools/fetch_image.py hubble:heic0206h tex/gal_mice.webp --max 2048 (resized only), AVM placement. The tool warns that the AVM scale says east is to the right; Gaia stars show the picture is NOT mirrored and rot 63 is right",
+   "d25_arcmin": 2.29,
+   "diam_text": "about 210,000 light-years (NGC 4676A with its tail, D25)",
+   "d25_src": "RC3 (de Vaucouleurs et al. 1991, VizieR VII/155)",
+   "type": "Colliding galaxies",
+   "facility": "Hubble Space Telescope (ACS), visible light",
+   "false_colour": false,
+   "colours": "Blue, orange and near-infrared filters. The colours are roughly natural; blue patches are young stars formed in the collision.",
+   "title": "The Mice/NGC 4676 (ACS Full Field Image)",
+   "credit": "NASA, H. Ford (JHU), G. Illingworth (UCSC/LO), M. Clampin (STScI), G. Hartig (STScI), the ACS Science Team, and ESA",
+   "licence": "CC BY 4.0",
+   "page": "https://esahubble.org/images/heic0206h/",
+   "url": "https://cdn.esahubble.org/archives/images/large/heic0206h.jpg",
+   "rows": [
+    [
+     "Width of this picture",
+     "about 340,000 light-years"
+    ],
+    [
+     "Width of the galaxy",
+     "about 210,000 light-years"
+    ],
+    [
+     "Distance range",
+     "about 300 to 330 million light-years, from the redshift (approximate)"
+    ]
+   ],
+   "how": "This picture was taken with Hubble's Advanced Camera for Surveys in 2002. Two galaxies are merging, so it is shown as a picture facing Earth. Computer models since 1972 (Toomre and Toomre) show the long tails were pulled out in a close pass. The distance comes from the redshift, so it is approximate.",
+   "unk": "The two will become one galaxy, but exactly when is uncertain; estimates are a few hundred million years.",
+   "kb": 67,
+   "placement_check": "Gaia DR3 star match (7 stars in the frame, G < 21, tolerance 18.6 px): 5 matched at the placement used, vs 0.04 on average (max 1) at 200 random offsets; mirrored, 90°, 180° and 270° fits give at most 0. Similarity fit to all 7 stars: rms 0.42 arcsec, scale within 0.2%, rot 62.8, not mirrored (the AVM Scale sign is wrong but its Rotation is right)",
+   "note": "Picture width at 316 Mly.",
+   "mode": "facing",
+   "w_mly": 0.33827,
+   "h": 0.962,
+   "w_ly_text": "about 340,000 light-years",
+   "copied": "2026-12-24"
+  },
+  {
+   "name": "Cartwheel Galaxy",
+   "aliases": [
+    "Cartwheel Galaxy",
+    "ESO 350-40",
+    "ESO 350-G040",
+    "PGC 2248",
+    "AM 0035-335"
+   ],
+   "file": "gal_cartwheel.webp",
+   "obj_ra": 9.4214036,
+   "obj_dec": -33.716309,
+   "obj_pos_src": "NED preferred position (2013wise.rept....1C)",
+   "dist_mly": 410,
+   "dist_text": "about 400 to 500 million light-years (approximate)",
+   "dist_src": "Estimated from the redshift only: NED z = 0.03019 (1998A&A...330..881A), 8783 km/s in the CMB frame, 120-129 Mpc for H0 = 73-67.4 (390-420 Mly); ESA/Webb quote about 500 Mly. No standard-candle distance in Cosmicflows-4. Placed at 410 Mly",
+   "level": 5,
+   "ra": 9.4235,
+   "dec": -33.7132,
+   "rot": -28.0,
+   "processing": "python3 tools/fetch_image.py webb:weic2211a tex/gal_cartwheel.webp --max 2048 (resized only), AVM placement. The research notes named weic2210a, which is a different image (the first-images collage); weic2211a is the Cartwheel and has full AVM",
+   "d25_arcmin": 1.15,
+   "diam_text": "about 140,000 light-years (to the standard faint edge, D25)",
+   "d25_src": "RC3 (de Vaucouleurs et al. 1991, VizieR VII/155)",
+   "type": "Ring galaxy",
+   "facility": "James Webb Space Telescope (NIRCam and MIRI), infrared light",
+   "false_colour": true,
+   "colours": "Webb's near-infrared light is shown in blue, yellow and red, and its mid-infrared light in orange. Red and orange mark warm, sooty dust; blue dots are stars and young star clusters. These are false colours.",
+   "title": "Cartwheel Galaxy (NIRCam and MIRI Composite Image)",
+   "credit": "NASA, ESA, CSA, STScI",
+   "licence": "CC BY 4.0",
+   "page": "https://esawebb.org/images/weic2211a/",
+   "url": "https://cdn.esawebb.org/archives/images/large/weic2211a.jpg",
+   "rows": [
+    [
+     "Width of this picture",
+     "about 280,000 light-years"
+    ],
+    [
+     "Width of the galaxy",
+     "about 140,000 light-years"
+    ],
+    [
+     "Distance range",
+     "about 400 to 500 million light-years, from the redshift (approximate)"
+    ],
+    [
+     "Collision",
+     "a smaller galaxy plunged through it about 400 million years ago"
+    ]
+   ],
+   "how": "This is a Webb Space Telescope picture in infrared light (2022). A smaller galaxy plunged through its disc and sent out rings, like ripples in a pond, so it is shown as a picture facing Earth. Its distance comes only from its redshift, so it is approximate.",
+   "unk": "Which of the small nearby galaxies crashed through it is still not settled.",
+   "kb": 299,
+   "placement_check": "Gaia DR3 (G < 21): a similarity fit to 8 of the 9 stars in the frame gives rms 0.21 arcsec, scale within 0.01%, rot -27.98, centre shift 0.2 arcsec. Both diffraction-spiked foreground stars and the companion's nucleus land on their Gaia positions; mirrored or rotated fits match none (the simple peak score is weak, 2 of 8, because the ring's many bright clumps crowd the source list). The core lies 0.4 arcsec from NED",
+   "note": "Picture width at 410 Mly.",
+   "mode": "facing",
+   "w_mly": 0.27908,
+   "h": 0.923,
+   "w_ly_text": "about 280,000 light-years",
+   "copied": "2026-12-24"
+  },
+  {
+   "name": "NGC 1052-DF2",
+   "aliases": [
+    "NGC 1052-DF2",
+    "NGC1052-DF2",
+    "DF2",
+    "[KKS2000] 04",
+    "KKS2000 04"
+   ],
+   "file": "gal_df2.webp",
+   "obj_ra": 40.44378982,
+   "obj_dec": -8.402135662,
+   "obj_pos_src": "NED preferred position of [KKS2000] 04 (2000A&AS..145..415K; quoted uncertainty 15 arcsec)",
+   "dist_mly": 72.1,
+   "dist_text": "about 72 million light-years (argued)",
+   "dist_src": "Tip of the red giant branch, 22.1 ± 1.2 Mpc from 40 Hubble orbits (Shen et al. 2021, ApJL 914, L12). Trujillo et al. 2019 (MNRAS 486, 1192) argued for 13 Mpc (about 42 Mly)",
+   "level": 5,
+   "ra": 40.4443,
+   "dec": -8.4025,
+   "rot": 21.5,
+   "processing": "python3 tools/fetch_image.py hubble:heic1806a tex/gal_df2.webp --max 2048 (resized only), AVM placement",
+   "type": "Ultra-diffuse galaxy",
+   "facility": "Hubble Space Telescope (ACS), visible and near-infrared light",
+   "false_colour": true,
+   "colours": "Only two filters, orange-red and near-infrared, are spread over three colours, so the colours are not natural.",
+   "title": "A ghostly galaxy lacking dark matter",
+   "credit": "NASA, ESA, and P. van Dokkum (Yale University)",
+   "licence": "CC BY 4.0",
+   "page": "https://esahubble.org/images/heic1806a/",
+   "url": "https://cdn.esahubble.org/archives/images/large/heic1806a.jpg",
+   "rows": [
+    [
+     "Width of this picture",
+     "about 52,000 light-years"
+    ],
+    [
+     "Distance debate",
+     "about 72 million light-years from its brightest red giant stars (Shen et al. 2021); one team argued for about 42 million (Trujillo et al. 2019)"
+    ],
+    [
+     "Dark matter",
+     "its star clusters move so slowly that it seems to have little or none (van Dokkum et al. 2018)"
+    ]
+   ],
+   "how": "This is a Hubble Space Telescope picture from 2018. The galaxy is a faint, fluffy cloud of stars with no disc, so it is shown as a picture facing Earth. Its star clusters move slowly, which suggests very little dark matter. That claim depends on the distance, which is why the distance is argued over.",
+   "unk": "How a galaxy could form with so little dark matter is not known. One idea is a collision of two gas-rich dwarf galaxies.",
+   "kb": 202,
+   "placement_check": "Distant field with few stars: only one Gaia DR3 star (G < 21) falls in the frame, and it lands 0.7 arcsec from a point source at the AVM placement (none at mirrored or rotated placements, but one star proves little). The galaxy's smoothed light peaks 5.4 arcsec from its NED position, inside NED's 15 arcsec uncertainty",
+   "note": "Placed at the TRGB distance (22.1 Mpc); picture width at 72.1 Mly. The card's Distance row shows 72 Mly; the Distance debate row gives both.",
+   "mode": "facing",
+   "w_mly": 0.05243,
+   "h": 0.668,
+   "w_ly_text": "about 52,000 light-years",
+   "copied": "2026-12-24"
+  },
+  {
+   "name": "IC 1613",
+   "aliases": [
+    "IC 1613",
+    "Caldwell 51",
+    "UGC 668",
+    "DDO 8"
+   ],
+   "file": "gal_ic1613.webp",
+   "obj_ra": 16.19916667,
+   "obj_dec": 2.117722222,
+   "obj_pos_src": "NED preferred position (2013AJ....146...86T)",
+   "dist_mly": 2.385,
+   "dist_text": "about 2.4 million light-years",
+   "dist_src": "LVDB v1.1.3, distance modulus 24.32 (Savino et al. 2022, ApJ 938, 101); matches the app catalogue (ic_1613)",
+   "level": 4,
+   "ra": 16.1934,
+   "dec": 2.1248,
+   "rot": 0.0,
+   "processing": "python3 tools/fetch_image.py eso:eso1603a tex/gal_ic1613.webp --max 2048 (resized only), AVM placement",
+   "d25_arcmin": 16.2,
+   "diam_text": "about 11,000 light-years (to the standard faint edge, D25)",
+   "d25_src": "RC3 (de Vaucouleurs et al. 1991, VizieR VII/155)",
+   "type": "Dwarf irregular galaxy",
+   "facility": "VLT Survey Telescope (OmegaCAM), visible light",
+   "false_colour": false,
+   "colours": "Blue, green and red filters plus hydrogen light. The colours are roughly natural; pink patches are glowing hydrogen gas.",
+   "title": "The dwarf galaxy IC 1613",
+   "credit": "ESO. Acknowledgement: VST/Omegacam Local Group Survey",
+   "licence": "CC BY 4.0",
+   "page": "https://www.eso.org/public/images/eso1603a/",
+   "url": "https://cdn.eso.org/images/large/eso1603a.jpg",
+   "rows": [
+    [
+     "Width of this picture",
+     "about 18,000 light-years"
+    ],
+    [
+     "Width of the galaxy",
+     "about 11,000 light-years"
+    ],
+    [
+     "Half its light lies within",
+     "about 5,300 light-years of the centre (Higgs et al. 2021)"
+    ]
+   ],
+   "how": "This picture was taken with the VLT Survey Telescope in Chile (ESO, 2016). The galaxy has no neat disc, so it is shown as a picture facing Earth. It holds very little dust, so its pulsing stars can be measured cleanly, which makes it a check on the distance ladder.",
+   "unk": "It has plenty of gas but makes few new stars. Why is not well understood.",
+   "kb": 728,
+   "placement_check": "Gaia DR3 star match (40 stars in the frame, G < 18, tolerance 2.7 px): 38 matched at the placement used, vs 0.04 on average (max 1) at 200 random offsets; mirrored, 90°, 180° and 270° fits give at most 0. Similarity fit to 92 of 101 stars: rms 0.33 arcsec, scale within 0.1%, rot 0.00, centre shift 0.6 arcsec: strong at the AVM placement",
+   "note": "Attaches to the existing LVDB object ic_1613 (same name), replacing its model glow, as NGC 6822 does.",
+   "mode": "facing",
+   "w_mly": 0.01758,
+   "h": 0.68,
+   "w_ly_text": "about 18,000 light-years",
+   "copied": "2026-12-24"
+  },
+  {
+   "name": "Wolf-Lundmark-Melotte (WLM)",
+   "aliases": [
+    "WLM",
+    "Wolf-Lundmark-Melotte",
+    "Wolf–Lundmark–Melotte",
+    "DDO 221",
+    "UGCA 444"
+   ],
+   "file": "gal_wlm.webp",
+   "obj_ra": 0.4923563,
+   "obj_dec": -15.4610809,
+   "obj_pos_src": "NED preferred position (2013wise.rept....1C)",
+   "dist_mly": 3.227,
+   "dist_text": "about 3.2 million light-years",
+   "dist_src": "LVDB v1.1.3, distance modulus 24.977 (Yan et al. 2025, ApJ 986, 54); matches the app catalogue (wlm)",
+   "level": 4,
+   "ra": 0.4824,
+   "dec": -15.4501,
+   "rot": 90.0,
+   "processing": "python3 tools/fetch_image.py eso:eso1610a tex/gal_wlm.webp --max 2048 (resized only), AVM placement",
+   "d25_arcmin": 11.5,
+   "diam_text": "about 11,000 light-years (to the standard faint edge, D25)",
+   "d25_src": "RC3 (de Vaucouleurs et al. 1991, VizieR VII/155)",
+   "type": "Dwarf irregular galaxy",
+   "facility": "VLT Survey Telescope (OmegaCAM), visible and ultraviolet light",
+   "false_colour": false,
+   "colours": "Ultraviolet, green and red filters plus hydrogen light, shown in magenta. The colours are roughly natural.",
+   "title": "The WLM galaxy on the edge of the Local Group",
+   "credit": "ESO. Acknowledgement: VST/Omegacam Local Group Survey",
+   "licence": "CC BY 4.0",
+   "page": "https://www.eso.org/public/images/eso1610a/",
+   "url": "https://cdn.eso.org/images/large/eso1610a.jpg",
+   "rows": [
+    [
+     "Width of this picture",
+     "about 28,000 light-years"
+    ],
+    [
+     "Width of the galaxy",
+     "about 11,000 light-years"
+    ],
+    [
+     "Half its light lies within",
+     "about 3,800 light-years of the centre (Higgs et al. 2021)"
+    ]
+   ],
+   "how": "This picture was taken with the VLT Survey Telescope in Chile (ESO, 2016). The galaxy has no neat disc, so it is shown as a picture facing Earth. It sits alone at the edge of the Local Group, far from the big galaxies.",
+   "unk": "How such a small, lonely galaxy kept forming stars for most of cosmic history is not fully understood.",
+   "kb": 323,
+   "placement_check": "Gaia DR3 star match (40 stars in the frame, G < 18, tolerance 2.5 px): 37 matched at the placement used, vs 0.03 on average (max 1) at 200 random offsets; mirrored, 90°, 180° and 270° fits give at most 1. Similarity fit to 110 of 120 stars: rms 0.50 arcsec, scale within 0.1%, rot 90.01, centre shift 0.8 arcsec: strong at the AVM placement",
+   "note": "Attaches to the existing LVDB object wlm (alias WLM), replacing its model glow.",
+   "mode": "facing",
+   "w_mly": 0.02767,
+   "h": 0.742,
+   "w_ly_text": "about 28,000 light-years",
+   "copied": "2026-12-24"
+  },
+  {
+   "name": "Phantom Galaxy (M74)",
+   "aliases": [
+    "M74",
+    "NGC 628",
+    "Phantom Galaxy",
+    "UGC 1149"
+   ],
+   "file": "gal_m74.webp",
+   "obj_ra": 24.1741387,
+   "obj_dec": 15.7836868,
+   "obj_pos_src": "NED preferred position (2013wise.rept....1C)",
+   "dist_mly": 31.87,
+   "dist_text": "about 32 million light-years",
+   "dist_src": "TRGB 9.77 ± 0.17 ± 0.32 Mpc (McQuinn et al. 2017, AJ 154, 51); PHANGS adopts 9.84 Mpc (Anand et al. 2021)",
+   "level": 5,
+   "pa": 20.7,
+   "inc": 8.9,
+   "i_src": "PHANGS-ALMA (Leroy et al. 2021, ApJS 257, 43; kinematic PA and tilt from Lang et al. 2020): PA 20.7, i 8.9 (THINGS gives i 7, PA 20)",
+   "plane_mly": 0.12979,
+   "plane_side_arcmin": 14.0,
+   "processing": "python3 tools/fetch_image.py noirlab:noao-m74 <scratch>/sky/m74_kpno.webp --max 4096 --quality 92; python3 tools/deproject_galaxy.py <scratch>/sky/m74_kpno.webp tex/gal_m74.webp --fov 20.63x15.65 --rot=1.8 --pa 20.7 --inc 8.9 --side 14 --off=0.043,-0.001 --max 2048 --mly 31.87",
+   "d25_arcmin": 10.5,
+   "diam_text": "about 97,000 light-years (to the standard faint edge, D25)",
+   "d25_src": "RC3 (de Vaucouleurs et al. 1991, VizieR VII/155)",
+   "type": "Spiral galaxy",
+   "facility": "KPNO 0.9-metre telescope, visible light",
+   "false_colour": false,
+   "colours": "The colours are roughly natural: blue arms hold young stars, the yellow centre older ones.",
+   "title": "M74, NGC 628",
+   "credit": "Todd Boroson/NOIRLab/NSF/AURA",
+   "licence": "CC BY 4.0",
+   "page": "https://noirlab.edu/public/images/noao-m74/",
+   "url": "https://noirlab.edu/public/media/archives/images/large/noao-m74.jpg",
+   "rows": [
+    [
+     "Supernovae",
+     "three seen since 2002: SN 2002ap, SN 2003gd and SN 2013ej"
+    ],
+    [
+     "Why Phantom",
+     "its light is spread thin, so it is hard to see in small telescopes"
+    ]
+   ],
+   "how": "This picture was taken with the Kitt Peak 0.9-metre telescope in 1991 (NOIRLab). It has been turned face-on using the disc's measured tilt of only 9°. From Earth's side it matches the photograph exactly. From other angles it is the same picture on a thin disc, so those views are approximate.",
+   "unk": "Why such a neat two-armed spiral has no big neighbour to stir up its arms is not settled.",
+   "kb": 387,
+   "placement_check": "Gaia DR3 star match (40 stars in the frame, G < 18, tolerance 2.9 px): 26 matched at the placement used, vs 0.07 on average (max 2) at 200 random offsets; mirrored, 90°, 180° and 270° fits give at most 0. Similarity fit to 82 of 89 stars at G < 18: rms 0.43 arcsec, scale within 0.2%, rot 1.78, centre shift 1.2 arcsec: strong at the AVM placement",
+   "note": "Chosen over Gemini gemini0607a (which also places correctly: 30 of 40 stars) because the KPNO frame (20.6 x 15.7 arcmin) covers the whole disc (D25 10.5 arcmin); the Gemini frame covers only about 55%. The 14 arcmin square is taller than the frame, so its far corners are empty (black = transparent).",
+   "mode": "disc",
+   "copied": "2026-12-24"
+  },
+  {
+   "name": "NGC 1097",
+   "aliases": [
+    "NGC 1097",
+    "Caldwell 67",
+    "ESO 416-20"
+   ],
+   "file": "gal_ngc1097.webp",
+   "obj_ra": 41.57941,
+   "obj_dec": -30.27491,
+   "obj_pos_src": "NED preferred position (2012A&A...544A..18V)",
+   "dist_mly": 44.29,
+   "dist_text": "about 44 million light-years (approximate)",
+   "dist_src": "13.58 ± 2.04 Mpc from the Numerical Action Methods model of how nearby galaxies move (Anand et al. 2021, MNRAS 501, 3621, adopted by PHANGS); its TRGB measurement was rejected there. Approximate: about 38-51 Mly",
+   "level": 5,
+   "pa": 122.4,
+   "inc": 48.6,
+   "i_src": "PHANGS-ALMA (Leroy et al. 2021, ApJS 257, 43; kinematic PA and tilt from Lang et al. 2020): PA 122.4, i 48.6",
+   "plane_mly": 0.12239,
+   "plane_side_arcmin": 9.5,
+   "processing": "python3 tools/fetch_image.py eso:eso0438d <scratch>/sky/ngc1097.webp --max 4096 --quality 92 (AVM describes a 2296 px version; the tool scales by ReferenceDimension); the Gaia fit shrinks the field by 1.2% and moves the centre 1.8 arcsec; python3 tools/deproject_galaxy.py <scratch>/sky/ngc1097.webp tex/gal_ngc1097.webp --fov 6.766x7.645 --rot=-0.1 --pa 122.4 --inc 48.6 --side 9.5 --off=0.199,0.161 --max 2048 --mly 44.29",
+   "d25_arcmin": 9.33,
+   "diam_text": "about 120,000 light-years (to the standard faint edge, D25)",
+   "d25_src": "RC3 (de Vaucouleurs et al. 1991, VizieR VII/155)",
+   "type": "Barred spiral galaxy",
+   "facility": "ESO Very Large Telescope (VIMOS), visible light",
+   "false_colour": false,
+   "colours": "Blue, green and red filters. The colours are almost natural; dark lanes along the bar are dust.",
+   "title": "Spiral galaxy NGC 1097",
+   "credit": "ESO",
+   "licence": "CC BY 4.0",
+   "page": "https://www.eso.org/public/images/eso0438d/",
+   "url": "https://cdn.eso.org/images/large/eso0438d.jpg",
+   "rows": [
+    [
+     "Distance range",
+     "about 38 to 51 million light-years, estimated from how nearby galaxies move (approximate)"
+    ],
+    [
+     "Centre",
+     "a bright ring of young stars circles an active black hole"
+    ],
+    [
+     "Companion",
+     "the small elliptical galaxy NGC 1097A, just beyond the arms"
+    ]
+   ],
+   "how": "This picture was taken with ESO's Very Large Telescope in Chile (2004). It has been turned face-on using the disc's measured tilt of 49°. From Earth's side it matches the photograph exactly. From other angles it is the same picture on a thin disc, so those views are approximate. The picture shows the bar and the inner arms; the faint outer disc goes past its edges.",
+   "unk": "Four faint straight streaks stretch out from it. They may be the remains of a swallowed dwarf galaxy, but this is not proven.",
+   "kb": 264,
+   "placement_check": "Gaia DR3 star match (40 stars in the frame, G < 20, tolerance 34.4 px): 28 matched at the placement used, vs 1.74 on average (max 10) at 200 random offsets; mirrored, 90°, 180° and 270° fits give at most 2. At the raw AVM placement 12 of 40 matched within 2 arcsec (random mean 0.3); a similarity fit to 27 stars outside the nucleus gives scale 0.988 (field 6.77 x 7.65 arcmin, used), rot -0.09 and rms 3.3 arcsec (the VIMOS four-chip mosaic is slightly distorted). Score above is at the corrected placement with a 4 arcsec tolerance",
+   "note": "The frame (6.8 x 7.6 arcmin) is smaller than D25 (9.3), so the 9.5 arcmin square has empty corners and the outer disc is missing; the card says so.",
+   "mode": "disc",
+   "copied": "2026-12-24"
+  },
+  {
+   "name": "NGC 6744",
+   "aliases": [
+    "NGC 6744",
+    "Caldwell 101",
+    "ESO 104-42"
+   ],
+   "file": "gal_ngc6744.webp",
+   "obj_ra": 287.4424108,
+   "obj_dec": -63.857498,
+   "obj_pos_src": "NED preferred position (2013wise.rept....1C)",
+   "dist_mly": 30.63,
+   "dist_text": "about 31 million light-years",
+   "dist_src": "TRGB 9.39 ± 0.43 Mpc from PHANGS-HST parallel fields (Anand et al. 2021, MNRAS 501, 3621)",
+   "level": 5,
+   "pa": 14.0,
+   "inc": 52.7,
+   "i_src": "PHANGS-ALMA (Leroy et al. 2021, ApJS 257, 43; kinematic PA and tilt from Lang et al. 2020): PA 14.0, i 52.7",
+   "plane_mly": 0.19602,
+   "plane_side_arcmin": 22.0,
+   "processing": "python3 tools/fetch_image.py eso:eso1118a <scratch>/sky/ngc6744.webp --max 4096 --quality 92; python3 tools/deproject_galaxy.py <scratch>/sky/ngc6744.webp tex/gal_ngc6744.webp --fov 21.07x17.74 --rot=90.0 --pa 14.0 --inc 52.7 --side 22 --off=0.029,-0.678 --max 2048 --mly 30.63",
+   "d25_arcmin": 20.0,
+   "diam_text": "about 180,000 light-years (to the standard faint edge, D25)",
+   "d25_src": "RC3 (de Vaucouleurs et al. 1991, VizieR VII/155)",
+   "type": "Barred spiral galaxy",
+   "facility": "MPG/ESO 2.2-metre telescope (Wide Field Imager), visible light",
+   "false_colour": false,
+   "colours": "Blue, green and red filters plus hydrogen light. The colours are roughly natural; red spots are glowing hydrogen where stars are forming.",
+   "title": "Wide Field Imager view of a Milky Way look-alike, NGC 6744",
+   "credit": "ESO",
+   "licence": "CC BY 4.0",
+   "page": "https://www.eso.org/public/images/eso1118a/",
+   "url": "https://cdn.eso.org/images/large/eso1118a.jpg",
+   "rows": [
+    [
+     "Why it matters",
+     "one of the nearest galaxies thought to look like our own Milky Way"
+    ],
+    [
+     "Companion",
+     "the small, distorted galaxy NGC 6744A"
+    ]
+   ],
+   "how": "This picture was taken with the MPG/ESO 2.2-metre telescope in Chile (2011). It has been turned face-on using the disc's measured tilt of 53°. From Earth's side it matches the photograph exactly. From other angles it is the same picture on a thin disc, so those views are approximate.",
+   "unk": "How closely our own galaxy really resembles it is uncertain, since we cannot photograph the Milky Way from outside.",
+   "kb": 635,
+   "placement_check": "Gaia DR3 star match (40 stars in the frame, G < 17, tolerance 6.5 px): 27 matched at the placement used, vs 0.04 on average (max 1) at 200 random offsets; mirrored, 90°, 180° and 270° fits give at most 0. Similarity fit to 321 of 349 stars at G < 17: rms 1.4 arcsec, scale within 0.02%, rot 90.01, centre shift 1.1 arcsec: strong at the AVM placement",
+   "mode": "disc",
+   "copied": "2026-12-24"
+  },
+  {
+   "name": "M66 (NGC 3627)",
+   "aliases": [
+    "M66",
+    "NGC 3627",
+    "UGC 6346"
+   ],
+   "file": "gal_m66.webp",
+   "obj_ra": 170.0625441,
+   "obj_dec": 12.9916144,
+   "obj_pos_src": "NED preferred position (2013wise.rept....1C)",
+   "dist_mly": 36.92,
+   "dist_text": "about 37 million light-years",
+   "dist_src": "TRGB 11.32 ± 0.48 Mpc (EDD CMDs/TRGB catalogue, adopted by Anand et al. 2021, MNRAS 501, 3621); the CCHP TRGB gives 11.06 Mpc",
+   "level": 5,
+   "pa": 173.1,
+   "inc": 57.3,
+   "i_src": "PHANGS-ALMA (Leroy et al. 2021, ApJS 257, 43; kinematic PA and tilt from Lang et al. 2020): PA 173.1, i 57.3",
+   "plane_mly": 0.1074,
+   "plane_side_arcmin": 10.0,
+   "processing": "python3 tools/fetch_image.py noirlab:noao-m66 <scratch>/sky/m66.webp --max 4096 --quality 92; python3 tools/deproject_galaxy.py <scratch>/sky/m66.webp tex/gal_m66.webp --fov 7.94x9.92 --rot=0.4 --pa 173.1 --inc 57.3 --side 10 --off=-0.056,0.709 --max 2048 --mly 36.92",
+   "d25_arcmin": 9.12,
+   "diam_text": "about 98,000 light-years (to the standard faint edge, D25)",
+   "d25_src": "RC3 (de Vaucouleurs et al. 1991, VizieR VII/155)",
+   "type": "Barred spiral galaxy",
+   "facility": "WIYN 0.9-metre telescope at Kitt Peak, visible light",
+   "false_colour": false,
+   "colours": "The colours are roughly natural; dark lanes are dust.",
+   "title": "M66, NGC 3627",
+   "credit": "NOIRLab/NSF/AURA",
+   "licence": "CC BY 4.0",
+   "page": "https://noirlab.edu/public/images/noao-m66/",
+   "url": "https://noirlab.edu/public/media/archives/images/large/noao-m66.jpg",
+   "rows": [
+    [
+     "Group",
+     "the Leo Triplet, with M65 and NGC 3628"
+    ]
+   ],
+   "how": "This picture was taken with the WIYN 0.9-metre telescope at Kitt Peak in 2002 (NOIRLab). It has been turned face-on using the disc's measured tilt of 57°. From Earth's side it matches the photograph exactly. From other angles it is the same picture on a thin disc, so those views are approximate.",
+   "unk": "Its arms are pulled out of shape, probably by a pass near NGC 3628. When that happened is only roughly known.",
+   "kb": 297,
+   "placement_check": "Gaia DR3 star match (29 stars in the frame, G < 19, tolerance 6.7 px): 25 matched at the placement used, vs 0.17 on average (max 2) at 200 random offsets; mirrored, 90°, 180° and 270° fits give at most 0. Similarity fit to 32 of 35 stars: rms 0.48 arcsec, scale within 0.1%, rot 0.39, centre shift 1.2 arcsec: strong at the AVM placement",
+   "note": "The NOIRLab page says 9.1 x 11.3 arcmin, but the AVM field (7.94 x 9.92) is confirmed by Gaia. The Leo Triplet group picture (noao-m65a66, places correctly: 40 of 40 stars) was left out: it would double-expose M66 on top of this disc.",
+   "mode": "disc",
+   "copied": "2026-12-24"
+  }
+ ]
+}

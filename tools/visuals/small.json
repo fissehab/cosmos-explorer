@@ -216,6 +216,51 @@
    "page": "https://sbn.psi.edu/pds/resource/stkshape.html",
    "note": "EAR-A-5-DDR-STOOKE-SHAPE-MODELS-V2.0; 5° grid, native 5,040 triangles; label: 'very poorly constrained, fit to only one image'",
    "copied": "2026-12-22"
+  },
+  {
+   "what": "Apophis 3D shape",
+   "title": "Radar shape model of asteroid (99942) Apophis V1.0",
+   "credit": "Lawrence, K.J., Benner, L.A.M. (2026); shape from Brozović et al. 2018, Icarus 300, 115",
+   "licence": "Public domain (NASA PDS); cite the data set",
+   "page": "https://sbn.psi.edu/pds/resource/apophis_shape.html",
+   "note": "urn:nasa:pds:gbo.ast-apophis.jpl.radar.shape_model::1.0 (doi:10.26033/ydyq-5756); apophis_v233s7.obj, Model B, labelled preliminary; principal-axis frame, +Z = short axis; used as is",
+   "copied": "2026-12-24"
+  },
+  {
+   "what": "Moshup and Squannit 3D shapes",
+   "title": "Radar shape models of asteroids compiled by Lawrence V1.0",
+   "credit": "Lawrence, K., Benner, L. (2020); shapes from Ostro et al. 2006, Science 314, 1276",
+   "licence": "Public domain (NASA PDS); cite the data set",
+   "page": "https://sbn.psi.edu/pds/resource/jplradarshape.html",
+   "note": "urn:nasa:pds:gbo.ast.jpl.radar.shape_models::1.0 (doi:10.26033/xtkf-wz81); a66391_1999kw4_primary.obj and _secondary.obj (19 m resolution); used as is",
+   "copied": "2026-12-24"
+  },
+  {
+   "what": "Mathilde 3D shape",
+   "title": "Small Body Optical Shape Models Bundle V1.0",
+   "credit": "Thomas, P.C., et al. (2021); shape from Thomas et al. 1999, Icarus 140, 17",
+   "licence": "Public domain (NASA PDS); cite the data set",
+   "page": "https://sbn.psi.edu/pds/resource/oshape.html",
+   "note": "urn:nasa:pds:ast-sat.thomas.shape-models::1.0 (doi:10.26033/g5e0-kh52); 253mathilde.tab, 3° radius grid, west longitudes converted to east, triangulated; axes parallel to J2000 (no rotation solved); unseen 49% of the area is the 26.5 km mean radius (label)",
+   "copied": "2026-12-24"
+  },
+  {
+   "what": "Pallas 3D shape",
+   "title": "DAMIT model 4395, (2) Pallas",
+   "credit": "Marsset, M., et al. 2020, Nature Astronomy 4, 569; via DAMIT (Ďurech, Sidorin, Kaasalainen 2010)",
+   "licence": "CC BY 4.0 (DAMIT)",
+   "page": "https://damit.cuni.cz/asteroid_models/view/4395",
+   "note": "shape.obj (1,602 vertices, km, calibrated D = 513 km); spin λ 42°, β −15°, P 7.81322 h; ESO VLT/SPHERE adaptive-optics images plus lightcurves",
+   "copied": "2026-12-24"
+  },
+  {
+   "what": "Hygiea 3D shape",
+   "title": "DAMIT model 4392, (10) Hygiea",
+   "credit": "Vernazza, P., et al. 2020, Nature Astronomy 4, 136; via DAMIT (Ďurech, Sidorin, Kaasalainen 2010)",
+   "licence": "CC BY 4.0 (DAMIT)",
+   "page": "https://damit.cuni.cz/asteroid_models/view/4392",
+   "note": "shape.obj (1,602 vertices, km, calibrated D = 434 km); spin λ 307°, β −29°, P 13.82559 h; ESO VLT/SPHERE adaptive-optics images plus lightcurves",
+   "copied": "2026-12-24"
   }
  ]
 }

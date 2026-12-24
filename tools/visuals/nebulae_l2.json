@@ -1,0 +1,664 @@
+{
+ "note": "Level-2 photographs added 2026-12-24 (task 'nebulae_l2'): nearby planetary nebulae, star-forming clouds, jets and a planet-forming disc, under about 3,000 light-years. Placements checked against Gaia DR3 (or 2MASS where Gaia has too few stars) by FFT cross-correlation and point matching; see placement_check. The Flame Nebula is on level 3 so it joins the existing NGC 2024 marker there.",
+ "photos": [
+  {
+   "name": "Dumbbell Nebula (M27)",
+   "aliases": [
+    "Dumbbell Nebula",
+    "M27",
+    "Messier 27",
+    "NGC 6853",
+    "Apple Core Nebula"
+   ],
+   "file": "neb_m27.webp",
+   "ra": 299.8992,
+   "dec": 22.7176,
+   "obj_ra": 299.9015,
+   "obj_dec": 22.7212,
+   "obj_src": "SIMBAD (via CDS Sesame), 24 Dec 2026",
+   "dist_ly": 1261,
+   "dist_text": "about 1,260 light-years",
+   "dist_src": "Gaia DR3 parallax of the central star (source 1827256624493300096, 2.570 +/- 0.037 mas); Bailer-Jones et al. 2021, AJ 161, 147, geometric distance 387 pc (381-394).",
+   "ly": 2.506,
+   "h": 0.999,
+   "rot": 0.0,
+   "fov_arcmin": [
+    6.83,
+    6.82
+   ],
+   "level": 2,
+   "kind": "Planetary nebula: the shed outer layers of a dying star",
+   "facility": "ESO Very Large Telescope (FORS1), visible light",
+   "false_colour": true,
+   "colours": "Colours from six filters, not exactly what the eye would see. Green is glowing oxygen; red is glowing hydrogen and nitrogen.",
+   "title": "The Dumbbell Nebula",
+   "credit": "ESO/I. Appenzeller, W. Seifert, O. Stahl, M. Zamani",
+   "licence": "CC BY 4.0",
+   "page": "https://www.eso.org/public/images/eso9846a/",
+   "url": "https://cdn.eso.org/images/large/eso9846a.jpg",
+   "copied": "2026-12-24",
+   "rows": [
+    [
+     "Distance",
+     "about 1,260 light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 2.5 light-years"
+    ],
+    [
+     "Taken",
+     "1998, by ESO's Very Large Telescope"
+    ]
+   ],
+   "how": "ESO's Very Large Telescope in Chile took this in 1998. A dying star like the Sun threw off its outer layers. Its hot core, the faint star in the middle, makes the gas glow. Gaia measured the core's distance.",
+   "unk": "What gave the nebula its hourglass shape is unclear. An unseen companion star may have shaped it.",
+   "kb": 523,
+   "processing": "python3 tools/fetch_image.py eso:eso9846a tex/neb_m27.webp --ly 1260 (large JPEG, 2044x2042 px, kept at full size, WebP quality 82; no crop, no rotation). Centre and scale then corrected from the Gaia fit (AVM gave RA 299.9009, Dec 22.7180, 6.76 arcmin).",
+   "placement_check": "Gaia DR3 star match (300 brightest stars, FFT cross-correlation): strong (96 sigma) once the field is set 1% wider than the AVM (6.83 vs 6.76 arcmin) and the centre 6 arcsec west of it; the plain AVM placement gives 44 sigma. Mirrored or turned 90/180/270 degrees: 6 sigma; turned 3 degrees: 7 sigma."
+  },
+  {
+   "name": "Serpens Nebula (Serpens Main)",
+   "aliases": [
+    "Serpens Nebula",
+    "Serpens Main",
+    "Serpens Cloud",
+    "Serpens Cloud Core"
+   ],
+   "file": "neb_serpens.webp",
+   "ra": 277.4825,
+   "dec": 1.243,
+   "obj_ra": 277.4542,
+   "obj_dec": 1.2467,
+   "obj_src": "SIMBAD 'NAME Serpens Cloud' (via CDS Sesame), 24 Dec 2026",
+   "dist_ly": 1422,
+   "dist_text": "about 1,400 light-years",
+   "dist_src": "Ortiz-Leon et al. 2017, ApJ 834, 143 (VLBA parallaxes of young stars in Serpens Main and W40): 436.0 +/- 9.2 pc; Gaia DR2 agrees (Ortiz-Leon et al. 2018, ApJ 869, L33).",
+   "ly": 2.726,
+   "h": 0.634,
+   "rot": -108.9,
+   "fov_arcmin": [
+    6.59,
+    4.17
+   ],
+   "level": 2,
+   "kind": "Young star cluster in a dusty cloud",
+   "facility": "Webb (NIRCam), near-infrared",
+   "false_colour": true,
+   "colours": "False colour: near-infrared light shown as visible colours. The red streaks are shocked gas where jets from young stars hit the cloud.",
+   "title": "Serpens Nebula (NIRCam image)",
+   "credit": "NASA, ESA, CSA, STScI, K. Pontoppidan (NASA's Jet Propulsion Laboratory), J. Green (Space Telescope Science Institute)",
+   "licence": "CC BY 4.0",
+   "page": "https://esawebb.org/images/weic2415a/",
+   "url": "https://cdn.esawebb.org/archives/images/publicationjpg/weic2415a.jpg",
+   "copied": "2026-12-24",
+   "rows": [
+    [
+     "Distance",
+     "about 1,400 light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 2.7 light-years"
+    ],
+    [
+     "Jets",
+     "in one corner, most point the same way"
+    ]
+   ],
+   "how": "The James Webb Space Telescope took this in 2023. Young stars here shoot out jets, seen as red streaks. In one corner of the cloud most of the jets point the same way. They seem to keep the direction of the cloud's spin as they form.",
+   "unk": "Why the jets line up is not settled. The cloud's spin or its magnetic field may set their direction.",
+   "kb": 183,
+   "processing": "python3 tools/fetch_image.py webb:weic2415a tex/neb_serpens.webp --kind publicationjpg --ly 1420 (4000x2535 px resized to 2048x1298, WebP quality 82); no crop, no rotation.",
+   "placement_check": "Star match (FFT cross-correlation): strong at the AVM placement, 51 sigma with 120 2MASS stars and 39 sigma with 22 Gaia DR3 stars; mirrored or turned 90/180/270 degrees: 6-11 sigma, off-centre."
+  },
+  {
+   "name": "NGC 1333",
+   "aliases": [
+    "NGC 1333",
+    "Embryo Nebula"
+   ],
+   "file": "neb_ngc1333.webp",
+   "ra": 52.2906,
+   "dec": 31.3739,
+   "obj_ra": 52.2971,
+   "obj_dec": 31.31,
+   "obj_src": "SIMBAD (via CDS Sesame), 24 Dec 2026",
+   "dist_ly": 956,
+   "dist_text": "about 960 light-years",
+   "dist_src": "Ortiz-Leon et al. 2018, ApJ 865, 73 (Gaia DR2 parallaxes of the cluster's young stars): 293 +/- 22 pc.",
+   "ly": 1.37,
+   "h": 1.525,
+   "rot": 33.9,
+   "fov_arcmin": [
+    4.93,
+    7.51
+   ],
+   "level": 2,
+   "kind": "Young star cluster in a dusty cloud",
+   "facility": "Hubble (WFC3), visible and near-infrared light",
+   "false_colour": false,
+   "colours": "Close to natural colour from four filters. The blue haze is starlight reflected by dust; the red spots are glowing hydrogen from young stars' jets.",
+   "title": "Hubble celebrates its 33rd anniversary with NGC 1333",
+   "credit": "NASA, ESA, STScI",
+   "licence": "CC BY 4.0",
+   "page": "https://esahubble.org/images/heic2304a/",
+   "url": "https://cdn.esahubble.org/archives/images/publicationjpg/heic2304a.jpg",
+   "copied": "2026-12-24",
+   "rows": [
+    [
+     "Distance",
+     "about 960 light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 1.4 light-years"
+    ],
+    [
+     "Released",
+     "2023, for Hubble's 33rd anniversary"
+    ]
+   ],
+   "how": "The Hubble Space Telescope made this for its 33rd anniversary in 2023. It shows part of a star nursery in Perseus, full of very young stars. Gaia measured the distances of the cluster's stars.",
+   "unk": "Whether something outside set off star birth here, or the cloud collapsed on its own, is not known.",
+   "kb": 99,
+   "processing": "python3 tools/fetch_image.py hubble:heic2304a tex/neb_ngc1333.webp --kind publicationjpg --ly 960 (2624x4000 px resized to 1343x2048, WebP quality 82); no crop, no rotation.",
+   "placement_check": "Gaia DR3 star match (39 stars): strong at the AVM placement (FFT cross-correlation 60 sigma; 24 of 39 stars within 4 px of a point source vs 0.3 for random placements); mirrored or turned 90/180/270 degrees: 9-11 sigma, off-centre."
+  },
+  {
+   "name": "Hourglass protostar (L1527)",
+   "aliases": [
+    "L1527",
+    "LDN 1527",
+    "Lynds 1527",
+    "L1527 IRS",
+    "IRAS 04368+2557",
+    "Hourglass protostar"
+   ],
+   "file": "neb_l1527.webp",
+   "ra": 69.9733,
+   "dec": 26.0528,
+   "obj_ra": 69.9745,
+   "obj_dec": 26.0526,
+   "obj_src": "SIMBAD IRAS 04368+2557, the protostar (via CDS Sesame), 24 Dec 2026",
+   "dist_ly": 457,
+   "dist_text": "about 460 light-years",
+   "dist_src": "Galli et al. 2019, A&A 630, A137 (Gaia DR2 and VLBI parallaxes in Taurus), Table 5: Heiles Cloud 2 (L1527, L1532, L1534, B220), cluster 14, 140.2 +/- 1.3 pc.",
+   "ly": 0.299,
+   "h": 1.02,
+   "rot": -100.5,
+   "fov_arcmin": [
+    2.25,
+    2.3
+   ],
+   "level": 2,
+   "kind": "A star still forming inside its dust cloud",
+   "facility": "Webb (NIRCam), near-infrared",
+   "false_colour": true,
+   "colours": "False colour: near-infrared light shown as visible colours. Blue areas have the thinnest dust; orange areas have thicker dust.",
+   "title": "Protostar L1527",
+   "credit": "NASA, ESA, CSA, and STScI, J. DePasquale (STScI)",
+   "licence": "CC BY 4.0",
+   "page": "https://esawebb.org/images/weic2219a/",
+   "url": "https://cdn.esawebb.org/archives/images/publicationjpg/weic2219a.jpg",
+   "copied": "2026-12-24",
+   "rows": [
+    [
+     "Distance",
+     "about 460 light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 0.3 light-years"
+    ],
+    [
+     "Age of the star",
+     "about 100,000 years"
+    ]
+   ],
+   "how": "The James Webb Space Telescope took this in 2022. The young star hides at the narrow waist, behind a dark disc seen edge-on. Its light escapes through two hollows its outflow has carved, and lights the hourglass from inside.",
+   "unk": "The star has only part of its final mass so far. How big it will grow, and whether its disc will make planets, is unknown.",
+   "kb": 134,
+   "processing": "python3 tools/fetch_image.py webb:weic2219a tex/neb_l1527.webp --kind publicationjpg --ly 460 (3920x4000 px resized to 2007x2048, WebP quality 82); no crop, no rotation.",
+   "placement_check": "No Gaia DR3 stars and one 2MASS star in this dark frame, so no star match. Checked instead: the protostar's position (IRAS 04368+2557) falls exactly on the hourglass's waist at the AVM placement, and the outflow lies east-west on the sky, as published."
+  },
+  {
+   "name": "HH 211 jet",
+   "aliases": [
+    "HH 211",
+    "Herbig-Haro 211",
+    "HH 211-mm"
+   ],
+   "file": "neb_hh211.webp",
+   "ra": 55.9894,
+   "dec": 32.0088,
+   "obj_ra": 55.9855,
+   "obj_dec": 32.0147,
+   "obj_src": "SIMBAD (via CDS Sesame), 24 Dec 2026",
+   "dist_ly": 1047,
+   "dist_text": "about 1,000 light-years",
+   "dist_src": "Ortiz-Leon et al. 2018, ApJ 865, 73 (VLBA parallaxes in IC 348, the cluster HH 211 belongs to): 321 +/- 10 pc; Gaia DR2 gives 320 +/- 26 pc.",
+   "ly": 0.627,
+   "h": 1.117,
+   "rot": -14.4,
+   "fov_arcmin": [
+    2.06,
+    2.3
+   ],
+   "level": 2,
+   "kind": "Jets from a newborn star",
+   "facility": "Webb (NIRCam), near-infrared",
+   "false_colour": true,
+   "colours": "False colour: near-infrared light shown as visible colours. Pink and orange are shocked hydrogen and carbon monoxide molecules in the jets.",
+   "title": "HH 211 (NIRCam image)",
+   "credit": "ESA/Webb, NASA, CSA, T. Ray (Dublin Institute for Advanced Studies)",
+   "licence": "CC BY 4.0",
+   "page": "https://esawebb.org/images/weic2322b/",
+   "url": "https://cdn.esawebb.org/archives/images/publicationjpg/weic2322b.jpg",
+   "copied": "2026-12-24",
+   "rows": [
+    [
+     "Distance",
+     "about 1,000 light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 0.6 light-years"
+    ],
+    [
+     "Jet speed",
+     "about 80 to 100 kilometres a second"
+    ]
+   ],
+   "how": "The James Webb Space Telescope took this. A star only a few tens of thousands of years old shoots out two jets in opposite directions. Where they hit the gas around them, they make glowing shock waves.",
+   "unk": "The jets wiggle slightly. The young star may have a close companion, but this is not confirmed.",
+   "kb": 91,
+   "processing": "python3 tools/fetch_image.py webb:weic2322b tex/neb_hh211.webp --kind publicationjpg --ly 1050 (3581x4000 px resized to 1833x2048, WebP quality 82); no crop, no rotation.",
+   "placement_check": "Only 2 Gaia DR3 stars in the frame; the brighter one sits on a point source. 2MASS match (13 stars, FFT cross-correlation): best at the AVM placement (18 sigma, within 4 px); the two bright stars and the jet knots that 2MASS caught line up by eye. Turned or mirrored placements give 11-15 sigma at large offsets. The jet runs at the published position angle (about 116 degrees)."
+  },
+  {
+   "name": "Owl Nebula (M97)",
+   "aliases": [
+    "Owl Nebula",
+    "M97",
+    "Messier 97",
+    "NGC 3587"
+   ],
+   "file": "neb_m97.webp",
+   "ra": 168.706,
+   "dec": 55.0095,
+   "obj_ra": 168.6988,
+   "obj_dec": 55.019,
+   "obj_src": "SIMBAD (via CDS Sesame), 24 Dec 2026",
+   "dist_ly": 2661,
+   "dist_text": "about 2,700 light-years",
+   "dist_src": "Gaia DR3 parallax of the central star (source 843950873117830528, 1.235 +/- 0.046 mas); Bailer-Jones et al. 2021, AJ 161, 147, geometric distance 816 pc (788-840). Older books give about 2,000 light-years.",
+   "ly": 4.388,
+   "h": 0.81,
+   "rot": 25.1,
+   "fov_arcmin": [
+    5.67,
+    4.59
+   ],
+   "level": 2,
+   "kind": "Planetary nebula: the shed outer layers of a dying star",
+   "facility": "Gemini North telescope (GMOS), visible light",
+   "false_colour": true,
+   "colours": "False colour from four filters, not what the eye would see. Red is glowing hydrogen.",
+   "title": "Gemini North image of the planetary nebula M97",
+   "credit": "International Gemini Observatory/NOIRLab/NSF/AURA/Émilie Storer (Collège Charlemagne, QUE)/André-Nicolas Chené (HIA/NRC of Canada)/T. Rector (U. Alaska, Anchorage)",
+   "licence": "CC BY 4.0",
+   "page": "https://noirlab.edu/public/images/geminiann10008a/",
+   "url": "https://noirlab.edu/public/media/archives/images/large/geminiann10008a.jpg",
+   "copied": "2026-12-24",
+   "rows": [
+    [
+     "Distance",
+     "about 2,700 light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 4.4 light-years"
+    ],
+    [
+     "Older books say",
+     "about 2,000 light-years"
+    ]
+   ],
+   "how": "The Gemini North telescope in Hawaii took this. A dying star threw off its outer layers. The two dark 'eyes' are the ends of a barrel-shaped inner shell, seen at an angle. Gaia measured the central star's distance; older books give about 2,000 light-years.",
+   "unk": "What shaped the barrel is unknown. No companion star has been found.",
+   "kb": 120,
+   "processing": "python3 tools/fetch_image.py noirlab:geminiann10008a tex/neb_m97.webp --ly 2660 (large JPEG, 2339x1894 px resized to 2048x1658, WebP quality 82); no crop, no rotation.",
+   "placement_check": "Gaia DR3 star match (17 stars): strong at the AVM placement (FFT cross-correlation 81 sigma; 12 of 17 within 4 px vs 0.3 random); mirrored or turned 90/180/270 degrees: 14-23 sigma, off-centre."
+  },
+  {
+   "name": "HL Tauri disc (ALMA)",
+   "aliases": [
+    "HL Tauri",
+    "HL Tau",
+    "HL Tauri disc",
+    "HL Tau disk"
+   ],
+   "file": "neb_hltau.webp",
+   "ra": 67.910106,
+   "dec": 18.232567,
+   "obj_ra": 67.910106,
+   "obj_dec": 18.232567,
+   "obj_src": "ALMA Partnership et al. 2015, ApJ 808, L3, Table 1: disc centre 04:31:38.4254 +18:13:57.242 (J2000)",
+   "dist_ly": 477,
+   "dist_text": "about 480 light-years",
+   "dist_src": "Galli et al. 2019, A&A 630, A137 (Gaia DR2 and VLBI parallaxes in Taurus), Table 5: L1551, the cloud HL Tau sits in, 146.4 +/- 0.5 pc.",
+   "ly": 0.004558,
+   "h": 1.0,
+   "rot": 0.0,
+   "fov_arcmin": [
+    0.0328,
+    0.0328
+   ],
+   "level": 2,
+   "kind": "Planet-forming disc around a young star",
+   "facility": "ALMA, radio (millimetre)",
+   "false_colour": true,
+   "colours": "False colour: radio light at about 1.3 millimetres shown in orange. The dark rings are gaps in the dust.",
+   "title": "ALMA image of the protoplanetary disc around HL Tauri",
+   "credit": "ALMA (ESO/NAOJ/NRAO)",
+   "licence": "CC BY 4.0",
+   "page": "https://www.eso.org/public/images/eso1436a/",
+   "url": "https://cdn.eso.org/images/large/eso1436a.jpg",
+   "copied": "2026-12-24",
+   "rows": [
+    [
+     "Distance",
+     "about 480 light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 290 times Earth's distance from the Sun"
+    ],
+    [
+     "Age of the star",
+     "under a million years"
+    ]
+   ],
+   "how": "The ALMA radio telescope array in Chile made this in 2014 from radio data. The dust disc around the young star HL Tauri has bright rings and dark gaps. Forming planets may have cleared the gaps.",
+   "unk": "Planets may have cut the gaps, or the dust itself may gather into rings. Which is true is still debated.",
+   "kb": 38,
+   "processing": "python3 tools/fetch_image.py eso:eso1436a tex/neb_hltau.webp --ly 480 (large JPEG, 1800x1800 px, kept at full size, WebP quality 82); no crop, no rotation. Field from the AVM scale (463 px x 1.181e-6 deg = 1.97 arcsec); centre set to ALMA's measured disc centre.",
+   "placement_check": "No field stars in a 2-arcsecond frame, so no star match. The AVM centre is 3.8 arcsec north of the disc, so the frame is centred on ALMA's measured disc centre instead. Checked: with north up the disc's long axis runs at position angle about 138 degrees, as ALMA Partnership 2015 measured (138.0 degrees)."
+  },
+  {
+   "name": "Ghost of Cassiopeia (IC 63)",
+   "aliases": [
+    "Ghost of Cassiopeia",
+    "IC 63",
+    "Ghost Nebula"
+   ],
+   "file": "neb_ic63.webp",
+   "ra": 14.7823,
+   "dec": 60.8998,
+   "obj_ra": 14.7557,
+   "obj_dec": 60.8883,
+   "obj_src": "SIMBAD (via CDS Sesame), 24 Dec 2026",
+   "dist_ly": 549,
+   "dist_text": "about 550 light-years",
+   "dist_src": "Hipparcos parallax of gamma Cassiopeiae, the star that lights it: 5.94 +/- 0.12 mas (van Leeuwen 2007, A&A 474, 653), about 168 pc. The cloud is taken to be at the star's distance.",
+   "ly": 0.43,
+   "h": 1.015,
+   "rot": -97.9,
+   "fov_arcmin": [
+    2.69,
+    2.73
+   ],
+   "level": 2,
+   "kind": "Gas cloud lit and worn away by a nearby star",
+   "facility": "Hubble (WFC3), ultraviolet, visible and near-infrared light",
+   "false_colour": true,
+   "colours": "Colours from seven filters, from ultraviolet to infrared. Red is hydrogen made to glow by gamma Cassiopeiae; blue is the same star's light reflected by dust.",
+   "title": "The Ghost Nebula",
+   "credit": "ESA/Hubble, NASA",
+   "licence": "CC BY 4.0",
+   "page": "https://esahubble.org/images/heic1818a/",
+   "url": "https://cdn.esahubble.org/archives/images/large/heic1818a.jpg",
+   "copied": "2026-12-24",
+   "rows": [
+    [
+     "Distance",
+     "about 550 light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 0.43 light-years"
+    ],
+    [
+     "Lit by",
+     "the bright star gamma Cassiopeiae, just outside the picture"
+    ]
+   ],
+   "how": "The Hubble Space Telescope took this in 2018. Ultraviolet light from gamma Cassiopeiae strips electrons from hydrogen, which then glows red. The same star's light, reflected by dust, shows blue.",
+   "unk": "How fast the star is wearing the cloud away is uncertain. So is how far the cloud sits in front of or behind the star.",
+   "kb": 435,
+   "processing": "python3 tools/fetch_image.py hubble:heic1818a tex/neb_ic63.webp --ly 550 (large JPEG, 4072x4133 px resized to 2018x2048, WebP quality 82); no crop, no rotation.",
+   "placement_check": "Gaia DR3 star match (139 stars): strong at the AVM placement (FFT cross-correlation 135 sigma; 37 of 60 within 7 px vs 0.7 random); mirrored or turned 90/180/270 degrees: 7-9 sigma."
+  },
+  {
+   "name": "NGC 1514",
+   "aliases": [
+    "NGC 1514",
+    "Crystal Ball Nebula"
+   ],
+   "file": "neb_ngc1514.webp",
+   "ra": 62.3209,
+   "dec": 30.7752,
+   "obj_ra": 62.3208,
+   "obj_dec": 30.776,
+   "obj_src": "SIMBAD (via CDS Sesame), 24 Dec 2026",
+   "dist_ly": 1456,
+   "dist_text": "about 1,500 light-years",
+   "dist_src": "Gaia DR3 parallax of the central star pair (source 168937010969340160, 2.203 +/- 0.017 mas); Bailer-Jones et al. 2021, AJ 161, 147, geometric distance 446 pc (443-450).",
+   "ly": 1.813,
+   "h": 0.984,
+   "rot": -8.3,
+   "fov_arcmin": [
+    4.28,
+    4.21
+   ],
+   "level": 2,
+   "kind": "Planetary nebula: the shed outer layers of a dying star",
+   "facility": "Webb (MIRI), mid-infrared",
+   "false_colour": true,
+   "colours": "False colour: three mid-infrared wavelengths shown as blue, yellow and red. Redder colours are longer wavelengths, from cooler dust.",
+   "title": "Planetary Nebula NGC 1514 (MIRI image)",
+   "credit": "NASA, ESA, CSA, STScI, Michael Ressler (NASA-JPL), Dave Jones (IAC)",
+   "licence": "CC BY 4.0",
+   "page": "https://esawebb.org/images/weic2508a/",
+   "url": "https://cdn.esawebb.org/archives/images/large/weic2508a.jpg",
+   "copied": "2026-12-24",
+   "rows": [
+    [
+     "Distance",
+     "about 1,500 light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 1.8 light-years"
+    ],
+    [
+     "Central stars",
+     "a pair, orbiting each other every 9 years"
+    ]
+   ],
+   "how": "The James Webb Space Telescope's mid-infrared camera took this. A pair of stars sits at the centre. One of them threw off its outer layers, and two dusty rings formed around them. The rings glow only in infrared light.",
+   "unk": "How the two stars together shaped the tilted rings is still being worked out.",
+   "kb": 121,
+   "processing": "python3 tools/fetch_image.py webb:weic2508a tex/neb_ngc1514.webp --ly 1460 (large JPEG, 2315x2278 px resized to 2048x2015, WebP quality 82); no crop, no rotation. Centre moved 3 arcsec south and turn 0.5 degrees from the AVM (RA 62.3204, Dec 30.7760, rot -8.8) after the Gaia fit.",
+   "placement_check": "Gaia DR3 star match (55 stars): strong after a 3-arcsec centre shift (FFT cross-correlation 55 sigma; 34 of 40 within 5 px vs 0.3 random); the plain AVM placement gives 18 sigma. Mirrored or turned 90/180 degrees: 8 sigma."
+  },
+  {
+   "name": "Barnard 68",
+   "aliases": [
+    "Barnard 68",
+    "B68",
+    "LDN 57"
+   ],
+   "file": "neb_b68.webp",
+   "ra": 260.6642,
+   "dec": -23.8327,
+   "obj_ra": 260.6592,
+   "obj_dec": -23.8261,
+   "obj_src": "SIMBAD (via CDS Sesame), 24 Dec 2026",
+   "dist_ly": 408,
+   "dist_text": "about 400 light-years (estimated)",
+   "dist_src": "Not measured directly. Alves, Lada & Lada 2001, Nature 409, 159 adopted 125 pc (the Ophiuchus complex nearby); Lai et al. 2003, AJ 126, 311 found about 95 pc from its gas temperature and shape; Gaia DR2 parallaxes of young stars in the nearby Pipe Nebula give 163 +/- 5 pc (Dzib et al. 2018, ApJ 867, 151). 125 pc is used here; the range is about 310-530 ly.",
+   "ly": 0.81,
+   "h": 1.0,
+   "rot": 0.1,
+   "fov_arcmin": [
+    6.83,
+    6.83
+   ],
+   "level": 2,
+   "kind": "Dark cloud: a cold ball of gas and dust",
+   "facility": "ESO Very Large Telescope (FORS1), visible and near-infrared light",
+   "false_colour": false,
+   "colours": "Close to natural colour from blue, green and near-infrared filters.",
+   "title": "How to become a star",
+   "credit": "ESO",
+   "licence": "CC BY 4.0",
+   "page": "https://www.eso.org/public/images/eso0102a/",
+   "url": "https://cdn.eso.org/images/publicationjpg/eso0102a.jpg",
+   "copied": "2026-12-24",
+   "rows": [
+    [
+     "Distance",
+     "about 400 light-years (estimated)"
+    ],
+    [
+     "Width of this picture",
+     "about 0.8 light-years"
+    ],
+    [
+     "Distance estimates",
+     "from about 310 to 530 light-years"
+    ]
+   ],
+   "how": "ESO's Very Large Telescope took this in 1999. The cloud is so thick with dust that it hides every star behind it. In infrared light some background stars shine through, which lets astronomers map the dust inside.",
+   "unk": "Whether it will collapse to form a star is not known. It seems to be balanced on the edge.",
+   "kb": 611,
+   "processing": "python3 tools/fetch_image.py eso:eso0102a tex/neb_b68.webp --kind publicationjpg --ly 450 --quality 72 (4000x4000 px resized to 2048x2048, WebP quality 72 so the file fits under 800 KB); no crop, no rotation.",
+   "placement_check": "Gaia DR3 star match (300 brightest stars, FFT cross-correlation): strong at the AVM placement (60 sigma, within 1 px); mirrored or turned 90/180/270 degrees: 5 sigma; turned 3 degrees: 5 sigma."
+  },
+  {
+   "name": "Flame Nebula (NGC 2024)",
+   "aliases": [
+    "Flame Nebula",
+    "NGC 2024",
+    "Sh 2-277"
+   ],
+   "file": "neb_ngc2024.webp",
+   "ra": 85.4388,
+   "dec": -2.0747,
+   "obj_ra": 85.4279,
+   "obj_dec": -1.9122,
+   "obj_src": "SIMBAD 'NAME Flame Nebula' (via CDS Sesame), 24 Dec 2026",
+   "dist_ly": 1380,
+   "dist_text": "about 1,400 light-years",
+   "dist_src": "Kounkel et al. 2017, ApJ 834, 142 (VLBA parallaxes of young stars toward NGC 2024, VLBA 61/62 and VLBA 148): 423 +/- 15 pc, given by the authors as an estimate.",
+   "ly": 17.225,
+   "h": 1.224,
+   "rot": -10.0,
+   "fov_arcmin": [
+    42.92,
+    52.52
+   ],
+   "level": 3,
+   "kind": "Star-forming cloud lit by hidden young stars",
+   "facility": "ESO VISTA telescope (VIRCAM), near-infrared",
+   "false_colour": true,
+   "colours": "False colour: three near-infrared wavelengths shown as blue, green and red. Infrared light passes through the dust and shows the hidden young stars.",
+   "title": "The hidden fires of the Flame Nebula",
+   "credit": "ESO/J. Emerson/VISTA. Acknowledgment: Cambridge Astronomical Survey Unit",
+   "licence": "CC BY 4.0",
+   "page": "https://www.eso.org/public/images/eso0949a/",
+   "url": "https://cdn.eso.org/images/publicationjpg/eso0949a.jpg",
+   "copied": "2026-12-24",
+   "rows": [
+    [
+     "Distance",
+     "about 1,400 light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 17 light-years"
+    ],
+    [
+     "Also in the picture",
+     "the Horsehead Nebula, at the southern edge"
+    ]
+   ],
+   "how": "ESO's VISTA survey telescope took this in infrared light in 2009. A thick lane of dust hides the Flame's centre in visible light; in infrared a cluster of young stars shows through. The bright blue star is Alnitak, in Orion's Belt.",
+   "unk": "Which hidden star makes the gas glow is still debated.",
+   "kb": 228,
+   "processing": "python3 tools/fetch_image.py eso:eso0949a tex/neb_ngc2024.webp --kind publicationjpg --ly 1370 (3269x4000 px resized to 1674x2048, WebP quality 82); no crop, no rotation.",
+   "placement_check": "Gaia DR3 star match (257 stars G<16, FFT cross-correlation): strong at the AVM placement (132 sigma, within 1 px; 41 of 60 within 4 px vs 1.1 random); mirrored or turned 90/180/270 degrees: 5-7 sigma; turned 3 degrees: 7 sigma.",
+   "note": "Level 3, not 2: level 3 already has the WISE H II marker 'NGC 2024' (data/mw_hii.json). Level-3 photos are added before the H II markers, and loadHII skips a name that already exists, so search shows one entry. At level 2 it would be a second NGC 2024. Not cropped: the Horsehead overlap only matters on level 2."
+  },
+  {
+   "name": "R Coronae Australis cloud",
+   "aliases": [
+    "R Coronae Australis",
+    "R CrA",
+    "Coronet cluster",
+    "NGC 6726",
+    "NGC 6727",
+    "NGC 6729",
+    "IC 4812"
+   ],
+   "file": "neb_rcra.webp",
+   "ra": 285.4874,
+   "dec": -36.9741,
+   "obj_ra": 285.4737,
+   "obj_dec": -36.9523,
+   "obj_src": "SIMBAD V* R CrA (via CDS Sesame), 24 Dec 2026",
+   "dist_ly": 497,
+   "dist_text": "about 500 light-years",
+   "dist_src": "Galli et al. 2020, A&A 634, A98 (Gaia DR2 parallaxes of the 'on-cloud' young stars around R CrA): 152.4 +/- 0.4 pc (the whole Corona Australis group: 149.4 pc). Dzib et al. 2018, ApJ 867, 151: 154 +/- 4 pc.",
+   "ly": 5.042,
+   "h": 0.975,
+   "rot": 0.0,
+   "fov_arcmin": [
+    34.87,
+    33.99
+   ],
+   "level": 2,
+   "kind": "Dusty star-forming cloud with reflection nebulae",
+   "facility": "MPG/ESO 2.2-metre telescope (Wide Field Imager), visible light",
+   "false_colour": false,
+   "colours": "Close to natural colour from blue, green and red filters. The blue haze is starlight reflected by dust.",
+   "title": "The R Coronae Australis region imaged with the Wide Field Imager at La Silla",
+   "credit": "ESO",
+   "licence": "CC BY 4.0",
+   "page": "https://www.eso.org/public/images/eso1027a/",
+   "url": "https://cdn.eso.org/images/publicationjpg/eso1027a.jpg",
+   "copied": "2026-12-24",
+   "rows": [
+    [
+     "Distance",
+     "about 500 light-years"
+    ],
+    [
+     "Width of this picture",
+     "about 5 light-years"
+    ],
+    [
+     "Hidden inside",
+     "a cluster of newborn stars, the Coronet"
+    ]
+   ],
+   "how": "The MPG/ESO 2.2-metre telescope at La Silla, Chile, took this. Young stars such as R Coronae Australis light up the dust around them in blue. A cluster of newborn stars, the Coronet, hides in the dark cloud.",
+   "unk": "What started star birth here is not known. A push from the nearby Scorpius-Centaurus stars is one idea.",
+   "kb": 269,
+   "processing": "python3 tools/fetch_image.py eso:eso1027a tex/neb_rcra.webp --kind publicationjpg --ly 500 (4000x3899 px resized to 2048x1996, WebP quality 82); no crop, no rotation.",
+   "placement_check": "Gaia DR3 star match (300 brightest stars G<17, FFT cross-correlation): strong at the AVM placement (105 sigma, within 1 px; 24 of 60 within 4 px vs 1.0 random); mirrored or turned 90/180/270 degrees: 5-6 sigma; turned 3 degrees: 7 sigma."
+  }
+ ]
+}

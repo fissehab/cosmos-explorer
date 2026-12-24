@@ -592,5 +592,190 @@
    "g": "Omitted"
   },
   "notes": "Weakest model in the set; integrator may skip."
+ },
+ {
+  "entry": "{id:\"apophis\",name:\"Apophis\",kind:\"small\",sub:\"Near-Earth asteroid\",aka:[\"99942 Apophis\",\"(99942) Apophis\",\"2004 MN4\"],r:.168,rotH:27.38,retro:1,year:\"0.89 years\",pole:[203.75,-77.31],color:0x8c8780,model:\"sb_apophis\",approx:1,tag:[RA,\"3D shape from radar echoes\"],\n orb:{a:.9223592207,e:.1911492280,i:3.340996880,O:203.8936514,w:126.6795707,M:175.3304027,jd:2461200.5},extra:[[\"Size\",\"about 410 × 350 × 320 m in this model\"],[\"Closest to Earth\",\"13 April 2029: about 38,000 km from Earth's centre, nearer than the satellites that hover over one spot (JPL)\"]],\n how:\"Shape from radar echoes bounced off it by the Goldstone and Arecibo dishes in 2012 and 2013 (Brozović et al. 2018). The archive calls it preliminary: detail smaller than a few tens of metres is not real. It tumbles instead of spinning neatly. One motion takes 27.4 hours and another 263 hours (Pravec et al. 2014); here it turns once every 27.4 hours, a simplification. The grey is plain: radar does not measure colour. The orbit drawn is the one before the 2029 pass, which will change it, so later positions here are wrong.\",\n unk:\"How Earth's pull in April 2029 will change its spin and shake its surface. NASA's OSIRIS-APEX craft is due to reach it in 2029 to find out.\"}",
+  "model": "sb_apophis",
+  "tris": 3996,
+  "kb": 71,
+  "credit": {
+   "what": "Apophis 3D shape",
+   "title": "Radar shape model of asteroid (99942) Apophis V1.0",
+   "credit": "Lawrence, K.J., Benner, L.A.M. (2026); shape from Brozović et al. 2018, Icarus 300, 115",
+   "licence": "Public domain (NASA PDS); cite the data set",
+   "page": "https://sbn.psi.edu/pds/resource/apophis_shape.html",
+   "note": "urn:nasa:pds:gbo.ast-apophis.jpl.radar.shape_model::1.0 (doi:10.26033/ydyq-5756); apophis_v233s7.obj, Model B, labelled preliminary; principal-axis frame, +Z = short axis; used as is",
+   "copied": "2026-12-24",
+   "url": "https://sbnarchive.psi.edu/pds4/non_mission/gbo.ast-apophis.jpl.radar.shape_model_v1.0/data/apophis_v233s7.obj",
+   "file": "apophis_v233s7.obj",
+   "ref": "Brozović et al. 2018, Icarus 300, 115"
+  },
+  "src": {
+   "elements": "JPL SBDB API (https://ssd-api.jpl.nasa.gov/sbdb.api?full-prec=1), osculating elements at JD 2461200.5 (2026-06-09 TDB), fetched 24 Dec 2026 (orbit solution 2024-06-25)",
+   "pole": "Angular momentum vector ecliptic (246.8 ± 14, −59.3 ± 7) from apophis_v233s7_spin_state.csv (Brozović et al. 2018) = RA 203.75, Dec −77.31 (J2000). Pravec et al. 2014 give (250, −75). Short-axis-mode tumbler: precession P_phi = 27.38 ± 0.07 h, rotation P_psi = 263 ± 6 h (Pravec et al. 2014, Icarus 233, 48; PDS file 27.45 and 265.7 h). Drawn as a spin about L at 27.38 h with the short axis along L (as Toutatis). Ecliptic latitude negative, so retro:1",
+   "r": "Volume-equivalent radius of the model 0.168 km (SBDB D = 0.34 km, Brozović et al. 2018)",
+   "size": "Model extents 0.410 × 0.349 × 0.318 km",
+   "close_pass": "JPL SBDB close-approach API (cad.api, des=99942, orbit 220), queried 24 Dec 2026: 2029-Apr-13 21:46 TDB, 0.000254091 AU = 38,011 km from Earth's centre (3σ 38,008–38,015 km), v_rel 7.42 km/s. Geostationary orbit radius 42,164 km.",
+   "g": "Omitted: mass not measured"
+  },
+  "notes": "Colour filled in (radar gives none): plain grey. The 2029 pass changes the orbit; the Kepler orbit drawn is from 2026 elements."
+ },
+ {
+  "entry": "{id:\"moshup\",name:\"Moshup\",kind:\"small\",sub:\"Near-Earth asteroid with a moon\",aka:[\"66391 Moshup\",\"(66391) Moshup\",\"1999 KW4\"],r:.6585,rotH:2.7645,retro:1,year:\"0.51 years\",moons:1,pole:[22.30,-67.75],color:0x8a8580,model:\"sb_moshup\",approx:1,tag:[RA,\"3D shapes of it and its moon from radar echoes\"],\n orb:{a:.6423893266,e:.6883840169,i:38.87861961,O:244.8955892,w:192.6539402,M:5.456735052,jd:2461200.5},extra:[[\"Size\",\"about 1.53 × 1.49 × 1.35 km\"]],\n how:\"Shape from radar echoes recorded by the Arecibo and Goldstone dishes in 2001 (Ostro et al. 2006), sharp to about 19 m. It spins every 2.8 hours, so fast that loose rock on its equator is almost weightless, and a ridge runs around its middle. Its moon, Squannit, circles it every 17.4 hours. The grey is plain: radar does not measure colour.\",\n unk:\"How the ridge and the moon formed. One idea: sunlight slowly sped up its spin until rubble slid to the equator and some of it was flung off to gather into the moon.\"}",
+  "model": "sb_moshup",
+  "tris": 9168,
+  "kb": 162,
+  "credit": {
+   "what": "Moshup and Squannit 3D shapes",
+   "title": "Radar shape models of asteroids compiled by Lawrence V1.0",
+   "credit": "Lawrence, K., Benner, L. (2020); shapes from Ostro et al. 2006, Science 314, 1276",
+   "licence": "Public domain (NASA PDS); cite the data set",
+   "page": "https://sbn.psi.edu/pds/resource/jplradarshape.html",
+   "note": "urn:nasa:pds:gbo.ast.jpl.radar.shape_models::1.0 (doi:10.26033/xtkf-wz81); a66391_1999kw4_primary.obj and _secondary.obj (19 m resolution); used as is",
+   "copied": "2026-12-24",
+   "url": "https://sbnarchive.psi.edu/pds4/non_mission/gbo.ast.jpl.radar.shape_models_V1_0/data/a66391_1999kw4_primary.obj",
+   "file": "a66391_1999kw4_primary.obj",
+   "ref": "Ostro et al. 2006, Science 314, 1276"
+  },
+  "src": {
+   "elements": "JPL SBDB API (https://ssd-api.jpl.nasa.gov/sbdb.api?full-prec=1), osculating elements at JD 2461200.5 (2026-06-09 TDB), fetched 24 Dec 2026 (orbit solution 2026-04-20)",
+   "pole": "a66391_alpha_spin_state.csv: ecliptic (326 ± 3, −65 ± 3) = RA 22.30, Dec −67.75; P = 2.7645 ± 0.0003 h. Retro:1",
+   "r": "Volume-equivalent radius 0.6585 km (SBDB D = 1.317 km, Ostro et al. 2006; model 0.6584)",
+   "size": "1.532 × 1.495 × 1.347 km (SBDB extent, Ostro et al. 2006)",
+   "g": "Omitted: near the equator spin nearly cancels gravity (Ostro et al. 2006)"
+  },
+  "notes": ""
+ },
+ {
+  "entry": "{id:\"squannit\",name:\"Squannit\",kind:\"moon\",parent:\"moshup\",aka:[\"Moshup I\",\"1999 KW4 Beta\"],r:.2255,a:2.548,P:.725929,lock:1,color:0x8a8580,model:\"sb_squannit\",tag:[RA,\"3D shape from radar echoes\"],extra:[[\"Size\",\"about 0.57 × 0.46 × 0.35 km\"]],\n how:\"Shape from the same radar echoes as Moshup (Ostro et al. 2006). It keeps its long end pointed at Moshup, as the Moon keeps one face to Earth, though it rocks back and forth a little. Its orbit gave the masses of both bodies.\",\n unk:\"Whether its orbit is slowly shrinking, as later measurements suggest (Scheirich et al. 2021).\"}",
+  "model": "sb_squannit",
+  "tris": 2292,
+  "kb": 41,
+  "credit": {
+   "what": "Moshup and Squannit 3D shapes",
+   "title": "Radar shape models of asteroids compiled by Lawrence V1.0",
+   "credit": "Lawrence, K., Benner, L. (2020); shapes from Ostro et al. 2006, Science 314, 1276",
+   "licence": "Public domain (NASA PDS); cite the data set",
+   "page": "https://sbn.psi.edu/pds/resource/jplradarshape.html",
+   "note": "urn:nasa:pds:gbo.ast.jpl.radar.shape_models::1.0 (doi:10.26033/xtkf-wz81); a66391_1999kw4_primary.obj and _secondary.obj (19 m resolution); used as is",
+   "copied": "2026-12-24",
+   "url": "https://sbnarchive.psi.edu/pds4/non_mission/gbo.ast.jpl.radar.shape_models_V1_0/data/a66391_1999kw4_secondary.obj",
+   "file": "a66391_1999kw4_secondary.obj",
+   "ref": "Ostro et al. 2006, Science 314, 1276"
+  },
+  "src": {
+   "orbit": "a = 2.548 ± 0.015 km, P = 17.4223 h = 0.725929 d (a66391_beta_spin_state.csv; Ostro et al. 2006 as quoted by Scheirich et al. 2021: 17.422 ± 0.036 h), e = 0.0004; orbit pole ecliptic (326, −62), close to Moshup's spin pole (326, −65), so drawn in Moshup's equator plane",
+   "lock": "Synchronous, long axis toward the primary (Ostro et al. 2006); model +X = long axis faces the parent via lock:1",
+   "r": "Volume-equivalent radius 0.2255 km (SBDB: D = 0.451 km ± 6%)",
+   "size": "0.571 × 0.463 × 0.349 km (Ostro et al. 2006 via SBDB)",
+   "drift": "Scheirich et al. 2021, Icarus (arXiv:1912.06456): orbit period not constant, semimajor axis decreasing (BYORP)"
+  },
+  "notes": "build_share.py MOONS_SMALL does not include squannit, so it gets no share page."
+ },
+ {
+  "entry": "{id:\"mathilde\",name:\"Mathilde\",kind:\"small\",sub:\"Main-belt asteroid\",aka:[\"253 Mathilde\"],r:26.5,g:.0098,rotH:417.7,year:\"4.31 years\",pole:[0,90],color:0x55524e,model:\"sb_mathilde\",approx:1,tag:[PH,\"3D shape from NEAR images of about half the surface; the other half is a plain stand-in\"],\n orb:{a:2.646901225,e:.2643478594,i:6.740467621,O:179.4942080,w:157.5640226,M:273.5338756,jd:2461200.5},extra:[[\"Size\",\"about 66 × 48 × 44 km\"],[\"Seen by\",\"NEAR Shoemaker, flying past on 27 June 1997\"]],\n how:\"NASA's NEAR Shoemaker flew past on 27 June 1997, on its way to Eros. Mathilde turns so slowly, once in 17.4 days, that the craft saw only one side. The shape comes from those images (Thomas et al. 1999). The half never seen is filled with a plain round surface, so the sharp edges where it meets the real surface are not real. Its spin axis was never measured, so the axis drawn here is a guess. It is very dark, and so light for its size (1.3 g/cm³, from its pull on the craft) that it must be full of gaps.\",\n unk:\"How a body this loose survived impacts big enough to leave its giant craters without breaking apart.\"}",
+  "model": "sb_mathilde",
+  "tris": 14160,
+  "kb": 250,
+  "credit": {
+   "what": "Mathilde 3D shape",
+   "title": "Small Body Optical Shape Models Bundle V1.0",
+   "credit": "Thomas, P.C., et al. (2021); shape from Thomas et al. 1999, Icarus 140, 17",
+   "licence": "Public domain (NASA PDS); cite the data set",
+   "page": "https://sbn.psi.edu/pds/resource/oshape.html",
+   "note": "urn:nasa:pds:ast-sat.thomas.shape-models::1.0 (doi:10.26033/g5e0-kh52); 253mathilde.tab, 3° radius grid, west longitudes converted to east, triangulated; axes parallel to J2000 (no rotation solved); unseen 49% of the area is the 26.5 km mean radius (label)",
+   "copied": "2026-12-24",
+   "url": "https://sbnarchive.psi.edu/pds4/non_mission/ast-sat.thomas.shape-models_V1_0/data/253mathilde.tab",
+   "file": "253mathilde.tab",
+   "ref": "Thomas et al. 1999, Icarus 140, 17"
+  },
+  "src": {
+   "elements": "JPL SBDB API (https://ssd-api.jpl.nasa.gov/sbdb.api?full-prec=1), osculating elements at JD 2461200.5 (2026-06-09 TDB), fetched 24 Dec 2026 (orbit solution 2026-06-05)",
+   "pole": "Unknown: 'no rotation has been solved, and none observed during encounter' (PDS3 label 253MATHILDE.LBL); model axes parallel to J2000, so drawn with pole [0, 90] (celestial north) and approx:1. Period 417.7 h (SBDB/LCDB, Mottola et al. 1995)",
+   "r": "26.5 km: nominal volume 78,000 km³ (Yeomans et al. 1997) and the label's mean radius; the model with filled-in half has 70,300 km³",
+   "size": "66 × 48 × 44 km (Thomas et al. 1999)",
+   "g": "GM 0.00689 km³/s² (Yeomans et al. 1997 via SBDB) / (26.5 km)² = 0.0098 m/s²",
+   "density": "1.3 g/cm³ (Yeomans et al. 1997 via SBDB)",
+   "coverage": "49.1% of the area (cos-latitude weighted) is at the 26.5 km fill value"
+  },
+  "processing": "python3 grid2obj.py 253mathilde.tab mathilde.obj 26.5 (scratchpad: 3° grid, poles collapsed, x = r cosφ cos(−λW), y = r cosφ sin(−λW), z = r sinφ); python3 tools/build_shape.py mathilde.obj models/sb_mathilde.glb",
+  "notes": ""
+ },
+ {
+  "entry": "{id:\"pallas\",name:\"Pallas\",kind:\"small\",sub:\"Main-belt asteroid\",aka:[\"2 Pallas\"],r:256.5,g:.21,rotH:7.81322,year:\"4.61 years\",pole:[44.11,1.12],color:0x8c8880,model:\"sb_pallas\",approx:1,tag:[PH,\"3D shape from VLT telescope images; large features only\"],\n orb:{a:2.769559011,e:.2307000996,i:34.93279322,O:172.8866193,w:310.9699162,M:254.2496522,jd:2461200.5},extra:[[\"Size\",\"about 568 × 532 × 448 km\"]],\n how:\"The third-largest asteroid. Its shape comes from sharp images taken with ESO's Very Large Telescope and its SPHERE camera, combined with brightness curves (Marsset et al. 2020). Only features larger than about 20 km show. Craters cover it, which earned it the nickname golf ball. Its orbit is tilted 35° to the planets', so other asteroids hit it unusually fast. The grey is plain: the surface colour was not mapped.\",\n unk:\"What the bright patch seen in the images is made of. Salt left behind by water long ago is one idea.\"}",
+  "model": "sb_pallas",
+  "tris": 3200,
+  "kb": 57,
+  "credit": {
+   "what": "Pallas 3D shape",
+   "title": "DAMIT model 4395, (2) Pallas",
+   "credit": "Marsset, M., et al. 2020, Nature Astronomy 4, 569; via DAMIT (Ďurech, Sidorin, Kaasalainen 2010)",
+   "licence": "CC BY 4.0 (DAMIT)",
+   "page": "https://damit.cuni.cz/asteroid_models/view/4395",
+   "note": "shape.obj (1,602 vertices, km, calibrated D = 513 km); spin λ 42°, β −15°, P 7.81322 h; ESO VLT/SPHERE adaptive-optics images plus lightcurves",
+   "copied": "2026-12-24",
+   "url": "https://damit.cuni.cz/generated_files/open/AsteroidModel/4395/shape.obj",
+   "file": "shape.obj",
+   "ref": "Marsset et al. 2020, Nature Astronomy 4, 569"
+  },
+  "src": {
+   "elements": "JPL SBDB API (https://ssd-api.jpl.nasa.gov/sbdb.api?full-prec=1), osculating elements at JD 2461200.5 (2026-06-09 TDB), fetched 24 Dec 2026 (orbit solution 2026-06-05)",
+   "pole": "DAMIT spin.txt: ecliptic (42, −15) = RA 44.11, Dec 1.12; P = 7.81322 h. Obliquity to its own orbit 78°, so not marked backwards",
+   "r": "D = 513 ± 6 km (Marsset et al. 2020; model volume-equivalent 256.4 km)",
+   "size": "568 × 532 × 448 km (Marsset et al. 2020 via SBDB); model extents 560 × 523 × 433",
+   "g": "GM 13.63 km³/s² (Vernazza et al. 2021, A&A 654, A56, via SBDB) / (256.5 km)² = 0.207 m/s²"
+  },
+  "notes": "Adaptive-optics resolution about 20 km."
+ },
+ {
+  "entry": "{id:\"hygiea\",name:\"Hygiea\",kind:\"small\",sub:\"Main-belt asteroid\",aka:[\"10 Hygiea\"],r:217,rotH:13.82559,retro:1,year:\"5.59 years\",pole:[319.60,-46.27],color:0x5e5b57,model:\"sb_hygiea\",approx:1,tag:[PH,\"3D shape from VLT telescope images; large features only\"],\n orb:{a:3.150974034,e:.1067092741,i:3.829529946,O:283.1198928,w:312.4242387,M:252.0344242,jd:2461200.5},extra:[[\"Size\",\"about 434 km across\"]],\n how:\"The fourth-largest asteroid. Sharp images from ESO's Very Large Telescope showed it nearly round (Vernazza et al. 2020), round enough that it might count as a dwarf planet. Only features larger than about 20 km show. The grey is plain: the surface colour was not mapped.\",\n unk:\"How it ended up round with no giant impact basin, and whether the IAU will call it a dwarf planet.\"}",
+  "model": "sb_hygiea",
+  "tris": 3200,
+  "kb": 57,
+  "credit": {
+   "what": "Hygiea 3D shape",
+   "title": "DAMIT model 4392, (10) Hygiea",
+   "credit": "Vernazza, P., et al. 2020, Nature Astronomy 4, 136; via DAMIT (Ďurech, Sidorin, Kaasalainen 2010)",
+   "licence": "CC BY 4.0 (DAMIT)",
+   "page": "https://damit.cuni.cz/asteroid_models/view/4392",
+   "note": "shape.obj (1,602 vertices, km, calibrated D = 434 km); spin λ 307°, β −29°, P 13.82559 h; ESO VLT/SPHERE adaptive-optics images plus lightcurves",
+   "copied": "2026-12-24",
+   "url": "https://damit.cuni.cz/generated_files/open/AsteroidModel/4392/shape.obj",
+   "file": "shape.obj",
+   "ref": "Vernazza et al. 2020, Nature Astronomy 4, 136"
+  },
+  "src": {
+   "elements": "JPL SBDB API (https://ssd-api.jpl.nasa.gov/sbdb.api?full-prec=1), osculating elements at JD 2461200.5 (2026-06-09 TDB), fetched 24 Dec 2026 (orbit solution 2026-06-16)",
+   "pole": "DAMIT spin.txt: ecliptic (307, −29) = RA 319.60, Dec −46.27; P = 13.82559 h. Obliquity 120°, retro:1",
+   "r": "D = 434 ± 14 km (Vernazza et al. 2020, DAMIT calibrated; SBDB's 407 km is the older IRAS value)",
+   "size": "Model extents 427 × 453 × 426 km",
+   "g": "Omitted: no mass checked against a primary source"
+  },
+  "notes": ""
+ },
+ {
+  "entry": "{id:\"chariklo\",name:\"Chariklo\",kind:\"small\",sub:\"Centaur with two rings\",aka:[\"10199 Chariklo\",\"1997 CU26\"],r:124.8,rotH:7.004,year:\"62.4 years\",pole:[151.03,41.81],color:0x6b5d55,approx:1,tag:[IL,\"Measured shape and rings; surface never imaged\"],\n orb:{a:15.73437332,e:.1708195854,i:23.43190431,O:300.4768910,w:241.2066068,M:130.0890828,jd:2461200.5},shape:{axes_km:[287.6,270.4,198.2],rings:[{r_km:385.9,w_km:6.5},{r_km:399.8,w_km:1}]},extra:[[\"Size\",\"about 288 × 270 × 198 km\"],[\"Rings\",\"about 386 and 400 km from its centre\"]],\n how:\"The first small body found with rings, seen as it passed in front of a star on 3 June 2013 (Braga-Ribas et al. 2014). It circles the Sun between Saturn and Uranus. Star passings from 2013 to 2020 measured its shape and both rings (Morgado et al. 2021). The inner ring is 5 to 9 km wide; the outer one is under about 1 km (Bérard et al. 2017). Its spin axis is taken to be the rings' axis, and which way it spins is not known.\",\n unk:\"How such a small body got rings, and why the outer ring looked fainter to the Webb telescope in 2022 (Santos-Sanz et al. 2025).\"}",
+  "model": null,
+  "tris": 0,
+  "kb": 0,
+  "credit": {
+   "title": "Chariklo's shape and rings from stellar occultations",
+   "refs": [
+    "Braga-Ribas, F., et al. 2014, Nature 508, 72 (discovery, 3 June 2013)",
+    "Bérard, D., et al. 2017, AJ 154, 144 (C2R width 0.1-1 km)",
+    "Morgado, B.E., et al. 2021, A&A 652, A141 (arXiv:2107.07904)"
+   ],
+   "licence": "Numbers from the papers",
+   "copied": "2026-12-24"
+  },
+  "src": {
+   "elements": "JPL SBDB API (https://ssd-api.jpl.nasa.gov/sbdb.api?full-prec=1), osculating elements at JD 2461200.5 (2026-06-09 TDB), fetched 24 Dec 2026 (orbit solution 2025-11-06)",
+   "shape": "Triaxial ellipsoid semi-axes 143.8 (+1.4/−1.5) × 135.2 (+1.4/−2.8) × 99.1 (+5.4/−2.7) km, volume-equivalent radius 124.8 km (Morgado et al. 2021)",
+   "rings": "C1R r = 385.9 ± 0.4 km, width 4.8-9.1 km, mean 6.5 km (Morgado et al. 2021, abstract and Table 3); C2R r = 399.8 ± 0.6 km (Morgado Table 3), radial width 0.1-1 km (Bérard et al. 2017), drawn 1 km",
+   "pole": "Ring pole α 151.03 ± 0.14, δ +41.81 ± 0.07 (ICRS, Morgado et al. 2021 Table 3, 2017-07-23); the sign is arbitrary (could be the opposite pole); body pole assumed equal",
+   "rotH": "7.004 h (Fornasier et al. 2014 via SBDB/LCDB)",
+   "jwst": "Santos-Sanz et al. 2025, arXiv:2510.06366: JWST occultation, inner ring more opaque, outer ring weaker in near-infrared"
+  },
+  "notes": "Drawn with shape:{axes_km, rings} as Haumea and Quaoar."
  }
 ]

@@ -680,6 +680,72 @@
    "img": "kleopatra-6cdabccd.jpg",
    "tags": "ea17093bc595"
   },
+  "apophis": {
+   "key": "1:apophis",
+   "q": {
+    "l": "1",
+    "o": "apophis"
+   },
+   "name": "Apophis",
+   "desc": "Small body, where it is today, at true scale. Shape from radar echoes bounced off it by the Goldstone and Arecibo dishes in 2012 and 2013 (Brozović et al.",
+   "img": "apophis-88d232da.jpg",
+   "tags": "aa304b2ec79a"
+  },
+  "moshup": {
+   "key": "1:moshup",
+   "q": {
+    "l": "1",
+    "o": "moshup"
+   },
+   "name": "Moshup",
+   "desc": "Small body, where it is today, at true scale. Shape from radar echoes recorded by the Arecibo and Goldstone dishes in 2001 (Ostro et al.",
+   "img": "moshup-2d832852.jpg",
+   "tags": "401362be56a8"
+  },
+  "mathilde": {
+   "key": "1:mathilde",
+   "q": {
+    "l": "1",
+    "o": "mathilde"
+   },
+   "name": "Mathilde",
+   "desc": "Small body, where it is today, at true scale. NASA's NEAR Shoemaker flew past on 27 June 1997, on its way to Eros.",
+   "img": "mathilde-9495b456.jpg",
+   "tags": "cd5715b5fa89"
+  },
+  "pallas": {
+   "key": "1:pallas",
+   "q": {
+    "l": "1",
+    "o": "pallas"
+   },
+   "name": "Pallas",
+   "desc": "Small body, where it is today, at true scale. The third-largest asteroid.",
+   "img": "pallas-80b3d3af.jpg",
+   "tags": "8e438410b141"
+  },
+  "hygiea": {
+   "key": "1:hygiea",
+   "q": {
+    "l": "1",
+    "o": "hygiea"
+   },
+   "name": "Hygiea",
+   "desc": "Small body, where it is today, at true scale. The fourth-largest asteroid.",
+   "img": "hygiea-99ab1980.jpg",
+   "tags": "4dd212301ca0"
+  },
+  "chariklo": {
+   "key": "1:chariklo",
+   "q": {
+    "l": "1",
+    "o": "chariklo"
+   },
+   "name": "Chariklo",
+   "desc": "Small body, where it is today, at true scale. The first small body found with rings, seen as it passed in front of a star on 3 June 2013 (Braga-Ribas et al.",
+   "img": "chariklo-f58ef0ba.jpg",
+   "tags": "7e85522d1faa"
+  },
   "9p-tempel-1": {
    "key": "1:tempel1",
    "q": {
@@ -2506,6 +2572,127 @@
    "img": "vela-supernova-remnant-part-034debb0.jpg",
    "tags": "ea6fb64c8896"
   },
+  "dumbbell-nebula-m27": {
+   "key": "2:Dumbbell Nebula (M27)",
+   "q": {
+    "l": "2",
+    "o": "Dumbbell Nebula (M27)"
+   },
+   "name": "Dumbbell Nebula (M27)",
+   "desc": "Planetary nebula: the shed outer layers of a dying star, among the stars near the Sun, in 3D. ESO's Very Large Telescope in Chile took this in 1998.",
+   "img": "dumbbell-nebula-m27-66b97f04.jpg",
+   "tags": "0ca32717bcfa"
+  },
+  "serpens-nebula-serpens-main": {
+   "key": "2:Serpens Nebula (Serpens Main)",
+   "q": {
+    "l": "2",
+    "o": "Serpens Nebula (Serpens Main)"
+   },
+   "name": "Serpens Nebula (Serpens Main)",
+   "desc": "Young star cluster in a dusty cloud, among the stars near the Sun, in 3D. The James Webb Space Telescope took this in 2023.",
+   "img": "serpens-nebula-serpens-main-a56bb3d1.jpg",
+   "tags": "44ef6994bb36"
+  },
+  "ngc-1333": {
+   "key": "2:NGC 1333",
+   "q": {
+    "l": "2",
+    "o": "NGC 1333"
+   },
+   "name": "NGC 1333",
+   "desc": "Young star cluster in a dusty cloud, among the stars near the Sun, in 3D. The Hubble Space Telescope made this for its 33rd anniversary in 2023.",
+   "img": "ngc-1333-a49b565d.jpg",
+   "tags": "0363464caa50"
+  },
+  "hourglass-protostar-l1527": {
+   "key": "2:Hourglass protostar (L1527)",
+   "q": {
+    "l": "2",
+    "o": "Hourglass protostar (L1527)"
+   },
+   "name": "Hourglass protostar (L1527)",
+   "desc": "A star still forming inside its dust cloud, among the stars near the Sun, in 3D. The James Webb Space Telescope took this in 2022.",
+   "img": "hourglass-protostar-l1527-45b30af8.jpg",
+   "tags": "9c161716fae2"
+  },
+  "hh-211-jet": {
+   "key": "2:HH 211 jet",
+   "q": {
+    "l": "2",
+    "o": "HH 211 jet"
+   },
+   "name": "HH 211 jet",
+   "desc": "Jets from a newborn star, among the stars near the Sun, in 3D. The James Webb Space Telescope took this.",
+   "img": "hh-211-jet-93056e72.jpg",
+   "tags": "f289623b3942"
+  },
+  "owl-nebula-m97": {
+   "key": "2:Owl Nebula (M97)",
+   "q": {
+    "l": "2",
+    "o": "Owl Nebula (M97)"
+   },
+   "name": "Owl Nebula (M97)",
+   "desc": "Planetary nebula: the shed outer layers of a dying star, among the stars near the Sun, in 3D. The Gemini North telescope in Hawaii took this.",
+   "img": "owl-nebula-m97-f8976689.jpg",
+   "tags": "b8dbe1591df8"
+  },
+  "hl-tauri-disc-alma": {
+   "key": "2:HL Tauri disc (ALMA)",
+   "q": {
+    "l": "2",
+    "o": "HL Tauri disc (ALMA)"
+   },
+   "name": "HL Tauri disc (ALMA)",
+   "desc": "Planet-forming disc around a young star, among the stars near the Sun, in 3D. The ALMA radio telescope array in Chile made this in 2014 from radio data.",
+   "img": "hl-tauri-disc-alma-76ae5510.jpg",
+   "tags": "79ac10e1d89a"
+  },
+  "ghost-of-cassiopeia-ic-63": {
+   "key": "2:Ghost of Cassiopeia (IC 63)",
+   "q": {
+    "l": "2",
+    "o": "Ghost of Cassiopeia (IC 63)"
+   },
+   "name": "Ghost of Cassiopeia (IC 63)",
+   "desc": "Gas cloud lit and worn away by a nearby star, among the stars near the Sun, in 3D. The Hubble Space Telescope took this in 2018.",
+   "img": "ghost-of-cassiopeia-ic-63-3aa940a6.jpg",
+   "tags": "8b8d9f65a378"
+  },
+  "ngc-1514": {
+   "key": "2:NGC 1514",
+   "q": {
+    "l": "2",
+    "o": "NGC 1514"
+   },
+   "name": "NGC 1514",
+   "desc": "Planetary nebula: the shed outer layers of a dying star, among the stars near the Sun, in 3D. The James Webb Space Telescope's mid-infrared camera took this.",
+   "img": "ngc-1514-aa7e2e65.jpg",
+   "tags": "28d8fd50f015"
+  },
+  "barnard-68": {
+   "key": "2:Barnard 68",
+   "q": {
+    "l": "2",
+    "o": "Barnard 68"
+   },
+   "name": "Barnard 68",
+   "desc": "Dark cloud: a cold ball of gas and dust, among the stars near the Sun, in 3D. ESO's Very Large Telescope took this in 1999.",
+   "img": "barnard-68-eef21d97.jpg",
+   "tags": "02636c21ac51"
+  },
+  "r-coronae-australis-cloud": {
+   "key": "2:R Coronae Australis cloud",
+   "q": {
+    "l": "2",
+    "o": "R Coronae Australis cloud"
+   },
+   "name": "R Coronae Australis cloud",
+   "desc": "Dusty star-forming cloud with reflection nebulae, among the stars near the Sun, in 3D. The MPG/ESO 2.2-metre telescope at La Silla, Chile, took this.",
+   "img": "r-coronae-australis-cloud-4198bb21.jpg",
+   "tags": "3faeb6e5da2a"
+  },
   "sagittarius-a-star-the-centre": {
    "key": "3:Sagittarius A* (the centre)",
    "q": {
@@ -2670,6 +2857,149 @@
    "desc": "Our galaxy's central black hole, radio image, in the Milky Way, in 3D. This is a radio picture; the orange colours are false and only show brightness.",
    "img": "sagittarius-a-star-black-hole-eht-fe35a40c.jpg",
    "tags": "4e0170f24087"
+  },
+  "westerlund-1": {
+   "key": "3:Westerlund 1",
+   "q": {
+    "l": "3",
+    "o": "Westerlund 1"
+   },
+   "name": "Westerlund 1",
+   "desc": "One of the heaviest young star clusters in the Milky Way, in the Milky Way, in 3D. The James Webb Space Telescope took this for the EWOCS survey, released in 2024.",
+   "img": "westerlund-1-7ecda0e2.jpg",
+   "tags": "b0519bd5930f"
+  },
+  "ngc-602": {
+   "key": "3:NGC 602",
+   "q": {
+    "l": "3",
+    "o": "NGC 602"
+   },
+   "name": "NGC 602",
+   "desc": "Young star cluster in the Small Magellanic Cloud, in the Milky Way, in 3D. The James Webb Space Telescope took this with its two infrared cameras, released in 2024.",
+   "img": "ngc-602-2ea7b788.jpg",
+   "tags": "a853323338d0"
+  },
+  "v838-monocerotis-light-echo": {
+   "key": "3:V838 Monocerotis light echo",
+   "q": {
+    "l": "3",
+    "o": "V838 Monocerotis light echo"
+   },
+   "name": "V838 Monocerotis light echo",
+   "desc": "Light from a star's 2002 flash, echoing off dust around it, in the Milky Way, in 3D. In early 2002 the star in the middle suddenly grew very bright for a few weeks.",
+   "img": "v838-monocerotis-light-echo-8c98d0e2.jpg",
+   "tags": "e14a43846138"
+  },
+  "sagittarius-c": {
+   "key": "3:Sagittarius C",
+   "q": {
+    "l": "3",
+    "o": "Sagittarius C"
+   },
+   "name": "Sagittarius C",
+   "desc": "Star-forming cloud near the centre of the Milky Way, in the Milky Way, in 3D. The James Webb Space Telescope took this in 2023.",
+   "img": "sagittarius-c-411b4dab.jpg",
+   "tags": "795fde19f522"
+  },
+  "mystic-mountain-in-the-carina-nebula": {
+   "key": "3:Mystic Mountain (in the Carina Nebula)",
+   "q": {
+    "l": "3",
+    "o": "Mystic Mountain (in the Carina Nebula)"
+   },
+   "name": "Mystic Mountain (in the Carina Nebula)",
+   "desc": "Close-up of a dusty pillar where stars form, in the Milky Way, in 3D. The Hubble Space Telescope took this in 2010.",
+   "img": "mystic-mountain-in-the-carina-nebula-3e3ffd0c.jpg",
+   "tags": "6d49ebe37cb7"
+  },
+  "wr-124-and-its-nebula-m1-67": {
+   "key": "3:WR 124 and its nebula (M1-67)",
+   "q": {
+    "l": "3",
+    "o": "WR 124 and its nebula (M1-67)"
+   },
+   "name": "WR 124 and its nebula (M1-67)",
+   "desc": "A Wolf-Rayet star shedding its outer layers, in the Milky Way, in 3D. The James Webb Space Telescope took this in 2022, released in 2023.",
+   "img": "wr-124-and-its-nebula-m1-67-86547ade.jpg",
+   "tags": "954e02b53a1a"
+  },
+  "sn-1006-supernova-remnant": {
+   "key": "3:SN 1006 (supernova remnant)",
+   "q": {
+    "l": "3",
+    "o": "SN 1006 (supernova remnant)"
+   },
+   "name": "SN 1006 (supernova remnant)",
+   "desc": "Remains of the brightest supernova in recorded history, in the Milky Way, in 3D. NASA's Chandra X-ray Observatory made this from many observations, released in 2013.",
+   "img": "sn-1006-supernova-remnant-3a7a148e.jpg",
+   "tags": "2b8df348f558"
+  },
+  "tychos-supernova-remnant-sn-1572": {
+   "key": "3:Tycho's supernova remnant (SN 1572)",
+   "q": {
+    "l": "3",
+    "o": "Tycho's supernova remnant (SN 1572)"
+   },
+   "name": "Tycho's supernova remnant (SN 1572)",
+   "desc": "Remains of the supernova Tycho Brahe saw in 1572, in the Milky Way, in 3D. NASA's Chandra X-ray Observatory watched this bubble grow from 2000 to 2015; this picture was released in 2016.",
+   "img": "tychos-supernova-remnant-sn-1572-21d0f5ad.jpg",
+   "tags": "584ef6d4d908"
+  },
+  "ngc-346": {
+   "key": "3:NGC 346",
+   "q": {
+    "l": "3",
+    "o": "NGC 346"
+   },
+   "name": "NGC 346",
+   "desc": "Star-forming region in the Small Magellanic Cloud, in the Milky Way, in 3D. The James Webb Space Telescope took this, released in 2023.",
+   "img": "ngc-346-19bfc2ae.jpg",
+   "tags": "497b1a4c0c58"
+  },
+  "pismis-24-in-the-lobster-nebula": {
+   "key": "3:Pismis 24 (in the Lobster Nebula)",
+   "q": {
+    "l": "3",
+    "o": "Pismis 24 (in the Lobster Nebula)"
+   },
+   "name": "Pismis 24 (in the Lobster Nebula)",
+   "desc": "Young star cluster in the Lobster Nebula, in the Milky Way, in 3D. The James Webb Space Telescope took this, released in 2025.",
+   "img": "pismis-24-in-the-lobster-nebula-fa5307ba.jpg",
+   "tags": "ee027862c055"
+  },
+  "trumpler-14": {
+   "key": "3:Trumpler 14",
+   "q": {
+    "l": "3",
+    "o": "Trumpler 14"
+   },
+   "name": "Trumpler 14",
+   "desc": "Very young star cluster in the Carina Nebula, in the Milky Way, in 3D. The Hubble Space Telescope took this, released in 2016.",
+   "img": "trumpler-14-9264702d.jpg",
+   "tags": "8350ccb2bea2"
+  },
+  "ngc-3603": {
+   "key": "3:NGC 3603",
+   "q": {
+    "l": "3",
+    "o": "NGC 3603"
+   },
+   "name": "NGC 3603",
+   "desc": "One of the most massive young star clusters in the Milky Way, in the Milky Way, in 3D. The Hubble Space Telescope took this, released in 2007.",
+   "img": "ngc-3603-7d09f700.jpg",
+   "tags": "0859933d625e"
+  },
+  "wr-140-dust-shells": {
+   "key": "3:WR 140 (dust shells)",
+   "q": {
+    "l": "3",
+    "o": "WR 140 (dust shells)"
+   },
+   "name": "WR 140 (dust shells)",
+   "desc": "Pair of stars that makes a new shell of dust every eight years, in the Milky Way, in 3D. The James Webb Space Telescope took this in September 2023.",
+   "img": "wr-140-dust-shells-44b9b5d7.jpg",
+   "tags": "1080bcd1d326"
   },
   "eagle-nebula-m16": {
    "key": "3:Eagle Nebula (M16)",
@@ -2868,6 +3198,17 @@
    "desc": "One of the nearest globular clusters, in the Milky Way, in 3D. ESO's 2.2-metre telescope at La Silla took this in 2004.",
    "img": "ngc-6397-d932c3f1.jpg",
    "tags": "2309a83b0dbd"
+  },
+  "flame-nebula-ngc-2024": {
+   "key": "3:Flame Nebula (NGC 2024)",
+   "q": {
+    "l": "3",
+    "o": "Flame Nebula (NGC 2024)"
+   },
+   "name": "Flame Nebula (NGC 2024)",
+   "desc": "Star-forming cloud lit by hidden young stars, in the Milky Way, in 3D. ESO's VISTA survey telescope took this in infrared light in 2009.",
+   "img": "flame-nebula-ngc-2024-fcff5eee.jpg",
+   "tags": "2e3912160b19"
   },
   "andromeda-m31": {
    "key": "4:Andromeda (M31)",
@@ -3419,6 +3760,138 @@
    "img": "antennae-galaxies-ngc-4038-4039-4d272dcf.jpg",
    "tags": "416c5b992516"
   },
+  "arp-273-ugc-1810-and-ugc-1813": {
+   "key": "5:Arp 273 (UGC 1810 and UGC 1813)",
+   "q": {
+    "l": "5",
+    "o": "Arp 273 (UGC 1810 and UGC 1813)"
+   },
+   "name": "Arp 273 (UGC 1810 and UGC 1813)",
+   "desc": "Interacting galaxies, in the local universe, in 3D. This is a Hubble Space Telescope picture from 2011.",
+   "img": "arp-273-ugc-1810-and-ugc-1813-d182030e.jpg",
+   "tags": "f642f0655952"
+  },
+  "spindle-galaxy-ngc-5866": {
+   "key": "5:Spindle Galaxy (NGC 5866)",
+   "q": {
+    "l": "5",
+    "o": "Spindle Galaxy (NGC 5866)"
+   },
+   "name": "Spindle Galaxy (NGC 5866)",
+   "desc": "Lenticular galaxy, in the local universe, in 3D. This is a Hubble Space Telescope picture from 2006.",
+   "img": "spindle-galaxy-ngc-5866-d6be6f97.jpg",
+   "tags": "2b833601335c"
+  },
+  "ngc-2207-and-ic-2163": {
+   "key": "5:NGC 2207 and IC 2163",
+   "q": {
+    "l": "5",
+    "o": "NGC 2207 and IC 2163"
+   },
+   "name": "NGC 2207 and IC 2163",
+   "desc": "Interacting galaxies, in the local universe, in 3D. This picture combines Hubble's visible light with Webb's mid-infrared light (released in 2024).",
+   "img": "ngc-2207-and-ic-2163-8ea0c2f0.jpg",
+   "tags": "61102435f647"
+  },
+  "hoags-object": {
+   "key": "5:Hoag's Object",
+   "q": {
+    "l": "5",
+    "o": "Hoag's Object"
+   },
+   "name": "Hoag's Object",
+   "desc": "Ring galaxy, in the local universe, in 3D. This is a Hubble Space Telescope picture from 2001.",
+   "img": "hoags-object-ec60cfc0.jpg",
+   "tags": "d3c77ce57196"
+  },
+  "tadpole-galaxy-ugc-10214": {
+   "key": "5:Tadpole Galaxy (UGC 10214)",
+   "q": {
+    "l": "5",
+    "o": "Tadpole Galaxy (UGC 10214)"
+   },
+   "name": "Tadpole Galaxy (UGC 10214)",
+   "desc": "Interacting galaxy, in the local universe, in 3D. This picture was taken with Hubble's Advanced Camera for Surveys in 2002.",
+   "img": "tadpole-galaxy-ugc-10214-b743b393.jpg",
+   "tags": "45143275dc3f"
+  },
+  "the-mice-ngc-4676": {
+   "key": "5:The Mice (NGC 4676)",
+   "q": {
+    "l": "5",
+    "o": "The Mice (NGC 4676)"
+   },
+   "name": "The Mice (NGC 4676)",
+   "desc": "Colliding galaxies, in the local universe, in 3D. This picture was taken with Hubble's Advanced Camera for Surveys in 2002.",
+   "img": "the-mice-ngc-4676-9019be9a.jpg",
+   "tags": "b4c70e974598"
+  },
+  "cartwheel-galaxy": {
+   "key": "5:Cartwheel Galaxy",
+   "q": {
+    "l": "5",
+    "o": "Cartwheel Galaxy"
+   },
+   "name": "Cartwheel Galaxy",
+   "desc": "Ring galaxy, in the local universe, in 3D. This is a Webb Space Telescope picture in infrared light (2022).",
+   "img": "cartwheel-galaxy-a65c7b93.jpg",
+   "tags": "edeb75b30616"
+  },
+  "ngc-1052-df2": {
+   "key": "5:NGC 1052-DF2",
+   "q": {
+    "l": "5",
+    "o": "NGC 1052-DF2"
+   },
+   "name": "NGC 1052-DF2",
+   "desc": "Ultra-diffuse galaxy, in the local universe, in 3D. This is a Hubble Space Telescope picture from 2018.",
+   "img": "ngc-1052-df2-0591dddd.jpg",
+   "tags": "01abe1d81e4a"
+  },
+  "phantom-galaxy-m74": {
+   "key": "5:Phantom Galaxy (M74)",
+   "q": {
+    "l": "5",
+    "o": "Phantom Galaxy (M74)"
+   },
+   "name": "Phantom Galaxy (M74)",
+   "desc": "Spiral galaxy, in the local universe, in 3D. This picture was taken with the Kitt Peak 0.9-metre telescope in 1991 (NOIRLab).",
+   "img": "phantom-galaxy-m74-811b4b5f.jpg",
+   "tags": "f17bcb9a2c26"
+  },
+  "ngc-1097": {
+   "key": "5:NGC 1097",
+   "q": {
+    "l": "5",
+    "o": "NGC 1097"
+   },
+   "name": "NGC 1097",
+   "desc": "Barred spiral galaxy, in the local universe, in 3D. This picture was taken with ESO's Very Large Telescope in Chile (2004).",
+   "img": "ngc-1097-f975a1ef.jpg",
+   "tags": "4eb41cff4458"
+  },
+  "ngc-6744": {
+   "key": "5:NGC 6744",
+   "q": {
+    "l": "5",
+    "o": "NGC 6744"
+   },
+   "name": "NGC 6744",
+   "desc": "Barred spiral galaxy, in the local universe, in 3D. This picture was taken with the MPG/ESO 2.2-metre telescope in Chile (2011).",
+   "img": "ngc-6744-19d8c113.jpg",
+   "tags": "45bdf2c318cb"
+  },
+  "m66-ngc-3627": {
+   "key": "5:M66 (NGC 3627)",
+   "q": {
+    "l": "5",
+    "o": "M66 (NGC 3627)"
+   },
+   "name": "M66 (NGC 3627)",
+   "desc": "Barred spiral galaxy, in the local universe, in 3D. This picture was taken with the WIYN 0.9-metre telescope at Kitt Peak in 2002 (NOIRLab).",
+   "img": "m66-ngc-3627-cc9f93eb.jpg",
+   "tags": "fd985d54ad06"
+  },
   "mom-z14": {
    "key": "6:MoM-z14",
    "q": {
@@ -3638,6 +4111,94 @@
    "desc": "Galaxy cluster and gravitational lens, in the observable universe, in 3D. Hubble's Advanced Camera for Surveys took this view, released in 2013.",
    "img": "abell-1689-4dccad88.jpg",
    "tags": "1bc7724772b6"
+  },
+  "el-gordo-act-cl-j0102-4915": {
+   "key": "6:El Gordo (ACT-CL J0102-4915)",
+   "q": {
+    "l": "6",
+    "o": "El Gordo (ACT-CL J0102-4915)"
+   },
+   "name": "El Gordo (ACT-CL J0102-4915)",
+   "desc": "Merging galaxy clusters and gravitational lens, in the observable universe, in 3D. Webb took this picture for the PEARLS programme; it was released in August 2023.",
+   "img": "el-gordo-act-cl-j0102-4915-59bb1b66.jpg",
+   "tags": "d84ecfdf4a93"
+  },
+  "earendel-and-the-sunrise-arc-whl0137-08": {
+   "key": "6:Earendel and the Sunrise Arc (WHL0137-08)",
+   "q": {
+    "l": "6",
+    "o": "Earendel and the Sunrise Arc (WHL0137-08)"
+   },
+   "name": "Earendel and the Sunrise Arc (WHL0137-08)",
+   "desc": "Galaxy cluster and gravitational lens, with the most distant star claimed, in the observable universe, in 3D. Webb took this picture of the galaxy cluster WHL0137-08; it was released in August 2023.",
+   "img": "earendel-and-the-sunrise-arc-whl0137-08-493ef707.jpg",
+   "tags": "23dcf221821e"
+  },
+  "abell-370-and-the-dragon-arc": {
+   "key": "6:Abell 370 and the Dragon arc",
+   "q": {
+    "l": "6",
+    "o": "Abell 370 and the Dragon arc"
+   },
+   "name": "Abell 370 and the Dragon arc",
+   "desc": "Galaxy cluster and gravitational lens, in the observable universe, in 3D. Hubble took this for the Frontier Fields programme; it was released in May 2017.",
+   "img": "abell-370-and-the-dragon-arc-d8510d63.jpg",
+   "tags": "4604c9adebdf"
+  },
+  "spiderweb-protocluster-mrc-1138-262": {
+   "key": "6:Spiderweb protocluster (MRC 1138-262)",
+   "q": {
+    "l": "6",
+    "o": "Spiderweb protocluster (MRC 1138-262)"
+   },
+   "name": "Spiderweb protocluster (MRC 1138-262)",
+   "desc": "Protocluster: a galaxy cluster still forming, in the observable universe, in 3D. Webb took this in near-infrared light; it was released in December 2024.",
+   "img": "spiderweb-protocluster-mrc-1138-262-5481b0cd.jpg",
+   "tags": "4cee5f624ce2"
+  },
+  "hercules-a-3c-348": {
+   "key": "6:Hercules A (3C 348)",
+   "q": {
+    "l": "6",
+    "o": "Hercules A (3C 348)"
+   },
+   "name": "Hercules A (3C 348)",
+   "desc": "Radio galaxy with giant jets, in the observable universe, in 3D. This joins Hubble's visible-light picture with radio data from the upgraded Very Large Array; it was released in December 2012.",
+   "img": "hercules-a-3c-348-a4c3ed96.jpg",
+   "tags": "fa6bb239a80a"
+  },
+  "cosmic-gems-arc-spt0615-jd1": {
+   "key": "6:Cosmic Gems arc (SPT0615-JD1)",
+   "q": {
+    "l": "6",
+    "o": "Cosmic Gems arc (SPT0615-JD1)"
+   },
+   "name": "Cosmic Gems arc (SPT0615-JD1)",
+   "desc": "Galaxy cluster and gravitational lens, in the observable universe, in 3D. Webb took this view of the galaxy cluster SPT-CL J0615-5746; it was released in June 2024.",
+   "img": "cosmic-gems-arc-spt0615-jd1-f3abd45e.jpg",
+   "tags": "a9d1f32daa06"
+  },
+  "phoenix-cluster-spt-cl-j2344-4243": {
+   "key": "6:Phoenix Cluster (SPT-CL J2344-4243)",
+   "q": {
+    "l": "6",
+    "o": "Phoenix Cluster (SPT-CL J2344-4243)"
+   },
+   "name": "Phoenix Cluster (SPT-CL J2344-4243)",
+   "desc": "Galaxy cluster with a star-bursting central galaxy, in the observable universe, in 3D. This joins Chandra X-ray data with a Hubble picture; it was released in 2015.",
+   "img": "phoenix-cluster-spt-cl-j2344-4243-bc01e101.jpg",
+   "tags": "88363644b91a"
+  },
+  "abell-s1063-rxc-j2248-7-4431": {
+   "key": "6:Abell S1063 (RXC J2248.7-4431)",
+   "q": {
+    "l": "6",
+    "o": "Abell S1063 (RXC J2248.7-4431)"
+   },
+   "name": "Abell S1063 (RXC J2248.7-4431)",
+   "desc": "Galaxy cluster and gravitational lens, in the observable universe, in 3D. Webb took this for the GLIMPSE programme, about 120 hours of observing in all; it was released in May 2025.",
+   "img": "abell-s1063-rxc-j2248-7-4431-0e326f56.jpg",
+   "tags": "37a7fb126470"
   }
  }
 }

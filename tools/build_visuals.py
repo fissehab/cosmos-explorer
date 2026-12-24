@@ -70,6 +70,8 @@ def main():
                 d.update(pa=r(g["pa"]), inc=r(g["inc"]), plane=r(g["plane_mly"]))
             else:
                 d.update(ra_img=r(g["ra"], 7), dec_img=r(g["dec"], 7), w_mly=r(g["w_mly"]), h=r(g.get("h", 1), 4), rot=r(g.get("rot", 0), 4))
+            if g.get("dist_text"):
+                d["dt"] = g["dist_text"]
             if g.get("diam_text") and not any(x[0] == "Width" for x in d["rows"]):
                 d["rows"] = [["Width", g["diam_text"]]] + d["rows"]
             out["discs"].append(d)

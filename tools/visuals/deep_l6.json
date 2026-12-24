@@ -1,0 +1,572 @@
+{
+ "note": "Level 6 photographs added 2026-12-24 (task 'deep_l6'): lensing clusters, a protocluster, a radio galaxy and a cooling-flow cluster. Same format as deep.json level-6 entries: zph is the redshift that places the picture (the cluster or lens for lensed fields), angw its width in arcmin; dist_ly is light-travel, ly the width at the angular-diameter distance. rot = image up direction, degrees east of north (the negative of AVM Spatial.Rotation, as tools/fetch_image.py prints it). Distances use the app's cosmology (H0 = 67.4, Omega_m = 0.315).",
+ "photos": [
+  {
+   "group": "Deep fields and lenses",
+   "name": "El Gordo (ACT-CL J0102-4915)",
+   "aliases": [
+    "El Gordo",
+    "ACT-CL J0102-4915",
+    "ACT-CLJ0102-4915",
+    "El Gordo cluster",
+    "La Flaca",
+    "El Anzuelo",
+    "Fishhook arc"
+   ],
+   "file": "deep_elgordo.webp",
+   "ra": 15.7307,
+   "dec": -49.2604,
+   "obj_ra": 15.71875,
+   "obj_dec": -49.24944,
+   "obj_note": "obj = NED position of ACT-CL J0102-4915, 0.8 arcmin from the image centre, inside the frame.",
+   "lens_z": 0.87,
+   "lens_z_src": "Menanteau et al. 2012, ApJ 748, 7 (z = 0.870, from spectra of member galaxies); NED 0.87008",
+   "dist_ly": 7380000000.0,
+   "dist_kind": "light-travel",
+   "dist_comoving_ly": 10000000000.0,
+   "dist_angular_ly": 5350000000.0,
+   "ly": 3440000.0,
+   "dist_text": "about 7.4 billion light-years (light-travel, to the cluster); about 10.0 billion light-years today (comoving)",
+   "dist_src": "Computed from z = 0.87 with Planck 2018 cosmology (H0 = 67.4, Omega_m = 0.315), as the app does; ESA/Webb's page lists 8 billion light-years",
+   "lensing": "Two merging clusters add up their gravity, which bends light from galaxies far behind them into arcs.",
+   "bg_z": "many lensed galaxies behind the cluster",
+   "ly_note": "width at the cluster, using the angular-diameter distance (5.35 billion light-years)",
+   "ang_w_arcmin": 2.21,
+   "h": 1.0,
+   "rot": 5.2,
+   "kind": "Merging galaxy clusters and gravitational lens",
+   "facility": "JWST NIRCam, near-infrared",
+   "false_colour": true,
+   "colours": "False colour: infrared light from 1.15 to 4.44 microns is mapped from blue (shortest) to red (longest).",
+   "title": "Webb spotlights gravitational arcs in 'El Gordo' galaxy cluster (NIRCam image)",
+   "credit": "NASA, ESA, CSA, J. Diego (Instituto de Física de Cantabria), B. Frye (University of Arizona), P. Kamieneski (Arizona State University), T. Carleton (Arizona State University), R. Windhorst (Arizona State University), A. Pagan (STScI), J. Summers (Arizona State University), J. D'Silva (University of Western Australia), A. Koekemoer (STScI), A. Robotham (University of Western Australia)",
+   "licence": "CC BY 4.0",
+   "page": "https://esawebb.org/images/elgordo1/",
+   "url": "https://cdn.esawebb.org/archives/images/large/elgordo1.jpg",
+   "copied": "2026-12-24",
+   "year": 2023,
+   "processing": "python3 tools/fetch_image.py webb:elgordo1 tex/deep_elgordo.webp --max 2048 (resized from 4422 x 4421 to 2048 x 2048 px; no crop; WebP quality 82).",
+   "placement_note": "AVM (ESA/Webb): up is 5.2 deg east of north, east left. The cluster's catalogue position lies 0.8 arcmin from the image centre.",
+   "placement_check": "Gaia DR3 star match: strong at the AVM placement (5 of 5 Gaia sources in the frame lie within 1 arcsec of a bright point in the picture, rms 0.32 arcsec; random offsets give 0.46 on average, best 2; mirrored 0; rotated 90/180/270 deg 1/0/1). Checked on the 2048 px WebP.",
+   "rows": [
+    [
+     "Cluster redshift",
+     "0.870"
+    ],
+    [
+     "Cluster distance",
+     "about 7.4 billion light-years (light-travel)"
+    ],
+    [
+     "Stretched galaxies",
+     "the Fishhook, a red curl, and the Thin One, a long needle-like line"
+    ],
+    [
+     "Width of this picture",
+     "about 3.4 million light-years at the cluster"
+    ]
+   ],
+   "how": "Webb took this picture for the PEARLS programme; it was released in August 2023. El Gordo, Spanish for 'the Fat One', is two galaxy clusters merging. When it was found in 2012 it was the most massive cluster known that far away. Spectra of its galaxies give its redshift. Its gravity stretches galaxies far behind it into arcs, like the Fishhook and the Thin One.",
+   "unk": "How a cluster this massive had already formed so early is still studied, and so is the exact path of the two clusters as they merge.",
+   "kb": 155,
+   "level": 6,
+   "zph": 0.87,
+   "angw": 2.21
+  },
+  {
+   "group": "Deep fields and lenses",
+   "name": "Earendel and the Sunrise Arc (WHL0137-08)",
+   "aliases": [
+    "Earendel",
+    "Sunrise Arc",
+    "WHL0137-08",
+    "WHL J013719.8-082841",
+    "WHL0137-LS",
+    "Earendel star"
+   ],
+   "file": "deep_sunrisearc.webp",
+   "ra": 24.3542,
+   "dec": -8.457,
+   "obj_ra": 24.3468,
+   "obj_dec": -8.4645,
+   "obj_note": "obj = Earendel (Welch et al. 2022, Nature 603, 815: RA 01h37m23.232s, Dec -08d27m52.20s); drawn on the picture it falls on the Sunrise Arc. The WHL catalogue position of the cluster (NED) lies 1.8 arcmin to the south-west, outside the frame; the cluster's bright galaxies sit just below the image centre.",
+   "lens_z": 0.566,
+   "lens_z_src": "Welch et al. 2022, Nature 603, 815 (z = 0.566); NED 0.5692 (Wen & Han 2015)",
+   "dist_ly": 5670000000.0,
+   "dist_kind": "light-travel",
+   "dist_comoving_ly": 7070000000.0,
+   "dist_angular_ly": 4520000000.0,
+   "ly": 2850000.0,
+   "dist_text": "about 5.7 billion light-years (light-travel, to the cluster); about 7.1 billion light-years today (comoving)",
+   "dist_src": "Computed from z = 0.566 with Planck 2018 cosmology (H0 = 67.4, Omega_m = 0.315), as the app does. The picture is placed at the cluster, as for the other lenses; ESA/Webb's page lists 13 billion light-years, which is the light-travel distance to Earendel, not to the cluster",
+   "lensing": "The cluster's gravity stretches a galaxy far behind it into the long, thin Sunrise Arc and magnifies one point of light in it, Earendel, thousands of times.",
+   "bg_z": "5.926 (the Sunrise Arc and Earendel, from a Webb spectrum); first estimated at about 6.2 from colours",
+   "bg_z_src": "Pascale et al. 2025, ApJL, arXiv:2507.05483 (NIRSpec prism, z = 5.926 +/- 0.013); Welch et al. 2022, Nature 603, 815 (photometric z = 6.2 +/- 0.1)",
+   "ly_note": "width at the cluster, using the angular-diameter distance (4.52 billion light-years)",
+   "ang_w_arcmin": 2.17,
+   "h": 1.016,
+   "rot": -17.2,
+   "kind": "Galaxy cluster and gravitational lens, with the most distant star claimed",
+   "facility": "JWST NIRCam, near-infrared",
+   "false_colour": true,
+   "colours": "False colour: light from 0.9 to 4.44 microns is mapped from blue (shortest) to red (longest).",
+   "title": "Galaxy cluster WHL0137-08",
+   "credit": "NASA, ESA, CSA, D. Coe (AURA/STScI for ESA), Z. Levay",
+   "licence": "CC BY 4.0",
+   "page": "https://esawebb.org/images/sunrisearc1/",
+   "url": "https://cdn.esawebb.org/archives/images/large/sunrisearc1.jpg",
+   "copied": "2026-12-24",
+   "year": 2023,
+   "processing": "python3 tools/fetch_image.py webb:sunrisearc1 tex/deep_sunrisearc.webp --max 2048 (resized from 6507 x 6612 to 2015 x 2048 px; no crop; WebP quality 82).",
+   "placement_note": "AVM (ESA/Webb): up is 17.2 deg west of north, east left. Earendel's published position falls on the Sunrise Arc in the picture.",
+   "placement_check": "Gaia DR3 star match: strong at the AVM placement (4 of 4 Gaia sources in the frame lie within 0.5 arcsec of a bright point in the picture, rms 0.13 arcsec; random offsets give 0.28 on average, best 2; mirrored 1; rotated 90/180/270 deg 0/0/0). Checked on the 2048 px WebP. A tighter 0.5 arcsec match was used because the bright star's spikes add many peaks.",
+   "rows": [
+    [
+     "Placed at",
+     "the lensing cluster WHL0137-08 (the numbers above); the arc is about four times as far"
+    ],
+    [
+     "Earendel's redshift",
+     "5.93, measured for its galaxy from a Webb spectrum (2025); first estimated at about 6.2 from colours"
+    ],
+    [
+     "Earendel's light set out",
+     "about 12.9 billion years ago"
+    ],
+    [
+     "Width of this picture",
+     "about 2.9 million light-years at the cluster"
+    ]
+   ],
+   "how": "Webb took this picture of the galaxy cluster WHL0137-08; it was released in August 2023. The cluster's gravity stretches a galaxy far behind it into the long, thin red Sunrise Arc. On the arc sits Earendel, found with Hubble in 2022 and magnified at least 4,000 times. It is the most distant single star claimed so far, and its colours suggested a hot, massive star. The picture is placed at the cluster; the arc is about four times as far away.",
+   "unk": "Whether Earendel is one star, a close pair, or a tiny star cluster. A 2025 study of its spectrum fits a cluster; watching it for flickers could settle it.",
+   "kb": 315,
+   "level": 6,
+   "zph": 0.566,
+   "angw": 2.17
+  },
+  {
+   "group": "Deep fields and lenses",
+   "name": "Abell 370 and the Dragon arc",
+   "aliases": [
+    "Abell 370",
+    "ACO 370",
+    "A370",
+    "Dragon arc",
+    "the Dragon"
+   ],
+   "file": "deep_abell370.webp",
+   "ra": 39.9703,
+   "dec": -1.5768,
+   "obj_ra": 39.97136,
+   "obj_dec": -1.58222,
+   "obj_note": "obj = NED position of Abell 370, 0.3 arcmin from the image centre.",
+   "lens_z": 0.375,
+   "lens_z_src": "Lotz et al. 2017, ApJ 837, 97 (z = 0.375); NED 0.3751",
+   "dist_ly": 4220000000.0,
+   "dist_kind": "light-travel",
+   "dist_comoving_ly": 4940000000.0,
+   "dist_angular_ly": 3590000000.0,
+   "ly": 2170000.0,
+   "dist_text": "about 4.2 billion light-years (light-travel, to the cluster); about 4.9 billion light-years today (comoving)",
+   "dist_src": "Computed from z = 0.375 with Planck 2018 cosmology (H0 = 67.4, Omega_m = 0.315), as the app does; ESA/Hubble quotes some five billion light-years",
+   "lensing": "The cluster's mass bends light from galaxies far behind it; one spiral galaxy is smeared into the long arc called the Dragon.",
+   "bg_z": "0.725 (the Dragon arc)",
+   "bg_z_src": "Soucail et al. 1988, A&A 191, L19",
+   "ly_note": "width at the cluster, using the angular-diameter distance (3.59 billion light-years)",
+   "ang_w_arcmin": 2.08,
+   "h": 1.113,
+   "rot": 27.9,
+   "kind": "Galaxy cluster and gravitational lens",
+   "facility": "Hubble ACS and WFC3, visible and near-infrared",
+   "false_colour": true,
+   "colours": "False colour: blue and green light (435 to 606 nm) is shown purple, red and the nearest infrared (814 to 1050 nm) yellow, and infrared from 1.25 to 1.6 microns red.",
+   "title": "The last of the Frontier Fields: Abell 370",
+   "credit": "NASA, ESA/Hubble, HST Frontier Fields",
+   "licence": "CC BY 4.0",
+   "page": "https://esahubble.org/images/heic1711a/",
+   "url": "https://cdn.esahubble.org/archives/images/large/heic1711a.jpg",
+   "copied": "2026-12-24",
+   "year": 2017,
+   "processing": "python3 tools/fetch_image.py hubble:heic1711a tex/deep_abell370.webp --max 2048 (resized from 4164 x 4634 to 1840 x 2048 px; no crop; WebP quality 82).",
+   "placement_note": "AVM (ESA/Hubble): up is 27.9 deg east of north, east left. The cluster's catalogue position lies 0.3 arcmin from the image centre.",
+   "placement_check": "Gaia DR3 star match: strong at the AVM placement (3 of 3 Gaia sources in the frame lie within 1 arcsec of a bright point in the picture, rms 0.33 arcsec; random offsets give 0.28 on average, best 1; mirrored 0; rotated 90/180/270 deg 0/1/0). Checked on the 2048 px WebP.",
+   "rows": [
+    [
+     "Cluster redshift",
+     "0.375"
+    ],
+    [
+     "Cluster distance",
+     "about 4.2 billion light-years (light-travel)"
+    ],
+    [
+     "The Dragon arc",
+     "a spiral galaxy at redshift 0.725, stretched into an arc"
+    ],
+    [
+     "Width of this picture",
+     "about 2.2 million light-years at the cluster"
+    ]
+   ],
+   "how": "Hubble took this for the Frontier Fields programme; it was released in May 2017. Abell 370 holds one of the first giant arcs ever found. In 1988 a spectrum showed the arc was a galaxy far behind the cluster, bent by its gravity. That arc, nicknamed the Dragon, is one spiral galaxy smeared out. In 2025 Webb picked out more than 40 single magnified stars inside it.",
+   "unk": "How finely the cluster's dark matter is clumped. Magnified stars in the Dragon, which brighten and fade as small clumps drift by, are being used to test it.",
+   "kb": 447,
+   "level": 6,
+   "zph": 0.375,
+   "angw": 2.08
+  },
+  {
+   "group": "Galaxy clusters photographed",
+   "name": "Spiderweb protocluster (MRC 1138-262)",
+   "aliases": [
+    "Spiderweb protocluster",
+    "Spiderweb Galaxy",
+    "Spiderweb",
+    "MRC 1138-262",
+    "PKS 1138-26",
+    "PKS 1138-262"
+   ],
+   "file": "deep_spiderweb.webp",
+   "ra": 175.1992,
+   "dec": -26.4893,
+   "obj_ra": 175.20145,
+   "obj_dec": -26.48573,
+   "obj_note": "obj = the Spiderweb Galaxy, the radio galaxy at the protocluster's heart (NED PKS 1138-26), 0.25 arcmin from the image centre.",
+   "z": 2.156,
+   "z_src": "ESA/Webb weic2428 (z = 2.156); NED 2.1585 for the radio galaxy (Kuiper et al. 2011, MNRAS 415, 2245)",
+   "dist_ly": 10800000000.0,
+   "dist_kind": "light-travel",
+   "dist_comoving_ly": 18000000000.0,
+   "dist_angular_ly": 5720000000.0,
+   "ly": 9750000.0,
+   "dist_text": "about 10.8 billion light-years (light-travel); about 18.0 billion light-years today (comoving)",
+   "dist_src": "Computed from z = 2.156 with Planck 2018 cosmology (H0 = 67.4, Omega_m = 0.315), as the app does",
+   "ly_note": "width when the light left, using the angular-diameter distance (5.72 billion light-years)",
+   "ang_w_arcmin": 5.86,
+   "h": 0.626,
+   "rot": -71.0,
+   "kind": "Protocluster: a galaxy cluster still forming",
+   "facility": "JWST NIRCam, near-infrared",
+   "false_colour": true,
+   "colours": "False colour: infrared light from 1.15 to 4.1 microns is mapped from blue (shortest) to red (longest).",
+   "title": "Spiderweb Protocluster (NIRCam)",
+   "credit": "ESA/Webb, NASA & CSA, H. Dannerbauer",
+   "licence": "CC BY 4.0",
+   "page": "https://esawebb.org/images/weic2428a/",
+   "url": "https://cdn.esawebb.org/archives/images/large/weic2428a.jpg",
+   "copied": "2026-12-24",
+   "year": 2024,
+   "processing": "python3 tools/fetch_image.py webb:weic2428a tex/deep_spiderweb.webp --max 2048 (resized from 11699 x 7326 px, 32.7 MB, to 2048 x 1282 px; no crop; WebP quality 82).",
+   "placement_note": "AVM (ESA/Webb): up is 71.0 deg west of north, east left. The Spiderweb Galaxy lies 0.25 arcmin from the image centre.",
+   "placement_check": "Gaia DR3 star match: strong at the AVM placement (39 of 39 Gaia sources in the frame lie within 1 arcsec of a bright point in the picture, rms 0.34 arcsec; random offsets give 0.74 on average, best 3; mirrored 3; rotated 90/180/270 deg 0/2/0). Checked on the 2048 px WebP.",
+   "rows": [
+    [
+     "Redshift",
+     "2.156"
+    ],
+    [
+     "Distance (light-travel)",
+     "about 10.8 billion light-years"
+    ],
+    [
+     "What it is",
+     "galaxies gathering around the Spiderweb Galaxy, on their way to becoming a cluster"
+    ],
+    [
+     "Width of this picture",
+     "about 9.7 million light-years, at the time the light left"
+    ]
+   ],
+   "how": "Webb took this in near-infrared light; it was released in December 2024. Its light set out about 10.8 billion years ago. Galaxies here are gathering around a giant radio galaxy, the Spiderweb Galaxy, and will one day form a galaxy cluster. Many galaxies in the picture are nearer or farther along the same line of sight. Webb found new dusty member galaxies that earlier telescopes missed; spectra of the members give the redshift.",
+   "unk": "What makes its galaxies form stars so fast. Webb's results suggest collisions matter less than thought; gas flowing in may matter more.",
+   "kb": 177,
+   "level": 6,
+   "zph": 2.156,
+   "angw": 5.86
+  },
+  {
+   "group": "Landmarks",
+   "name": "Hercules A (3C 348)",
+   "aliases": [
+    "Hercules A",
+    "3C 348",
+    "3C348",
+    "Her A",
+    "MCG +01-43-006"
+   ],
+   "file": "deep_herculesa.webp",
+   "ra": 252.7839,
+   "dec": 4.9921,
+   "obj_ra": 252.78371,
+   "obj_dec": 4.99271,
+   "obj_note": "obj = NED position of 3C 348, 0.04 arcmin from the image centre.",
+   "z": 0.155,
+   "z_src": "NED (z = 0.155, reference 2011MNRAS.410.1797S); ESA/Hubble says some two billion light-years",
+   "dist_ly": 2010000000.0,
+   "dist_kind": "light-travel",
+   "dist_comoving_ly": 2160000000.0,
+   "dist_angular_ly": 1870000000.0,
+   "ly": 1820000.0,
+   "dist_text": "about 2.0 billion light-years (light-travel); about 2.2 billion light-years today (comoving)",
+   "dist_src": "Computed from z = 0.155 with Planck 2018 cosmology (H0 = 67.4, Omega_m = 0.315), as the app does. Level 6: its comoving distance (2.16 billion light-years) is beyond level 5's limit of 1,500 million light-years",
+   "ly_note": "width at the galaxy, using the angular-diameter distance (1.87 billion light-years)",
+   "mass_text": "about 2.5 billion Suns (central black hole)",
+   "mass_src": "ESA/Hubble image description, opo1247a (December 2012)",
+   "jets_text": "about 1.5 million light-years across",
+   "jets_src": "ESA/Hubble image description, opo1247a (December 2012)",
+   "ang_w_arcmin": 3.34,
+   "h": 0.71,
+   "rot": 36.0,
+   "kind": "Radio galaxy with giant jets",
+   "radio": true,
+   "facility": "Hubble WFC3, visible light, and the Karl G. Jansky Very Large Array (VLA), radio",
+   "false_colour": true,
+   "colours": "Composite. The galaxies are Hubble visible light, close to natural colour. The pink jets are radio waves recorded by the VLA, in false colour: they are invisible to the eye.",
+   "title": "A multi-wavelength view of radio galaxy Hercules A",
+   "credit": "NASA, ESA, S. Baum and C. O'Dea (RIT), R. Perley and W. Cotton (NRAO/AUI/NSF), and the Hubble Heritage Team (STScI/AURA)",
+   "licence": "CC BY 4.0",
+   "page": "https://esahubble.org/images/opo1247a/",
+   "url": "https://cdn.esahubble.org/archives/images/large/opo1247a.jpg",
+   "copied": "2026-12-24",
+   "year": 2012,
+   "processing": "python3 tools/fetch_image.py hubble:opo1247a tex/deep_herculesa.webp --max 2048 (resized from 5000 x 3552 to 2048 x 1455 px; no crop; WebP quality 82). The AVM reference pixel is off-centre (2535.7, 1847.4); the tool moves the centre to the middle of the image.",
+   "placement_note": "AVM (ESA/Hubble): up is 36.0 deg east of north, east left. The galaxy lies at the image centre (0.04 arcmin).",
+   "placement_check": "Gaia DR3 star match: strong at the AVM placement (31 of 31 Gaia sources in the frame lie within 1 arcsec of a bright point in the picture, rms 0.68 arcsec; random offsets give 1.75 on average, best 6; mirrored 4; rotated 90/180/270 deg 2/1/2). Checked on the 2048 px WebP. The matches share a 0.65 arcsec shift, well under the picture's size.",
+   "rows": [
+    [
+     "Redshift",
+     "0.155"
+    ],
+    [
+     "Jets",
+     "about 1.5 million light-years across, seen only in radio waves"
+    ],
+    [
+     "Central black hole",
+     "about 2.5 billion times the Sun's mass"
+    ],
+    [
+     "Width of this picture",
+     "about 1.8 million light-years"
+    ]
+   ],
+   "how": "This joins Hubble's visible-light picture with radio data from the upgraded Very Large Array; it was released in December 2012. The yellowish galaxy in the middle looks ordinary in visible light. Radio waves show huge jets of particles, shot out at nearly the speed of light from near its central black hole. Ring-like shapes in the jets suggest the black hole has erupted several times. The galaxy's redshift gives its distance.",
+   "unk": "How often the black hole switches on and off, and why the jets break up into rings far from the galaxy.",
+   "kb": 232,
+   "level": 6,
+   "zph": 0.155,
+   "angw": 3.34
+  },
+  {
+   "group": "Deep fields and lenses",
+   "name": "Cosmic Gems arc (SPT0615-JD1)",
+   "aliases": [
+    "Cosmic Gems arc",
+    "Cosmic Gems",
+    "SPT0615-JD1",
+    "SPT0615-JD",
+    "SPT-CL J0615-5746",
+    "SPT-CLJ0615-5746"
+   ],
+   "file": "deep_cosmicgems.webp",
+   "ra": 93.9675,
+   "dec": -57.7809,
+   "obj_ra": 93.96475,
+   "obj_dec": -57.7789,
+   "obj_note": "obj = NED position of the lensing cluster SPT-CL J0615-5746, 0.15 arcmin from the image centre.",
+   "lens_z": 0.972,
+   "lens_z_src": "Bleem et al. 2015, ApJS 216, 27 (z = 0.972), the value used by Adamo et al. 2024; NED prefers 0.9825 (Karman et al. 2024)",
+   "dist_ly": 7830000000.0,
+   "dist_kind": "light-travel",
+   "dist_comoving_ly": 10900000000.0,
+   "dist_angular_ly": 5510000000.0,
+   "ly": 3570000.0,
+   "dist_text": "about 7.8 billion light-years (light-travel, to the cluster); about 10.9 billion light-years today (comoving)",
+   "dist_src": "Computed from z = 0.972 with Planck 2018 cosmology (H0 = 67.4, Omega_m = 0.315), as the app does. The picture is placed at the cluster",
+   "lensing": "The cluster magnifies a galaxy far behind it into a thin arc, so much that star clusters a few light-years across can be seen.",
+   "bg_z": "9.625 (the Cosmic Gems arc, from a Webb spectrum); first estimated at about 10.2 from colours",
+   "bg_z_src": "Messa et al. 2025, arXiv:2507.18705 (NIRSpec prism, z = 9.625 +/- 0.002); Adamo et al. 2024, Nature 632, 513 (photometric z about 10.2)",
+   "ly_note": "width at the cluster, using the angular-diameter distance (5.51 billion light-years)",
+   "ang_w_arcmin": 2.23,
+   "h": 0.991,
+   "rot": -16.0,
+   "kind": "Galaxy cluster and gravitational lens",
+   "facility": "JWST NIRCam, near-infrared",
+   "false_colour": true,
+   "colours": "False colour: light from 0.9 to 4.44 microns is mapped from purple and blue (shortest) to red (longest).",
+   "title": "Galaxy cluster SPT-CL J0615-5746 (wide-field view)",
+   "credit": "ESA/Webb, NASA & CSA, L. Bradley (STScI), A. Adamo (Stockholm University) and the Cosmic Spring collaboration",
+   "licence": "CC BY 4.0",
+   "page": "https://esawebb.org/images/weic2418d/",
+   "url": "https://cdn.esawebb.org/archives/images/large/weic2418d.jpg",
+   "copied": "2026-12-24",
+   "year": 2024,
+   "processing": "python3 tools/fetch_image.py webb:weic2418d tex/deep_cosmicgems.webp --max 2048 (resized from 3352 x 3321 to 2048 x 2029 px; no crop; WebP quality 82).",
+   "placement_note": "AVM (ESA/Webb): up is 16.0 deg west of north, east left. The cluster's catalogue position lies 0.15 arcmin from the image centre.",
+   "placement_check": "Gaia DR3 star match: strong at the AVM placement (13 of 13 Gaia sources in the frame lie within 1 arcsec of a bright point in the picture, rms 0.18 arcsec; random offsets give 1.4 on average, best 5; mirrored 0; rotated 90/180/270 deg 2/0/1). Checked on the 2048 px WebP.",
+   "rows": [
+    [
+     "Placed at",
+     "the lensing cluster SPT-CL J0615-5746 (the numbers above); the arc is about three times as far"
+    ],
+    [
+     "Cosmic Gems arc",
+     "redshift 9.625 (Webb spectrum, 2025): seen about 500 million years after the Big Bang"
+    ],
+    [
+     "Star clusters in the arc",
+     "five, each only a few light-years across"
+    ],
+    [
+     "Width of this picture",
+     "about 3.6 million light-years at the cluster"
+    ]
+   ],
+   "how": "Webb took this view of the galaxy cluster SPT-CL J0615-5746; it was released in June 2024. The cluster's gravity magnifies a galaxy far behind it into a thin arc, first spotted by Hubble. Webb found five dense star clusters in that arc, the Cosmic Gems. A 2025 Webb spectrum puts the arc at about 500 million years after the Big Bang; the 2024 release said 460 million, from an earlier estimate. The picture is placed at the cluster.",
+   "unk": "Whether these star clusters lived on to become the old globular clusters we see around galaxies today.",
+   "kb": 313,
+   "level": 6,
+   "zph": 0.972,
+   "angw": 2.23
+  },
+  {
+   "group": "Galaxy clusters photographed",
+   "name": "Phoenix Cluster (SPT-CL J2344-4243)",
+   "aliases": [
+    "Phoenix Cluster",
+    "SPT-CL J2344-4243",
+    "SPT-CLJ2344-4243",
+    "Phoenix galaxy cluster"
+   ],
+   "file": "deep_phoenix.webp",
+   "ra": 356.1831,
+   "dec": -42.7202,
+   "obj_ra": 356.18327,
+   "obj_dec": -42.71776,
+   "obj_note": "obj = NED position of the Phoenix Cluster, 0.15 arcmin from the image centre; the central galaxy is at the image centre.",
+   "z": 0.596,
+   "z_src": "Williamson et al. 2011, ApJ 738, 139; McDonald et al. 2012, Nature 488, 349 (z = 0.596); NED 0.5951",
+   "dist_ly": 5870000000.0,
+   "dist_kind": "light-travel",
+   "dist_comoving_ly": 7390000000.0,
+   "dist_angular_ly": 4630000000.0,
+   "ly": 1590000.0,
+   "dist_text": "about 5.9 billion light-years (light-travel); about 7.4 billion light-years today (comoving)",
+   "dist_src": "Computed from z = 0.596 with Planck 2018 cosmology (H0 = 67.4, Omega_m = 0.315), as the app does; Chandra quotes about 5.7 billion light-years",
+   "ly_note": "width at the cluster, using the angular-diameter distance (4.63 billion light-years); Chandra's page says about 1.5 million light-years",
+   "sfr_text": "about 610 Suns' worth of stars a year",
+   "sfr_src": "Chandra release 2015 (McDonald et al. 2015)",
+   "ang_w_arcmin": 1.18,
+   "h": 1.0,
+   "rot": 0.6,
+   "kind": "Galaxy cluster with a star-bursting central galaxy",
+   "facility": "Chandra X-ray and Hubble visible light",
+   "false_colour": true,
+   "colours": "False colour composite. Blue is hot gas seen in X-rays by Chandra. The galaxies are Hubble visible light (475 to 814 nm), close to natural colour.",
+   "title": "A Fresh Perspective on an Extraordinary Cluster of Galaxies (Phoenix Cluster, Chandra photo album)",
+   "credit": "X-ray: NASA/CXC/MIT/M.McDonald et al; Optical: NASA/STScI; Radio: TIFR/GMRT",
+   "licence": "NASA/CXC: free to use with this credit (Chandra image use policy); the release's radio data (GMRT) belong to TIFR and are credited as the release asks",
+   "page": "https://chandra.harvard.edu/photo/2015/phoenix/",
+   "url": "https://chandra.harvard.edu/photo/2015/phoenix/phoenix_lg.jpg",
+   "copied": "2026-12-24",
+   "year": 2015,
+   "processing": "python3 tools/fetch_image.py url:https://chandra.harvard.edu/photo/2015/phoenix/phoenix_lg.jpg tex/deep_phoenix.webp --max 2048 (resized from 3600 x 3600 to 2048 x 2048 px; no crop; WebP quality 82).",
+   "placement_note": "AVM in the Chandra JPEG: centre, scale (1.18 arcmin) and rotation (up 0.6 deg east of north) are right, but its scale sign says east is to the right. The sky shows east is left (normal), so the picture is used unmirrored. The colour composite has no radio layer; GMRT radio is in a separate panel of the release.",
+   "placement_check": "Only 1 Gaia DR3 source in the frame: it matches within 0.3 arcsec unmirrored and fails mirrored. Checked instead against 40 sources picked from a Legacy Survey DR10 cutout (north up, east left, 0.262 arcsec/px): strong unmirrored (30 of 30 in the frame within 1 arcsec, rms 0.34 arcsec; random offsets give 6.1 on average, best 13; mirrored 5; rotated 90/180/270 deg 3/6/10).",
+   "rows": [
+    [
+     "Cluster redshift",
+     "0.596"
+    ],
+    [
+     "Cluster distance",
+     "about 5.9 billion light-years (light-travel)"
+    ],
+    [
+     "New stars in the central galaxy",
+     "about 610 Suns' worth a year; the Milky Way makes a few"
+    ],
+    [
+     "Width of this picture",
+     "about 1.6 million light-years at the cluster"
+    ]
+   ],
+   "how": "This joins Chandra X-ray data with a Hubble picture; it was released in 2015. The blue glow is gas at millions of degrees filling the cluster. At the centre the gas cools fast enough to make stars at a huge rate. Dark hollows in the gas were blown out by jets from the central black hole. Spectra of its galaxies give the redshift.",
+   "unk": "In most clusters the black hole's jets keep the gas from cooling. Why they fail to do so here is still debated.",
+   "kb": 47,
+   "level": 6,
+   "zph": 0.596,
+   "angw": 1.18
+  },
+  {
+   "group": "Deep fields and lenses",
+   "name": "Abell S1063 (RXC J2248.7-4431)",
+   "aliases": [
+    "Abell S1063",
+    "AS1063",
+    "ACO S1063",
+    "RXC J2248.7-4431",
+    "GLIMPSE"
+   ],
+   "file": "deep_abells1063.webp",
+   "ra": 342.1836,
+   "dec": -44.5301,
+   "obj_ra": 342.1907,
+   "obj_dec": -44.5269,
+   "obj_note": "obj = NED position of Abell S1063, 0.36 arcmin from the image centre.",
+   "lens_z": 0.348,
+   "lens_z_src": "Lotz et al. 2017, ApJ 837, 97 (z = 0.348); NED 0.3517 (Karman et al. 2024)",
+   "dist_ly": 3980000000.0,
+   "dist_kind": "light-travel",
+   "dist_comoving_ly": 4620000000.0,
+   "dist_angular_ly": 3430000000.0,
+   "ly": 2300000.0,
+   "dist_text": "about 4.0 billion light-years (light-travel, to the cluster); about 4.6 billion light-years today (comoving)",
+   "dist_src": "Computed from z = 0.348 with Planck 2018 cosmology (H0 = 67.4, Omega_m = 0.315), as the app does; ESA/Webb's page gives 4.5 billion in its text and 4 billion in its summary",
+   "lensing": "The cluster magnifies very faint galaxies far behind it, which appear as short red arcs.",
+   "ly_note": "width at the cluster, using the angular-diameter distance (3.43 billion light-years)",
+   "ang_w_arcmin": 2.31,
+   "h": 0.956,
+   "rot": -63.7,
+   "kind": "Galaxy cluster and gravitational lens",
+   "facility": "JWST NIRCam, near-infrared",
+   "false_colour": true,
+   "colours": "False colour: light from 0.9 to 4.8 microns is mapped from blue (shortest) to red (longest).",
+   "title": "A glimpse of the distant past",
+   "credit": "ESA/Webb, NASA & CSA, H. Atek, M. Zamani (ESA/Webb); Acknowledgement: R. Endsley",
+   "licence": "CC BY 4.0",
+   "page": "https://esawebb.org/images/potm2505a/",
+   "url": "https://cdn.esawebb.org/archives/images/large/potm2505a.jpg",
+   "copied": "2026-12-24",
+   "year": 2025,
+   "processing": "python3 tools/fetch_image.py webb:potm2505a tex/deep_abells1063.webp --max 2048 (resized from 6920 x 6615 to 2048 x 1958 px; no crop; WebP quality 82).",
+   "placement_note": "AVM (ESA/Webb): up is 63.7 deg west of north, east left. The cluster's catalogue position lies 0.36 arcmin from the image centre.",
+   "placement_check": "Gaia DR3 star match: strong at the AVM placement (3 of 3 Gaia sources in the frame lie within 0.6 arcsec of a bright point in the picture, rms 0.37 arcsec; random offsets give 0.12 on average, best 1; mirrored 0; rotated 90/180/270 deg 0/0/0). Checked on the 2048 px WebP.",
+   "rows": [
+    [
+     "Cluster redshift",
+     "0.348"
+    ],
+    [
+     "Cluster distance",
+     "about 4.0 billion light-years (light-travel)"
+    ],
+    [
+     "Exposure",
+     "about 120 hours (GLIMPSE programme)"
+    ],
+    [
+     "Width of this picture",
+     "about 2.3 million light-years at the cluster"
+    ]
+   ],
+   "how": "Webb took this for the GLIMPSE programme, about 120 hours of observing in all; it was released in May 2025. The big white galaxy in the middle is the cluster's brightest. The cluster's gravity magnifies very faint, very distant galaxies behind it, drawn out into short red arcs. Spectra of its galaxies give the cluster's redshift.",
+   "unk": "GLIMPSE looks for the faintest early galaxies. Whether such small galaxies made enough light to clear the young universe's hydrogen fog is still open.",
+   "kb": 356,
+   "level": 6,
+   "zph": 0.348,
+   "angw": 2.31
+  }
+ ]
+}
