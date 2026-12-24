@@ -314,7 +314,7 @@ body.playing #toast{display:none}
   <button class="pl dim" id="findReset" hidden>Start the list again</button>
   <h3>About you</h3>
   <div class="row"><label for="age">Your age</label><input id="age" type="number" min="0" max="3000" step="1" inputmode="numeric" placeholder="10" style="width:6em;cursor:text"><button id="bBday" disabled>Light-birthday star</button></div>
-  <p class="dim">Adds "You here" to planet cards. Your age stays on this device and is never sent anywhere. Clear the box to forget it.</p>
+  <p class="dim" id="ageNote" aria-live="polite">Adds "You here" to planet cards. Your age stays on this device and is never sent anywhere. Clear the box to forget it.</p>
   <h3>Share</h3>
   <button class="pl" id="bLink" aria-haspopup="dialog">Share this view…</button>
 </div>
@@ -2358,11 +2358,14 @@ $("#capShow").onclick=showMe;
 /* the Play popover */
 function renderPlay(){const fd=store.found||[],w=$("#finds");w.innerHTML="";
   FIND.forEach((M,i)=>{const b=document.createElement("button"),f=fd.includes(M.k);b.className="pl";b.innerHTML='<span aria-hidden="true">'+(f?"✓":"○")+'</span> '+M.label+(f?'<span class="vh">, found</span>':'');b.onclick=()=>playStart("find:"+i);w.appendChild(b);});
-  $("#findReset").hidden=!fd.length;$("#age").value=store.age??"";$("#bBday").disabled=store.age==null;}
+  $("#findReset").hidden=!fd.length;$("#age").value=store.age??"";$("#bBday").disabled=store.age==null;$("#ageNote").textContent=AGE_NOTE;}
 $("#bPlay").onclick=()=>togglePop("pPlay");
 document.querySelectorAll("#pPlay [data-play]").forEach(b=>b.onclick=()=>playStart(b.dataset.play));
+const AGE_NOTE='Adds "You here" to planet cards. Your age stays on this device and is never sent anywhere. Clear the box to forget it.';
 $("#age").oninput=e=>{const v=e.target.value.trim(),n=Math.round(+v);if(v===""||!isFinite(n)||n<0||n>3000)delete store.age;else store.age=n;save();
-  $("#bBday").disabled=store.age==null;if(cardOpen&&level===1)renderCard();};
+  $("#bBday").disabled=store.age==null;if(cardOpen&&level===1)renderCard();
+  $("#ageNote").textContent=store.age!=null?"Saved on this device. Press Enter for your light-birthday star, or open a planet card to see your age there.":v===""?AGE_NOTE:"Type a whole number from 0 to 3000.";};
+$("#age").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();if(store.age!=null)$("#bBday").click();}};   // Enter (Go on phones) starts the light-birthday star
 $("#bBday").onclick=async()=>{await ready;playStart("bday");};
 $("#findReset").onclick=()=>{store.found=[];save();renderPlay();};
 /* links to a view (the age, the found list and the speech setting never go in the URL) */
