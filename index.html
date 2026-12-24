@@ -2637,7 +2637,8 @@ function step1(q,add){if(add||!hk)hk=Date.now().toString(36)+Math.random().toStr
 const viewEnd=()=>{const q=viewQ();if(fly){q.set("d",+fly.toDist.toPrecision(6));if(fly.toEl!=null)q.set("el",+(fly.toEl/D2R).toFixed(2));if(fly.toAz!=null)q.set("az",+(((fly.toAz/D2R)%360+360)%360).toFixed(2));}
   if(level===1&&q.get("run")==="1"&&Math.abs(simMs-Date.now())<12e4)q.delete("t");return q;};   // "now" stays now
 function keepView(){if(P.on||!linkDone())return;try{const q=viewEnd().toString();step1(q);sessionStorage.setItem("cosmos.step",JSON.stringify({k:hk,q}));
-    if(level!==6||sel!==L6.home)localStorage.setItem("cosmos.last.v1",JSON.stringify({q,name:selName()||LNAME[level],l:level,home:level!==1&&sel===deep[level].home}));}catch(e){}}
+    if(level!==6||sel!==L6.home){const lq=new URLSearchParams(q);if(level===2)lq.delete("t");   // a zodiac date someone picks (a birthday, say) is never kept on the device; only links and bookmarks carry it
+      localStorage.setItem("cosmos.last.v1",JSON.stringify({q:lq.toString(),name:selName()||LNAME[level],l:level,home:level!==1&&sel===deep[level].home}));}}catch(e){}}
 const linkDone=()=>histOn&&!linkWait;
 function userMove(){dropLinkByUser();if(!histOn||!HIST||moving||P.on||driving||histT)return;
   try{const q=viewEnd().toString();step1(q);step1(q,1);}catch(e){}
