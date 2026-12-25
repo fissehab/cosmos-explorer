@@ -111,6 +111,9 @@ FIX = [
     (r"\ball (use)\b", "jˈuz"),                                                                            # "Basil and Origen all use"
     (r"\b(?:were|their|and|the|of) (learned)\b(?! from| the| astronomy| the art)", "lˈɜɹnɪd"),           # "the Magi were learned men"
     (r"(?:^|[“\"] ?|\. |called |the )([Bb]lessed)\b(?= are| be| Augustine| and only)", "blˈɛsɪd"),          # "Blessed are you"
+    # Greek θεωρία φυσική, as the Orthodox Church says it today (Wiktionary: /θe.oˈri.a/, /fi.siˈci/), not "FIZZ-ike" (user, 2026-12-25)
+    (r"\b(physike)\b", "fˌisikˈi"),                                                                       # "theoria physike": fee-see-KEE
+    (r"\b(theoria)\b", "θɛˌOɹˈiə"),                                                                       # theh-oh-REE-uh
 ]
 
 
