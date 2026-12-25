@@ -37,7 +37,7 @@ def pages():
     for d in ("course", "glory"):
         for f in sorted(glob.glob(os.path.join(ROOT, d, "*.html"))):
             n = os.path.basename(f)
-            if n in ("index.html", "glossary.html", "scripture.html"):
+            if n == "scripture.html":  # the Scripture index has no player; the course and Natural Contemplation homes and the glossary do
                 continue
             out.append(f"{d}/{n}")
     return out
@@ -59,7 +59,13 @@ def collect():
             rec = pg.evaluate("CosmosVoice.REC")
             if rec != REC:
                 sys.exit(f"voice.js has REC={rec!r}, this tool records {REC!r}: change them together")
-            for c in pg.evaluate("COURSE.reader.clips()"):
+            # what the player can read: the page as it opens, then with every box open (a lesson's Deeper maths is read once opened)
+            # and, on a home page, its "Start:" or "Continue: <title>" button for each lesson or meditation, which follows the reader's progress
+            # (set by the pages visited before it in this same browser, so every wording is added here)
+            for c in pg.evaluate("""(()=>{const m=new Map(),add=()=>COURSE.reader.clips().forEach(c=>m.set(c.key,c.text));add();
+                document.querySelectorAll('details').forEach(x=>x.open=true);document.body.classList.remove('quiet');add();
+                const cn=document.getElementById('continue'),L=document.body.dataset.series==='nc'?COURSE.NC:COURSE.LESSONS;if(cn){cn.textContent='Start: '+L[0].title;add();L.forEach(l=>{cn.textContent='Continue: '+l.title;add();});}
+                return[...m].map(([key,text])=>({key,text}));})()"""):
                 e = clips.setdefault(c["key"], {"text": c["text"], "pages": []})
                 if path not in e["pages"]:
                     e["pages"].append(path)

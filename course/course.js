@@ -115,18 +115,21 @@ if(SS&&mainEl&&here&&here!=="scripture"){
   /* voice.js (one folder up) chooses the voice and tidies the text; the explorer uses the same file */
   const voiceP=new Promise((ok,no)=>{const s=document.createElement("script");s.src="../voice.js";s.onload=()=>ok(window.CosmosVoice);s.onerror=no;document.head.append(s);});let CV=null;voiceP.then(v=>{CV=v;},()=>{});
   /* what to read, in page order */
-  const SKIP=".vh,.fnote,.nc-more,.sources,.pn,.done-btn,.dg-text,svg,table,.tbl,dl.where,.worked .num-only,.listen-row,#reader,nav,.co.maths details:not([open]),.co.check details>:not(summary),.kicker";
-  const clean=e=>{const c=e.cloneNode(true);c.querySelectorAll(".tag,.open3d,.vh,sup.ref,sup.v,sup.fn,.co-k,svg").forEach(x=>x.remove());c.querySelectorAll((e.closest(".know-row")?"strong,":"")+".q,.opt,.c-opt").forEach(x=>x.append(". "));return c.textContent.replace(/\[\d+(?:[,–-]\d+)*\]/g,"").replace(/([?.])\. /g,"$1 ").replace(/\s+([.,;:])/g,"$1").replace(/\s+/g," ").trim();};
+  const SKIP="#progress,.vh,.fnote,.nc-more,.sources,.pn,.done-btn,.dg-text,svg,table,.tbl,dl.where,.worked .num-only,.listen-row,#reader,nav,.co.maths details:not([open]),.co.check details>:not(summary),.kicker";
+  const clean=e=>{const c=e.cloneNode(true);c.querySelectorAll(".tag,.open3d,.vh,sup.ref,sup.v,sup.fn,.co-k,svg").forEach(x=>x.remove());c.querySelectorAll((e.closest(".know-row")?"strong,":"")+".q,.opt,.c-opt").forEach(x=>x.append(". "));c.querySelectorAll("p").forEach(x=>x.append(" "));
+    /* powers as words ("r squared", "10 to the power minus 11"), and an integral's limits, so the maths is said as written, not "1025" */
+    c.querySelectorAll("sub+sup").forEach(x=>{const b=x.previousElementSibling,t=b.previousSibling;if(t&&t.nodeType===3&&/∫\s*$/.test(t.data)){t.data=t.data.replace(/∫\s*$/,"");b.textContent=" the integral from "+b.textContent+" to "+x.textContent.replace("∞","infinity")+" of ";x.remove();}});
+    c.querySelectorAll("sup").forEach(x=>{const v=x.textContent.trim();x.textContent=v==="2"?" squared ":v==="3"?" cubed ":" to the power "+v.replace(/^[−-]/,"minus ")+" ";});c.querySelectorAll("a[data-slug] .t").forEach(x=>x.append(", "));c.querySelectorAll("p.small").forEach(x=>{if(/^Checked against:/.test(x.textContent.trim()))x.remove();});return c.textContent.replace(/\[\d+(?:[,–-]\d+)*\]/g,"").replace(/([?.])\. /g,"$1 ").replace(/\s+([.,;:])/g,"$1").replace(/:\.(?=\s|$)/g,".").replace(/\s+/g," ").trim();};
   const items=()=>{const out=[];
     mainEl.querySelectorAll("h1,h2,h3,p,li,dd,.eq,figcaption,summary,blockquote>footer").forEach(e=>{
-      if(e.closest(SKIP)||e.matches(".co-k"))return;
+      if(e.closest(SKIP)||e.matches(".co-k")||(here==="glossary"&&e.matches("h2")&&e.textContent.trim().length===1))return;   // the glossary's letter headings are for the eye
       if(e.matches("p,li")&&e.closest("figcaption"))return;
       if(e.matches("p")&&e.parentElement.closest("li,dd"))return;
       let t;
       if(e.matches(".eq"))t="Equation: "+(e.getAttribute("aria-label")||e.textContent);
       else if(e.matches("figcaption"))t="Picture: "+clean(e);
       else if(e.matches("summary")){if(!e.closest(".co.check"))return;t="Question: "+clean(e);}
-      else if(e.matches("dd")&&e.closest(".co.myth")){const dt=e.previousElementSibling;t=(dt?dt.textContent+": ":"")+clean(e);}
+      else if(e.matches("dd")&&(e.closest(".co.myth")||here==="glossary")){const dt=e.previousElementSibling;t=(dt?dt.textContent+": ":"")+clean(e);}
       else t=clean(e);
       if(e.matches("blockquote>footer"))t="— "+t+".";
       else if(e.matches(".nc-prayer blockquote>p:first-of-type"))t="Prayer. "+t;
