@@ -105,6 +105,7 @@ section.co.check h2{margin:0 0 .3em;font-size:inherit;font-family:inherit} secti
 .ring{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border:2px solid var(--sun,#f2c66a);border-radius:50%;box-sizing:border-box}
 .open3d{white-space:nowrap}
 @media (min-width:1081px){.fig.wide{margin-left:-48px;margin-right:-48px}}
+.fig.ws img{height:clamp(220px,42vw,340px);object-fit:contain;background:#05060b} .fig .cr{display:block;margin-top:4px;font-size:12px;overflow-wrap:anywhere}
 .fig.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px} .fig.pair figcaption{grid-column:1/-1}
 @media (max-width:520px){.fig.pair{grid-template-columns:1fr}}
 .tag{display:inline-block;font:500 12px var(--mono);padding:1px 7px;border-radius:4px;border:1px solid currentColor;margin:0 4px 0 0;vertical-align:1px}
