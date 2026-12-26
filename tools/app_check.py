@@ -224,6 +224,49 @@ def photos(t):
     t.ck("the viewer fits a phone on its side", h.evaluate("document.querySelector('#phS').getBoundingClientRect().height>300&&document.querySelector('#phB').getBoundingClientRect().right<=innerWidth+1"))
 
 
+def stars(t):
+    """Every star is found from any level, opens, and survives a reload and a link; the Back button."""
+    for ph in (False, True):
+        c = t.ctx(390, 844, phone=True) if ph else t.ctx()
+        g = t.open(c, "?l=1&o=saturn", wait=2500)
+        w = "phone: " if ph else "computer: "
+        t.ck(w + "no Back button with nothing behind", not g.is_visible("#bBack"))
+        g.click("#bSearch")
+        t.ck(w + "the list offers the five other levels", g.locator("#nav .lv").count() == 5)
+        got = {}
+        for q, name in (("gliese 581", "Gliese 581"), ("alpha canis majoris", "Sirius"), ("hip 11767", "Polaris"), ("HD 224700", "HIP 1"), ("rr lyrae", "RR Lyrae"), ("toi-700", "TOI-700"), ("vega", "Vega"), ("whirlpool", "Whirlpool")):
+            g.fill("#q", q)
+            try:
+                g.wait_for_function("n=>{const b=document.querySelector('#results button');return b&&b.firstChild.textContent.startsWith(n)}", arg=name, timeout=6000)
+            except Exception:
+                got[q] = g.inner_text("#results")[:60]
+        t.ck(w + "stars are found from the solar system", not got, got)
+        g.fill("#q", "HD 209458")
+        g.wait_for_timeout(300)
+        t.ck(w + "no star is listed twice", g.locator("#results button").count() == 1, g.inner_text("#results")[:80])
+        g.fill("#q", "gliese 581")
+        g.wait_for_timeout(300)
+        g.locator("#results button").first.click()
+        still(g)
+        t.ck(w + "a star opens with its card", title(g) == "Gliese 581" and "light-years" in g.inner_text("#card"), title(g))
+        t.ck(w + "Back says where it goes", g.is_visible("#bBack") and g.get_attribute("#bBack", "aria-label") == "Back to Saturn", g.get_attribute("#bBack", "aria-label"))
+        u = g.evaluate("__cosmos.share.link()")
+        g.reload()
+        g.wait_for_function("window.__cosmos")
+        g.wait_for_function("__cosmos.state.sel==='Gliese 581'", timeout=8000)
+        g.click("#bBack")
+        still(g)
+        t.ck(w + "Back returns to Saturn after a reload", title(g) == "Saturn" and not g.is_visible("#bBack"), title(g))
+        g.close()
+        h = t.open(c, u[u.index("?"):], wait=2500)
+        h.wait_for_timeout(1200)
+        t.ck(w + "a shared star opens", h.evaluate("__cosmos.state.sel") == "Gliese 581", u)
+        h.evaluate("__cosmos.play('tour')")
+        h.wait_for_timeout(800)
+        t.ck(w + "no Back button during a journey", not h.is_visible("#bBack"))
+        h.close()
+
+
 def marks(t):
     g = t.open(t.ctx(), "#l=1&o=saturn")
     still(g)
@@ -467,7 +510,7 @@ def phone(t):
         c.close()
 
 
-PARTS = {f.__name__: f for f in (sky, levels, search, welcome, play, bethlehem, photos, marks, links, back, listen, sun, zodiac, storage, failures, phone)}
+PARTS = {f.__name__: f for f in (sky, levels, search, welcome, play, bethlehem, photos, stars, marks, links, back, listen, sun, zodiac, storage, failures, phone)}
 
 
 def run(job):

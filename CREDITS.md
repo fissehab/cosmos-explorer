@@ -9,6 +9,7 @@ Constellation illustrations by Johan Meuris, from the Stellarium western sky cul
 ## Share-alike data and images
 
 - Stars: HYG database v4.1, CC BY-SA 4.0 (https://codeberg.org/astronexus/hyg). `data/stars.json`, `data/catalog.json` and `data/figures.json` are derived from it and are CC BY-SA too.
+- `data/star_names.json`, `data/star_numbers.json`: star names and catalogue numbers from HYG v4.1, David Nash, CC BY-SA 4.0 (these files are shared under the same licence); planet hosts from the NASA Exoplanet Archive.
 - Constellation lines, asterisms and anchors: Stellarium western sky culture, CC BY-SA.
 - Gaia sky, face-on Milky Way and Magellanic Cloud maps: ESA/Gaia/DPAC, CC BY-SA 3.0 IGO. Comet 67P shape: ESA/Rosetta/NAVCAM, CC BY-SA 3.0 IGO.
 - Pluto and Charon textures: CC BY-NC-SA 3.0, **non-commercial use only**.

@@ -28,6 +28,8 @@ button[aria-pressed="true"]{background:#2a2412;border-color:var(--sun);color:var
 #brand{position:fixed;z-index:5;top:calc(var(--st) + 12px);left:var(--sl);font:600 14px var(--display);letter-spacing:.01em;margin:0;pointer-events:none;text-shadow:0 0 6px #000}
 #rail{position:fixed;z-index:5;top:calc(var(--st) + 40px);left:var(--sl)}
 #railPill{display:none}
+#nav .lv>summary{color:var(--ink,inherit);font-weight:600} #nav .lv>div{padding-left:10px}
+#bBack{position:fixed;z-index:4;top:calc(var(--st) + 5px);left:calc(var(--sl) + 140px);min-height:32px;padding:0 14px 0 10px;border-radius:999px;border:1px solid var(--sun);background:var(--panel);color:var(--sun);font:500 14px var(--display)} body.playing #bBack,body.bare #bBack{display:none}
 #rungs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column-reverse;gap:1px}
 .rung{display:block;width:100%;text-align:left;background:none;border:0;border-radius:4px;padding:3px 8px 3px 4px;font-size:13px;color:var(--dim);text-shadow:0 0 6px #000}
 .rung::before{content:attr(data-l);display:inline-block;width:10px;margin-right:6px;font:500 12px var(--mono)}
@@ -173,7 +175,7 @@ body.playing #toast{display:none} body.bare #time,body.bare #ruler,body.bare #ch
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* compact chrome: phones, small tablets in portrait, and any short (landscape phone) screen */
 @media (max-width:760px),(max-height:500px){
-  #brand{display:none}
+  #brand{display:none} #bBack{top:calc(var(--st) + 58px);left:var(--sl);min-height:40px}
   #rail{top:calc(var(--st) + 10px)}
   #railPill{display:inline-block;min-height:34px;border-color:var(--sun);color:var(--sun);background:var(--panel)}
   #rungs{display:none;margin-top:6px;background:#0d0f1a;border:1px solid var(--line);border-radius:10px;padding:6px}
@@ -278,6 +280,7 @@ body.playing #toast{display:none} body.bare #time,body.bare #ruler,body.bare #ch
 <div id="labels"></div>
 
 <h1 id="brand">Cosmos explorer</h1>
+<button id="bBack" hidden>‹ Back</button>
 <nav id="rail" aria-label="Scale">
   <button id="railPill" aria-expanded="false" aria-controls="rungs"><span id="railName">Solar system</span> <span class="dim" id="railNum">1/6</span> ▾</button>
   <ol id="rungs">
@@ -297,10 +300,10 @@ body.playing #toast{display:none} body.bare #time,body.bare #ruler,body.bare #ch
 </div>
 <div id="pLearn" class="pop" hidden><a class="learn" href="course/" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.6C6.5 2.4 4.3 2.1 2 2.4v10.4c2.3-.3 4.5 0 6 1.2 1.5-1.2 3.7-1.5 6-1.2V2.4C11.7 2.1 9.5 2.4 8 3.6zM8 3.6V14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span><b>Course</b><br>How We Know the Cosmos</span></a><a class="learn" href="glory/" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2c1.5 1.8 1.9 2.9 1.9 3.8A1.9 1.9 0 0 1 8 6.9 1.9 1.9 0 0 1 6.1 5c0-.9.4-2 1.9-3.8z" fill="currentColor"/><rect x="5.6" y="8.2" width="4.8" height="6.6" rx=".8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span><b>Natural Contemplation</b><br>God's glory in creation</span></a><button class="learn learnAbout" id="bAbout2"><span class="ii" aria-hidden="true">ⓘ</span><span><b>About</b><br>Sources and what is real</span></button></div>
 <div id="pSearch" class="pop" hidden>
-  <input id="q" type="search" placeholder="Try Saturn, Orion, Bethlehem, pictures…" aria-label="Search every level" autocomplete="off">
+  <input id="q" type="search" placeholder="Search everything: Saturn, Vega…" aria-label="Search everything, on every level" autocomplete="off">
   <button id="qPic" aria-pressed="false" title="Beautiful photographs, short films, and pictures that open in their place in space">Pictures</button><button id="qMyth" aria-pressed="false" title="List every object with a name story, grouped by culture">Myths and names</button>
   <div id="results"></div>
-  <nav id="nav" aria-label="Objects at this scale"></nav>
+  <nav id="nav" aria-label="Every object, by level"></nav>
 </div>
 <div id="pView" class="pop" hidden>
   <div class="l1"><h3>Solar system</h3><div class="row"><button id="scale" aria-pressed="true" title="On: true sizes and distances. Off: an enlarged, squeezed view">True scale</button><button id="tOrb" aria-pressed="true">Orbits</button></div></div>
@@ -466,7 +469,7 @@ body.playing #toast{display:none} body.bare #time,body.bare #ruler,body.bare #ch
   </ul>
   <h3>Levels 2 to 6</h3>
   <ul>
-    <li>Stars: HYG database v4.1 (Hipparcos, Yale and Gliese catalogues), David Nash, CC BY-SA 4.0. Stars beyond 1,000 parsecs or without a measured distance are left out.</li>
+    <li>Stars: HYG database v4.1 (Hipparcos, Yale and Gliese catalogues), David Nash, CC BY-SA 4.0. Stars beyond 1,000 parsecs or without a measured distance are left out. Search finds every one of them by its names and catalogue numbers from the same database, and the planet hosts of the NASA Exoplanet Archive (21 December 2026).</li>
     <li>Galaxies and globular clusters: Local Volume Database (A. Pace), CC0, copy of 21 Dec 2026. Andromeda, Triangulum and IC 342 were added by hand.</li>
     <li>Star-forming clouds: positions from the WISE Catalog of Galactic HII Regions (Anderson et al.). Distances: published stellar or parallax distances where there is one (Foster and Brunt 2015; Reid et al. 2019; Ortiz-León et al. 2017; Maíz Apellániz 2019); the rest are estimates from the gas's motion and say so.</li>
     <li>Companion stars near the Sun share one distance, from Gaia DR3 parallaxes (ESA/Gaia/DPAC). Errors of the far bright stars: Hipparcos, the 2007 reduction (van Leeuwen).</li>
@@ -1142,15 +1145,20 @@ function updateLive(){const e=$("#live");if(e&&sel.pos)e.innerHTML=dlHtml(liveKe
     bl.innerHTML=dlHtml([["Time since leaving the Sun",fmtLight(beam.s)],["Distance travelled",fmtDist(r)],["Last passed",pv?pv[0]:"the Sun's surface"],["Next",nx?nx[0]+" in "+fmtLight((nx[1]-r)*LIGHT_S_PER_AU):"interstellar space"]]);}}
 
 /* ---------- navigation ---------- */
-function buildNav(){const nav=$("#nav");nav.innerHTML="";const add=(par,text,fn,attr)=>{const bt=document.createElement("button");bt.textContent=text;bt.onclick=()=>{closePops();fn();focusCard();};if(attr)bt.dataset[attr[0]]=attr[1];par.appendChild(bt);return bt;};
+function buildNav(){const nav=$("#nav");nav.innerHTML="";const head=x=>{const h=document.createElement("h3");h.textContent=x;nav.append(h);};head("Other places");
+  for(let n=1;n<=6;n++){if(n===level)continue;const d=document.createElement("details"),su=document.createElement("summary"),w=document.createElement("div");d.className="lv";su.textContent=LNAME[n];d.append(su,w);nav.append(d);d.ontoggle=()=>{if(d.open&&!w.firstChild)navFill(w,n);};}
+  head("Here: "+LNAME[level]);navFill(nav,level);
+  const cur=level===1&&nav.querySelector('button[data-id="'+(sel.id||"sun")+'"]');if(cur)cur.setAttribute("aria-current","true");}
+function navFill(nav,n){const here=n===level,go=()=>{if(level!==n)goLevel(n,"jump");};   // the objects of one level, in groups
+  const add=(par,text,fn,attr)=>{const bt=document.createElement("button");bt.textContent=text;bt.onclick=()=>{closePops();go();fn();focusCard();};if(attr&&here)bt.dataset[attr[0]]=attr[1];par.appendChild(bt);return bt;};
   const group=(title,open)=>{const d=document.createElement("details");d.open=open;const su=document.createElement("summary");su.textContent=title;d.appendChild(su);const w=document.createElement("div");d.appendChild(w);nav.appendChild(d);return w;};
-  if(level===1){add(nav,"Whole system",()=>select("sun",compressed?34:80));
+  if(n===1){add(nav,"Whole system",()=>select("sun",compressed?34:80));
     for(const[title,k]of[["Star","star"],["Planets","planet"],["Moons","moon"],["Dwarf planets","dwarf"],["Asteroids and comets","small"],["Spacecraft","craft"]]){const w=group(title,k==="planet");
       for(const b of B.filter(x=>x.kind===k))add(w,b.name,()=>select(b.id),["id",b.id]);}
-    const cur=nav.querySelector('button[data-id="'+(sel.id||"sun")+'"]');if(cur)cur.setAttribute("aria-current","true");return;}
-  const L=deep[level],gs={};add(nav,"Whole view",()=>deepSelect(L.home));
+    return;}
+  const L=deep[n],gs={};add(nav,"Whole view",()=>deepSelect(L.home));
   L.objs.forEach((o,i)=>{if(o.zone)return;(gs[o.group||"Objects"]=gs[o.group||"Objects"]||[]).push([o,i]);});
-  Object.keys(gs).forEach(g=>{const items=gs[g],w=group(g+(items.length>8?" ("+items.length+")":""),items.length<=10);items.sort((x,y)=>x[0].prio-y[0].prio).forEach(it=>add(w,it[0].name.replace(" (you are here)",""),()=>deepSelect(it[0]),["k",String(it[1])]));});}
+  Object.keys(gs).forEach(g=>{const items=gs[g],w=group(g+(items.length>8?" ("+items.length+")":""),here&&items.length<=10);items.sort((x,y)=>x[0].prio-y[0].prio).forEach(it=>add(w,it[0].name.replace(" (you are here)",""),()=>deepSelect(it[0]),["k",String(it[1])]));});}
 const fit=()=>4.2/Math.min(1,camera.aspect*.9);
 function select(id,over){hush();userMove();padOpen(false);if(SHEET.matches&&byId[id]!==sel)moreOpen=false;if(level!==1)goLevel(1,"jump");if(beam)stopBeam(true);const b=byId[id];sel=b;cmp=null;
   const R=radAU(b),target=over||(b.r?Math.max(R*fit(),b.model?1e-12:1e-7):b.model?b.model.m*2.6/AU_M:(compressed?6:3));
@@ -1342,9 +1350,11 @@ function runSearch(){const pic=$("#qPic").getAttribute("aria-pressed")==="true"&
     for(const c of cs){const t=document.createElement("h3");t.textContent=c+" ("+G[c].length+")";out.appendChild(t);G[c].sort((a,b)=>a.name.localeCompare(b.name)).forEach(h=>out.appendChild(btn(h)));}return;}
   const pg=pageHits(q);const hits=[];for(const h of all){const N=norm(h.name);if(N.includes(q)){hits.push({h,s:N===q?0:N.startsWith(q)?1:2});continue;}
     const ks=keysOf(h.o),k=ks.find(x=>norm(x)===q)||ks.find(x=>norm(x).includes(q)),own=(h.o.aka||[]).concat(AKA[h.o.name]||[]);if(k)hits.push({h,s:own.some(x=>norm(x)===q)?1:3,k,own:own.includes(k)});}
+  let wait=false;if(q.length>1){if(!SN||isNum(q)&&!SNUM){wait=true;const v=$("#q").value;loadStarsFor(q).then(()=>{if(SN&&!$("#pSearch").hidden&&$("#q").value===v&&!out.contains(document.activeElement))runSearch();});}
+    for(const{r,s}of starHits(q,new Set(hits.map(x=>x.h.o)))){const Q=starQ(q),k=norm(r.name).includes(Q)?null:r.aka.find(x=>norm(x)===Q)||r.aka.find(x=>norm(x).includes(Q));hits.push({h:{n:2,name:(starMakeAt(r)||r).name,get o(){return starMake(r);}},s:s+.5,k,own:true});}}
   hits.sort((a,b)=>a.s-b.s||(b.h.n===level)-(a.h.n===level)||a.h.n-b.h.n);
   clearTimeout(findT);findT=setTimeout(()=>{const n=hits.length+pg.length;say(n?n+(n>1?" results":" result"):"Nothing found");},700);
-  if(!hits.length&&!pg.length){out.innerHTML='<p class="dim">'+(!catsIn?"Still loading the stars and galaxies…":failed.length?"Nothing found, but some lists could not be loaded, so this search is not complete.":"Nothing found. Check the spelling, or try Saturn, Orion or Andromeda.")+'</p>';return;}
+  if(!hits.length&&!pg.length){out.innerHTML='<p class="dim">'+(!catsIn?"Still loading the stars and galaxies…":wait&&SNp?"Looking through all the stars…":failed.length?"Nothing found, but some lists could not be loaded, so this search is not complete.":"Nothing found. Check the spelling, or try Saturn, Orion or Andromeda.")+'</p>';return;}
   const put=x=>out.appendChild(btn(x.h,x.k&&(x.k.length>28?"in its story":x.own?"also called "+x.k:"in its story: "+x.k))),top=hits.filter(x=>x.s<2).slice(0,40);
   top.forEach(put);out.append(...pg);hits.filter(x=>x.s>=2).slice(0,40-top.length).forEach(put);}
 $("#qPic").onclick=e=>{const on=e.target.getAttribute("aria-pressed")!=="true";e.target.setAttribute("aria-pressed",String(on));if(on){$("#q").value="";$("#qMyth").setAttribute("aria-pressed","false");}runSearch();};
@@ -1486,6 +1496,34 @@ const HOSTS={"Proxima Centauri":"Planets b and d are confirmed; a third, c, is d
  "Sirius":"The brightest star in Earth's night sky, with a white dwarf companion.","Betelgeuse":"A red supergiant near the end of its life. Its distance is uncertain by about 20%.","Polaris":"The current north pole star."};
 const RENAME={"Rigil Kentaurus":"Alpha Centauri A","Toliman":"Alpha Centauri B","Ran":"Epsilon Eridani","Helvetios":"51 Pegasi","52Tau Cet":"Tau Ceti","Gl 244B":"Sirius B","Gl 280B":"Procyon B"};
 const CONS=Object.fromEntries("And Andromeda|Ant Antlia|Aps Apus|Aqr Aquarius|Aql Aquila|Ara Ara|Ari Aries|Aur Auriga|Boo Bootes|Cae Caelum|Cam Camelopardalis|Cnc Cancer|CVn Canes Venatici|CMa Canis Major|CMi Canis Minor|Cap Capricornus|Car Carina|Cas Cassiopeia|Cen Centaurus|Cep Cepheus|Cet Cetus|Cha Chamaeleon|Cir Circinus|Col Columba|Com Coma Berenices|CrA Corona Australis|CrB Corona Borealis|Crv Corvus|Crt Crater|Cru Crux|Cyg Cygnus|Del Delphinus|Dor Dorado|Dra Draco|Equ Equuleus|Eri Eridanus|For Fornax|Gem Gemini|Gru Grus|Her Hercules|Hor Horologium|Hya Hydra|Hyi Hydrus|Ind Indus|Lac Lacerta|Leo Leo|LMi Leo Minor|Lep Lepus|Lib Libra|Lup Lupus|Lyn Lynx|Lyr Lyra|Men Mensa|Mic Microscopium|Mon Monoceros|Mus Musca|Nor Norma|Oct Octans|Oph Ophiuchus|Ori Orion|Pav Pavo|Peg Pegasus|Per Perseus|Phe Phoenix|Pic Pictor|Psc Pisces|PsA Piscis Austrinus|Pup Puppis|Pyx Pyxis|Ret Reticulum|Sge Sagitta|Sgr Sagittarius|Sco Scorpius|Scl Sculptor|Sct Scutum|Ser Serpens|Sex Sextans|Tau Taurus|Tel Telescopium|Tri Triangulum|TrA Triangulum Australe|Tuc Tucana|UMa Ursa Major|UMi Ursa Minor|Vel Vela|Vir Virgo|Vol Volans|Vul Vulpecula".split("|").map(s=>[s.slice(0,3),s.slice(4)]));
+function starFacts(s,nm){const dpc=s.d/PC_LY,ms=4.83+5*Math.log10(dpc/10);return{kind:"Star"+(s.con?" in "+(CONS[s.con]||s.con):""),tag:["data","Measured: parallax distance"],
+      rows:[["Distance",nf(s.d,s.d<100?2:0)+" light-years"],["The light you see left in",s.d<1500?"about "+Math.round(1970+Date.now()/315576e5-s.d):fmtYears(s.d)+" ago"],["Brightness from Earth","magnitude "+nf(s.m,2)],
+        ["Visible light output",s.M==null?"–":(lv=>lv<.01?"1/"+n3(1/lv)+" of the Sun":n3(lv)+" × the Sun")(Math.pow(10,.4*(4.83-s.M)))],["Spectral type",(s.sp||"–").replace(/[+.]*\.{2,}$/,"").replace(/\s+e$/,"e")],
+        ["The Sun seen from here","magnitude "+nf(ms,1)+(ms<6?", visible to the eye":", too faint to see")]],
+      how:(HOSTS[nm]?HOSTS[nm]+" ":"")+"Distance comes from parallax: the star's tiny yearly shift against the background as Earth orbits the Sun.",
+      unk:s.d>300?(s.e?"Its exact distance: the parallax is uncertain by about "+(s.e<10?nf(s.e,1):Math.round(s.e))+"%, so it could sit "+(s.e<5?"a little":"noticeably")+" nearer or farther along your line of sight.":"At this range the distance is less certain, sometimes by 10% or more."):"Whether it has planets we have not yet detected. Most stars do."};}
+/* every star by name (user, 2026-12-26: "anything in the local stars should be searchable from any view"): the names, letters and numbers of
+   all the stars drawn, loaded at the first search; a star becomes an object, with a card and a label, when it is picked or a link names it */
+let SN=null,SNp=null,SNUM=null,SNUMp=null;const starQ=q=>norm(q).trim().replace(/\s+/g," ").replace(/^(gliese|gj|gl|hip|hd|hr) ?(?=\d)/,(m,k)=>(k==="gl"?"gliese":k)+" "),isNum=q=>/^(hip|hd) \d+$/.test(starQ(q));
+const loadSN=()=>SNp||(SNp=fetchJ("data/star_names.json").then(j=>{SN=j.s.map(r=>({i:r[0],name:r[1],aka:r[2]?r[2].split("|"):[],con:r[3],sp:r[4],npl:r[5]})).concat(j.h.map(r=>({i:-1,name:r[0],aka:[],h:r,npl:r[4]})));
+  for(const r of SN)r.key="|"+norm([r.name].concat(r.aka).join("|"))+"|";}).catch(e=>{SNp=null;fail("the names of the stars");console.warn(e);}));
+const loadSNUM=()=>SNUMp||(SNUMp=fetchJ("data/star_numbers.json").then(j=>{SNUM={hip:new Int32Array(b64buf(j.hip)),hd:new Int32Array(b64buf(j.hd))};}).catch(e=>{SNUMp=null;fail("the numbers of the stars");console.warn(e);}));
+const loadStarsFor=q=>Promise.all([loadSN(),isNum(q)?loadSNUM():0]);
+function starNum(q){if(!SNUM||!SN)return null;const[k,v]=starQ(q).split(" "),i=+v?SNUM[k].indexOf(+v):-1;if(i<0)return null;let r=SN.find(x=>x.i===i);if(r)return r;
+  const n=[["HIP",SNUM.hip[i]],["HD",SNUM.hd[i]]].filter(x=>x[1]).map(x=>x.join(" "));r={i,name:n[0],aka:n.slice(1),con:"",sp:"",npl:0};r.key="|"+norm(n.join("|"))+"|";SN.push(r);return r;}
+function starMake(r){if(r.o)return r.o;const h=r.h,a=L2.starSrc;let p,d;if(h){p=galRD(h[1],h[2],h[3]);d=h[3];}else{p=[a[r.i*4],a[r.i*4+1],a[r.i*4+2]];d=V.len(p);}
+  const at=starMakeAt(r);if(at)return r.o=at;
+  const M=h?null:a[r.i*4+3],s={d,p,M,m:h?null:M+5*Math.log10(d/PC_LY/10),con:r.con,sp:r.sp},f=h?{kind:"Star, too faint for the star catalogue here",tag:["data","Measured: NASA Exoplanet Archive, December 2026"],rows:[["Distance",nf(d,d<100?1:0)+" light-years"]],how:"Its distance and planets are from the NASA Exoplanet Archive."}:starFacts(s,r.name);
+  if(r.aka.length)f.rows.push(["Other names",r.aka.filter((x,i)=>!/ [A-Z][A-Za-z]{2}$/.test(x)&&!/^GJ /.test(x)).slice(0,4).join(", ")||r.aka[0]]);
+  if(r.npl){f.rows.push(["Known planets",String(r.npl)]);f.unk="Whether it has more planets than these.";}
+  r.o=addObj(L2,{name:r.name,aka:r.aka,d,m:s.m,p,cls:"moon",prio:6,group:"Stars you looked up",...f});if(level===2)buildNav();return r.o;}
+function starNamed(k){if(!SN||!L2.starSrc)return null;const q=starQ(k),r=isNum(k)?starNum(k):SN.find(x=>x.key.includes("|"+q+"|"));return r?starMake(r):null;}
+function needStars(q){const o=q.get("o");if(q.get("l")!=="2"||!o||L2.objs.some(x=>!x.zone&&(x.name===o||x.aka&&x.aka.includes(o)))||SN&&(SNUM||!isNum(o)))return null;return loadStarsFor(o);}
+function starHits(q,have){if(!SN||!L2.starSrc)return[];q=starQ(q);if(isNum(q)){const r=starNum(q);return r&&!have.has(starMakeAt(r))?[{r,s:0}]:[];}
+  const out=[];for(const r of SN){const k=r.key,s=k.includes("|"+q+"|")?0:k.includes("|"+q)?1:k.includes(" "+q)?2:9;if(s<9)out.push({r,s});}
+  return out.sort((a,b)=>a.s-b.s||(a.r.i<0)-(b.r.i<0)||a.r.name.length-b.r.name.length).slice(0,30).filter(x=>!have.has(starMakeAt(x.r)));}
+const starMakeAt=r=>{if(r.o)return r.o;const p=r.h?galRD(r.h[1],r.h[2],r.h[3]):[0,1,2].map(j=>L2.starSrc[r.i*4+j]),names=[r.name].concat(r.aka).map(norm);   // the object this star already is, if any
+  return L2.objs.find(o=>!o.zone&&(o.bd||o.exo)&&(V.len(V.sub(o.p,p))<(r.h?.3:.02)||[o.name].concat(o.aka||[]).some(x=>names.includes(norm(x)))))||null;};
 function buildStars(cat,posBuf,colBuf){
   const src=new Float32Array(posBuf),n=src.length/4,p=new Float32Array(n*3),am=new Float32Array(n),c8=new Uint8Array(colBuf),c=new Float32Array(n*3);
   for(let i=0;i<n;i++){p[i*3]=src[i*4];p[i*3+1]=src[i*4+2];p[i*3+2]=-src[i*4+1];am[i]=src[i*4+3];c[i*3]=c8[i*3]/255;c[i*3+1]=c8[i*3+1]/255;c[i*3+2]=c8[i*3+2]/255;}
@@ -1495,13 +1533,8 @@ function buildStars(cat,posBuf,colBuf){
     fragmentShader:"varying vec3 vC;varying float vA;void main(){float r=length(gl_PointCoord-.5);float a=smoothstep(.5,.08,r)*vA;if(a<.01)discard;gl_FragColor=vec4(vC*a,a);}"});
   const pts=new THREE.Points(g,L2.starMat);pts.frustumCulled=false;L2.root.add(pts);L2.count=n;L2.starSrc=src;   // kept: the constellation art takes its anchor stars from here
   const seen={};
-  for(const s of cat.stars){let nm=(RENAME[s.n]||s.n).replace(/\s+/g," ");if(seen[nm])continue;seen[nm]=1;const dpc=s.d/PC_LY,ms=4.83+5*Math.log10(dpc/10);
-    addObj(L2,{bd:1,name:nm,mk:"s:"+s.n.replace(/\s+/g," "),d:s.d,m:s.m,cls:"moon",prio:1+Math.max(0,s.m+2)/10+(s.d<16?-.35:0),p:s.p,group:s.d<=17?"Nearest stars":"Brightest stars",aka:RENAME[s.n]?[s.n.replace(/\s+/g," ")]:undefined,kind:"Star"+(s.con?" in "+(CONS[s.con]||s.con):""),tag:["data","Measured: parallax distance"],
-      rows:[["Distance",nf(s.d,s.d<100?2:0)+" light-years"],["The light you see left in",s.d<1500?"about "+Math.round(1970+Date.now()/315576e5-s.d):fmtYears(s.d)+" ago"],["Brightness from Earth","magnitude "+nf(s.m,2)],
-        ["Visible light output",s.M==null?"–":(lv=>lv<.01?"1/"+n3(1/lv)+" of the Sun":n3(lv)+" × the Sun")(Math.pow(10,.4*(4.83-s.M)))],["Spectral type",(s.sp||"–").replace(/[+.]*\.{2,}$/,"").replace(/\s+e$/,"e")],
-        ["The Sun seen from here","magnitude "+nf(ms,1)+(ms<6?", visible to the eye":", too faint to see")]],
-      how:(HOSTS[nm]?HOSTS[nm]+" ":"")+"Distance comes from parallax: the star's tiny yearly shift against the background as Earth orbits the Sun.",
-      unk:s.d>300?(s.e?"Its exact distance: the parallax is uncertain by about "+(s.e<10?nf(s.e,1):Math.round(s.e))+"%, so it could sit "+(s.e<5?"a little":"noticeably")+" nearer or farther along your line of sight.":"At this range the distance is less certain, sometimes by 10% or more."):"Whether it has planets we have not yet detected. Most stars do."});}
+  for(const s of cat.stars){let nm=(RENAME[s.n]||s.n).replace(/\s+/g," ");if(seen[nm])continue;seen[nm]=1;
+    addObj(L2,{bd:1,name:nm,mk:"s:"+s.n.replace(/\s+/g," "),d:s.d,m:s.m,cls:"moon",prio:1+Math.max(0,s.m+2)/10+(s.d<16?-.35:0),p:s.p,group:s.d<=17?"Nearest stars":"Brightest stars",aka:RENAME[s.n]?[s.n.replace(/\s+/g," ")]:undefined,...starFacts(s,nm)});}
   addObj(L2,{bd:1,name:"TRAPPIST-1",d:40.66,cls:"dwarf",prio:1.5,p:galRD(346.6224,-5.0414,40.66),group:"Nearest stars",kind:"Red dwarf star, too faint for the catalogue",tag:["data","Measured: parallax distance"],
     rows:[["Distance","40.7 light-years"],["Known planets","7, all about Earth's size"]],how:"Added by hand because the star catalogue here does not reach stars this faint. Its seven planets were found by the dips in light as they cross the star.",unk:"Whether any of the planets kept an atmosphere. Webb is checking them one by one."});
 
@@ -2425,7 +2458,7 @@ const ACT={bethlehem:{kind:"tour",steps:()=>BETH},tour:{kind:"tour",steps:()=>TO
 const P={on:false,kind:null,key:null,seq:null,i:0,tok:0,busy:false,saved:null,timeTouched:false,m:0,found:false,ring:null,ask:null};
 let lyDone=false;
 function resolve(ref){const n=+ref[0],k=ref.slice(2);if(n===1)return byId[k]||null;const L=deep[n];if(k==="home")return L.home;
-  const os=L.objs.filter(o=>!o.zone);return os.find(o=>o.name===k)||os.find(o=>o.aka&&o.aka.includes(k))||os.find(o=>o.name.startsWith(k))||null;}
+  const os=L.objs.filter(o=>!o.zone);return os.find(o=>o.name===k)||os.find(o=>o.aka&&o.aka.includes(k))||(n===2?starNamed(k):null)||os.find(o=>o.name.startsWith(k))||null;}
 const flyDone=()=>new Promise(r=>{const f=()=>fly?requestAnimationFrame(f):r();requestAnimationFrame(f);});
 async function goTo(ref,o,tok){o=o||{};const n=+ref[0];
   if(n>1&&!resolve(ref))await ready;                    // Andromeda and the named stars arrive with the catalogues
@@ -2679,7 +2712,7 @@ async function bmSave(name){if(BM.list.length>=BM_MAX){bmTell("You have "+BM_MAX
   const twin=BM.list.some(x=>x.name.toLowerCase()===b.name.toLowerCase());BM.list.unshift(b);bmWrite();
   b.thumb=await thumbNext();if(b.thumb&&BM.list.includes(b))bmWrite();
   const t="Saved “"+b.name+"”."+(twin?" Another bookmark has the same name; both are kept.":" Rename it in View → Your bookmarks.");toast(t);say(t);if($("#bmDlg").open)bmRender(b.id);return b;}
-function bmOpen(id,today){const b=BM.list.find(x=>x.id===id);if(!b)return null;const q=new URLSearchParams(b.q);
+function bmOpen(id,today){const b=BM.list.find(x=>x.id===id);if(!b)return null;const q=new URLSearchParams(b.q),w=needStars(q);if(w)return w.then(()=>bmOpen(id,today));
   if(today&&q.get("l")==="1")q.set("t",new Date().toISOString().slice(0,16));
   if($("#bmDlg").open)$("#bmDlg").close();closePops();if(P.on)playExit();let miss;
   try{miss=applyView(q,true);}catch(e){miss=["part of the view"];console.warn(e);}
@@ -2817,12 +2850,15 @@ function openLink(q,shared){const l=/^[1-6]$/.test(q.get("l"))?+q.get("l"):1,o=q
     if(shared&&!play)sharedPill(q,miss);else if(miss.length){const t="This link could not be opened in full: could not find "+miss.map(missSafe).join(" or ")+".";toast(t);say(t);}else if(!play)howto();};
   if(l===1&&!play)return go();if(play&&q.get("play")!=="stories")return go();   // tours wait for what they need by themselves
   const known=k=>deep[l].objs.some(x=>!x.zone&&(k?x.name===k:1));
-  if(l===2){nearIn.then(()=>{if(o&&!q.has("v")&&!q.has("side")&&!q.has("z")&&known(o))go();});ready.then(go);}
+  if(l===2){nearIn.then(()=>{if(o&&!q.has("v")&&!q.has("side")&&!q.has("z")&&known(o))go();});ready.then(()=>needStars(q)).then(go);}
   else farIn.then(()=>{if(l===3&&o&&!resolve("3:"+o))loadHII().then(go);else go();});
   setTimeout(()=>{if(linkWait!==tk)return;const t="Opening "+(o&&SHARE_PAGES[l+":"+o]?o:play?"the sky stories":LNAME[l])+"…";toast(t,true);say(t);},250);}
 /* history: one step for each object or level chosen, so Back goes back; the address stays as it is, the view lives in history.state (a reload uses it too) */
-let hk="";const SS0=()=>{try{const v=JSON.parse(sessionStorage.getItem("cosmos.step"));return v&&typeof v.q==="string"&&typeof v.k==="string"?v:null;}catch(e){return null;}};
-function step1(q,add){if(add||!hk)hk=Date.now().toString(36)+Math.random().toString(36).slice(2,8);history[add?"pushState":"replaceState"]({cosmos:1,q,k:hk},"");}   // hk: which step this is; the view held while leaving is kept beside it (some browsers drop a state set then)
+let hk="",hn=0,hb="";const viewName=()=>level>1&&sel===deep[level].home?LNAME[level]:selName()||LNAME[level];   // hn: how many steps lie behind this one, hb: what the last of them shows (the Back button)
+function backSync(){const b=$("#bBack");b.hidden=!(HIST&&hn>0&&history.length>1);b.title="Back to "+(hb||"the previous view");b.setAttribute("aria-label",b.title);}
+$("#bBack").onclick=()=>history.back();
+const SS0=()=>{try{const v=JSON.parse(sessionStorage.getItem("cosmos.step"));return v&&typeof v.q==="string"&&typeof v.k==="string"?v:null;}catch(e){return null;}};
+function step1(q,add){if(add||!hk)hk=Date.now().toString(36)+Math.random().toString(36).slice(2,8);if(add){hn++;hb=viewName();}history[add?"pushState":"replaceState"]({cosmos:1,q,k:hk,n:hn,b:hb},"");backSync();}   // hk: which step this is; the view held while leaving is kept beside it (some browsers drop a state set then)
 const viewEnd=()=>{const q=viewQ();if(fly){q.set("d",+fly.toDist.toPrecision(6));if(fly.toEl!=null)q.set("el",+(fly.toEl/D2R).toFixed(2));if(fly.toAz!=null)q.set("az",+(((fly.toAz/D2R)%360+360)%360).toFixed(2));}
   if(level===1&&q.get("run")==="1"&&Math.abs(simMs-Date.now())<12e4)q.delete("t");return q;};   // "now" stays now
 function keepView(){if(P.on||!linkDone())return;try{const q=viewEnd().toString();step1(q);sessionStorage.setItem("cosmos.step",JSON.stringify({k:hk,q}));
@@ -2837,9 +2873,10 @@ function dropLinkByUser(){if(linkWait&&!moving&&!driving)dropLink();const h=$("#
 for(const[ev,far]of[["pointermove",1],["wheel",0]])addEventListener(ev,e=>{const h=$("#hello");if(h.hidden&&!linkWait||!far&&!(e.target===canvas||labRoot.contains(e.target))||far&&!(ptrs.size&&(!tap0||Math.hypot(e.clientX-tap0[0],e.clientY-tap0[1])>8)))return;dropLink();if(!h.hidden){h.hidden=true;howto();}},{passive:true,capture:true});
 $("#zoomer").addEventListener("click",dropLink,true);addEventListener("keydown",e=>{if(linkWait&&/^(Arrow|[-+=]$|Home$)/.test(e.key)&&!/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName))dropLink();},true);
 const nowIf=q=>{if(q.get("l")==="1"&&!q.has("t")){simMs=Date.now();compute(simMs);buildOrbits();}};   // a view kept without a date is a view of now
-addEventListener("popstate",e=>{if(phPop())return;const s=e.state;hk=s&&typeof s.k==="string"?s.k:"";if(!s||!s.cosmos||!s.q)return;clearTimeout(histT);histT=0;document.querySelectorAll("dialog[open]").forEach(d=>d.close());if(P.on)playExit(true);closePops();
-  moving=true;try{const q=new URLSearchParams(s.q);nowIf(q);applyView(q,true);}catch(err){console.warn(err);}finally{moving=false;}say("Back to "+(selName()||LNAME[level]));});
-addEventListener("hashchange",()=>{if(location.hash.length>1){hk="";if(P.on)playExit(true);openLink(new URLSearchParams(location.hash.slice(1)),false);}});
+const stepOf=s=>{hn=s&&s.n>0?+s.n:0;hb=s&&typeof s.b==="string"?s.b:"";backSync();};
+addEventListener("popstate",e=>{if(phPop())return;const s=e.state;hk=s&&typeof s.k==="string"?s.k:"";stepOf(s);if(!s||!s.cosmos||!s.q)return;clearTimeout(histT);histT=0;document.querySelectorAll("dialog[open]").forEach(d=>d.close());if(P.on)playExit(true);closePops();
+  const q=new URLSearchParams(s.q),k=hk,go=()=>{if(hk!==k)return;moving=true;try{nowIf(q);applyView(q,true);}catch(err){console.warn(err);}finally{moving=false;}say("Back to "+viewName());},w=needStars(q);w?w.then(go):go();});
+addEventListener("hashchange",()=>{if(location.hash.length>1){hk="";hn++;hb=viewName();backSync();if(P.on)playExit(true);openLink(new URLSearchParams(location.hash.slice(1)),false);}});
 addEventListener("pagehide",keepView);document.addEventListener("visibilitychange",()=>{if(document.hidden)keepView();});
 /* the opening view with no link: a first visitor gets the name, one line and two ways to start; later visits can carry on where they were */
 function hello(){const h=$("#hello"),off=()=>{h.hidden=true;};let L=null;
@@ -2855,7 +2892,7 @@ function hello(){const h=$("#hello"),off=()=>{h.hidden=true;};let L=null;
   howto();
   if(L&&typeof L==="object"&&typeof L.q==="string"&&typeof L.name==="string"&&!(L.l===6&&L.home)){const q=new URLSearchParams(L.q.slice(0,2000));
     on("","",[["Continue: "+L.name.slice(0,60),()=>openLast(q),"go"]]);h.classList.add("small");}}
-function openLast(q){const l=+q.get("l");linkWait=null;(l===2?ready:l===1?Promise.resolve():farIn).then(()=>l===3?loadHII():0).then(()=>{if(HIST)try{step1(viewEnd().toString());step1(q.toString(),1);}catch(e){}moving=true;try{applyView(q,true);}finally{moving=false;}focusCard();});}
+function openLast(q){const l=+q.get("l");linkWait=null;(l===2?ready:l===1?Promise.resolve():farIn).then(()=>l===3?loadHII():needStars(q)).then(()=>{if(HIST)try{step1(viewEnd().toString());step1(q.toString(),1);}catch(e){}moving=true;try{applyView(q,true);}finally{moving=false;}focusCard();});}
 /* go to a date */
 $("#date").onclick=()=>{const i=$("#dateIn");i.value=new Date(simMs).toISOString().slice(0,10);try{i.showPicker();}catch(e){i.classList.remove("vh");i.tabIndex=0;i.focus();}};
 $("#dateIn").onchange=e=>{const v=e.target.value;if(!v)return;const[y,m,d]=v.split("-").map(Number);simMs=Date.UTC(y,m-1,d,12);dateSet();say("Date set to "+(level===1?DF.format(new Date(simMs))+" UTC":DFd.format(new Date(simMs))+". "+sunCon().text));};
@@ -2867,7 +2904,7 @@ for(const[d,bs]of[["szDlg",["bView"]],["bmDlg",["bView"]],["dlg",["about","bLear
 /* ---------- catalogues ---------- */
 const gate=()=>{let r;const p=new Promise(x=>r=x);p.open=r;return p;},farIn=gate(),nearIn=gate();   // levels 3 to 6 can open; the named stars are in (ready: everything, or failed)
 (function(){
-  const step2=()=>{if(level!==1){buildNav();if(cardOpen&&!P.on)renderCard();}loadMsg();if(!$("#pSearch").hidden)runSearch();};
+  const step2=()=>{buildNav();if(level!==1){if(cardOpen&&!P.on)renderCard();}loadMsg();if(!$("#pSearch").hidden)runSearch();};
   const opt=(u,what)=>fetchJ(u).catch(err=>{console.warn(what,err);fail(what);return null;});
   opt("data/craft_paths.json","spacecraft paths").then(j=>{if(j){PATHS=j;compute(simMs);buildTrails();}});
   opt("data/craft_orbits.json","spacecraft orbits").then(j=>{if(j){ORBS=j;compute(simMs);}});
@@ -2887,7 +2924,7 @@ const LINK0=location.hash.length>1?new URLSearchParams(location.hash.slice(1)):n
 histOn=true;
 const HIST=!(LINKQ&&LINKQ.has("ret"));   // no history steps in a tab a lesson opened: its Back pill can close the tab only while there is one entry
 requestAnimationFrame(frame);
-try{let st=history.state;const kept=SS0();if(st&&st.cosmos&&typeof st.k==="string"){hk=st.k;if(kept&&kept.k===hk)st={cosmos:1,q:kept.q};}else step1("");
+try{let st=history.state;const kept=SS0();if(st&&st.cosmos&&typeof st.k==="string"){hk=st.k;stepOf(st);if(kept&&kept.k===hk)st={cosmos:1,q:kept.q};}else step1("");
   if(st&&st.cosmos&&st.q&&(LINKQ||store.howto)){if(LINKQ)retPill(LINKQ.get("ret"));openLink(new URLSearchParams(st.q),0);}   // a reload: back to where you were
   else if(LINKQ)openLink(LINKQ,!LINK0);else hello();}catch(e){console.warn("link",e);}
 window.__cosmos={get sun(){const v=SUNV.vid,a=SUNV.snd;return{k:SUNV.k,video:v?{src:v.src.split("/").pop(),playing:!v.paused,t:v.currentTime}:null,sound:a?{playing:!a.paused,volume:a.volume}:null,want:SUNV.want,live:SUNV.live,cl:(()=>{const m=byId.sun.mesh;m.updateMatrixWorld(true);const e=m.worldToLocal(byId.earth.grp.position.clone());return((Math.atan2(e.z,-e.x)/(2*Math.PI)%1+1)%1)*360;})()};},get scene(){return{scene:level===1?scene:deep[level].scene,camera};},get bin(){const o=bodyOn;if(!o||!o.bin)return null;const g=o.bin.ln.geometry;g.computeBoundingSphere();return{c:g.boundingSphere.center.toArray(),r:g.boundingSphere.radius,star:t3(o.p).toArray(),cmp:o.bin.m.position.toArray(),sys:o.sys.sys,dist:camera.position.distanceTo(o.bodyMesh.getWorldPosition(new THREE.Vector3()))};},get shapes5(){return{loaded:!!SHP,drawn:L5.gm?L5.gm.size:0,cap:SHAPE_CAP};},get gl(){const i=renderer.info;return{calls:i.render.calls,tris:i.render.triangles,points:i.render.points,lines:i.render.lines,tex:i.memory.textures,geo:i.memory.geometries};},B,byId,compute,select,goLevel,deep,deepSelect,cosmo,get level(){return level;},zoom,get state(){return{simMs,dist,compressed,rateIdx,paused,sel:sel&&(sel.id||sel.name),cardOpen};},set time(ms){simMs=ms;},
