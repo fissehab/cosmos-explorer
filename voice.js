@@ -48,6 +48,6 @@
   /* the explorer's Play is recorded a sentence at a time, so captions put together from parts ("Yes. " + the answer, the light-year note,
      the shuffled options, live numbers over a range of dates and ages) are all in the same voice */
   const parts=t=>ear(t).replace(/([.!?])\s+(?=[A-Z"'(“])/g,"$1\u0001").split("\u0001").map(x=>x.trim()).filter(x=>/[A-Za-z0-9]/.test(x)).map(x=>({text:x,key:hk(x)}));
-  let recP=null;const recorded=()=>recP||(recP=fetch(AU+"keys.json").then(r=>r.ok?r.json():[]).then(a=>new Set(Array.isArray(a)?a:[]),()=>new Set()));   // the keys recorded, fetched once
+  let recP=null;const recorded=()=>recP||(recP=fetch(AU+"keys.json").then(r=>{if(!r.ok)throw 0;return r.json();}).then(a=>new Set(Array.isArray(a)?a:[])).catch(()=>{recP=null;const s=new Set();s.failed=true;return s;}));   // the keys recorded, fetched once; after a failure, again at the next call
   window.CosmosVoice={ear,chunks,say,score,english,key,clip,clipKey,parts,recorded,REC,get voice(){return voice||pick();}};
 })();

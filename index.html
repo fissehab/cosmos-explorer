@@ -2527,7 +2527,7 @@ $("#capNext").onclick=()=>{if(P.busy)return;P.kind==="find"?nextFind():show(P.i+
 $("#capBack").onclick=()=>{if(P.busy||P.i<1)return;show(P.i-1);};
 $("#capX").onclick=()=>playExit();
 $("#capShow").onclick=showMe;
-{const cs=$("#capSay");if(!window.speechSynthesis)cs.hidden=true;cs.setAttribute("aria-pressed",String(!!store.say));
+{const cs=$("#capSay");cs.setAttribute("aria-pressed",String(!!store.say));
   cs.onclick=()=>{store.say=!store.say;save();cs.setAttribute("aria-pressed",String(store.say));if(store.say)speakNow($("#capT").innerText);else hush();};}
 /* the Play popover */
 function renderPlay(){const fd=store.found||[],w=$("#finds");w.innerHTML="";

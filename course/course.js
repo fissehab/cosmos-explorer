@@ -111,7 +111,7 @@ const cn=$("#continue");if(cn){const i=LIST.findIndex(l=>l.slug===st.last);const
    (Chrome cuts single utterances off after about 15 s), the passage being read highlighted. Pause restarts the current passage, which is
    more reliable across browsers than speechSynthesis.pause(). */
 const SS=window.speechSynthesis,mainEl=$("main");
-if(SS&&mainEl&&here&&here!=="scripture"){
+if(mainEl&&here&&here!=="scripture"){   // also where the browser has no voice of its own (Facebook's browser on Android): the recordings play there too
   /* voice.js (one folder up) chooses the voice and tidies the text; the explorer uses the same file */
   const voiceP=new Promise((ok,no)=>{const s=document.createElement("script");s.src="../voice.js";s.onload=()=>ok(window.CosmosVoice);s.onerror=no;document.head.append(s);});let CV=null;voiceP.then(v=>{CV=v;},()=>{});
   /* what to read, in page order */
@@ -162,28 +162,33 @@ if(SS&&mainEl&&here&&here!=="scripture"){
     const sec=it.e.closest("section")&&it.e.closest("section").querySelector("h2");rw.textContent=sec?sec.textContent:(h1?h1.textContent:"");};
   /* a passage plays from its recording (voice.js: clip) when there is one; else, or if it fails to load, the device's voice reads it */
   const au=new Audio();au.preload="auto";let auI=-1,RS=null;const warm=new Map();
-  const hush=()=>{SS.cancel();au.pause();};
-  const prefetch=k=>{const x=L[k];if(!x||!RS||!RS.has(CV.key(x.t))||warm.has(k))return;const a=new Audio();a.preload="auto";a.src=CV.clip(x.t);warm.set(k,a);if(warm.size>3)warm.delete(warm.keys().next().value);};
+  voiceP.then(v=>v.recorded()).then(s=>{if(!s.failed)RS=s;},()=>{});   // the list of recordings is in before the first press
+  const hush=()=>{if(SS)SS.cancel();au.pause();},has=t=>RS.failed||RS.has(CV.key(t));   // no list: try each recording anyway
+  /* iPhones let a page make sound only from the press itself: when the list is still on its way, a moment of silence starts the player inside the press, and the same player then carries on */
+  const QUIET="data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA",unlock=()=>{if(CV&&RS)return;au.onended=au.onerror=null;au.src=QUIET;const p=au.play();if(p)p.catch(()=>{});};
+  const stuck=()=>{paused=true;auI=-1;L[i].rec=true;sync();rw.textContent="The sound could not be loaded. Check your connection, then press play.";};
+  const prefetch=k=>{const x=L[k];if(!x||!RS||!has(x.t)||warm.has(k))return;const a=new Audio();a.preload="auto";a.src=CV.clip(x.t);warm.set(k,a);if(warm.size>3)warm.delete(warm.keys().next().value);};
   const speakItem=()=>{const g=++gen;hush();if(i>=L.length){i=0;keep();stop();return;}if(!CV){voiceP.then(()=>{if(g===gen)speakItem();},()=>{if(g===gen)stop();});return;}
     if(!RS){CV.recorded().then(s=>{RS=s;if(g===gen)speakItem();});return;}mark();
     const it=L[i];
-    if(it.rec!==false&&RS.has(CV.key(it.t))){const k=i;auI=k;au.src=CV.clip(it.t);au.playbackRate=rate;au.preservesPitch=true;
+    if(it.rec!==false&&has(it.t)){const k=i;auI=k;au.src=CV.clip(it.t);au.playbackRate=rate;au.preservesPitch=au.webkitPreservesPitch=true;
       au.onended=()=>{if(g===gen&&on&&!paused){i++;speakItem();}};
-      au.onerror=()=>{if(g!==gen||auI!==k)return;it.rec=false;auI=-1;speakItem();};
+      au.onerror=()=>{if(g!==gen||auI!==k)return;it.rec=false;auI=-1;if(SS)speakItem();else stuck();};
       au.play().then(()=>prefetch(k+1),e=>{if(g!==gen)return;if(e&&e.name==="NotAllowedError"){paused=true;sync();}});   // a refresh needs a press first
       return;}
-    auI=-1;const parts=CV.chunks(it.t);
+    auI=-1;if(!SS){i++;speakItem();return;}   // no recording and no voice: on to the next passage
+    const parts=CV.chunks(it.t);
     setTimeout(()=>{if(g!==gen)return;   // Chrome can drop a speak() issued in the same tick as cancel()
       parts.forEach((p,k)=>{const u=CV.say(p,rate);
         if(k===parts.length-1)u.onend=()=>{if(g===gen&&on&&!paused){i++;speakItem();}};
         u.onerror=e=>{if(g===gen&&e.error!=="interrupted"&&e.error!=="canceled"&&k===parts.length-1){i++;speakItem();}};SS.speak(u);});},60);};
   const sync=()=>{bar.hidden=!on;document.body.classList.toggle("reading-on",on);pb.textContent=paused?"▶":"❚❚";pb.setAttribute("aria-label",paused?"Resume":"Pause");
     const at=on?0:place(items());lb.querySelector("span").textContent=on?(paused?"Resume":"Pause"):at?"Continue listening":"Listen";ab.hidden=!at;lb.setAttribute("aria-pressed",String(on&&!paused));};
-  function start(from){L=items();i=from||0;on=true;paused=false;sync();speakItem();}
+  function start(from){L=items();i=from||0;on=true;paused=false;sync();speakItem();unlock();}
   function stop(){gen++;hush();auI=-1;on=false;paused=false;mainEl.querySelectorAll(".reading").forEach(x=>x.classList.remove("reading"));sync();}
   const toggle=()=>{if(!on)return start(place(items()));paused=!paused;sync();
     if(paused){if(auI===i&&!au.ended)au.pause();else{gen++;hush();}}   // a recording pauses where it is; the device voice restarts its passage
-    else if(auI===i&&au.src&&!au.ended){au.playbackRate=rate;au.play().catch(()=>speakItem());}else speakItem();};
+    else if(auI===i&&au.src&&!au.ended){au.playbackRate=rate;au.play().catch(()=>speakItem());}else{speakItem();unlock();}};
   lb.onclick=toggle;ab.onclick=()=>{start(0);lb.focus();};
   /* the slider: dragging shows where it will land, letting go moves there (and stays paused if it was paused) */
   const seek=k=>{i=Math.max(0,Math.min(L.length-1,k));gen++;hush();auI=-1;if(paused)mark();else speakItem();};

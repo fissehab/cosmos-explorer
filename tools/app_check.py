@@ -411,6 +411,26 @@ def listen(t):
         g.wait_for_timeout(200)
         t.ck(f"{page}: Play goes on from there", st()["i"] == k and (st()["voice"] == "recorded" or g.evaluate("__s.length") > 0), st())
 
+    # any device: the iPhone's rule (sound may start only inside the press; stricter here than on a real one), a browser with no voice of its own (Facebook's on Android), and a slow or missing list
+    tap = "(()=>{const A=Audio,P=HTMLMediaElement.prototype.play;let tap=false;window.__au=[];window.Audio=function(...a){const x=new A(...a);__au.push(x);return x;};addEventListener('click',()=>{tap=true;setTimeout(()=>tap=false,0)},true);HTMLMediaElement.prototype.play=function(){if(tap)this.__ok=1;return this.__ok?P.call(this):Promise.reject(new DOMException('blocked','NotAllowedError'));};})();"
+    mute = "Object.defineProperty(window,'speechSynthesis',{value:undefined});window.SpeechSynthesisUtterance=undefined;"
+    for name, init, lst in (("the iPhone's rule", fake + tap, None), ("the iPhone's rule on a slow connection", fake + tap, "slow"), ("no voice in the browser (Facebook on Android)", mute + tap, None), ("the list of recordings missing", fake + tap, "gone")):
+        g = t.open(t.ctx(390, 844, phone=True, init=init), "glory/nc-02-earth-home.html", need=False) if not lst else None
+        if lst:
+            c = t.ctx(390, 844, phone=True, init=init)
+            c.route("**/audio/keys.json", (lambda r: r.abort()) if lst == "gone" else (lambda r: (time.sleep(2), r.continue_())))
+            g = c.new_page()
+            g.goto(BASE + "glory/nc-02-earth-home.html")
+        ok = False
+        try:
+            g.click(".listen", timeout=4000)
+            g.wait_for_function("__au[0].currentTime>.2&&!__au[0].paused&&__au[0].src.includes('/audio/')", timeout=8000)
+            ok = True
+        except Exception:
+            pass
+        t.ck("Listen plays the recording: " + name, ok)
+        g.close()
+
 
 def sun(t):
     """The Sun close up: SDO's video on Earth's side when the Sun is picked, the card's sound button, both stopped away from level 1."""
