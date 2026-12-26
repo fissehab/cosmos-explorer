@@ -1288,51 +1288,51 @@
     "Melotte 22"
    ],
    "file": "neb_m45.webp",
-   "ra": 56.5814,
-   "dec": 24.1005,
+   "ra": 56.7139,
+   "dec": 24.1531,
    "obj_ra": 56.6008,
    "obj_dec": 24.1139,
    "obj_src": "SIMBAD (via CDS Sesame), 22 Dec 2026",
-   "dist_ly": 440,
-   "dist_text": "about 440 light-years",
-   "dist_src": "Hunt & Reffert 2023, A&A 673, A114 (Gaia DR3 members of Melotte 22): 134.8 pc. Cantat-Gaudin et al. 2020: 135.6 pc (7.346 mas).",
-   "ly": 8.79,
-   "h": 0.73,
-   "rot": 90.7,
+   "dist_ly": 444.2,
+   "dist_text": "about 444 light-years",
+   "dist_src": "Melis et al. 2014, Science 345, 1029 (radio parallax with VLBI): 136.2 ± 1.2 pc. The orbit of Atlas, Torres et al. 2025, ApJ 990, 107: 136.2 ± 1.4 pc. Gaia DR3: 135.6 pc (Chulkov 2025, arXiv:2512.04143). NASA's Messier 45 page (August 2026): 445 light-years.",
+   "ly": 10.63,
+   "h": 0.7207,
+   "rot": 0.49,
    "fov_arcmin": [
-    68.68,
-    50.13
+    82.3,
+    59.3
    ],
    "level": 2,
    "kind": "Young open star cluster",
-   "facility": "WIYN 0.9-metre telescope (Mosaic camera), visible light",
+   "facility": "Palomar Observatory, visible light",
    "false_colour": false,
-   "colours": "Close to natural colour from blue, green and near-infrared filters. The blue haze is starlight reflected by dust.",
-   "title": "M45 Pleiades",
-   "credit": "NOIRLab/NSF/AURA/T.A. Rector (University of Alaska Anchorage), R. Cool (University of Arizona) and WIYN",
-   "licence": "CC BY 4.0",
-   "page": "https://noirlab.edu/public/images/noao-m45/",
-   "url": "https://noirlab.edu/public/media/archives/images/publicationjpg/noao-m45.jpg",
-   "copied": "2026-12-22",
+   "colours": "The rings and spikes around the bright stars are made by the telescope.",
+   "title": "Pleiades (Hubble refines distance to the Pleiades, 2004)",
+   "credit": "NASA, ESA, AURA/Caltech, Palomar Observatory",
+   "licence": "Public domain (NASA)",
+   "page": "https://commons.wikimedia.org/wiki/File:Pleiades_large.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Pleiades_large.jpg",
+   "copied": "2026-12-26",
    "rows": [
     [
      "Distance",
-     "about 440 light-years"
+     "about 444 light-years"
     ],
     [
      "Width of this picture",
-     "about 8.8 light-years"
+     "about 10.6 light-years"
     ],
     [
      "Age",
      "about 100 million years"
     ]
    ],
-   "how": "The 0.9-metre telescope on Kitt Peak, Arizona, took this. The blue haze is a dust cloud the cluster is passing through. North is to the right in this picture.",
-   "unk": "Its distance once caused a long argument between methods. Gaia has now mostly settled it.",
-   "kb": 171,
-   "placement_check": "Gaia DR3 star match: strong at the AVM placement (score 159 vs 15 random).",
-   "processing": "Downloaded noao-m45.jpg (publicationjpg), resized to 2048x1495 px, WebP quality 82; no crop, no rotation."
+   "how": "A telescope at Palomar Observatory, California, took this. It shows all nine named stars: the seven sisters and their parents, Atlas and Pleione. A bigger glow means a brighter star, not a wider one. The blue haze is starlight reflected by dust the cluster is passing through.",
+   "unk": "Which of its bright stars are nearer to us and which farther. The cluster's own distance once caused a long argument between methods, now settled.",
+   "kb": 266,
+   "placement_check": "Fitted to the positions of seven stars (Alcyone, Atlas, Electra, Maia, Merope, Taygeta, Pleione): all within 32 arcseconds of the mean fit, and within 8 of the drawn positions near each star.",
+   "processing": "Pleiades_large.jpg resized to 2048×1476 px, WebP quality 86; no crop, no rotation."
   },
   {
    "name": "Hyades",

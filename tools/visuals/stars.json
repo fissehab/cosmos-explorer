@@ -851,12 +851,10 @@
     "note": "Hipparcos parallax error 13%"
    },
    "Alcyone": {
-    "R": 11.2,
-    "T": 13500,
+    "R": 9.3,
+    "T": 12258,
     "R_method": "SED/Gaia",
-    "src": "theta_LD 0.842 mas (JSDC v2 estimated diameter from photometry (Chelli et al. 2016, VizieR II/346)); parallax 8.09 mas (Hipparcos 2007 (van Leeuwen 2007)); T: PASTEL (single value)",
-    "theta_LD_mas": 0.842,
-    "plx_mas": 8.09,
+    "src": "White et al. 2017, MNRAS 471, 2882, Table 1: 9.3 ± 0.7 (from its ultraviolet light and the cluster's distance of 136.2 pc); T: Frémat et al. 2005",
     "component": "eta Tau A"
    },
    "Acrab": {
@@ -1105,6 +1103,43 @@
     "theta_LD_mas": 1.619,
     "plx_mas": 1.47,
     "note": "parallax error 10%"
+   },
+   "Electra": {
+    "R": 6.3,
+    "T": 12754,
+    "R_method": "SED/Gaia",
+    "src": "White et al. 2017, MNRAS 471, 2882, Table 1: 6.3 ± 0.7; T: Frémat et al. 2005"
+   },
+   "Maia": {
+    "R": 6.61,
+    "T": 12550,
+    "R_method": "interferometry",
+    "src": "White et al. 2017, MNRAS 471, 2882, Table 1: 6.61 ± 0.11, measured with the CHARA telescopes; T: the same paper"
+   },
+   "Merope": {
+    "R": 4.79,
+    "T": 13691,
+    "R_method": "SED/Gaia",
+    "src": "White et al. 2017, MNRAS 471, 2882, Table 1: 4.79 ± 0.17; T: Frémat et al. 2005"
+   },
+   "Taygeta": {
+    "R": 4.36,
+    "T": 13696,
+    "R_method": "SED/Gaia",
+    "src": "White et al. 2017, MNRAS 471, 2882, Table 1: 4.36 ± 0.14; T: David & Hillenbrand 2015"
+   },
+   "Pleione": {
+    "R": 4.17,
+    "T": 12106,
+    "R_method": "SED/Gaia",
+    "src": "White et al. 2017, MNRAS 471, 2882, Table 1: 4.17 ± 0.17; T: Frémat et al. 2005"
+   },
+   "Atlas": {
+    "R": 7.81,
+    "T": 12525,
+    "R_method": "interferometry",
+    "src": "Torres et al. 2025, ApJ 990, 107: 7.81 ± 0.18 at the equator, about 6.5 ± 0.5 at the poles, at 136.2 pc; T: the same paper. This is the larger star of a close pair; it is drawn round because how its heat changes from pole to equator is not measured",
+    "component": "27 Tau Aa1"
    }
   },
   "hosts": {

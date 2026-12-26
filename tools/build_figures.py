@@ -117,7 +117,7 @@ for k,v in AS.items():
 sg=out['con']['Cru']['seg'];out['ast']['Southern Cross']={"seg":sg,"c":out['con']['Cru']['c'],"rel":out['con']['Cru']['rel']}
 for k in out['ast']:print(k,'|',out['ast'][k]['rel'])
 for k in ['Ori','UMa','Tau','Cru','Sco','Leo']:print(k,'|',out['con'][k]['rel'])
-# clusters (cluster distance from Gaia DR2: Pleiades 136 pc, Hyades 47.5 pc)
+# clusters (cluster distance from Gaia DR2: Pleiades 136 pc, Hyades 47.5 pc). Run fix_distances.py after this: it puts the Pleiades at one distance
 def clus(names,dly):
     ids=[si(P[n]['hip']) for n in names if n in P];ids=[i for i in ids if i is not None]
     u=[sum(stars[i]['p'][k] for i in ids) for k in range(3)];L=math.hypot(*u)

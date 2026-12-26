@@ -1369,8 +1369,8 @@
    },
    "name": "Alcyone",
    "desc": "Star, among the stars near the Sun, in 3D. Its size is worked out from its brightness, colour and distance (not measured directly), so it is less certain; the surface temperature comes from its light.",
-   "img": "alcyone-d331564c.jpg",
-   "tags": "e8165a0af2b7"
+   "img": "alcyone-4fa198b3.jpg",
+   "tags": "18ee67eb8f99"
   },
   "adhara": {
    "key": "2:Adhara",
@@ -1500,9 +1500,9 @@
     "o": "Electra"
    },
    "name": "Electra",
-   "desc": "Star, among the stars near the Sun, in 3D. Distance comes from parallax measured by the Hipparcos satellite (HYG catalogue).",
-   "img": "electra-a52a5ff3.jpg",
-   "tags": "28e278e3546b"
+   "desc": "Star, among the stars near the Sun, in 3D. Its size is worked out from its brightness, colour and distance (not measured directly), so it is less certain; the surface temperature comes from its light.",
+   "img": "electra-8a91b729.jpg",
+   "tags": "5bc7310e91f4"
   },
   "maia": {
    "key": "2:Maia",
@@ -1511,9 +1511,9 @@
     "o": "Maia"
    },
    "name": "Maia",
-   "desc": "Star, among the stars near the Sun, in 3D. Distance comes from parallax measured by the Hipparcos satellite (HYG catalogue).",
-   "img": "maia-f0086479.jpg",
-   "tags": "099b094c9400"
+   "desc": "Star, among the stars near the Sun, in 3D. Measured: its width on the sky, by interferometry, which with its distance gives its true size; and its surface temperature from its light.",
+   "img": "maia-25e3bb28.jpg",
+   "tags": "e3b7bdd03b88"
   },
   "merope": {
    "key": "2:Merope",
@@ -1522,9 +1522,9 @@
     "o": "Merope"
    },
    "name": "Merope",
-   "desc": "Star, among the stars near the Sun, in 3D. Distance comes from parallax measured by the Hipparcos satellite (HYG catalogue).",
-   "img": "merope-0e23924c.jpg",
-   "tags": "991e9bce49bc"
+   "desc": "Star, among the stars near the Sun, in 3D. Its size is worked out from its brightness, colour and distance (not measured directly), so it is less certain; the surface temperature comes from its light.",
+   "img": "merope-f691da21.jpg",
+   "tags": "c4a823f1e670"
   },
   "taygeta": {
    "key": "2:Taygeta",
@@ -1533,9 +1533,9 @@
     "o": "Taygeta"
    },
    "name": "Taygeta",
-   "desc": "Star, among the stars near the Sun, in 3D. Distance comes from parallax measured by the Hipparcos satellite (HYG catalogue).",
-   "img": "taygeta-f11ce4de.jpg",
-   "tags": "a21ee84890a8"
+   "desc": "Star, among the stars near the Sun, in 3D. Its size is worked out from its brightness, colour and distance (not measured directly), so it is less certain; the surface temperature comes from its light.",
+   "img": "taygeta-43f50fc6.jpg",
+   "tags": "f48864a0e6e4"
   },
   "pleione": {
    "key": "2:Pleione",
@@ -1544,9 +1544,9 @@
     "o": "Pleione"
    },
    "name": "Pleione",
-   "desc": "Star, among the stars near the Sun, in 3D. Distance comes from parallax measured by the Hipparcos satellite (HYG catalogue).",
-   "img": "pleione-9b99e16a.jpg",
-   "tags": "0cbfeb5008b1"
+   "desc": "Star, among the stars near the Sun, in 3D. Its size is worked out from its brightness, colour and distance (not measured directly), so it is less certain; the surface temperature comes from its light.",
+   "img": "pleione-64e7c0c6.jpg",
+   "tags": "df4a78c41306"
   },
   "celaeno": {
    "key": "2:Celaeno",
@@ -1555,9 +1555,9 @@
     "o": "Celaeno"
    },
    "name": "Celaeno",
-   "desc": "Star, among the stars near the Sun, in 3D. Distance comes from parallax measured by the Hipparcos satellite (HYG catalogue).",
-   "img": "celaeno-dd050213.jpg",
-   "tags": "fab5418c0c54"
+   "desc": "Star, among the stars near the Sun, in 3D. It moves through space with the Pleiades, so it is drawn at the cluster's distance: about 444 light-years, measured with radio telescopes (Melis et al.",
+   "img": "celaeno-7304180f.jpg",
+   "tags": "72b7b2b7bb7e"
   },
   "asterope": {
    "key": "2:Asterope",
@@ -1566,9 +1566,9 @@
     "o": "Asterope"
    },
    "name": "Asterope",
-   "desc": "Star, among the stars near the Sun, in 3D. Distance comes from parallax measured by the Hipparcos satellite (HYG catalogue).",
-   "img": "asterope-961255ab.jpg",
-   "tags": "f0f18db13950"
+   "desc": "Star, among the stars near the Sun, in 3D. It moves through space with the Pleiades, so it is drawn at the cluster's distance: about 444 light-years, measured with radio telescopes (Melis et al.",
+   "img": "asterope-8663ecda.jpg",
+   "tags": "6c89cc5964a1"
   },
   "andromeda": {
    "key": "2:Andromeda",
@@ -2040,8 +2040,8 @@
    },
    "name": "Taurus",
    "desc": "Constellation of the zodiac: the Bull, among the stars near the Sun, in 3D. A constellation is a pattern seen from Earth.",
-   "img": "taurus-d13d7b20.jpg",
-   "tags": "62644a870be1"
+   "img": "taurus-bdcde916.jpg",
+   "tags": "00fcb1ac2318"
   },
   "triangulum": {
    "key": "2:Triangulum",
@@ -2216,8 +2216,8 @@
    },
    "name": "Pleiades (M45)",
    "desc": "Star cluster: stars born together, among the stars near the Sun, in 3D. Its stars move through space together, so they were born together from one cloud.",
-   "img": "pleiades-m45-251533f9.jpg",
-   "tags": "2c632c24a2f8"
+   "img": "pleiades-m45-bb95ca55.jpg",
+   "tags": "c6a7dac14568"
   },
   "hyades": {
    "key": "2:Hyades",

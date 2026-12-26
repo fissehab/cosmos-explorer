@@ -8,7 +8,10 @@ usage: python3 tools/fix_distances.py          (safe to run again: it changes no
 2. data/catalog.json and data/stars.json. Companion stars that belong to one system get one distance (Gaia DR3 parallax,
    Gaia Archive), and Van Maanen's Star and Luyten's Star the Gaia one. Stars beyond 300 light-years get `e`, the error of
    their own Hipparcos parallax in per cent (van Leeuwen 2007, VizieR I/311).
-3. data/exo_notable.json. `tr` marks planets that cross their star (tran_flag in the NASA Exoplanet Archive, pscomppars,
+3. The Pleiades. Each star's own Hipparcos parallax is too uncertain to say which is nearer (they scatter from 330 to 480 light-years,
+   and Hipparcos put the whole cluster 10% too near), so every star that shares the cluster's motion is drawn at the cluster's
+   distance, in data/stars.json, data/catalog.json and data/figures.json (run this again after build_figures.py).
+4. data/exo_notable.json. `tr` marks planets that cross their star (tran_flag in the NASA Exoplanet Archive, pscomppars,
    23 December 2026), so their size is measured whatever way they were found.
 """
 import base64, json, math, os, struct, sys
@@ -43,7 +46,7 @@ save("mw_hii.json", h); print("clouds with a published distance:", len(set(h["na
 # ---- 2. stars: parallax in milliarcseconds
 GAIA = {"Struve 2398 A":283.84,"Struve 2398 B":283.84,"Gl 65A":373.84,"Gl 65B":373.84,"61    Cyg":286.01,"Groombridge 34":280.69,"Gl 15B":280.69,
         "Van Maanen's Star":231.78,"Luyten's Star":264.13,"Gl 280B":284.56}   # the last is Procyon's own (Hipparcos 2007)
-ERR = {"Sargas":13.7,"Canopus":5.3,"Acrux":4.9,"Atria":1.8,"Hadar":6.0,"Almach":12.5,"Alcyone":5.2,"Acrab":9.7,"Adhara":1.7,"Polaris":1.5,"Albireo":4.4,
+ERR = {"Sargas":13.7,"Canopus":5.3,"Acrux":4.9,"Atria":1.8,"Hadar":6.0,"Almach":12.5,"Acrab":9.7,"Adhara":1.7,"Polaris":1.5,"Albireo":4.4,
  "Dschubba":13.4,"Mirzam":3.3,"Betelgeuse":12.7,"Mirfak":2.6,"Suhail":1.8,"Cih":2.0,"Antares":17.0,"Shaula":13.1,"Markeb":5.3,"Avior":7.8,"Saiph":4.4,
  "Enif":3.6,"Mintaka":12.3,"Alnitak":14.4,"Aspidiske":2.3,"Rigel":9.0,"Naos":3.3,"Deneb":13.9,"Wezen":18.7,"Sadr":15.2,"Alnilam":27.3,"Aludra":24.4,"Arneb":9.5}
 c, s = load("catalog.json"), load("stars.json"); b = bytearray(base64.b64decode(s["pos"])); n = len(b) // 16; moved = 0
@@ -61,7 +64,30 @@ for x in c["stars"]:
     if x.get("lum"): x["lum"] = float("%.3g" % (x["lum"] * k * k))
 s["pos"] = base64.b64encode(bytes(b)).decode(); save("catalog.json", c); save("stars.json", s); print("stars moved:", moved, "| with their own error:", sum("e" in x for x in c["stars"]))
 
-# ---- 3. planets that cross their star
+# ---- 3. the Pleiades: 136.2 ± 1.2 pc by radio parallax (Melis et al. 2014, Science 345, 1029); the orbit of Atlas gives 136.2 ± 1.4 pc
+# (Torres et al. 2025, ApJ 990, 107); Gaia 135.6 pc. Members: HYG stars within 1.5° of the centre whose motion on the sky is within 7 mas/yr of the cluster's.
+M45, M45_HIP = 136.2 * PC, [17225, 17401, 17489, 17497, 17499, 17527, 17531, 17572, 17573, 17579, 17583, 17588, 17608, 17664, 17692, 17694, 17702, 17704, 17729, 17776, 17791, 17847, 17851, 17862, 17900, 17923, 17999, 18050]
+hip = list(struct.unpack("<%di" % n, base64.b64decode(load("star_numbers.json")["hip"])))
+c, s = load("catalog.json"), load("stars.json"); b = bytearray(base64.b64decode(s["pos"])); moved = 0
+for k in M45_HIP:
+    i = hip.index(k); *p, M = struct.unpack_from("<4f", b, i * 16); q = M45 / math.hypot(*p)
+    if abs(q - 1) < 1e-5: continue
+    struct.pack_into("<4f", b, i * 16, *(v * q for v in p), M - 5 * math.log10(q)); moved += 1
+for x in c["stars"]:
+    if x["n"] != "Alcyone": continue
+    q = M45 / x["d"]; x.pop("e", None)
+    if abs(q - 1) < 1e-4: continue
+    x["p"] = [round(v * q, 4) for v in x["p"]]; x["d"] = round(M45, 2); x["M"] = round(x["M"] - 5 * math.log10(q), 3); x["lum"] = float("%.3g" % (x["lum"] * q * q))
+s["pos"] = base64.b64encode(bytes(b)).decode(); save("catalog.json", c); save("stars.json", s)
+f = load("figures.json"); K = f["clu"]["Pleiades"]
+for i, name in zip(K["m"], K["names"]):
+    h = {"Alcyone":17702,"Atlas":17847,"Electra":17499,"Maia":17573,"Merope":17608,"Taygeta":17531,"Pleione":17851,"Celaeno":17489,"Asterope":17579}[name]
+    p = struct.unpack_from("<3f", b, hip.index(h) * 16); f["stars"][i][1:5] = [round(v, 2) for v in p] + [round(M45)]
+q = M45 / math.hypot(*K["c"])
+if abs(q - 1) > 5e-4: K["c"] = [round(v * q, 1) for v in K["c"]]
+save("figures.json", f); print("Pleiades at %.1f light-years:" % M45, len(M45_HIP), "stars, moved", moved)
+
+# ---- 4. planets that cross their star
 TRANSIT = {"55 Cnc e", "HD 189733 b", "HD 209458 b", "HD 80606 b"}
 e = load("exo_notable.json")
 for y in e["systems"]:
