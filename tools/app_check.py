@@ -97,6 +97,40 @@ def search(t):
     t.ck("Escape closes the card", title(g) == "", title(g))
 
 
+def welcome(t):
+    """The first visit's four buttons, the twelve pictures, and search finding lessons and meditations."""
+    c = t.ctx(init=None)
+    g = t.open(c, wait=2500)
+    t.ck("a first visit offers four ways to start", g.locator("#hello .w").count() == 4)
+    g.click("#hello .w >> nth=1")
+    n = g.locator("#results .pics button").count()
+    bad = []
+    for i in range(n):
+        if i:
+            g.click("#bSearch")
+            g.click("#qPic")
+        b = g.locator("#results .pics button").nth(i)
+        name = b.inner_text()
+        b.click()
+        g.wait_for_timeout(900)
+        if g.evaluate("(__cosmos.state.sel||'').includes('you are here')"):
+            bad.append(name)
+    t.ck("every picture opens its own object", n == 12 and not bad, (n, bad))
+    g.click("#bSearch")
+    for w, want in (("bethlehem", "nc-15"), ("christmas", "nc-15"), ("worship", "sf-l"), ("psalm", "glory/")):
+        g.fill("#q", w)
+        g.wait_for_timeout(150)
+        got = g.evaluate("(document.querySelector('#results a.pg')||{}).href||''")
+        t.ck(f"search finds a page for {w}", want in got, got)
+    g.close()
+    import re
+    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+    ls = dict(re.findall(r'^ \["([^"]+)","([^"]+)",', open(os.path.join(here, "course/course.js"), encoding="utf-8").read(), re.M))
+    pg = json.loads(re.search(r"^const PAGES=(.*);$", open(os.path.join(here, "index.html"), encoding="utf-8").read(), re.M)[1])
+    own = {p[0].split("/")[-1][:-5]: p[1] for p in pg if p[0].endswith(".html") and p[0] != "glory/scripture.html"}
+    t.ck("search has every lesson and meditation under its current title", own == ls, set(own.items()) ^ set(ls.items()))
+
+
 def play(t):
     g = t.open(t.ctx(), "#l=1&o=mars")
     still(g)
@@ -361,7 +395,7 @@ def phone(t):
         c.close()
 
 
-PARTS = {f.__name__: f for f in (sky, levels, search, play, marks, links, back, listen, sun, zodiac, storage, failures, phone)}
+PARTS = {f.__name__: f for f in (sky, levels, search, welcome, play, marks, links, back, listen, sun, zodiac, storage, failures, phone)}
 
 
 def run(job):
