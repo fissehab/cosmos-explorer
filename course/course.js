@@ -47,7 +47,7 @@ const NC=[
  ["nc-03-lights-seasons","Lights for signs and seasons",1,26],
  ["nc-04-moon-times","The moon and the appointed times",1,31],
  ["nc-05-order-law","Order and law in the heavens",2,26],
- ["nc-06-scale-voyager","Emptiness and scale",2,27],
+ ["nc-06-scale-voyager","Emptiness and scale",2,28],
  ["nc-07-stars-by-name","He calls the stars by name",2,24],
  ["nc-08-pleiades-orion","The Pleiades and Orion",2,20],
  ["nc-09-light-time","Light and time: seeing the past",2,19],

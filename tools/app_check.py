@@ -103,13 +103,15 @@ def welcome(t):
     g = t.open(c, wait=2500)
     t.ck("a first visit offers four ways to start", g.locator("#hello .w").count() == 4)
     g.click("#hello .w >> nth=1")
-    n = g.locator("#results .pics button").count()
+    g.wait_for_selector("#results .pics >> nth=2")
+    P = g.locator("#results .pics:last-of-type button:not(:has(span))")
+    n = P.count()
     bad = []
     for i in range(n):
         if i:
             g.click("#bSearch")
             g.click("#qPic")
-        b = g.locator("#results .pics button").nth(i)
+        b = P.nth(i)
         name = b.inner_text()
         b.click()
         g.wait_for_timeout(900)
@@ -170,6 +172,56 @@ def bethlehem(t):
     g.click("#capNext")
     g.wait_for_timeout(500)
     t.ck("labels come back afterwards", not g.evaluate("document.body.classList.contains('bare')||__cosmos.playState.on"))
+
+
+def photos(t):
+    """Photographs and films: files and credits, the row on the card, the viewer, Back, Pictures, Search, a film, and a link to one picture."""
+    root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+    J = json.load(open(os.path.join(root, "data/photos.json"), encoding="utf-8"))
+    miss = [p["id"] for p in J for f in ([p["id"] + ".webp", "t/" + p["id"] + ".webp"] + ([p["id"] + "-s.mp4", p["id"] + "-l.mp4"] if p.get("film") else []) + ([p["id"] + "-near.webp"] if p.get("near") else [])) if not os.path.exists(os.path.join(root, "tex/photo", f))]
+    t.ck("every photograph has its files, words and credit", not miss and all(p["credit"] and p["lic"] and p["page"] and p["alt"] and p["line"] for p in J), miss)
+    t.ck("captions never use light-years", not [p["id"] for p in J if "light-year" in (p["line"] + p.get("note", "")).lower()])
+    g = t.open(t.ctx(390, 844, phone=True), "?l=1&o=saturn", wait=2500)
+    row = {}
+    for k in sorted({k for p in J for k in p["on"]}):
+        l, o = k.split(":", 1)
+        row[k] = g.evaluate("async([l,o])=>{if(__cosmos.level!==l)__cosmos.goLevel(l,'jump');__cosmos.applyView(new URLSearchParams({l,o}),true);await new Promise(r=>setTimeout(r,60));return document.querySelectorAll('#card [data-ph]').length}", [int(l), o])
+    want = {k: sum(k in p["on"] for p in J) for k in row}
+    t.ck("every object named shows its photographs", row == want, {k: (row[k], want[k]) for k in row if row[k] != want[k]})
+    g.evaluate("__cosmos.applyView(new URLSearchParams({l:1,o:'saturn'}),true)")
+    g.wait_for_timeout(300)
+    g.click('[data-ph="earth-smiled"]')
+    g.click("#phZ")
+    g.wait_for_timeout(500)
+    t.ck("Find the Earth rings it", g.evaluate("!document.querySelector('#phR').hidden&&document.querySelector('#phI').naturalWidth>0&&document.querySelector('#phI').src.includes('near')"))
+    g.go_back()
+    g.wait_for_timeout(500)
+    t.ck("Back closes the picture and keeps Saturn", g.evaluate("[document.querySelector('#phDlg').open,__cosmos.state.sel].join()") == "false,saturn")
+    g.click("#bSearch")
+    g.click("#qPic")
+    b = g.locator("#results .pics button:has(span)")
+    t.ck("Pictures lists every photograph and film", b.count() == len(J), b.count())
+    b.first.click()
+    bad = []
+    for i in range(len(J)):
+        g.wait_for_function("(()=>{const i=document.querySelector('#phI'),v=document.querySelector('#phV');return i.hidden?!!v.poster:i.complete&&i.naturalWidth>0})()", timeout=8000)
+        if not g.evaluate("(()=>{const b=document.querySelector('#phB').getBoundingClientRect(),s=document.querySelector('#phS').getBoundingClientRect();return b.bottom<=innerHeight+1&&s.height>250&&document.querySelector('#phDlg').scrollWidth<=innerWidth})()"):
+            bad.append(g.inner_text("#phN"))
+        if i < len(J) - 1:
+            g.click("#phX2")
+    t.ck("all of them open and fit a phone", not bad, bad)
+    g.click("#phX")
+    g.fill("#q", "nile")
+    g.click("#results button:has-text('The Nile by night')")
+    t.ck("a film waits for a tap", g.evaluate("document.querySelector('#phV').paused"))
+    g.click("#phPlay")
+    g.wait_for_function("document.querySelector('#phV').currentTime>.3", timeout=8000)
+    t.ck("a film plays without sound", g.evaluate("document.querySelector('#phV').muted"))
+    g.click("#phX")
+    g.wait_for_timeout(300)
+    h = t.open(t.ctx(844, 390, phone=True), "#l=1&o=voyager1&pic=pale-blue-dot&ret=nc-06-scale-voyager.f1", wait=2500)
+    t.ck("a meditation's link opens its picture", h.evaluate("document.querySelector('#phDlg').open") and h.inner_text("#phN") == "Pale Blue Dot")
+    t.ck("the viewer fits a phone on its side", h.evaluate("document.querySelector('#phS').getBoundingClientRect().height>300&&document.querySelector('#phB').getBoundingClientRect().right<=innerWidth+1"))
 
 
 def marks(t):
@@ -415,7 +467,7 @@ def phone(t):
         c.close()
 
 
-PARTS = {f.__name__: f for f in (sky, levels, search, welcome, play, bethlehem, marks, links, back, listen, sun, zodiac, storage, failures, phone)}
+PARTS = {f.__name__: f for f in (sky, levels, search, welcome, play, bethlehem, photos, marks, links, back, listen, sun, zodiac, storage, failures, phone)}
 
 
 def run(job):

@@ -240,6 +240,35 @@ The preview pictures in `share/img/` and `share/og-cosmos.jpg` are screenshots o
 - Video: SDO/AIA 171 Å, 12 April 2014, from "Fifty Days of Continuous Sun from Solar Dynamics Observatory (171A filter)", NASA's Goddard Space Flight Center Scientific Visualization Studio, visualization #4963 (visualiser Tom Bridgman; https://svs.gsfc.nasa.gov/4963). NASA material, public domain; credit NASA's Goddard Space Flight Center / SDO. Cut to 12 hours and looped with a 2-second blend.
 - Sound: "Sounds of solar oscillations", Stanford Solar Center (https://solar-center.stanford.edu/singing/SOUNDS/), all low-degree modes, generated from SOHO/MDI data (SOHO is a mission of ESA and NASA) and processed by A. Kosovichev; 40 days sped up 42,000 times. Made mono and quieter, with a 1.5-second blend at the loop point.
 
+## Photographs and films on the cards (`tex/photo/`, built by `tools/build_photos.py`)
+
+Resized, and cropped where noted; films cut, cropped and without sound. NASA's name does not mean NASA endorses this site.
+
+- Earthset: NASA. NASA image, not copyrighted in the US. https://images.nasa.gov/details/art002e009288.
+- Earthrise: NASA. NASA image, not copyrighted in the US. https://images.nasa.gov/details/as08-14-2383.
+- The Blue Marble: NASA. NASA image, not copyrighted in the US. https://images.nasa.gov/details/as17-148-22727.
+- The Holy Land from space: NASA. NASA image, not copyrighted in the US. https://images.nasa.gov/details/s115e07595.
+- A man on the Moon: NASA. NASA image, not copyrighted in the US. https://images.nasa.gov/details/as11-40-5903. Edges trimmed.
+- A storm leaves the Sun: NASA/GSFC/SDO. NASA image, not copyrighted in the US. https://images.nasa.gov/details/GSFC_20171208_Archive_e001660.
+- The Sun's crown: P. Horálek/ESO. CC BY 4.0. https://www.eso.org/public/images/eso1912z/.
+- A blue sunset on Mars: NASA/JPL-Caltech/MSSS/Texas A&M Univ.. NASA image, not copyrighted in the US. https://images.nasa.gov/details/PIA19400.
+- A robot's selfie on Mars: NASA/JPL-Caltech/MSSS. NASA image, not copyrighted in the US. https://images.nasa.gov/details/PIA24542.
+- Jupiter from below: NASA/JPL-Caltech/SwRI/MSSS/Betsy Asher Hall/Gervasio Robles. NASA image, not copyrighted in the US. https://images.nasa.gov/details/PIA21641.
+- Io and giant Jupiter: NASA/JPL/University of Arizona. NASA image, not copyrighted in the US. https://images.nasa.gov/details/PIA02879.
+- The day the Earth smiled: NASA/JPL-Caltech/SSI. NASA image, not copyrighted in the US. https://images.nasa.gov/details/PIA17172. Second picture: PIA17171, NASA/JPL-Caltech/Space Science Institute (https://images.nasa.gov/details/PIA17171).
+- Saturn's great storm: NASA/JPL-Caltech/Space Science Institute. NASA image, not copyrighted in the US. https://images.nasa.gov/details/PIA12826.
+- Two moons and Saturn: NASA/JPL-Caltech/Space Science Institute. NASA image, not copyrighted in the US. https://images.nasa.gov/details/PIA14910.
+- Fountains of Enceladus: NASA/JPL/Space Science Institute. NASA image, not copyrighted in the US. https://images.nasa.gov/details/PIA11688.
+- Ice mountains on Pluto: NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute. NASA image, not copyrighted in the US. https://images.nasa.gov/details/PIA19947.
+- The great comet of 2007: S. Deiries/ESO. CC BY 4.0. https://www.eso.org/public/images/mc_naught34/.
+- Pale Blue Dot: NASA/JPL-Caltech. NASA image, not copyrighted in the US. https://images.nasa.gov/details/PIA23645.
+- Eta Carinae: NASA, ESA, N. Smith (University of Arizona, Tucson), and J. Morse (BoldlyGo Institute, New York). CC BY 4.0. https://esahubble.org/images/heic1912a/.
+- A smile in deep space: NASA & ESA. Acknowledgement: Judy Schmidt (geckzilla.org). CC BY 4.0. https://esahubble.org/images/potw1506a/.
+- The Nile by night (film): Video courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center. NASA image, not copyrighted in the US. https://eol.jsc.nasa.gov/BeyondThePhotography/CrewEarthObservationsVideos/.
+- Over the southern lights (film): Video courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center. NASA image, not copyrighted in the US. https://eol.jsc.nasa.gov/BeyondThePhotography/CrewEarthObservationsVideos/.
+- The Moon passes Earth (film): NASA/NOAA. NASA image, not copyrighted in the US. https://svs.gsfc.nasa.gov/11971.
+- Landing on Mars (film): NASA/JPL-Caltech. NASA image, not copyrighted in the US. https://images.nasa.gov/details/JPL-20210222-M2020f-0001-Perseverance%20Rover%E2%80%99s%20Descent%20and%20Touchdown%20on%20Mars.
+
 ## Code
 
 - three.js r128, MIT licence (`vendor/`), including its GLTF and Draco loaders.
