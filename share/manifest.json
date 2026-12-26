@@ -64,6 +64,16 @@
    "img": "observable-universe-e2fbd56e.jpg",
    "tags": "c129ef4e3176"
   },
+  "light-of-bethlehem": {
+   "key": null,
+   "q": {
+    "play": "bethlehem"
+   },
+   "name": "The Light of Bethlehem",
+   "desc": "Follow the light that left Earth on the night Jesus was born: past the stars, across our galaxy, and back to Bethlehem. Six short stops, to read or to hear.",
+   "img": "light-of-bethlehem-0bb9ef8f.jpg",
+   "tags": "10921370542b"
+  },
   "sun": {
    "key": "1:sun",
    "q": {

@@ -151,7 +151,7 @@ button:disabled,button[aria-disabled="true"]{opacity:.45;cursor:default}
 #pad .pg{display:grid;grid-template-columns:repeat(3,auto);grid-template-areas:". u ." "l . r" ". d .";gap:4px}
 #pad [data-d=u]{grid-area:u} #pad [data-d=l]{grid-area:l} #pad [data-d=r]{grid-area:r} #pad [data-d=d]{grid-area:d}
 #time.dateOnly :is(#tSlow,#tPlay,#tFast,#rateL){display:none} #time #date{padding:0 2px;border:0;background:none;font:500 12px var(--mono);color:var(--sun)} #time #date.warn{color:var(--radar)}
-body.playing #toast{display:none}
+body.playing #toast{display:none} body.bare #time,body.bare #ruler,body.bare #chip,body.bare #labels{display:none} #cap i{font-style:normal;color:var(--sun)}
 @media (min-width:1081px) and (min-height:501px){#card{width:360px} body:has(#card:not([hidden])) #toast{max-width:min(520px,calc(100% - 2*var(--sr) - 844px))} #cap,#shPill{right:calc(var(--sr) + 406px)!important}}
 /* high-contrast modes: what is on must still look on */
 @media (forced-colors:active){[aria-pressed=true],[aria-selected=true],.rung.cur{forced-color-adjust:none;background:Highlight;color:HighlightText}}
@@ -304,6 +304,7 @@ body.playing #toast{display:none}
 </div>
 <div id="pPlay" class="pop" hidden>
   <h3>Tour</h3>
+  <button class="pl" data-play="bethlehem">The Light of Bethlehem<small>Follow the light that left Earth when Jesus was born</small></button>
   <button class="pl" data-play="tour">Journey out<small>About 4 minutes, from Earth to the edge of what we can see</small></button>
   <button class="pl" data-play="stories">Stories in the sky<small>Constellations, their myths, and what is really out there</small></button>
   <h3>Guess first</h3>
@@ -1301,7 +1302,7 @@ const AKA={"Edge: cosmic background":["edge of the universe","end of the univers
 const PICS=[[3,"Pillars of Creation (photo)","Pillars of Creation","neb_pillars"],[3,"Cosmic Cliffs (NGC 3324)","Cosmic Cliffs","neb_ngc3324"],[2,"Pleiades (M45)","The Pleiades","neb_m45"],[3,"Carina Nebula","Carina Nebula","carina"],[2,"Southern Ring Nebula (NGC 3132)","Southern Ring","neb_ngc3132"],[5,"Whirlpool Galaxy (M51)","Whirlpool Galaxy","gal_m51"],[2,"Horsehead Nebula (Barnard 33)","Horsehead Nebula","neb_horsehead"],[3,"Butterfly Nebula (NGC 6302)","Butterfly Nebula","neb_ngc6302"],[3,"Crab Nebula (photo)","Crab Nebula","neb_crab"],[3,"Tarantula Nebula (30 Doradus)","Tarantula Nebula","neb_tarantula"],[3,"Omega Centauri (NGC 5139)","Omega Centauri","neb_omegacen"],[6,"Hubble Ultra Deep Field","Thousands of galaxies","deep_hudf"]];
 // the course and Natural Contemplation, so that search finds them: [address, title as in course/course.js, everyday words]
 const PAGES=[["glory/","Natural Contemplation","contemplation|meditation|prayer|bible|god|jesus|psalms|faith|church"],["course/","Course: How We Know the Cosmos","course|lessons|learn|school|class|astronomy"],["glory/scripture.html","Every Bible passage used here","bible|scripture|verses|psalms|genesis|gospel|jesus"],["course/m1-l1-six-zooms.html","Six zooms, and what's real",""],["course/m1-l2-true-scale.html","Earth, Moon and empty space",""],["course/m1-l3-light-takes-time.html","Light takes time","speed of light"],["course/m1-l4-seasons.html","Seasons","summer|winter"],["course/m1-l5-moon-phases.html","Moon phases","new moon|full moon|crescent"],["course/m2-l1-rocky-worlds.html","Rocky worlds",""],["course/m2-l2-giants-ocean-moons.html","Giants and ocean moons",""],["course/m2-l3-small-worlds-robots.html","Small worlds and our robots",""],["course/m3-l1-light-year.html","The light-year",""],["course/m3-l2-constellations.html","Constellations are a viewpoint",""],["course/m3-l3-zodiac.html","The Sun's path and the zodiac","zodiac signs|star signs|astrology"],["course/sf-l1-same-stars.html","Pictures on the same stars",""],["course/sf-l2-planets-gods.html","Wanderers become gods","worship|gods|goddess|idols|babylon|planet names|mythology"],["course/sf-l3-omens-kings.html","Omens for kings",""],["course/sf-l4-omens-to-fate.html","From omens to fate",""],["course/sf-l5-birth-chart.html","How a birthday chart is made","astrology|horoscope|birthday"],["course/sf-l6-reasoning-sky.html","Do the stars rule us? The sky itself","astrology|horoscope"],["course/sf-l7-tests-freedom.html","Why it feels true, and what the tests show","astrology|horoscope"],["course/sf-l8-scripture.html","What Scripture says","bible|scripture|worship|idols|astrology|god"],["course/sf-l9-church.html","What the Church teaches","church|fathers|saints|astrology"],["course/sf-l10-gospel-stars.html","A gospel in the stars?","gospel|jesus|bible"],["course/sf-l11-friend.html","Talking with a friend who reads horoscopes","astrology|horoscope"],["course/m4-l1-kepler.html","Kepler's laws, live",""],["course/m4-l2-weighing-worlds.html","Newton: weighing worlds",""],["course/m4-l3-exoplanets.html","Other suns' planets",""],["course/m5-l1-parallax-brightness.html","Parallax and brightness",""],["course/m5-l2-colour-hr.html","Colour, temperature and the HR diagram",""],["course/m5-l3-star-lives.html","Lives of stars",""],["course/m6-l1-milky-way.html","Our galaxy from inside",""],["course/m6-l2-dark-matter.html","Rotation curves and dark matter","dark matter"],["course/m6-l3-cosmic-web.html","Groups, clusters, voids, walls",""],["course/m7-l1-hubble-law.html","Redshift, Hubble's law and the ladder",""],["course/m7-l2-three-distances.html","Lookback time and three distances",""],["course/m7-l3-cmb-horizons.html","The oldest light and the horizons","big bang|beginning"],["course/capstone-journey-out.html","The Journey out, explained",""],["glory/nc-01-heavens.html","The heavens declare","psalm 19|psalms|bible|scripture|god|creation|glory"],["glory/nc-02-earth-home.html","Earth, a home made to be lived in","genesis|creation|earth"],["glory/nc-03-lights-seasons.html","Lights for signs and seasons","genesis|bible|sun|moon"],["glory/nc-04-moon-times.html","The moon and the appointed times","moon|passover|easter|pascha|calendar"],["glory/nc-05-order-law.html","Order and law in the heavens",""],["glory/nc-06-scale-voyager.html","Emptiness and scale",""],["glory/nc-07-stars-by-name.html","He calls the stars by name","psalm 147|god|names of stars"],["glory/nc-08-pleiades-orion.html","The Pleiades and Orion","job|bible|god"],["glory/nc-09-light-time.html","Light and time: seeing the past",""],["glory/nc-10-milky-way.html","The Milky Way and our smallness","psalm 8|prayer"],["glory/nc-11-galaxies.html","Galaxies beyond counting",""],["glory/nc-12-unseen.html","What cannot be seen",""],["glory/nc-13-edge.html","The edge of what can be seen",""],["glory/nc-14-hold-together.html","All things hold together","jesus|christ|word of god|god"],["glory/nc-15-star-bethlehem.html","The star and the Sun of righteousness","bethlehem|christmas|genna|jesus|christ|magi|wise men|nativity|star of bethlehem"],["glory/nc-16-tabor-light.html","Created light and the light of Tabor","jesus|christ|transfiguration|light of christ"]];
-const DO=[["See the pictures","pictures|photos|images|beautiful|gallery",()=>togglePop("pSearch",true,1)],["Take the 4-minute journey","journey|tour|travel|start",()=>{closePops();playStart("tour");}],["Hear the stories in the sky","stories|story|myths|legends|constellations",()=>{closePops();playStart("stories");}]];
+const DO=[["Follow the Light of Bethlehem","bethlehem|christmas|genna|jesus|christ|nativity|light of bethlehem|journey",()=>{closePops();playStart("bethlehem");}],["See the pictures","pictures|photos|images|beautiful|gallery",()=>togglePop("pSearch",true,1)],["Take the 4-minute journey","journey|tour|travel|start",()=>{closePops();playStart("tour");}],["Hear the stories in the sky","stories|story|myths|legends|constellations",()=>{closePops();playStart("stories");}]];
 function pageHits(q){if(q.length<3)return[];const has=k=>k&&k.split("|").some(w=>w.startsWith(q)||w+"s"===q),el=(tag,name,sub)=>{const e=document.createElement(tag),sm=document.createElement("small");sm.textContent=sub;e.append(name,sm);return e;};
   const a=DO.filter(d=>has(d[1])).map(d=>{const b=el("button",d[0],"Play");if(d[0]==="See the pictures")b.lastChild.textContent="Twelve to start with";b.onclick=d[2];return b;});
   const p=PAGES.map(x=>({x,s:has(x[2])?0:norm(x[1]).split(/[^a-z0-9]+/).some(w=>w.startsWith(q))||q.includes(" ")&&norm(x[1]).includes(q)?1:9})).filter(h=>h.s<9).sort((m,n)=>m.s-n.s).slice(0,6).map(({x})=>{const e=el("a",x[1],x[0].startsWith("glory/")?"Natural Contemplation":"Course");e.className="pg";e.href=x[0];e.target="_blank";e.rel="noopener";return e;});
@@ -1398,9 +1399,9 @@ let wakeT=0,held=0,drawT=0;
 const wake=()=>{wakeT=performance.now();};
 for(const ev of["pointerdown","pointermove","wheel","keydown","keyup","touchstart","touchmove","click","input","focusin","gesturechange","resize"])addEventListener(ev,wake,{passive:true,capture:true});
 addEventListener("pointerdown",()=>{held=1;},true);for(const ev of["pointerup","pointercancel","blur"])addEventListener(ev,()=>{held=0;wake();},true);
-const resting=now=>now-wakeT>2000&&!SUNV.live&&!held&&!fly&&!(beam&&beam.speed&&!paused)&&!vAz&&!vEl&&!recentre&&!picWant&&!thumbWant&&(level!==1||paused||Math.abs(rate)<=60);
+const resting=now=>now-wakeT>2000&&!P.anim&&!SUNV.live&&!held&&!fly&&!(beam&&beam.speed&&!paused)&&!vAz&&!vEl&&!recentre&&!picWant&&!thumbWant&&(level!==1||paused||Math.abs(rate)<=60);
 function frame(now){requestAnimationFrame(frame);if(fly||(beam&&beam.speed&&!paused))wakeT=now;else if(now-drawT<95&&resting(now))return;drawT=now;try{step(now);}catch(err){if(!frameErr){frameErr=true;console.error(err);loadNote="Display error: "+err.message;loadMsg();}}}
-function step(now){const el0=Math.max(0,(now-last)/1000),dt=Math.min(.1,el0),dtT=Math.min(1,el0);last=now;
+function step(now){const el0=Math.max(0,(now-last)/1000),dt=Math.min(.1,el0),dtT=Math.min(1,el0);last=now;if(P.anim)P.anim(dt);
   if(level===1){if(beam){if(!paused&&beam.speed){const stop=(beam.phase===1?beam.earthR:NEP_AU)*LIGHT_S_PER_AU,ds=Math.min(dt*beam.speed,stop-beam.s);beam.s+=ds;simMs+=ds*1000;if(beam.s>=stop-1e-9){beam.phase++;beam.speed=0;beamArrive();}}}else simMs+=dtT*rate*1000;
     if(simMs<YR1||simMs>YR9){simMs=Math.max(YR1,Math.min(YR9,simMs));paused=true;setRate();}   // years 1 to 9999
     compute(simMs);if(Math.abs(simMs-orbBuiltMs)>20*365.25*864e5){buildOrbits();orbBuiltMs=simMs;}}
@@ -2278,7 +2279,7 @@ function deepTravel(o){if(!(level===2||level===3)||o===deep[level].home||o.zone)
 /* everything Play can say aloud, for tools/voice_record.py: every caption, guess (all six orders of the options), answer, mission and
    light-birthday caption, with live numbers taken every 10 days from 1980 to 2080 and for ages 0 to 130. Restores the clock. */
 function sayings(){sayToday=true;const keep=simMs,H=L6.H0,out=new Set(),add=h=>{const d=document.createElement("div");d.innerHTML=String(h).replace(/<small>/g," <small>");const t=d.textContent.trim();if(t)out.add(t);};
-  const steps=[...TOUR,...STORIES,G_SUN,...G_JUP,...G_SEA,...G_MARS],ORD=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
+  const steps=[...BETH,...TOUR,...STORIES,G_SUN,...G_JUP,...G_SEA,...G_MARS],ORD=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
   const one=s=>{if(s.ask){const a=s.ask,q=val(a.q),o=a.opts(),r=a.reveal();add(q);ORD.forEach(x=>add(q+" "+x.map(j=>o[j]).join(", or ")+"?"));["","Yes. ","Not quite. Look. "].forEach(p=>add(p+r));}else add(val(s.cap));};
   const at=(t,f)=>{simMs=t;compute(t);f();},each=(a,f)=>a.forEach(x=>{try{f(x);}catch(e){out.err=out.err||e;}});
   try{for(let t=Date.UTC(1980,0,1,12);t<Date.UTC(2081,0,1);t+=864e6)at(t,()=>{each(steps.filter(s=>!s.at),one);each(FIND,M=>{const o=resolve(val(M.show));if(o&&M.ok(o))add(M.reveal(o));});});
@@ -2372,7 +2373,37 @@ const STORIES=[
   {go:"2:Big Dipper",cap:"Five Big Dipper stars travel through space together. The other two only line up from here."},
   {go:"2:Zodiac",fx:()=>setFig(false,true),cap:()=>{const c=sunCon();return"Each year the Sun seems to pass 13 constellations. "+(c.today?"Today it is in front of ":"On "+c.date+" it was in front of ")+c.name+".";}},
   {go:"2:Vega",fx:()=>setFig(true,false),cap:"In a Chinese story, Vega is the Weaver Girl. Once a year she meets the Cowherd, Altair."}];
-const ACT={tour:{kind:"tour",steps:()=>TOUR},stories:{kind:"tour",steps:()=>STORIES},"g-sun":{kind:"guess",steps:()=>[G_SUN]},"g-jup":{kind:"guess",steps:()=>G_JUP},"g-sea":{kind:"guess",steps:()=>G_SEA},"g-mars":{kind:"guess",steps:()=>G_MARS},
+/* The Light of Bethlehem (2026-12-26; words approved by the user, distances in kilometers only): the video's story as a journey. bare: no card, labels, ruler or date. */
+const BETH_LY=()=>new Date().getUTCFullYear()+4;   // from about 5 BC (there is no year 0)
+const spriteOf=(draw,o)=>{const c=document.createElement("canvas");c.width=c.height=256;draw(c.getContext("2d"));const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return new THREE.Sprite(new THREE.SpriteMaterial(Object.assign({map:t,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending},o)));};
+const drawGlow=x=>{const g=x.createRadialGradient(128,128,0,128,128,128);g.addColorStop(0,"rgba(255,252,238,1)");g.addColorStop(.08,"rgba(255,240,196,.95)");g.addColorStop(.25,"rgba(255,205,110,.38)");g.addColorStop(.6,"rgba(255,180,70,.08)");g.addColorStop(1,"rgba(255,170,60,0)");x.fillStyle=g;x.fillRect(0,0,256,256);};
+const drawRing=w=>x=>{for(const[k,a]of[[6,.1],[3,.22],[1,1]]){x.strokeStyle="rgba(255,222,140,"+a+")";x.lineWidth=w*k;x.beginPath();x.arc(128,128,96,0,7);x.stroke();}};   // the ring's radius is 96/256 of the sprite
+function stageClear(){if(P.hid){P.hid.forEach(x=>x.visible=true);P.hid=null;}const G=P.stage;if(!G)return;P.stage=P.anim=null;for(const m of G){if(m.parent)m.parent.remove(m);m.material.map.dispose();m.material.dispose();}}
+const stage=(par,m)=>{par.add(m);(P.stage=P.stage||[]).push(m);return m;};
+const flyFrom=(d0,d1,dur)=>{if(RM.matches){fly=null;dist=d1;focus=sel.dpos?sel.dpos.slice():focus;return;}dist=d0;fly={from:focus.slice(),fromDist:d0,to:sel,toDist:d1,t:0,dur};};
+const turnTo=(a,e)=>{if(fly){fly.fromAz=az;fly.fromEl=el;fly.toAz=wrapA(a,az);fly.toEl=e;}else{az=a;el=e;}};   // a flight turns the camera too, so the side to see goes into it
+const galD=()=>(camera.aspect<.75?62:92)/tall();
+const tall=()=>Math.min(1,camera.aspect*1.35);   // a phone held upright stands farther off, so the whole globe fits
+/* the light so far, at its true size: a gold ring on a dark disc, so it shows against the stars, with its name above it */
+const drawSoFar=x=>{const g=x.createRadialGradient(128,128,40,128,128,128);g.addColorStop(0,"rgba(4,5,14,.8)");g.addColorStop(.75,"rgba(4,5,14,.8)");g.addColorStop(1,"rgba(4,5,14,0)");x.fillStyle=g;x.fillRect(0,0,256,256);x.strokeStyle="rgba(255,222,140,.28)";x.lineWidth=26;x.beginPath();x.arc(128,128,96,0,7);x.stroke();x.strokeStyle="#ffdf90";x.lineWidth=12;x.stroke();};
+const drawName=x=>{x.font="600 30px \"Space Grotesk\",sans-serif";x.textAlign="center";x.lineWidth=7;x.lineJoin="round";x.strokeStyle="rgba(4,5,14,.9)";x.fillStyle="#ffe3a0";x.strokeText("The light so far",128,92);x.fillText("The light so far",128,92);};
+/* Earth as evening comes to Bethlehem, seen from above it; waves: light leaving in widening circles */
+function bethEarth(da,de,waves){simMs=Date.UTC(new Date(simMs).getUTCFullYear(),0,7,13,20);paused=true;setRate();compute(simMs);buildOrbits();P.timeTouched=true;
+  const m=byId.earth.mesh,la=31.7*D2R,lo=35.2*D2R,p=new THREE.Vector3(Math.cos(la)*Math.cos(lo),Math.sin(la),-Math.cos(la)*Math.sin(lo));m.updateMatrixWorld(true);
+  const aim=()=>{m.updateMatrixWorld(true);const d=m.localToWorld(p.clone()).sub(m.getWorldPosition(new THREE.Vector3())).normalize();az=Math.atan2(d.x,d.z)+da;el=Math.asin(d.y)+de;};aim();
+  const g=stage(m,spriteOf(drawGlow,{}));g.position.copy(p).multiplyScalar(1.012);g.scale.setScalar(.5);
+  const W=waves&&!RM.matches?[0,1,2].map(()=>stage(m,spriteOf(drawRing(1.6),{}))):[];let t=0,n=0;   // the globe turns to the new hour in the first frame, so aim again in the second
+  P.anim=dt=>{t+=dt;if(++n===2)aim();g.scale.setScalar(.5+.05*Math.sin(t*1.6));W.forEach((w,i)=>{const k=(t/6+i/3)%1;w.scale.setScalar((1.02+k*3.2)*256/96);w.material.opacity=.75*Math.min(1,k*8)*Math.pow(1-k,1.6);});};}
+const BETH=[
+  {go:"1:earth",get dist(){return .00021/tall();},bare:1,fx:()=>bethEarth(.25,-.12,1),acts:[{label:"Listen",say:1,fn:()=>{if(!store.say)$("#capSay").click();}}],cap:"On the night Jesus was born, light left the Earth and set out across space. It is still traveling. Let’s follow it."},
+  {go:"2:Pleiades (M45)",get dist(){return 17/tall();},bare:1,fx:()=>turnTo(1.433,.53),cap:"The light travels 300,000 kilometers every second. Even so, it needed more than 400 years to reach these stars. By then, Church Fathers were writing about the Child of Bethlehem."},
+  {go:"3:home",get dist(){return galD();},bare:1,fx:()=>{const R=BETH_LY()/1000,N={depthTest:false,blending:THREE.NormalBlending},w=stage(deep[3].root,spriteOf(drawSoFar,N)),tx=stage(deep[3].root,spriteOf(drawName,Object.assign({sizeAttenuation:false},N))),c=stage(deep[3].root,spriteOf(drawGlow,{depthTest:false}));
+      w.position.copy(t3(sel.p));c.position.copy(w.position);tx.position.copy(w.position);w.renderOrder=9;c.renderOrder=tx.renderOrder=10;tx.scale.setScalar(.27*Math.min(1,800/innerHeight));w.scale.setScalar(R*2*128/96);c.scale.setScalar(R*.9);let t=0;tx.material.opacity=RM.matches?1:0;P.anim=dt=>{t+=dt;w.material.opacity=.86+.14*Math.sin(t*2.2);if(!RM.matches)tx.material.opacity=Math.max(0,Math.min(1,(t-4.5)/1.5));};flyFrom(9/tall(),galD(),7);},
+    cap:"This is our galaxy, the Milky Way. The small ring shows how far the light has gone: about 19,000 trillion kilometers. That is only 2% of the way across.<small>The exact year of Jesus’ birth is not known, so the distances are rounded.</small>"},
+  {go:"4:Andromeda (M31)",get dist(){return .13/tall();},bare:1,fx:()=>{turnTo(1.4,.42);P.hid=[];deep[4].scene.traverse(x=>{if(x.isPoints&&x.visible){x.visible=false;P.hid.push(x);}});},cap:"Andromeda is the nearest large galaxy to ours. It is about 24 million trillion kilometers away, and beyond it are billions more. <i>“All things were made through him.”</i> (John 1:3)"},
+  {go:"1:earth",get dist(){return .00025/tall();},bare:1,fx:()=>{bethEarth(.35,-.1,0);flyFrom(.003/tall(),.00025/tall(),6);},cap:"The One who made all this did not stay far away. St. Gregory the Theologian said: <i>“That which cannot be contained, is contained.”</i>"},
+  {go:"1:earth",get dist(){return .000135/tall();},bare:1,fx:()=>{bethEarth(.08,-.08,0);flyFrom(.00025/tall(),.000135/tall(),6);},fin:"Keep exploring",acts:[{label:"Read more: The star and the Sun of righteousness ↗",fn:()=>{window.open("glory/nc-15-star-bethlehem.html","_blank","noopener");}}],cap:"<i>“The Word became flesh, and lived among us.”</i> (John 1:14) <br>The light is still on its way. But God has already come to us."}];
+const ACT={bethlehem:{kind:"tour",steps:()=>BETH},tour:{kind:"tour",steps:()=>TOUR},stories:{kind:"tour",steps:()=>STORIES},"g-sun":{kind:"guess",steps:()=>[G_SUN]},"g-jup":{kind:"guess",steps:()=>G_JUP},"g-sea":{kind:"guess",steps:()=>G_SEA},"g-mars":{kind:"guess",steps:()=>G_MARS},
   bday:{kind:"bday",steps:()=>bdaySteps(store.age)}};
 /* the step engine: Next-driven, never on a timer. Esc or ✕ undoes everything it changed; Finish keeps the view */
 const P={on:false,kind:null,key:null,seq:null,i:0,tok:0,busy:false,saved:null,timeTouched:false,m:0,found:false,ring:null,ask:null};
@@ -2402,10 +2433,11 @@ function playStart(key){if(!P.on&&histOn&&HIST&&!moving&&(/^find:/.test(key)||Ob
     saved:{showCmb,showArt,artOne,showCon,showZod,level,sel,cardOpen,moreOpen,cmp,compressed,rateIdx,paused,simMs,wall:Date.now(),focus:focus.slice(),dist,az,el,panOff:panOff.slice(),homeV:{...homeV}}});
   if(compressed)setCompressed(false);rateIdx=4;paused=false;setRate();$("#cap").hidden=false;document.body.classList.add("playing");return show(0);}
 function setBusy(v){P.busy=v;for(const id of["#capNext","#capBack"])v?$(id).setAttribute("aria-disabled","true"):$(id).removeAttribute("aria-disabled");}
-async function show(i){const s=P.seq&&P.seq[i];if(!s)return playExit(true);P.i=i;const tok=++P.tok;P.ask=null;setBusy(false);
+async function show(i){const s=P.seq&&P.seq[i];if(!s)return playExit(true);P.i=i;const tok=++P.tok;P.ask=null;setBusy(false);stageClear();document.body.classList.toggle("bare",!!s.bare);
   if(s.at)setDay(s.at);
   if(s.go){setBusy(true);try{await goTo(s.go,s,tok);}finally{if(tok===P.tok)setBusy(false);}if(tok!==P.tok)return;}
   if(P.saved&&(s.cmb||showCmb!==P.saved.showCmb))setCmb(s.cmb?true:P.saved.showCmb);
+  if(s.bare){cardOpen=false;$("#card").hidden=true;}
   if(s.fx)s.fx();
   if(s.ask)askRender(s.ask,s.act);else{capRender(val(s.cap),s.act);(s.acts||[]).forEach(addAct);}
   navRender();capFocus();}
@@ -2422,8 +2454,8 @@ function choose(j){const A=P.ask;if(!A||A.done)return;A.done=true;
   $("#capAsk").querySelectorAll("button").forEach(b=>{const i=+b.dataset.i;b.disabled=true;if(i===j)b.setAttribute("aria-pressed","true");if(i===A.ok){b.textContent+=" ✓";b.classList.add("ok");}});
   setCap((j<0?"":j===A.ok?"Yes. ":"Not quite. Look. ")+A.a.reveal());if(A.a.then)A.a.then();if(A.act)addAct(A.act);navRender();$("#capNext").focus({preventScroll:true});}
 function navRender(){const f=P.kind==="find",n=P.seq?P.seq.length:0,nx=$("#capNext");
-  $("#capBack").hidden=f;$("#capBack").disabled=P.i===0;$("#capN").hidden=f;$("#capN").textContent=f?"":(P.i+1)+" of "+n;$("#capShow").hidden=!f||P.found;
-  nx.textContent=f?"Next mission":P.i>=n-1?"Finish":"Next";nx.hidden=f?!P.found:!!(P.ask&&!P.ask.done);}
+  $("#capBack").hidden=f;$("#capBack").disabled=P.i===0;$("#capN").hidden=f||!!(P.seq&&P.seq[P.i].fin);$("#capN").textContent=f?"":(P.i+1)+" of "+n;$("#capShow").hidden=!f||P.found;
+  nx.textContent=f?"Next mission":P.i>=n-1?P.seq[P.i].fin||"Finish":"Next";nx.hidden=f?!P.found:!!(P.ask&&!P.ask.done);}
 function capFocus(){const a=document.activeElement,c=$("#cap");if(a&&a!==document.body&&!c.contains(a)&&a.offsetParent!==null)return;
   const t=P.ask&&!P.ask.done?$("#capAsk button"):!$("#capNext").hidden?$("#capNext"):!$("#capShow").hidden?$("#capShow"):$("#capX");if(t)t.focus({preventScroll:true});}
 function showFind(){P.found=false;capRender(FIND[P.m].q);navRender();capFocus();}
@@ -2432,7 +2464,7 @@ function nextFind(){const fd=store.found||[];for(let k=1;k<=FIND.length;k++){con
 function found(o){if(!o)return;const M=FIND[P.m];store.found=(store.found||[]).filter(k=>k!==M.k).concat(M.k);save();say("");P.found=true;capRender(M.reveal(o));navRender();capFocus();}
 function onPick(o){if(!P.on||driving||P.kind!=="find"||P.found)return;const M=FIND[P.m];if(M.ok(o))found(o);else if(M.near(o))capRender("Not this one. Keep looking.",null,M.q);}
 async function showMe(){if(P.found)return;const ref=val(FIND[P.m].show),tok=++P.tok;await goTo(ref,{card:true},tok);if(tok===P.tok&&P.on)found(resolve(ref));}
-function playExit(keep){if(!P.on)return;const S=P.saved;P.tok++;P.on=false;setBusy(false);hush();$("#cap").hidden=true;document.body.classList.remove("playing");$("#capAsk").hidden=true;$("#capAsk").innerHTML="";bdayClear();
+function playExit(keep){if(!P.on)return;const S=P.saved;P.tok++;P.on=false;setBusy(false);hush();$("#cap").hidden=true;document.body.classList.remove("playing");$("#capAsk").hidden=true;$("#capAsk").innerHTML="";bdayClear();stageClear();document.body.classList.remove("bare");
   if(S){driving=true;if(showCmb!==S.showCmb)setCmb(S.showCmb);
     try{if(!keep){if(beam)stopBeam(true);if(level!==S.level)goLevel(S.level,"jump");}
       if(S.compressed!==compressed)setCompressed(S.compressed);
@@ -2790,7 +2822,7 @@ window.__cosmos={get sun(){const v=SUNV.vid,a=SUNV.snd;return{k:SUNV.k,video:v?{
   cardRows:()=>[...document.querySelectorAll("#card dt")].map(d=>[d.textContent,d.nextElementSibling?d.nextElementSibling.textContent.replace(/\u00a0/g," "):""]),zoneGo,
   get nav(){return{panOff:panOff.slice(),az,el,dist,homeV:{...homeV},away:awayNow(),recentre,coast:Math.hypot(vAz,vEl),pad:!$("#pad").hidden,padMode,fly:!!fly,panOK:panOK()};},resetView,
   setArt,artShow,get showCmb(){return showCmb;},set showCmb(v){if(!!v!==showCmb)$("#tCmb").click();},get art(){return ART&&ART.figs?Object.fromEntries(Object.entries(ART.figs).map(([k,f])=>[k,{op:+f.op.toFixed(3),shown:f.mesh.visible,loaded:!!f.tex}])):null;},artData:()=>ART&&ART.data,figures:()=>FIG,myths:()=>MYTH,sunLon,loadMyths,setFig,flySide,sunCon,zodDates,get figSel(){return figSel&&figSel.name;},
-  sayings:()=>sayings(),copy:()=>[...TOUR,...STORIES,G_SUN,...G_JUP,...G_SEA,...G_MARS].flatMap(s=>s.ask?[val(s.ask.q),s.ask.reveal()]:[val(s.cap)])
+  sayings:()=>sayings(),copy:()=>[...BETH,...TOUR,...STORIES,G_SUN,...G_JUP,...G_SEA,...G_MARS].flatMap(s=>s.ask?[val(s.ask.q),s.ask.reveal()]:[val(s.cap)])
     .concat(FIND.flatMap(M=>{const t=resolve(val(M.show));return t?[M.q,M.reveal(t)]:[M.q];}))
     .concat([0,1,4,10,20,25,40,66,500,2500].flatMap(a=>birthday(a).caps))};
 

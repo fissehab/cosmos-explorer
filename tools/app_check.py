@@ -152,6 +152,26 @@ def play(t):
     t.ck("read aloud says units and verses", "12:00 U T C" in ear and "9.253 astronomical units" in ear and "Psalm 19, verses 1 to 6" in ear, ear)
 
 
+def bethlehem(t):
+    """The Light of Bethlehem on a phone: six stops, kilometers only, recorded voice, everything put away at the end."""
+    g = t.open(t.ctx(390, 844, phone=True), "?play=bethlehem", wait=2500)
+    seen, lost = [], []
+    for i in range(6):
+        g.wait_for_function("!document.querySelector('#capNext').hasAttribute('aria-disabled')", timeout=20000)
+        g.wait_for_timeout(500)
+        seen.append((g.evaluate("__cosmos.level"), g.inner_text("#capT")))
+        lost += g.evaluate("(async()=>{await fetch('audio/keys.json');const k=JSON.stringify(await(await fetch('audio/keys.json')).json());return CosmosVoice.parts(document.querySelector('#capT').innerText).filter(p=>!k.includes(p.key)).map(p=>p.text)})()")
+        if i < 5:
+            g.click("#capNext")
+    t.ck("six stops, Earth to Andromeda and back", [x[0] for x in seen] == [1, 2, 3, 4, 1, 1], [x[0] for x in seen])
+    t.ck("kilometers, never light-years", not [x for x in seen if "light-year" in x[1].lower()], seen)
+    t.ck("ends with John 1:14", "The Word became flesh, and lived among us" in seen[-1][1], seen[-1])
+    t.ck("every sentence is recorded", not lost, lost)
+    g.click("#capNext")
+    g.wait_for_timeout(500)
+    t.ck("labels come back afterwards", not g.evaluate("document.body.classList.contains('bare')||__cosmos.playState.on"))
+
+
 def marks(t):
     g = t.open(t.ctx(), "#l=1&o=saturn")
     still(g)
@@ -395,7 +415,7 @@ def phone(t):
         c.close()
 
 
-PARTS = {f.__name__: f for f in (sky, levels, search, welcome, play, marks, links, back, listen, sun, zodiac, storage, failures, phone)}
+PARTS = {f.__name__: f for f in (sky, levels, search, welcome, play, bethlehem, marks, links, back, listen, sun, zodiac, storage, failures, phone)}
 
 
 def run(job):

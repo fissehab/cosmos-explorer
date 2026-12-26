@@ -55,6 +55,8 @@ COLLECT = r"""()=>{const c=__cosmos,out=[];const s=t=>String(t||"").replace(/\s+
 
 
 # addresses that were shared before a page got a better name: they keep working, as copies of the page they became
+# journeys with an address of their own, for posts about them: slug -> (Play's key, title, description); the picture is the first stop
+JOURNEYS = {"light-of-bethlehem": ("bethlehem", "The Light of Bethlehem", "Follow the light that left Earth on the night Jesus was born: past the stars, across our galaxy, and back to Bethlehem. Six short stops, to read or to hear.")}
 ALIAS = {"teins": "steins", "hercules-cluster-m13": "m13-the-hercules-cluster"}
 
 
@@ -104,6 +106,9 @@ def entries(objs):
         q = {"l": str(l), **extra}
         out.append({"slug": slug, "key": f"{l}:" if l > 1 else None, "q": q, "name": title, "desc": desc})
         used[slug] = l
+    for slug, (key, title, desc) in JOURNEYS.items():
+        out.append({"slug": slug, "key": None, "q": {"play": key}, "name": title, "desc": desc})
+        used[slug] = 0
     for e in pick(objs):
         nm = e["name"].replace(" (you are here)", "")
         slug = slugify(nm)
@@ -171,7 +176,7 @@ async def render(base, todo, jobs):
                 await pg.wait_for_function("window.__cosmos")
                 await pg.evaluate("__cosmos.ready")
                 await pg.add_style_tag(content=HIDE)
-                await pg.wait_for_timeout(6500 if e["q"]["l"] != "1" else 5000)
+                await pg.wait_for_timeout(6500 if e["q"].get("l") != "1" else 5000)
                 png = await pg.screenshot(type="png")
                 await ctx.close()
                 im = Image.open(io.BytesIO(png)).convert("RGB").filter(ImageFilter.GaussianBlur(0.8))
