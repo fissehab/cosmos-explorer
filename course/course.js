@@ -16,6 +16,7 @@ const LESSONS=[
  ["m3-l3-zodiac","The Sun's path and the zodiac","B",3,20],
  ["sf-l1-same-stars","Pictures on the same stars","S",9,20],
  ["sf-l2-planets-gods","Wanderers become gods","S",9,20],
+ ["sf-worshipped-sky","Why people have worshipped the sky","S",9,20],
  ["sf-l3-omens-kings","Omens for kings","S",9,20],
  ["sf-l4-omens-to-fate","From omens to fate","S",9,20],
  ["sf-l5-birth-chart","How a birthday chart is made","S",9,20],

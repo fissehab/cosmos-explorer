@@ -276,3 +276,28 @@ Resized, and cropped where noted; films cut, cropped and without sound. NASA's n
 - The Draco decoder in `vendor/draco/` is Google's, under the Apache License 2.0 (a copy is in `vendor/draco/LICENSE`).
 - The recorded read-aloud voice (`audio/*.mp3`) was made with Kokoro-82M by hexgrad (https://huggingface.co/hexgrad/Kokoro-82M), voice af_heart, Apache License 2.0. The recordings read this site's own text.
 - Fonts in `fonts/`: Inter, Space Grotesk and JetBrains Mono, SIL Open Font License 1.1 (a copy of each licence is beside them).
+
+<!-- worship:begin -->
+## Pictures on the page "Why people have worshipped the sky" (`tex/worship/`)
+Resized and saved as WebP. The three `sky-*.webp` files are pictures of this explorer.
+- `tex/worship/sun-shamash.webp`: Osama Shukir Muhammed Amin FRCP(Glasg), CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Detail,_Sun_God_Tablet_from_Sippar,_Iraq,_9th_century_BCE._British_Museum.jpg
+- `tex/worship/sun-aten.webp`: José Luiz, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Akhenaten,_Nefertiri_and_three_daughers_beneath_the_Aten_-_Neues_Museum_-_Berlin_-_Germany_2017_(cropped).jpg
+- `tex/worship/sun-surya.webp`: Wuselig, CC0, https://commons.wikimedia.org/wiki/File:ACM-Surya-Pala_dynasty-03670.jpg
+- `tex/worship/moon-nanna.webp`: Onceinawhile, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Ur_Namma_stele_Nanna_Penn_Museum.jpg
+- `tex/worship/moon-ur.webp`: Hardnfast, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Ancient_ziggurat_at_Ali_Air_Base_Iraq_2005.jpg
+- `tex/worship/venus-ishtar-star.webp`: Wikimedia Commons (Louvre Sb 23), Public domain, https://commons.wikimedia.org/wiki/File:Kudurru_Melishipak_Louvre_Sb23_n02.jpg
+- `tex/worship/venus-ishtar.webp`: Sailko, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Ishtar_on_an_Akkadian_seal.jpg
+- `tex/worship/planets-marduk-dragon.webp`: Osama Shukir Muhammed Amin FRCP(Glasg), CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:One_dragon_of_the_Ishtar_Gate_of_Babylon,_Iraq,_colored_glazed_and_molded_bricks,_6th_century_BCE._Pergamon_Museum_in_Berlin.jpg
+- `tex/worship/planets-navagraha.webp`: Daderot, CC0, https://commons.wikimedia.org/wiki/File:Navagraha_(anthropomorphic_forms_of_astronomical_bodies),_Bihar,_India,_10th_century_AD,_schist_-_San_Diego_Museum_of_Art_-_DSC06389.JPG
+- `tex/worship/sirius-sopdet.webp`: Jean-Pierre Dalbéra, CC BY 2.0, https://commons.wikimedia.org/wiki/File:La_tombe_de_Sethi_1er_(KV.17)_(Vall%C3%A9e_des_Rois,_Th%C3%A8bes_ouest)_-8.jpg
+- `tex/worship/hubble-sirius.webp`: NASA, ESA, H. Bond (STScI), M. Barstow (University of Leicester), CC BY 4.0, https://esahubble.org/images/heic0516a/
+- `tex/worship/pleiades-nebra.webp`: Frank Vincentz, Public domain, https://commons.wikimedia.org/wiki/File:Nebra_disc_1.jpg
+- `tex/worship/north-myoken.webp`: Entsū-ji manuscript, about 1310, Public domain, https://commons.wikimedia.org/wiki/File:%E5%A6%99%E8%A6%8B%E8%8F%A9%E8%96%A9_-_My%C5%8Dken_Bosatsu_(01).jpg
+- `tex/worship/big-dipper.webp`: Arya Anthony / IAU OAE, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Big_Dipper_(ann22042ah)_-_increased_contrast_and_brightness.jpg
+- `tex/worship/stone-emesa.webp`: CNG Coins, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Elagabalus_Aureus_Sol_Invictus.png
+- `tex/worship/stone-meteorite.webp`: Raimond Spekking, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Iron_meteorite._Toluca,_Mexico-8913.jpg
+- `tex/worship/yeha.webp`: Jialiang Gao, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Yeha_Tigray_Ethiopia.jpg
+- `tex/worship/almaqah-altar.webp`: Jessica Strider, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Almaqah_Temple_Libation_Altar_North_side.jpg
+- `tex/worship/ezana-crescent.webp`: Ismoon, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Ezana_gold_coin_with_new_moon_and_disc,_300-340_(circa)._British_Museum._1989,0518.41.jpg
+- `tex/worship/ezana-cross.webp`: CNG Coins, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:AXUM._Ezanas._Circa_330-360.jpg
+<!-- worship:end -->
