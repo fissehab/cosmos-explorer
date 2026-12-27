@@ -1956,10 +1956,12 @@ const lineMat=(c,op)=>new THREE.LineBasicMaterial({color:c,transparent:true,opac
 function segLines(L,pts,c,op){const a=new Float32Array(pts.length*3);pts.forEach((p,i)=>{const v=t3(p);a[i*3]=v.x;a[i*3+1]=v.y;a[i*3+2]=v.z;});
   const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.BufferAttribute(a,3));const l=new THREE.LineSegments(g,lineMat(c,op));l.frustumCulled=false;l.renderOrder=2;L.root.add(l);return l;}
 const wrapA=(a,ref)=>ref+((a-ref+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;
+// how far from a figure the eye stands: at the Sun; on an upright phone a little behind it, so all of the wide Big Dipper fits the screen
+const figDist=o=>V.len(o.p)*(o.bold&&camera.aspect<1?1.4:1);
 // camera direction (from the focus) given as a galactic unit vector
 function aimFly(o,dGal,toDist){const v=t3(dGal).normalize();fly={from:focus.slice(),fromDist:dist,to:o,toDist,t:0,dur:RM.matches?.6:2.2,fromAz:az,fromEl:el,toEl:Math.asin(Math.max(-1,Math.min(1,v.y))),toAz:wrapA(Math.atan2(v.x,v.z),az)};}
-function flySide(o){o.side=!o.side;if(!o.side)return aimFly(o,V.mul(V.norm(o.p),-1),V.len(o.p));
-  const c=V.norm(o.p);let s=V.cross(c,[0,0,1]);if(V.len(s)<.3)s=V.cross(c,[1,0,0]);aimFly(o,V.norm(s),Math.max(30,o.spread*1.7));}
+function flySide(o){o.side=!o.side;if(!o.side)return aimFly(o,V.mul(V.norm(o.p),-1),figDist(o));
+  const c=V.norm(o.p);let s=V.cross(c,[0,0,1]);if(V.len(s)<.3)s=V.cross(c,[1,0,0]);aimFly(o,V.norm(s),Math.max(30,o.spread*(o.bold?camera.aspect<1?4.2:3.2:1.7)));}
 const figRange=o=>{const d=[...o.ids].map(i=>FIG.stars[i][4]).sort((a,b)=>a-b),r=x=>x<1000?nf(Math.round(x/10)*10,0):nf(Math.round(x/100)*100,0);return"from about "+r(d[0])+" to "+r(d[d.length-1]);};
 // the ecliptic, the Sun's yearly path seen from Earth (J2000, like the rest of the app)
 const ZR=60,eclDir=l=>{l*=D2R;const ra=Math.atan2(Math.sin(l)*Math.cos(EPS),Math.cos(l))/D2R,de=Math.asin(Math.sin(l)*Math.sin(EPS))/D2R;return V.norm(galRD((ra+360)%360,de,1));};
@@ -2002,7 +2004,7 @@ function buildFigures(F){FIG=F;const S=F.stars,P=i=>[S[i][1],S[i][2],S[i][3]],by
   const parts={"Big Dipper":"UMa","Orion's Belt":"Ori","Summer Triangle":"Lyr, Cyg and Aql","Winter Hexagon":"CMa, CMi, Gem, Aur, Tau and Ori","Southern Cross":"Cru","Great Square of Pegasus":"Peg and And","Teapot":"Sgr","Sickle":"Leo","Northern Cross":"Cyg"};
   for(const k of Object.keys(F.ast)){const f=F.ast[k];const o=fig(k,f,{name:k,cls:"ast",group:"Star patterns",fromSun:1,cond:()=>showCon&&labMode!==0,
       kind:"Star pattern in "+parts[k].split(/, | and /).map(conName).join(", ").replace(/, ([^,]*)$/," and $1"),
-      how:"An asterism is a well-known pattern that is not one of the 88 official constellations. The lines join real stars at their measured distances.",unk:"Exact distances to its farthest stars."});
+      bold:k==="Big Dipper",how:"An asterism is a well-known pattern that is not one of the 88 official constellations. The lines join real stars at their measured distances."+(k==="Big Dipper"?" The seven stars are drawn larger and brighter than they look, so the shape is easy to see.":""),unk:"Exact distances to its farthest stars."});
     o.rows=[["Stars in the pattern",String(o.ids.size)],["Their distances",figRange(o)+" light-years"]];o.more=()=>starRows(o);}
   const C=F.clu;
   for(const[k,nm,aka,dly,age]of[["Pleiades","Pleiades (M45)",["Seven Sisters","M45","Subaru","Matariki","Krittika","Makali'i"],444,"about 100 million years"],["Hyades","Hyades",["Melotte 25","Collinder 50"],155,"about 650 million years"]]){
@@ -2025,7 +2027,20 @@ function buildFigures(F){FIG=F;const S=F.stars,P=i=>[S[i][1],S[i][2],S[i][3]],by
   L2.zodObj.more=()=>{const y=new Date(simMs).getUTCFullYear(),d=zodDates(y);return d.map((x,i)=>[conName(x[0]),fmtDay(x[1])+" to "+fmtDay(i+1<d.length?d[i+1][1]:d[0][1]+365.25*864e5)]).map(r=>r).concat([["",y+", from the planets' orbits. These dates shift slowly over the centuries, about a day every 72 years, because Earth's axis wobbles."],
     ["Traditional sign dates",signDates()],["","The traditional signs keep fixed dates set about 2,000 years ago. Star signs are a tradition, not science."]]);};
   L2.figHi=null;}
-function figHighlight(){if(L2.figHi){L2.root.remove(L2.figHi);L2.figHi.geometry.dispose();L2.figHi.material.dispose();L2.figHi=null;}
+// a bold figure (o.bold: the Big Dipper): its stars as bright discs and its lines as ribbons, both sized in screen pixels, since WebGL lines are always one pixel wide
+function boldFig(f){const S=FIG.stars,at=i=>{const v=t3([S[i][1],S[i][2],S[i][3]]);return[v.x,v.y,v.z];},A=[],B=[],C=[],ix=[],O={transparent:true,depthTest:false,depthWrite:false},G=new THREE.Group();
+  for(let i=0;i<f.seg.length;i+=2){const a=at(f.seg[i]),b=at(f.seg[i+1]),n=A.length/3;for(const c of[[0,-1],[0,1],[1,-1],[1,1]]){A.push(...a);B.push(...b);C.push(...c);}ix.push(n,n+1,n+2,n+2,n+1,n+3);}
+  const F32=(a,n)=>new THREE.Float32BufferAttribute(a,n),g=new THREE.BufferGeometry();g.setAttribute("position",F32(A,3));g.setAttribute("b",F32(B,3));g.setAttribute("c",F32(C,2));g.setIndex(ix);
+  const ln=new THREE.Mesh(g,new THREE.ShaderMaterial(Object.assign({uniforms:{uV:{value:new THREE.Vector2(1,1)}},side:THREE.DoubleSide,
+    vertexShader:"attribute vec3 b;attribute vec2 c;uniform vec2 uV;void main(){vec3 p=(modelViewMatrix*vec4(position,1.)).xyz,q=(modelViewMatrix*vec4(b,1.)).xyz;const float N=-.05;if(p.z>N&&q.z>N){gl_Position=vec4(2.,2.,2.,1.);return;}if(p.z>N)p=mix(p,q,(p.z-N)/(p.z-q.z));if(q.z>N)q=mix(q,p,(q.z-N)/(q.z-p.z));vec4 P=projectionMatrix*vec4(p,1.),Q=projectionMatrix*vec4(q,1.),R=c.x<.5?P:Q;vec2 d=(Q.xy/Q.w-P.xy/P.w)*uV;float l=length(d);d=l>1e-6?d/l:vec2(1.,0.);R.xy+=vec2(-d.y,d.x)*c.y*2.6/uV*R.w;gl_Position=R;}",
+    fragmentShader:"void main(){gl_FragColor=vec4(.72,.82,1.,.62);}"},O)));ln.onBeforeRender=()=>ln.material.uniforms.uV.value.set(innerWidth,innerHeight);
+  const ids=[...new Set(f.seg)],h=new THREE.BufferGeometry();h.setAttribute("position",F32(ids.flatMap(at),3));h.setAttribute("s",F32(ids.map(i=>Math.max(24,46-6*S[i][5])),1));   // brighter stars are larger
+  const st=new THREE.Points(h,new THREE.ShaderMaterial(Object.assign({uniforms:{uPR:{value:renderer.getPixelRatio()}},blending:THREE.AdditiveBlending,
+    vertexShader:"attribute float s;uniform float uPR;void main(){gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_PointSize=s*uPR;}",
+    fragmentShader:"void main(){float r=length(gl_PointCoord-.5)*2.;if(r>1.)discard;float k=1.-smoothstep(.2,.32,r),h=pow(1.-r,2.6)*.75;gl_FragColor=vec4(mix(vec3(.6,.76,1.),vec3(1.),k),min(1.,k+h));}"},O)));
+  ln.renderOrder=2;st.renderOrder=3;for(const m of[ln,st]){m.frustumCulled=false;G.add(m);}L2.root.add(G);return G;}
+function figHighlight(){if(L2.figHi){L2.root.remove(L2.figHi);L2.figHi.traverse(m=>{if(m.geometry){m.geometry.dispose();m.material.dispose();}});L2.figHi=null;}
+  if(figSel&&figSel.bold){L2.figHi=boldFig(figSel.f);return;}
   if(figSel&&figSel.f&&figSel.f.seg.length){const S=FIG.stars;L2.figHi=segLines(L2,figSel.f.seg.map(i=>[S[i][1],S[i][2],S[i][3]]),0xc8d8f2,.5);}}
 function figTick(){if(!FIG)return;const zodOn=showZod||showCon;L2.conAll.visible=showCon;L2.conZod.visible=zodOn;
   for(const m of [L2.conAll.material,L2.conZod.material]){if(m.userData.op==null)m.userData.op=m.opacity;m.opacity=figSel&&figSel.f?m.userData.op*.25:m.userData.op;}   // the chosen figure stands out
@@ -2259,7 +2274,7 @@ function setArt(on){showArt=!!on;if(!showArt)artOne=null;$("#tArt").setAttribute
   return artNeed().then(()=>{if(showArt&&ART&&level===2){const rc=camera.position.distanceTo(L2.root.position);if(rc>.6&&!fly)toast("The figures fit the stars only from the Sun. Pick a constellation, or zoom in to the Sun.");}if(level===2)renderCard();});}
 function artShow(k){k=artKey(k);if(artOn(k)){if(showArt)setArt(false);else{artOne=null;artNeed();}}else{artOne=k;artNeed().then(()=>{if(level===2)renderCard();});}}
 /* ---------- level engine ---------- */
-function deepSelect(o,jump,quiet){hush();if(!quiet){userMove();if(SHEET.matches&&o!==sel)moreOpen=false;}sel=o;if(level===2&&o===L2.zodObj)L2.zodAim();if(!quiet){cardOpen=true;padOpen(false);}const L=deep[level],target=o===L.home?startOf(L):o.fromSun?V.len(o.p):Math.max(o.view||L.view,o.near||L.min*.2);if(o.model)attachDeep(o);if(o.photo)attachPhoto(o);
+function deepSelect(o,jump,quiet){hush();if(!quiet){userMove();if(SHEET.matches&&o!==sel)moreOpen=false;}sel=o;if(level===2&&o===L2.zodObj)L2.zodAim();if(!quiet){cardOpen=true;padOpen(false);}const L=deep[level],target=o===L.home?startOf(L):o.fromSun?figDist(o):Math.max(o.view||L.view,o.near||L.min*.2);if(o.model)attachDeep(o);if(o.photo)attachPhoto(o);
   figSel=o.ids?o:null;o.side=false;if(FIG&&level===2)figHighlight();
   if(jump){focus=o.dpos.slice();dist=target;fly=null;panOff=[0,0,0];}else fly={from:focus.slice(),fromDist:dist,to:o,toDist:target,t:0,dur:RM.matches?.6:2};
   if(o.fromHome||o.fromSun){const d=t3(V.mul(o.p,-1)).normalize(),k=o.fromSun?0:1,te=Math.asin(d.y)+.12*k;let ta=Math.atan2(d.x,d.z)+.1*k;ta=az+((ta-az+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;
