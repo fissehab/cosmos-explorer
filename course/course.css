@@ -79,7 +79,7 @@ main{max-width:calc(66ch + var(--gut) + var(--gutR));margin:0 auto;padding:24px 
 .co.predict{--c:var(--radar)} .co.key{--c:var(--sun)} .co.try{--c:var(--photo)} .co.myth{--c:var(--myth)} .co.maths{--c:var(--data)} .co.check{--c:var(--illus)}
 .co.key p:not(.co-k){font-size:var(--fs);color:var(--ink)}
 .co.myth dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px} .co.myth dt{font:500 12px/1.9 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--dim)} .co.myth dd{margin:0}
-.co.try ol{margin-bottom:.8em}
+.co.try ol{margin-bottom:.8em} .co.try details{margin-bottom:.8em}
 .btn-3d{background:var(--photo);color:#06140d;border:0;font-weight:600}
 .btn-3d::after{content:"→"}
 .btn-3d:hover{filter:brightness(1.08)}

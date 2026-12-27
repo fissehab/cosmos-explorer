@@ -116,7 +116,7 @@ if(mainEl&&here&&here!=="scripture"){   // also where the browser has no voice o
   /* voice.js (one folder up) chooses the voice and tidies the text; the explorer uses the same file */
   const voiceP=new Promise((ok,no)=>{const s=document.createElement("script");s.src="../voice.js";s.onload=()=>ok(window.CosmosVoice);s.onerror=no;document.head.append(s);});let CV=null;voiceP.then(v=>{CV=v;},()=>{});
   /* what to read, in page order */
-  const SKIP="#progress,.vh,.fnote,.nc-more,.sources,.pn,.done-btn,.dg-text,svg,table,.tbl,dl.where,.worked .num-only,.listen-row,#reader,nav,.co.maths details:not([open]),.co.check details>:not(summary),.kicker";
+  const SKIP="#progress,.vh,.fnote,.nc-more,.sources,.pn,.done-btn,.dg-text,svg,table,.tbl,dl.where,.worked .num-only,.listen-row,#reader,nav,.co.maths details:not([open]),.co.check details>:not(summary),.co.try details>:not(summary),.kicker";
   const clean=e=>{const c=e.cloneNode(true);c.querySelectorAll(".tag,.open3d,.vh,sup.ref,sup.v,sup.fn,.co-k,svg").forEach(x=>x.remove());c.querySelectorAll((e.closest(".know-row")?"strong,":"")+".q,.opt,.c-opt").forEach(x=>x.append(". "));c.querySelectorAll("p").forEach(x=>x.append(" "));
     /* powers as words ("r squared", "10 to the power minus 11"), and an integral's limits, so the maths is said as written, not "1025" */
     c.querySelectorAll("sub+sup").forEach(x=>{const b=x.previousElementSibling,t=b.previousSibling;if(t&&t.nodeType===3&&/∫\s*$/.test(t.data)){t.data=t.data.replace(/∫\s*$/,"");b.textContent=" the integral from "+b.textContent+" to "+x.textContent.replace("∞","infinity")+" of ";x.remove();}});
