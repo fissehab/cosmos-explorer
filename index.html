@@ -522,7 +522,7 @@ const $=s=>document.querySelector(s);
 const RM=matchMedia("(prefers-reduced-motion: reduce)");
 let driving=false;                       // true while the play engine itself moves the camera
 const say=t=>{if(driving)return;const e=$("#sr");if(e)e.textContent=t;};
-let sayAu=null,sayG=0;const hush=()=>{sayG++;if(sayAu)sayAu.pause();if(window.speechSynthesis)speechSynthesis.cancel();};
+let sayAu=null,sayG=0,sayOk=false,sayOf=null;const hush=()=>{sayG++;if(sayAu)sayAu.pause();if(window.speechSynthesis)speechSynthesis.cancel();if(sayOf){sayOf=null;sayMark();}};
 
 /* ---------- small vector helpers (ecliptic x,y in plane, z north; doubles) ---------- */
 const V={add:(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],sub:(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],mul:(a,k)=>[a[0]*k,a[1]*k,a[2]*k],
@@ -1041,8 +1041,9 @@ function chromeLook(now){if(now-chromeT<100)return;chromeT=now;chrome=[];const H
 function viewShift(dt){const to=picWant||thumbWant?0:offTo;offY=RM.matches||picWant||thumbWant||Math.abs(to-offY)<.5?to:offY+(to-offY)*(1-Math.exp(-dt*10));
   if(offY)camera.setViewOffset(innerWidth,innerHeight,0,offY,innerWidth,innerHeight);else if(camera.view&&camera.view.enabled)camera.clearViewOffset();}
 const keyPrio=()=>level===1?3:level===3?4:3;
+/* with the zodiac band on, the names of its constellations come before the stars' names (lp), so they can be read along the Sun's path */
 function placeLabels(){const W=innerWidth,H=innerHeight,placed=chrome.slice(),v=new THREE.Vector3(),pxPerAU=H/(2*Math.tan(camera.fov*D2R/2));
-  const lp=L=>beam&&L.obj===beam&&beam.near?9:L.obj===sel?-9:L.prio,list=labels.slice().sort((a,b)=>lp(a)-lp(b));   // the light's label gives way to the Sun's while they overlap
+  const lp=L=>beam&&L.obj===beam&&beam.near?9:L.obj===sel?-9:showZod&&level===2&&L.obj.zk?.5:L.prio,list=labels.slice().sort((a,b)=>lp(a)-lp(b));   // the light's label gives way to the Sun's while they overlap
   for(const L of list){const o=L.obj,e=L.e;L.on=false;if(o.cond&&o!==sel&&!o.cond()){e.hidden=true;continue;}if(o.pre||o!==sel&&(labMode===2||(labMode===0&&L.prio>keyPrio()&&!(level===1&&(o.kind==="moon"||o.kind==="craft"))))){e.hidden=true;continue;}
     if(o===L2.home&&level===2&&showZod&&dist<.08){e.hidden=true;continue;}   // from the Sun, the gold "Sun today" name stands in this very spot
     v.copy(t3(V.sub(o.dpos,focus)));const cz=v.clone().applyMatrix4(camera.matrixWorldInverse).z;if(cz>=0){e.hidden=true;continue;}
@@ -1129,8 +1130,7 @@ function cardSet(h){const c=$("#card"),a=document.activeElement,k=c.contains(a)&
 function closeCard(){const c=$("#card"),had=c.contains(document.activeElement)||document.activeElement===document.body;cardOpen=false;c.hidden=true;hush();
   if(had){const e=sel&&sel.label&&sel.label.e;(e&&!e.hidden&&e.tagName==="BUTTON"?e:$("#bSearch")).focus({preventScroll:true});}}
 function wireToggle(){const t=$("#cardToggle"),c=$("#card");c.hidden=!cardOpen;if(cardOpen)hideToast();t.textContent="✕";t.setAttribute("aria-label","Close");t.onclick=closeCard;
-  if(window.speechSynthesis){const sb=document.createElement("button");sb.id="cardSay";sb.innerHTML=SPK_SVG;sb.setAttribute("aria-label","Read this card aloud");sb.title="Read this card aloud";sb.setAttribute("aria-pressed","false");t.after(sb);
-    sb.onclick=()=>{if(speechSynthesis.speaking||sayAu&&!sayAu.paused&&!sayAu.ended){hush();sb.setAttribute("aria-pressed","false");return;}sb.setAttribute("aria-pressed","true");speakNow(cardText(),()=>sb.setAttribute("aria-pressed","false"));};}
+  const sb=document.createElement("button");sb.id="cardSay";sb.innerHTML=SPK_SVG;sb.setAttribute("aria-label","Read this card aloud");sb.title="Read this card aloud";t.after(sb);sayMark();sb.onclick=sayCard;
   const mo=c.querySelector("details.more");if(mo)mo.ontoggle=()=>{moreOpen=mo.open;};}
 function renderCmp(){const o=$("#cmpOut"),top=$("#cmpTop");if(!o)return;if(!cmp||!sel.r){o.innerHTML=top.innerHTML="";return;}const a=sel,b=cmp,mx=Math.max(a.r,b.r),px=r=>Math.max(2,Math.round(r/mx*110));
   const row=(l,f)=>"<tr><td>"+l+"</td><td>"+f(a)+"</td><td>"+f(b)+"</td></tr>",dash="–";
@@ -1995,7 +1995,7 @@ function buildFigures(F){FIG=F;const S=F.stars,P=i=>[S[i][1],S[i][2],S[i][3]],by
   const WIKI_C=new Set("And Aqr Aql Ara Ari Cnc Cas Cep Cet Crv Crt Cyg Dra Gem Her Hya Leo Lep Lib Lup Ori Peg Per Psc Sgr Tau Vir".split(" "));
   const starRows=o=>[...o.ids].filter(i=>S[i][0]).sort((a,b)=>S[a][4]-S[b][4]).map(i=>[RENAME[S[i][0]]||S[i][0],nf(S[i][4],S[i][4]<100?1:0)+" light-years"]);
   for(const k of Object.keys(F.con)){const f=F.con[k];
-    const o=fig(k,f,{name:f.n,cls:"con",group:"Constellations",fromSun:1,cond:()=>showCon||showZod&&zk(k),
+    const o=fig(k,f,{name:f.n,cls:"con",zk:zk(k),group:"Constellations",fromSun:1,cond:()=>showCon||showZod&&zk(k),
       kindF:()=>{const m=MYTH&&MYTH.c[k];return(f.z?"Constellation of the zodiac":k==="Argo"?"Constellation of Ptolemy, now split in three":"Constellation")+(m&&m.english?": "+m.english.replace(/^The /,"the "):"");},
       how:"A constellation is a pattern seen from Earth. The lines (Stellarium's western sky culture) join real stars, placed at their measured distances from the HYG catalogue."+(k==="Argo"?" Lacaille split Argo into Carina, Puppis and Vela in the 1750s; it is drawn here whole, as Ptolemy knew it.":"")+(k==="Cru"?" Crux was part of Centaurus for Ptolemy and became its own constellation around 1600.":""),
       unk:"Exact distances to its farthest stars: beyond about 1,500 light-years they are uncertain by tens of percent."});
@@ -2306,19 +2306,44 @@ const save=()=>{try{localStorage.setItem("cosmos.v1",JSON.stringify(store));}cat
 const DFd=new Intl.DateTimeFormat("en-GB",{timeZone:"UTC",day:"numeric",month:"short",year:"numeric"}),DFt=new Intl.DateTimeFormat("en-GB",{timeZone:"UTC",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}),DF={format:d=>DFd.format(d)+", "+DFt.format(d)};   // joined here: some browsers write "at" between them
 const SPK_SVG='<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="vertical-align:-2px"><path d="M2 6h3l4-3v10l-4-3H2z" fill="currentColor"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.5 3.5a6 6 0 0 1 0 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
 /* read-aloud: voice.js picks the voice and tidies the text (the course and Natural Contemplation use it too) */
-/* Play's captions play from recordings made in advance (tools/voice_record.py, one per sentence, live numbers over a range of dates and ages: __cosmos.sayings);
-   cards, and anything not recorded, use the device's voice */
-function speakNow(t,end){const CV=window.CosmosVoice;if(!CV){fail("the reading voice");if(end)end();return;}hush();const g=sayG;
-  const synth=()=>{if(g!==sayG)return;const parts=window.speechSynthesis?CV.chunks(t):[];if(!parts.length){if(end)end();return;}
-    parts.forEach((p,i)=>{const u=CV.say(p);
-      if(end){if(i===parts.length-1)u.onend=end;u.onerror=e=>{if(e.error!=="interrupted"&&e.error!=="canceled"||i===parts.length-1)end();};}speechSynthesis.speak(u);});};
-  if(!CV.recorded)return synth();
-  CV.recorded().then(s=>{if(g!==sayG)return;const ps=CV.parts(t);if(!ps.length||!ps.every(p=>s.has(p.key)))return synth();   // every sentence recorded, or none used: never two voices in one caption
-    const as=ps.map(p=>{const a=new Audio();a.preload="auto";a.src=CV.clipKey(p.key);return a;});let k=0;
-    const next=()=>{if(g!==sayG)return;if(k>=as.length){if(end)end();return;}sayAu=as[k++];sayAu.onended=next;sayAu.onerror=()=>{if(g===sayG)synth();};sayAu.play().catch(()=>{if(g===sayG)synth();});};next();});}
+/* Play's captions and the cards play from recordings made in advance (tools/voice_record.py): a caption one clip per sentence (live numbers over a range of dates and ages:
+   __cosmos.sayings), a card one clip per passage (cardSays, no live numbers). A card asks for its recordings without the list (keys.json), which a browser may hold in an old copy; what is not recorded uses the device's voice.
+   iPhones let a page make sound only through a player that was started inside a press, so all of it goes through one player, sayAu, and sayOpen() starts it (with silence) in the press */
+const sayMark=()=>{const b=$("#cardSay");if(b)b.setAttribute("aria-pressed",String(!!sayOf&&sayOf===sel));};
+function sayOpen(){const CV=window.CosmosVoice;if(sayOk||!CV||!CV.QUIET)return;const a=sayAu||(sayAu=new Audio());a.preload="auto";a.onended=a.onerror=null;a.src=CV.QUIET;const p=a.play();if(p)p.then(()=>{sayOk=true;},()=>{});}
+function speakNow(t,end){const CV=window.CosmosVoice;if(!CV){fail("the reading voice");if(end)end();return;}hush();const g=sayG,list=Array.isArray(t),over=()=>{if(g===sayG&&end)end();};
+  const synth=k=>{if(g!==sayG)return;const parts=window.speechSynthesis?(list?t.slice(k).flatMap(x=>CV.chunks(x)):CV.chunks(t)):[];if(!parts.length){if(!window.speechSynthesis)fail("the reading voice");return over();}
+    parts.forEach((p,i)=>{const u=CV.say(p),last=i===parts.length-1;if(last)u.onend=over;u.onerror=e=>{if(e.error!=="interrupted"&&e.error!=="canceled"||last)over();};speechSynthesis.speak(u);});};
+  (list?Promise.resolve({failed:true}):CV.recorded()).then(s=>{if(g!==sayG)return;const ps=list?t.map(x=>({key:CV.key(x)})):CV.parts(t);if(!ps.length||!s.failed&&!ps.every(p=>s.has(p.key)))return synth(0);
+    const warm=[],ahead=k=>{for(let n=warm.length;n<=k&&n<ps.length;n++){const a=new Audio();a.preload="auto";a.src=CV.clipKey(ps[n].key);warm.push(a);}};   // fetched before their turn, so there is no gap
+    const a=sayAu||(sayAu=new Audio());let k=0;a.preload="auto";
+    const next=()=>{if(g!==sayG)return;if(k>=ps.length)return over();const n=k++;ahead(list?n+1:ps.length);a.onended=next;a.onerror=()=>{if(g===sayG){a.onended=a.onerror=null;synth(list?n:0);}};a.src=CV.clipKey(ps[n].key);
+      const p=a.play();if(p)p.then(()=>{sayOk=true;},e=>{if(g===sayG&&e&&e.name==="NotAllowedError")over();});};next();});}   // blocked until a press: stay silent, the words are on the screen
 const speak=t=>{if(store.say)speakNow(t);};
-function cardText(){const c=$("#card"),h=c.querySelector("h2"),k=c.querySelector(".kind"),pairs=dl=>dl?[...dl.querySelectorAll("dt")].map(d=>d.textContent+": "+d.nextElementSibling.textContent+".").join(" "):"";
-  const dls=[...c.querySelectorAll(":scope > dl")];return[h&&h.textContent+".",k&&k.textContent+".",pairs(dls[0]),dls[1]?"You here. "+pairs(dls[1]):""].filter(Boolean).join(" ");}
+/* a card's words for the ear: no citations or credits in brackets, Sumerian names as words, Greek letters by name, plain letters (the recorded voice drops words with marks it does not know) */
+const GRK="alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu nu xi omicron pi rho sigma sigma tau upsilon phi chi psi omega".split(" ");
+const CON2={Gru:"Grus",Car:"Carina",Vel:"Vela",Pup:"Puppis",CVn:"Canes Venatici",Com:"Coma Berenices",Phe:"Phoenix",Pav:"Pavo",Col:"Columba",Lyn:"Lynx",Ind:"Indus",Tuc:"Tucana",Hyi:"Hydrus"};
+const cardEar=t=>t.replace(/\s*\((?:[^()]*\bet al\.[^()]*|[A-Z][\p{L}.&' -]* \d{4}[a-z]?|(?:NASA|ESA|ESO|S\. Orlando)\b[^()]*)\)/gu,"").normalize("NFC").replace(/[\u0900-\u097f\u3400-\u9fff]+\s*/g,"").replace(/[\u0370-\u03ff\u1f00-\u1fff]{2,}\s*/g,"").replace(/\(\s*\)/g,"").replace(/[↗✕*]/g,"")
+  .replace(/[\p{Lu}\d]+(?:\.[\p{Lu}\d]+)+/gu,m=>/^[\d.]+$/.test(m)?m:m.toLowerCase().replace(/š/g,"sh").replace(/\./g,"-").replace(/^./,c=>c.toUpperCase()))
+  .replace(/([α-ω])[¹²]?\d?(?: ([A-Z][A-Za-z]{2})\b)?/g,(m,c,k)=>" "+GRK[c.charCodeAt(0)-945]+(k?(FIG&&FIG.con[k]||CON2[k]?" of "+(CON2[k]||FIG.con[k].n):" "+k):" ")).replace(/þ/g,"th").replace(/[ʾʿʻʼ]/g,"").replace(/ı/g,"i").replace(/ø/g,"o").replace(/š/g,"sh").replace(/Š/g,"Sh").normalize("NFD").replace(/[\u0300-\u036f]/g,"").normalize("NFC")
+  .replace(/(\d) m\b(?!\/)/g,"$1 metres").replace(/\s+([.,;:])/g,"$1").replace(/\s+/g," ").trim();
+/* what the speaker on a card reads, one string per recording: the name, the fixed facts, the explanation and the story. Never a number that changes with the clock */
+function cardSays(o){const L1=!!o.tex||B.includes(o),out=[],d=document.createElement("div"),txt=h=>{d.innerHTML=String(h).replace(/<br\s*\/?>|<\/(p|li|h3|div)>/g," ");return cardEar(d.textContent);},
+    dot=x=>/[.!?]["”’)]?$/.test(x)?x:x+".",add=(...a)=>{const x=a.filter(Boolean).map(h=>dot(txt(h))).join(" ");if(/[A-Za-z]/.test(x))out.push(x);},pair=r=>r[0]+": "+txt(r[1]);
+  if(L1)add(o.name,(o.sub||KIND[o.kind])+(o.parent?" of "+byId[o.parent].name:""),...rowsFor(o).filter(r=>/^(Width|One orbit)/.test(r[0])).map(pair));
+  else add(o.name.replace(" (you are here)",""),o.kind,...(o===L2.zodObj?[]:(o.rows||[]).slice(0,2).map(pair)));
+  if(!L1&&o.rel)add(o.rel);if(o.how)add("How we know",o.how);if(o.unk)add("Still unknown",o.unk);
+  const m=mythOf(o);if(m){let first="The name and the story. ";const put=h=>{add(first+h);first="";};
+    if(m.figure||m.story)put([m.figure&&(m.culture?m.culture+". ":"")+dot(m.figure),m.story].filter(Boolean).join(" "));
+    if(m.nameOrigin)put("The name. "+m.nameOrigin);for(const x of m.others||[])put(x.culture+". "+x.text);
+  }   // the small print (who approved a spelling, how sure a source is) stays on the screen
+  return out;}
+const beamSays=ph=>ph<3?["Riding a sunbeam. Follow a flash of light from the Sun to Earth at its real speed.","The gold line is the light's path. Nothing is faster than light, and it still needs about eight minutes to reach Earth."]
+  :["Riding a sunbeam. The same flash of light, going on past Earth to Neptune's orbit.","Earth's whole orbit is now a small ring near the Sun. Light needs about four hours to reach Neptune's orbit, and much longer to reach the nearest star."];
+/* every card, for the recorder and the tests: [where, name, passages] */
+const allCards=()=>[...B.map(b=>[1,b]),...[2,3,4,5,6].flatMap(n=>deep[n].objs.concat(deep[n].home&&!deep[n].objs.includes(deep[n].home)?[deep[n].home]:[]).filter(o=>o.tag).map(o=>[n,o]))].map(([n,o])=>[n,o.name,cardSays(o)]).concat([[1,"Riding a sunbeam",beamSays(1)],[1,"Riding a sunbeam",beamSays(3)]]);
+function sayCard(){const o=sel;if(sayOf===o&&o){hush();return;}hush();sayOpen();sayOf=o;sayMark();const ride=level===1&&beam?beamSays(beam.phase):null,done=()=>{if(sayOf===o){sayOf=null;sayMark();}};
+  const g=sayG;(ride||MYTH?Promise.resolve():loadMyths()).then(()=>{if(g!==sayG||sayOf!==o)return;speakNow(ride||cardSays(o),done);sayOf=window.CosmosVoice?o:null;sayMark();});}
 const val=x=>typeof x==="function"?x():x;
 const LYDEF="A light-year is how far light travels in one year: about 9.5 trillion km.";
 const plural=(n,w)=>n+" "+w+(n===1?"":"s");
@@ -2490,7 +2515,7 @@ async function goTo(ref,o,tok){o=o||{};const n=+ref[0];
   finally{driving=false;}
   if(COMPACT.matches&&!o.card){cardOpen=false;$("#card").hidden=true;}}
 function setDay(md){const y=new Date(simMs).getUTCFullYear();simMs=Date.UTC(y,md[0],md[1],12);paused=true;setRate();compute(simMs);buildOrbits();P.timeTouched=true;}
-function playStart(key){if(!P.on&&histOn&&HIST&&!moving&&(/^find:/.test(key)||Object.prototype.hasOwnProperty.call(ACT,key)))try{const q=viewEnd().toString();step1(q);step1(q,1);}catch(e){}
+function playStart(key){if(store.say)sayOpen();if(!P.on&&histOn&&HIST&&!moving&&(/^find:/.test(key)||Object.prototype.hasOwnProperty.call(ACT,key)))try{const q=viewEnd().toString();step1(q);step1(q,1);}catch(e){}
   if(P.on)playExit();dropLink();closePops();noteOpen(false);if(beam){stopBeam(true);sel=byId.earth;}
   const f=/^find:(\d)$/.exec(key);
   if(f){Object.assign(P,{on:true,kind:"find",key,seq:null,i:0,m:+f[1]%FIND.length,found:false,saved:null,ask:null});setBusy(false);$("#cap").hidden=false;document.body.classList.add("playing");showFind();return;}
@@ -2545,7 +2570,8 @@ $("#capBack").onclick=()=>{if(P.busy||P.i<1)return;show(P.i-1);};
 $("#capX").onclick=()=>playExit();
 $("#capShow").onclick=showMe;
 {const cs=$("#capSay");cs.setAttribute("aria-pressed",String(!!store.say));
-  cs.onclick=()=>{store.say=!store.say;save();cs.setAttribute("aria-pressed",String(store.say));if(store.say)speakNow($("#capT").innerText);else hush();};}
+  cs.onclick=()=>{store.say=!store.say;save();cs.setAttribute("aria-pressed",String(store.say));if(store.say){sayOpen();speakNow($("#capT").innerText);}else hush();};
+  $("#cap").addEventListener("click",()=>{if(store.say)sayOpen();},true);}   // a caption that comes by itself later then has a player that may sound
 /* the Play popover */
 function renderPlay(){const fd=store.found||[],w=$("#finds");w.innerHTML="";
   FIND.forEach((M,i)=>{const b=document.createElement("button"),f=fd.includes(M.k);b.className="pl";b.innerHTML='<span aria-hidden="true">'+(f?"✓":"○")+'</span> '+M.label+(f?'<span class="vh">, found</span>':'');b.onclick=()=>playStart("find:"+i);w.appendChild(b);});
@@ -2953,7 +2979,7 @@ window.__cosmos={get sun(){const v=SUNV.vid,a=SUNV.snd;return{k:SUNV.k,video:v?{
   cardRows:()=>[...document.querySelectorAll("#card dt")].map(d=>[d.textContent,d.nextElementSibling?d.nextElementSibling.textContent.replace(/\u00a0/g," "):""]),zoneGo,
   get nav(){return{panOff:panOff.slice(),az,el,dist,homeV:{...homeV},away:awayNow(),recentre,coast:Math.hypot(vAz,vEl),pad:!$("#pad").hidden,padMode,fly:!!fly,panOK:panOK()};},resetView,
   setArt,artShow,get showCmb(){return showCmb;},set showCmb(v){if(!!v!==showCmb)$("#tCmb").click();},get art(){return ART&&ART.figs?Object.fromEntries(Object.entries(ART.figs).map(([k,f])=>[k,{op:+f.op.toFixed(3),shown:f.mesh.visible,loaded:!!f.tex}])):null;},artData:()=>ART&&ART.data,figures:()=>FIG,myths:()=>MYTH,sunLon,loadMyths,setFig,flySide,sunCon,zodDates,get figSel(){return figSel&&figSel.name;},
-  sayings:()=>sayings(),copy:()=>[...BETH,...TOUR,...STORIES,G_SUN,...G_JUP,...G_SEA,...G_MARS].flatMap(s=>s.ask?[val(s.ask.q),s.ask.reveal()]:[val(s.cap)])
+  sayings:()=>sayings(),cards:()=>loadMyths().then(allCards),saying:()=>({of:sayOf&&sayOf.name,ok:sayOk,src:sayAu&&sayAu.src.split("/").pop(),playing:!!sayAu&&!sayAu.paused}),copy:()=>[...BETH,...TOUR,...STORIES,G_SUN,...G_JUP,...G_SEA,...G_MARS].flatMap(s=>s.ask?[val(s.ask.q),s.ask.reveal()]:[val(s.cap)])
     .concat(FIND.flatMap(M=>{const t=resolve(val(M.show));return t?[M.q,M.reveal(t)]:[M.q];}))
     .concat([0,1,4,10,20,25,40,66,500,2500].flatMap(a=>birthday(a).caps))};
 

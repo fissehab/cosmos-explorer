@@ -77,6 +77,11 @@ def collect():
             e = clips.setdefault(c["key"], {"text": c["text"], "pages": []})
             if "index.html" not in e["pages"]:
                 e["pages"].append("index.html")
+        # the cards: what the speaker on each one reads (__cosmos.cards), one recording per passage
+        for c in pg.evaluate("__cosmos.cards().then(A=>A.flatMap(c=>c[2]).map(t=>({key:CosmosVoice.key(t),text:CosmosVoice.ear(t)})))"):
+            e = clips.setdefault(c["key"], {"text": c["text"], "pages": []})
+            if "cards" not in e["pages"]:
+                e["pages"].append("cards")
         b.close()
     if errs:
         print("page errors:", *errs, sep="\n  ")
@@ -115,6 +120,20 @@ FIX = [
     (r"\b(physike)\b", "fˌisikˈi"),                                                                       # "theoria physike": fee-see-KEE
     (r"\b(theoria)\b", "θɛˌOɹˈiə"),                                                                       # theh-oh-REE-uh
 ]
+
+# Names of stars, moons and people that Kokoro guesses wrong (heard as phonemes, 2026-12-27, when the cards were recorded)
+NAMES = {
+    "Thebe": "θˈibi", "Telesto": "təlˈɛstO", "Helene": "həlˈini", "Iapetus": "IˈæpɪTəs", "Makemake": "mˌɑkAmˈɑkA",
+    "Haumea": "hWmˈAə", "Dimorphos": "dImˈɔɹfəs", "Didymos": "dˈɪdɪməs", "Itokawa": "ˌiTOkˈɑwə", "Hygiea": "hIʤˈiə",
+    "Chariklo": "kəɹˈɪklO", "Alphecca": "ælfˈɛkə", "Mizar": "mˈIzɑɹ", "Dubhe": "dˈʌbi", "Kochab": "kˈOkæb",
+    "Alphard": "ˈælfɑɹd", "Mirach": "mˈIɹæk", "Almach": "ˈælmæk", "Alcyone": "ælsˈIəni", "Merope": "mˈɛɹəpi",
+    "Taygeta": "tAˈɪʤɪtə", "Pleione": "plˈIəni", "Celaeno": "səlˈinO", "Asterope": "æstˈɛɹəpi", "Bootes": "bOˈOtiz",
+    "Ophiuchus": "ˌOfiˈukəs", "Ophiuchi": "ˌOfiˈukI", "Enif": "ˈɛnɪf", "Albireo": "ælbˈɪɹiO", "Algieba": "ælʤˈibə",
+    "Thuban": "θˈubæn", "Meissa": "mˈIsə", "Yed": "jˈɛd", "Dschubba": "ʤˈʌbə", "Tawhirimatea": "tˌɑfɪɹimɑtˈAə",
+    "Matariki": "mˌɑtɑɹˈiki", "Dinkinesh": "dˌɪŋkɪnˈɛʃ", "Kunitzsch": "kˈunɪʧ", "Hesiod": "hˈisiəd", "Aratus": "əɹˈATəs",
+    "Hyginus": "hɪʤˈInəs", "Ouranos": "ˈʊɹənɑs", "Subaru": "sˈubəɹu",
+}
+FIX += [(rf"\b({n})\b", ph) for n, ph in NAMES.items()]
 
 
 def fixed(t):
@@ -160,6 +179,10 @@ def record():
     only = os.environ.get("ONLY_PAGE")  # e.g. index.html: record one page's passages, beside another run
     if only:
         todo = [k for k in todo if only in clips[k]["pages"]]
+    shard = os.environ.get("SHARD")  # e.g. 0/4: one of four runs side by side (finish with "keys")
+    if shard:
+        i, n = map(int, shard.split("/"))
+        todo = todo[i::n]
     print(f"{len(todo)} of {len(clips)} passages to record")
     if not todo:
         return
@@ -195,7 +218,7 @@ def record():
 
 def keys():
     """audio/keys.json: the passages recorded, which the pages fetch once so they never ask for a file that is not there."""
-    have = sorted(os.path.basename(f)[:-4] for f in glob.glob(os.path.join(AUDIO, "*.mp3")))
+    have = sorted(os.path.basename(f)[:-4] for f in glob.glob(os.path.join(AUDIO, "*.mp3")) if not f.endswith(".part.mp3"))
     json.dump(have, open(os.path.join(AUDIO, "keys.json"), "w"), separators=(",", ":"))
 
 

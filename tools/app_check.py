@@ -8,7 +8,7 @@
 
 COSMOS_BASE sets the address (default http://localhost:8000). Needs Python Playwright.
 Parts run side by side, each in its own browser: sky (planet positions against JPL Horizons), levels, search, play,
-marks (bookmarks), links (shared links there and back, odd links), back (Back, reload, Continue), listen (the read-aloud player), sun (the Sun's video and sound), zodiac (level 2's date), storage (damaged and blocked), failures (missing files,
+marks (bookmarks), links (shared links there and back, odd links), back (Back, reload, Continue), listen (the read-aloud player), voice (cards and Play in the recorded voice), sun (the Sun's video and sound), zodiac (level 2's date), storage (damaged and blocked), failures (missing files,
 no 3D), phone (sizes and overlaps). Any page error or request to another server is a failure.
 """
 import json, os, sys, time
@@ -432,6 +432,55 @@ def listen(t):
         g.close()
 
 
+def voice(t):
+    """The explorer's own voice: a card's speaker and Play's captions come from the recordings, also under the iPhone's rule and in a browser with no voice."""
+    tap = "(()=>{const A=Audio,P=HTMLMediaElement.prototype.play;let tap=false;window.__au=[];window.__s=[];window.Audio=function(...a){const x=new A(...a);__au.push(x);return x;};addEventListener('click',()=>{tap=true;setTimeout(()=>tap=false,0)},true);HTMLMediaElement.prototype.play=function(){if(tap)this.__ok=1;return this.__ok?P.call(this):Promise.reject(new DOMException('blocked','NotAllowedError'));};})();"
+    fake = "speechSynthesis.speak=u=>{__s.push(u.text)};speechSynthesis.cancel=()=>{};"
+    mute = "Object.defineProperty(window,'speechSynthesis',{value:undefined});window.SpeechSynthesisUtterance=undefined;"
+    on = "(()=>{const s=__cosmos.saying();return s.playing&&/^[a-z0-9]+\\.mp3$/.test(s.src||'')&&!__s.length?s.src:''})()"
+    skip = "__au.find(x=>!x.paused).playbackRate=8"   # played fast: the local server cannot seek
+
+    def heard(g, not_=""):
+        try:
+            g.wait_for_function(f"{on}&&{on}!=={not_!r}", timeout=9000)
+            return g.evaluate(on)
+        except Exception:
+            return ""
+
+    for name, init, slow in (("the iPhone's rule", tap + fake, False), ("the iPhone's rule on a slow connection", tap + fake, True), ("no voice in the browser (Facebook on Android)", tap + mute, False)):
+        c = t.ctx(390, 844, phone=True, init=init)
+        if slow:
+            c.route("**/audio/keys.json", lambda r: (time.sleep(2), r.continue_()))
+        g = t.open(c, "#l=2&o=Orion", 500)
+        g.click("#cardSay")
+        a = heard(g)
+        t.ck("a card's speaker plays the recording: " + name, a and g.get_attribute("#cardSay", "aria-pressed") == "true", g.evaluate("[__cosmos.saying(),__s.length]"))
+        if a:
+            g.evaluate(skip)
+        t.ck("it goes on to the next passage by itself: " + name, a and heard(g, a), g.evaluate("__cosmos.saying()"))
+        g.click("#cardSay")
+        t.ck("a second press stops it: " + name, not g.evaluate("__cosmos.saying().playing") and g.get_attribute("#cardSay", "aria-pressed") == "false")
+        g.evaluate("__cosmos.play('tour')")
+        g.wait_for_timeout(800)
+        g.click("#capSay")
+        a = heard(g)
+        t.ck("Play's captions are heard in the recorded voice: " + name, bool(a), g.evaluate("[__cosmos.saying(),__s.length]"))
+        g.evaluate("__cosmos.tour(2)")   # no press: a caption that comes by itself
+        t.ck("a caption that comes without a press is heard too: " + name, bool(heard(g, a or "x")), g.evaluate("[__cosmos.saying(),__s.length]"))
+        g.close()
+    c = t.ctx(init=tap + fake)   # a browser that still holds an old list of recordings
+    c.route("**/audio/keys.json", lambda r: r.fulfill(json=["old"]))
+    g = t.open(c, "#l=2&o=Orion", 500)
+    g.click("#cardSay")
+    t.ck("a card plays its recording with an old list of recordings", bool(heard(g)), g.evaluate("[__cosmos.saying(),__s.length]"))
+    g.close()
+    g = t.open(t.ctx(), "", 500)
+    miss = "async d=>{if(d)__cosmos.time=d;const s=await CosmosVoice.recorded(),A=await __cosmos.cards();return[A.length,A.filter(c=>!c[2].every(x=>s.has(CosmosVoice.key(x)))).map(c=>c[1]).slice(0,8)]}"
+    for when, d in (("today", 0), ("on another date", 1900000000000)):
+        n, m = g.evaluate(miss, d)
+        t.ck(f"every card is recorded in full, {when}", n > 800 and not m, (n, m))
+
+
 def sun(t):
     """The Sun close up: SDO's video on Earth's side when the Sun is picked, the card's sound button, both stopped away from level 1."""
     c = t.ctx()
@@ -530,7 +579,7 @@ def phone(t):
         c.close()
 
 
-PARTS = {f.__name__: f for f in (sky, levels, search, welcome, play, bethlehem, photos, stars, marks, links, back, listen, sun, zodiac, storage, failures, phone)}
+PARTS = {f.__name__: f for f in (sky, levels, search, welcome, play, bethlehem, photos, stars, marks, links, back, listen, voice, sun, zodiac, storage, failures, phone)}
 
 
 def run(job):
