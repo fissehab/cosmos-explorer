@@ -130,6 +130,7 @@ canvas#gl{cursor:grab} canvas#gl:active{cursor:grabbing}
 #phDlg{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;box-sizing:border-box;background:#05060b;overflow:hidden} #phDlg[open]{display:flex;flex-direction:column}
 #phTop{display:flex;align-items:center;justify-content:space-between;padding:calc(var(--st) + 8px) var(--sr) 6px var(--sl);color:var(--dim);font:13px var(--mono)} #phDlg button{min-height:40px;min-width:40px}
 #phS{position:relative;flex:1 1 0;min-height:0;overflow:hidden;touch-action:none;cursor:default} #phW{position:absolute;left:50%;top:50%;transform-origin:50% 50%} #phW img,#phW video{display:block;width:100%;height:100%;-webkit-user-drag:none;user-select:none} #phW.ease{transition:transform .5s ease} #phDlg [hidden]{display:none!important}
+#phG2{display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none} #phG2 path{fill:none;stroke:var(--sun);stroke-width:1.6;stroke-opacity:.85;stroke-linecap:round;vector-effect:non-scaling-stroke}
 #phR{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border:2px solid var(--sun);border-radius:50%;box-sizing:border-box;pointer-events:none;box-shadow:0 0 0 1px rgba(0,0,0,.6)} #phR b{position:absolute;left:50%;top:calc(100% + 3px);transform:translateX(-50%);color:var(--sun);font:600 14px var(--display);text-shadow:0 1px 3px #000,0 0 6px #000}
 #phPlay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(5,6,11,.82);border:1px solid var(--sun);color:var(--ink);border-radius:999px;padding:10px 20px;font:600 16px var(--display)} #phErr{position:absolute;inset:0;margin:auto;height:3em;text-align:center}
 #phB{flex:0 0 auto;max-height:46dvh;overflow:auto;padding:10px var(--sr) calc(var(--sb) + 12px) var(--sl);max-width:760px;width:100%;box-sizing:border-box;margin:0 auto} #phB h2{margin:0 0 4px;font:600 20px var(--display)} #phL{font-size:16px;line-height:1.45;margin:0 0 4px;color:var(--ink)} #phT{margin:0 0 6px;font-size:14px} #phK{margin:4px 0 0;font-size:12px;color:var(--dim)} #phK .tag{margin:0 6px 2px 0} #phNav{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px} #phNav button[aria-disabled=true]{opacity:.35}
@@ -384,7 +385,7 @@ body.playing #toast{display:none} body.bare #time,body.bare #ruler,body.bare #ch
 </dialog>
 <dialog id="phDlg" aria-labelledby="phN">
   <div id="phTop"><span id="phC"></span><button id="phX" aria-label="Close">✕</button></div>
-  <div id="phS"><div id="phW"><img id="phI" alt=""><video id="phV" muted playsinline preload="none" hidden></video><span id="phR" aria-hidden="true" hidden><b></b></span></div><button id="phPlay" hidden></button><p id="phErr" hidden></p></div>
+  <div id="phS"><div id="phW"><img id="phI" alt=""><video id="phV" muted playsinline preload="none" hidden></video><svg id="phG2" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"></svg><span id="phR" aria-hidden="true" hidden><b></b></span></div><button id="phPlay" hidden></button><p id="phErr" hidden></p></div>
   <div id="phB"><h2 id="phN" tabindex="-1"></h2><p id="phL"></p><p id="phT" class="dim"></p>
     <div id="phNav"><button id="phP" aria-label="Previous picture">‹ Back</button><button id="phX2">Next ›</button><button id="phZ" hidden></button><button id="phG" hidden></button></div><p id="phK"></p></div>
 </dialog>
@@ -621,11 +622,11 @@ const B=[
 {id:"uranus",name:"Uranus",kind:"planet",r:25362,g:8.87,rotH:-17.24,year:"84.0 years",tilt:97.77,moons:29,obl:.977,pole:[257.31,-15.18],tex:"uranus",thinRings:[1.64,2.0],tag:[PH,"One flyby, 1986, processed"],
  el:[19.18916464,.04725744,.77263783,313.23810451,170.9542763,74.01692503,-.00196176,-4.397e-5,-.00242939,428.48202785,.40805281,.04240589],
  how:"Only Voyager 2 has visited, for a few hours in January 1986. It spins on its side.",unk:"Why it is tipped over, and why it gives off so much less internal heat than the other giant planets."},
-{id:"miranda",name:"Miranda",kind:"moon",parent:"uranus",r:235.8,g:0.077,a:129846,P:-1.413479,lock:1,tex:"moon_miranda",tag:[PH,"About 40% imaged by Voyager 2 (1986); the rest is unseen and left black"],how:"Voyager 2 flew past on 24 January 1986, when only the southern half was sunlit. Its patchwork surface has huge oval belts of ridges, called coronae, and Verona Rupes, one of the tallest cliffs known.",unk:"What its unseen northern half looks like, and how its patchwork surface formed."},
-{id:"ariel",name:"Ariel",kind:"moon",parent:"uranus",r:578.9,g:0.249,a:190929,P:-2.520379,lock:1,tex:"moon_ariel",tag:[PH,"About 34% imaged by Voyager 2 (1986); the rest is unseen and left black"],how:"Voyager 2 photographed only its southern half, in January 1986. It looks the youngest of Uranus's large moons, crossed by long valleys with smooth floors.",unk:"Whether a thin ocean still hides inside it, and what its unseen northern half looks like."},
-{id:"umbriel",name:"Umbriel",kind:"moon",parent:"uranus",r:584.7,g:0.249,a:265986,P:-4.144177,lock:1,tex:"moon_umbriel",tag:[PH,"About 37% imaged by Voyager 2 (1986); the rest is unseen and left black"],how:"Voyager 2 photographed only its southern half, in January 1986. The darkest of Uranus's large moons. A bright ring about 130 km wide, Wunda, sits near its equator.",unk:"What the bright ring Wunda is made of, and what the unseen northern half looks like."},
-{id:"titania",name:"Titania",kind:"moon",parent:"uranus",r:788.9,g:0.365,a:436298,P:-8.705869,lock:1,tex:"moon_titania",tag:[PH,"About 32% imaged by Voyager 2 (1986); the rest is unseen and left black"],how:"Voyager 2 photographed only its southern half, in January 1986. The largest moon of Uranus, cut by canyons up to about 1,500 km long.",unk:"Whether an ocean lies between its rocky core and its icy crust."},
-{id:"oberon",name:"Oberon",kind:"moon",parent:"uranus",r:761.4,g:0.354,a:583511,P:-13.463237,lock:1,tex:"moon_oberon",tag:[PH,"About 34% imaged by Voyager 2 (1986); the rest is unseen and left black"],how:"Voyager 2 photographed its southern half in January 1986, but only blurrily. The sharpest pictures show about 6 km per pixel. Dark-floored craters and a mountain about 11 km high stand out.",unk:"What the dark material on its crater floors is, and what the unseen northern half looks like."},
+{id:"miranda",name:"Miranda",kind:"moon",parent:"uranus",r:235.8,g:0.077,a:129846,P:-1.413479,lock:1,tex:"moon_miranda",tag:[PH,"About 40% imaged by Voyager 2 (1986); the rest was never seen and is plain grey"],how:"Voyager 2 flew past on 24 January 1986, when only the southern half was sunlit. Its patchwork surface has huge oval belts of ridges, called coronae, and Verona Rupes, one of the tallest cliffs known.",unk:"What its unseen northern half looks like, and how its patchwork surface formed."},
+{id:"ariel",name:"Ariel",kind:"moon",parent:"uranus",r:578.9,g:0.249,a:190929,P:-2.520379,lock:1,tex:"moon_ariel",tag:[PH,"About 34% imaged by Voyager 2 (1986); the rest was never seen and is plain grey"],how:"Voyager 2 photographed only its southern half, in January 1986. It looks the youngest of Uranus's large moons, crossed by long valleys with smooth floors.",unk:"Whether a thin ocean still hides inside it, and what its unseen northern half looks like."},
+{id:"umbriel",name:"Umbriel",kind:"moon",parent:"uranus",r:584.7,g:0.249,a:265986,P:-4.144177,lock:1,tex:"moon_umbriel",tag:[PH,"About 37% imaged by Voyager 2 (1986); the rest was never seen and is plain grey"],how:"Voyager 2 photographed only its southern half, in January 1986. The darkest of Uranus's large moons. A bright ring about 130 km wide, Wunda, sits near its equator.",unk:"What the bright ring Wunda is made of, and what the unseen northern half looks like."},
+{id:"titania",name:"Titania",kind:"moon",parent:"uranus",r:788.9,g:0.365,a:436298,P:-8.705869,lock:1,tex:"moon_titania",tag:[PH,"About 32% imaged by Voyager 2 (1986); the rest was never seen and is plain grey"],how:"Voyager 2 photographed only its southern half, in January 1986. The largest moon of Uranus, cut by canyons up to about 1,500 km long.",unk:"Whether an ocean lies between its rocky core and its icy crust."},
+{id:"oberon",name:"Oberon",kind:"moon",parent:"uranus",r:761.4,g:0.354,a:583511,P:-13.463237,lock:1,tex:"moon_oberon",tag:[PH,"About 34% imaged by Voyager 2 (1986); the rest was never seen and is plain grey"],how:"Voyager 2 photographed its southern half in January 1986, but only blurrily. The sharpest pictures show about 6 km per pixel. Dark-floored craters and a mountain about 11 km high stand out.",unk:"What the dark material on its crater floors is, and what the unseen northern half looks like."},
 {id:"neptune",name:"Neptune",kind:"planet",r:24622,g:11.15,rotH:16.11,year:"164.8 years",tilt:28.32,moons:16,obl:.983,pole:[299.36,43.46],tex:"neptune",tag:[PH,"One flyby, 1989, colour enhanced"],
  el:[30.06992276,.00859048,1.77004347,-55.12002969,44.96476227,131.78422574,2.6291e-4,5.105e-5,3.5372e-4,218.45945325,-.32241464,-.00508664],
  how:"Only Voyager 2 has visited, in August 1989. This map is bluer than the planet: reprocessed images show it nearly the same pale greenish-blue as Uranus.",unk:"What drives the fastest winds in the solar system, 2,000 km/h, so far from the Sun."},
@@ -660,8 +661,8 @@ const B=[
  orb:{a:1.1909189,e:.191073,i:5.866442,O:251.2897,w:211.609,M:62.34067,jd:2461200.5},approx:1,how:"Japan's Hayabusa2 mapped it, fired a projectile into it and returned samples in 2020. Shaped like a spinning top.",unk:"How its water-bearing minerals formed."},
 {id:"didymos",name:"Didymos",kind:"small",sub:"Near-Earth asteroid with a moon",r:.3805,g:.00026,rotH:2.2593,retro:1,year:"2.11 years",moons:1,pole:[78,-71],color:0x6e6a66,model:"didymos",tag:[PH,"3D shape from DART images"],
  orb:{a:1.6427096,e:.3831233,i:3.413877,O:72.98582,w:319.5807,M:260.8613,jd:2461200.5},approx:1,how:"NASA's DART craft photographed it in 2022 just before crashing into its moon, Dimorphos.",unk:"Its inside. ESA's Hera reached the pair in November 2026 and is now surveying both."},
-{id:"dimorphos",name:"Dimorphos",kind:"moon",parent:"didymos",r:.075,g:.00005,a:1.15,P:.47364,lock:1,color:0x6e6a66,model:"dimorphos",tag:[PH,"3D shape from DART images; the far side was never seen"],
- how:"DART hit it on 26 September 2022 and shortened its orbit from 11 h 55 min to 11 h 22 min: the first test of moving an asteroid.",unk:"Its far side, which DART never saw. It is filled in smoothly here."},
+{id:"dimorphos",name:"Dimorphos",kind:"moon",parent:"didymos",r:.075,g:.00005,a:1.15,P:.47364,lock:1,color:0x6e6a66,model:"dimorphos",tag:[PH,"3D shape from DART images of 2022; the side DART did not see is filled in smoothly"],
+ how:"DART hit it on 26 September 2022 and shortened its orbit from 11 h 55 min to 11 h 22 min: the first test of moving an asteroid. DART saw only one side. ESA's Hera reached it in November 2026 and found that the hit left a wide crater and flattened one side. The shape here is older than that: it comes from DART's images, before the hit.",unk:"What it is like inside, and its exact shape now. Hera is still measuring both."},
 {id:"psyche",name:"Psyche",kind:"small",sub:"Metal-rich asteroid",r:111,g:.13,rotH:4.196,year:"5.00 years",pole:[36.3,6],color:0x8a857e,model:"psyche",tag:[RA,"3D shape from radar and telescopes, before any visit"],
  orb:{a:2.9257205,e:.1349325,i:3.098749,O:149.9754,w:230.0327,M:79.7694,jd:2461200.5},approx:1,how:"Shape from radar echoes and adaptive-optics images (Shepard et al. 2021), sharp to about 5 km.",unk:"Whether it is the bare metal core of a shattered small planet. NASA's Psyche craft arrives in 2029."},
 {id:"comet67p",name:"67P/Churyumov–Gerasimenko",kind:"small",sub:"Comet",r:1.65,g:.0002,rotH:12.06,year:"6.44 years",pole:[69.3,64.1],color:0x4a4744,model:"comet_67p",tag:[PH,"3D shape from Rosetta images"],
@@ -1718,6 +1719,9 @@ function buildGroup4(cat){const big=[["Andromeda (M31)",galRD(10.6847,41.2688,2.
   const bp=[],bc=[];for(const b of[[0,0,0],...big.map(x=>x[1])]){bp.push(...b);bc.push(1,.85,.55);}addPoints(L4,new Float32Array(bp),new Float32Array(bc),9,.9);
   L4.edge={c:bary,r:3.26,rings:ringSet(L4,bary,3.26,0x7db7e8,.3,true),rim:rimMake(L4,bary,3.26,[.49,.72,.91,.6]),
     lab:addObj(L4,{name:"Local Group edge",full:"Edge of the Local Group: inside, gravity beats cosmic expansion",zone:1,cls:"zone",prio:3,p:V.add(bary,[0,0,3.3]),showMin:1.5})};
+  for(const[k,ra,dec,mly,bas,size,view]of[["lmc",80.894,-69.756,.1617,discBasis(80.894,-69.756,149.23,25.86,1),.0452,.07],["smc",13.187,-72.829,.2036,faceBasis(galRD(13.187,-72.829,1)),.0306,.055]]){   // the two Clouds: the same Gaia maps as on level 3
+    const o=L4.objs.find(x=>x.k===k);if(!o)continue;const m=galaxyPlane(L4,k,o.p,bas,size);m.userData.lod=1;m.userData.o=o;o.disc=m;o.discW=size;o.view=view;o.near=size*.06;o.fromHome=1;o.aka=(o.aka||[]).concat(k==="lmc"?"Large Magellanic Cloud":"Small Magellanic Cloud");
+    o.tag=["data",k==="lmc"?"Gaia star map, laid on the galaxy's measured disc":"Gaia star map, true as seen from Earth"];o.how+=k==="lmc"?" The picture is Gaia's map of its stars, laid onto the disc at its measured tilt (25.9°).":" It is not a flat disc but stretched along our line of sight, so its Gaia map is shown facing us, as seen from here.";}
   visDiscs(L4);
   L4.home.rows.push(["Known galaxies in the Local Group",(L4.count+3)+" (catalogue of 21 Dec 2026)"]);}
 
@@ -1778,8 +1782,8 @@ function galaxyPlane(L,name,p,bas,size){const m=new THREE.Mesh(new THREE.PlaneGe
 galaxyPlane(L4,"m31",galRD(10.6847,41.2688,2.50),discBasis(10.6847,41.2688,38,77,1),.1193);
 galaxyPlane(L4,"m33",galRD(23.4621,30.6599,2.73),discBasis(23.4621,30.6599,22.5,55,1),.0604);
 galaxyPlane(L3,"lmc",galRD(80.894,-69.756,161.7),discBasis(80.894,-69.756,149.23,25.86,1),45.2);
-(function(){const p=galRD(13.187,-72.829,203.6),r=V.norm(p),l=V.norm(V.cross([0,0,1],r)),b=V.cross(r,l);   // the SMC is no disc: drawn as seen from here, facing the Sun
-  galaxyPlane(L3,"smc",p,[V.mul(l,-1),b,V.mul(r,-1)],30.6);})();
+function faceBasis(p){const r=V.norm(p),l=V.norm(V.cross([0,0,1],r)),b=V.cross(r,l);return[V.mul(l,-1),b,V.mul(r,-1)];}   // the SMC is no disc: drawn as seen from here, facing the Sun
+{const p=galRD(13.187,-72.829,203.6);galaxyPlane(L3,"smc",p,faceBasis(p),30.6);}
 const discTick=L=>{(L.discs||[]).forEach(m=>{if(!m.userData.lod)lazyMap(m.material,m.userData.tex);});discLod(L);};
 {const t2=L2.tick;L2.tick=()=>{t2();const r=camera.position.distanceTo(L2.root.position);skyFollow(sky2,.24*Math.max(0,Math.min(1,1-Math.log10(Math.max(1,r/300)))));};}
 L3.tick=()=>{loadHII();discTick(L3);photoTick(L3);if(L3.arms)L3.arms.visible=showArms;lazyMap(L3.mw.material,"milky_way_gaia");const face=Math.abs(camera.position.clone().normalize().y);L3.mw.material.opacity=.8*Math.pow(face,1.5);L3.pts.material.opacity=.55*(1-.55*face);};
@@ -2609,7 +2613,7 @@ function applyView(q,full){const miss=[],lq=q.get("l"),l=lq===null?1:/^[1-6]$/.t
   if(l===1){if(level!==1)goLevel(1,"jump");if(isFinite(t)&&t>=YR1&&t<=YR9){simMs=t;compute(simMs);buildOrbits();}else if(q.get("t"))miss.push("the date");
     const s=q.get("s");if(s==="e"&&!compressed||s==="t"&&compressed)setCompressed(s==="e");
     const r=q.get("run");if(r==="0"){paused=true;setRate();}else if(r!==null){const k=RATES.indexOf(+r);if(k>=0){rateIdx=k;paused=false;setRate();}}
-    const b=o&&byId[o];if(b&&KIND[b.kind])select(o);else{if(o)miss.push("the object “"+o.slice(0,40)+"”");if(full)select("sun");}
+    const b=o&&(byId[o]||B.find(x=>[x.id,x.name.toLowerCase()].includes(o.trim().toLowerCase())));if(b&&KIND[b.kind])select(b.id);else{if(o)miss.push("the object “"+o.slice(0,40)+"”");if(full)select("sun");}
     const c=q.get("cmp")&&byId[q.get("cmp")];if(c&&c.r&&sel.r&&c!==sel){cmp=c;moreOpen=true;renderCard();}else if(q.get("cmp"))miss.push("the comparison");
     if(q.get("alt")==="1")setVenusAlt(true);else if(full)setVenusAlt(false);if(cardOpen)renderCard();}
   else if(l>=2&&l<=6){goLevel(l,"jump");
@@ -2655,16 +2659,17 @@ function retPill(r){if(!r||!/^[a-z0-9-]{1,80}(\.f\d{1,2})?$/.test(r))return;cons
 
 /* ---------- photographs and short films (data/photos.json, built by tools/build_photos.py): a row on the card, Pictures, Search, and one full-screen viewer ---------- */
 const photoKey=()=>level===1?"1:"+(sel&&sel.id):level+":"+(sel&&sel.name),photosOf=k=>PHOTOS.filter(p=>p.on.includes(k));
+const phKind=p=>p.film?"Film":p.tag[0]==="illus"?"Artist's picture":"Photograph";
 const photoThumb=p=>'<span'+(p.film?' class="isFilm"':'')+'><img src="tex/photo/t/'+p.id+'.webp" alt="" width="240" height="240" loading="lazy"></span>'+esc(p.short||p.name);
-function photoRow(){const a=photosOf(photoKey());return a.length?'<h3>Photographs'+(a.some(p=>p.film)?" and films":"")+' ('+a.length+')</h3><div class="phRow">'+a.map(p=>'<button data-ph="'+p.id+'" aria-label="'+esc((p.film?"Film: ":"Photograph: ")+p.name)+'">'+photoThumb(p)+'</button>').join("")+'</div>':"";}
+function photoRow(){const a=photosOf(photoKey());return a.length?'<h3>'+(a.some(p=>p.tag[0]==="illus")?"Pictures":"Photographs")+(a.some(p=>p.film)?" and films":"")+' ('+a.length+')</h3><div class="phRow">'+a.map(p=>'<button data-ph="'+p.id+'" aria-label="'+esc(phKind(p)+": "+p.name)+'">'+photoThumb(p)+'</button>').join("")+'</div>':"";}
 $("#card").addEventListener("click",e=>{const b=e.target.closest("[data-ph]");if(b){const a=photosOf(photoKey());phOpen(a,a.find(p=>p.id===b.dataset.ph));}});
 const deepPic=p=>p.on[0][0]!=="1";
-function photoPics(out,into){const all=PHOTOS.filter(p=>!deepPic(p)&&!p.film).concat(PHOTOS.filter(p=>p.film),PHOTOS.filter(deepPic));   // the order they are swiped in
+function photoPics(out,into){const all=PHOTOS.filter(p=>!deepPic(p)&&!p.film).concat(PHOTOS.filter(p=>p.film),PHOTOS.filter(p=>deepPic(p)&&!p.film));   // the order they are swiped in
   const put=(g,a)=>a.forEach(p=>{const b=document.createElement("button");b.innerHTML=photoThumb(p);b.onclick=()=>phOpen(all,p,true);g.append(b);});
-  if(into)return put(into,PHOTOS.filter(deepPic));
+  if(into)return put(into,PHOTOS.filter(p=>deepPic(p)&&!p.film));
   for(const[t,a]of[["Home, planets and moons",PHOTOS.filter(p=>!deepPic(p)&&!p.film)],["Short films",PHOTOS.filter(p=>p.film)]])if(a.length){const h=document.createElement("h3"),g=document.createElement("div");h.textContent=t;g.className="pics";put(g,a);out.append(h,g);}}
-function photoHits(q){return PHOTOS.filter(p=>norm(p.name).includes(q)||p.words.split("|").some(w=>w.startsWith(q)||w.split(" ").some(x=>x.startsWith(q)))).slice(0,6).map(p=>{const b=document.createElement("button"),s=document.createElement("small");s.textContent=p.film?"Short film":"Photograph";b.append(p.name,s);b.onclick=()=>phOpen([p],p,true);return b;});}
-const photoCred=()=>PHOTOS.flatMap(p=>[{what:p.film?"Film":"Photograph",title:p.name,credit:p.credit,licence:p.lic,page:p.page,copied:"2026-12-26",note:p.film?"cut, cropped and without sound":"resized"}].concat(p.near?[{what:"Photograph",title:p.name+", the Earth",credit:p.near.credit,licence:p.lic,page:"https://images.nasa.gov/details/PIA17171",copied:"2026-12-26"}]:[]));
+function photoHits(q){return PHOTOS.filter(p=>norm(p.name).includes(q)||p.words.split("|").some(w=>w.startsWith(q)||w.split(" ").some(x=>x.startsWith(q)))).slice(0,6).map(p=>{const b=document.createElement("button"),s=document.createElement("small");s.textContent=p.film?"Short film":phKind(p);b.append(p.name,s);b.onclick=()=>phOpen([p],p,true);return b;});}
+const photoCred=()=>PHOTOS.flatMap(p=>[{what:phKind(p),title:p.name,credit:p.credit,licence:p.lic,page:p.page,copied:p.got||"2026-12-26",note:p.film?"cut, cropped and without sound":"resized"}].concat(p.near?[{what:"Photograph",title:p.name+", the Earth",credit:p.near.credit,licence:p.lic,page:"https://images.nasa.gov/details/PIA17171",copied:"2026-12-26"}]:[]));
 const PV={list:[],i:0,k:1,x:0,y:0,near:false,go:false,pushed:false,back:false,then:null,from:null,pts:new Map(),w:0,h:0};
 const phP=()=>PV.list[PV.i],phFilm=()=>innerWidth*Math.min(2,devicePixelRatio)<900||navigator.connection&&navigator.connection.saveData?0:1;
 function phOpen(list,p,go){if(!p)return;hush();PV.list=list;PV.i=list.indexOf(p);PV.go=!!go;PV.from=document.activeElement;const d=$("#phDlg");
@@ -2674,13 +2679,14 @@ function phShow(){const p=phP(),n=PV.near&&p.near,s=n||p,I=$("#phI"),v=$("#phV")
   $("#phC").textContent=many?(PV.i+1)+" of "+PV.list.length:"";$("#phN").textContent=p.name;$("#phL").textContent=s.line;$("#phT").textContent=n?"":p.note||"";$("#phT").hidden=!!n||!p.note;
   if(p.film){const z=phFilm();v.setAttribute("aria-label",p.alt);v.poster="tex/photo/"+p.id+".webp";v.src="tex/photo/"+p.id+(z?"-l":"-s")+".mp4";$("#phPlay").textContent="▶ Play, "+p.film[z]+" MB";$("#phPlay").hidden=false;}
   else{v.removeAttribute("src");v.removeAttribute("poster");$("#phPlay").hidden=true;I.alt=s.alt;I.src="tex/photo/"+p.id+(n?"-near":"")+".webp";}
+  {const G=$("#phG2");G.innerHTML="";G.style.display=p.lines&&PV.near?"block":"none";if(p.lines)for(const q of p.lines){const e=document.createElementNS("http://www.w3.org/2000/svg","path");e.setAttribute("d","M"+q.join("L"));G.append(e);}}
   R.hidden=!s.spot;if(s.spot){R.style.left=s.spot[0]*100+"%";R.style.top=s.spot[1]*100+"%";R.firstChild.textContent=s.ring||"";}
   K.innerHTML='<span class="tag '+p.tag[0]+'">'+esc(p.tag[1])+'</span>';const a=document.createElement("a");a.href=n?"https://images.nasa.gov/details/PIA17171":p.page;a.target="_blank";a.rel="noopener";a.textContent="Where it comes from ↗";
-  const cc=document.createElement("span");if(p.lic.startsWith("CC BY")){const l=document.createElement("a");l.href="https://creativecommons.org/licenses/by/4.0/";l.target="_blank";l.rel="noopener";l.textContent=p.lic;cc.append(l,p.film?", cut":", resized");}else cc.textContent=p.lic;
+  const cc=document.createElement("span");if(p.lic.startsWith("CC BY")){const l=document.createElement("a");l.href="https://creativecommons.org/licenses/"+(/SA 3.0 IGO/.test(p.lic)?"by-sa/3.0/igo/":/SA 4/.test(p.lic)?"by-sa/4.0/":"by/4.0/");l.target="_blank";l.rel="noopener";l.textContent=p.lic;cc.append(l,p.film?", cut":", resized");}else cc.textContent=p.lic;
   K.append((s.credit||p.credit).replace(/\.$/,"")+". ",cc,". ",a);
   for(const[id,on]of[["phP",PV.i>0],["phX2",PV.i<PV.list.length-1]]){const b=$("#"+id);b.hidden=!many;b.setAttribute("aria-disabled",String(!on));}
-  const z=$("#phZ");z.hidden=!(p.near||p.zoom);z.textContent=PV.near?"Whole picture":p.near?p.near.btn:p.btn||"";
-  const g=$("#phG");g.hidden=!PV.go;if(PV.go){const[l,o]=[p.on[0][0],p.on[0].slice(2)];g.textContent="Go to "+(o==="halley"?"Halley's Comet":l==="1"?byId[o].name.replace(/ \(.*/,"").replace(/^(Sun|Moon)$/,"the $1"):p.name==="Eta Carinae"?p.name:"this place");}
+  const z=$("#phZ");z.hidden=!(p.near||p.zoom||p.lines);z.textContent=p.lines?(PV.near?"Hide the lines":"Show the lines"):PV.near?"Whole picture":p.near?p.near.btn:p.btn||"";
+  const g=$("#phG");g.hidden=!PV.go;if(PV.go){const[l,o]=[p.on[0][0],p.on[0].slice(2)];g.textContent="Go to "+(o==="halley"?"Halley's Comet":l==="1"?byId[o].name.replace(/ \(.*/,"").replace(/^(Sun|Moon)$/,"the $1"):/lens/.test(o)?"this place":o.replace(/ \(.*/,""));}
   $("#phB").scrollTop=0;PV.w=s.w;PV.h=s.h;PV.k=1;PV.x=PV.y=0;if(PV.near&&p.zoom){PV.k=p.zoom;}phFit(PV.near&&p.zoom?p.spot:null);}
 function phFit(at){const S=$("#phS"),r=Math.min(S.clientWidth/PV.w,S.clientHeight/PV.h)||1,W=$("#phW");PV.fw=PV.w*r;PV.fh=PV.h*r;W.style.width=PV.fw+"px";W.style.height=PV.fh+"px";if(at){PV.x=(.5-at[0])*PV.fw*PV.k;PV.y=(.5-at[1])*PV.fh*PV.k;}phPut();}
 function phPut(){const S=$("#phS"),k=PV.k=Math.max(1,Math.min(10,PV.k)),mx=Math.max(0,(PV.fw*k-S.clientWidth)/2),my=Math.max(0,(PV.fh*k-S.clientHeight)/2);PV.x=Math.max(-mx,Math.min(mx,PV.x));PV.y=Math.max(-my,Math.min(my,PV.y));
@@ -2693,7 +2699,7 @@ $("#phDlg").addEventListener("close",()=>{const v=$("#phV"),id=phP()&&phP().id;v
   if(PV.pushed){PV.pushed=false;PV.back=true;history.back();}else if(PV.then){const f=PV.then;PV.then=null;f();}
   const f=PV.from&&PV.from.isConnected&&PV.from!==document.body?PV.from:document.querySelector('#card [data-ph="'+id+'"]')||$("#bSearch");f.focus({preventScroll:true});});
 $("#phX").onclick=phClose;$("#phP").onclick=()=>phStep(-1);$("#phX2").onclick=()=>phStep(1);
-$("#phZ").onclick=()=>{const p=phP();PV.near=!PV.near;$("#phW").classList.toggle("ease",!!p.zoom&&!RM.matches);phShow();say(PV.near?(p.near||p).line:p.name);};
+$("#phZ").onclick=()=>{const p=phP();PV.near=!PV.near;$("#phW").classList.toggle("ease",!!p.zoom&&!RM.matches);if(p.lines){const k=PV.k,x=PV.x,y=PV.y;phShow();PV.k=k;PV.x=x;PV.y=y;phPut();say(PV.near?"The lines are shown":"The lines are hidden");return;}phShow();say(PV.near?(p.near||p).line:p.name);};
 $("#phG").onclick=()=>{const p=phP(),l=p.on[0][0],o=p.on[0].slice(2);PV.then=()=>{closePops();openLast(new URLSearchParams({l,o}));};phClose();};
 $("#phI").onerror=()=>{if(!$("#phI").getAttribute("src"))return;const e=$("#phErr");e.textContent="This picture could not be loaded. Check the connection, then open it again.";e.hidden=false;};
 (()=>{const v=$("#phV"),b=$("#phPlay"),play=()=>{b.hidden=true;v.play().catch(()=>{b.hidden=false;});};b.onclick=play;v.onended=()=>{b.textContent="▶ Play again";b.hidden=false;};v.onclick=()=>{if(b.hidden){v.pause();b.textContent="▶ Continue";b.hidden=false;}else play();};
@@ -2892,7 +2898,8 @@ function openLink(q,shared){const l=/^[1-6]$/.test(q.get("l"))?+q.get("l"):1,o=q
   const go=()=>{if(linkWait!==tk)return;dropLink();let miss=[];moving=true;try{miss=applyHash(q)||[];}catch(e){console.warn("link",e);}finally{moving=false;}
     if(shared&&!play)sharedPill(q,miss);else if(miss.length){const t="This link could not be opened in full: could not find "+miss.map(missSafe).join(" or ")+".";toast(t);say(t);}else if(!play)howto();};
   if(l===1&&!play)return go();if(play&&q.get("play")!=="stories")return go();   // tours wait for what they need by themselves
-  const known=k=>deep[l].objs.some(x=>!x.zone&&(k?x.name===k:1));
+  const known=k=>deep[l].objs.some(x=>!x.zone&&(k?x.name===k:1)&&(x.body||!sized(x)));   // a star with a measured size waits for it, or the camera would stop too far away
+  function sized(x){const S=VIS.stars||{};return[x.name,(x.mk||"").slice(2),...(x.aka||[])].some(n=>S[n])||(VIS.orbits||[]).some(o=>o.c.some(c=>c.catalog_name===x.name)||o.sys.startsWith(x.name));}
   if(l===2){nearIn.then(()=>{if(o&&!q.has("v")&&!q.has("side")&&!q.has("z")&&known(o))go();});ready.then(()=>needStars(q)).then(go);}
   else farIn.then(()=>{if(l===3&&o&&!resolve("3:"+o))loadHII().then(go);else go();});
   setTimeout(()=>{if(linkWait!==tk)return;const t="Opening "+(o&&SHARE_PAGES[l+":"+o]?o:play?"the sky stories":LNAME[l])+"…";toast(t,true);say(t);},250);}

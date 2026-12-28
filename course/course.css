@@ -101,7 +101,7 @@ section.co.check h2{margin:0 0 .3em;font-size:inherit;font-family:inherit} secti
 .fig figcaption strong{color:var(--text)}
 .shot{display:block;position:relative;border-radius:6px;overflow:hidden;background:#05060b}
 .shot::after{content:"Open in 3D →";position:absolute;right:8px;bottom:8px;font:500 12px var(--display);color:var(--ink);background:rgba(13,15,26,.85);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
-.shot.pic::after{content:"See it large →"}
+.shot.pic::after{content:"See it large →"} .shot.film::after{content:"▶ Watch the film"}
 .ring{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border:2px solid var(--sun,#f2c66a);border-radius:50%;box-sizing:border-box}
 .open3d{white-space:nowrap}
 @media (min-width:1081px){.fig.wide{margin-left:-48px;margin-right:-48px}}

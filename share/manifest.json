@@ -324,8 +324,8 @@
    },
    "name": "Miranda",
    "desc": "Moon of Uranus, where it is today, at true scale. Voyager 2 flew past on 24 January 1986, when only the southern half was sunlit.",
-   "img": "miranda-d2d89254.jpg",
-   "tags": "a5c10fce3b6f"
+   "img": "miranda-7a524313.jpg",
+   "tags": "24d614ea5e96"
   },
   "ariel": {
    "key": "1:ariel",
@@ -335,8 +335,8 @@
    },
    "name": "Ariel",
    "desc": "Moon of Uranus, where it is today, at true scale. Voyager 2 photographed only its southern half, in January 1986.",
-   "img": "ariel-f75efa0c.jpg",
-   "tags": "0b691b92c2c1"
+   "img": "ariel-bd1e21f4.jpg",
+   "tags": "5a4daaf7fce2"
   },
   "umbriel": {
    "key": "1:umbriel",
@@ -346,8 +346,8 @@
    },
    "name": "Umbriel",
    "desc": "Moon of Uranus, where it is today, at true scale. Voyager 2 photographed only its southern half, in January 1986.",
-   "img": "umbriel-4ea9bd80.jpg",
-   "tags": "a39205c68d5b"
+   "img": "umbriel-ec9b2cb2.jpg",
+   "tags": "edd5dc8b8773"
   },
   "titania": {
    "key": "1:titania",
@@ -357,8 +357,8 @@
    },
    "name": "Titania",
    "desc": "Moon of Uranus, where it is today, at true scale. Voyager 2 photographed only its southern half, in January 1986.",
-   "img": "titania-d67d3902.jpg",
-   "tags": "a9766f18de37"
+   "img": "titania-6c5572a3.jpg",
+   "tags": "bcf625305609"
   },
   "oberon": {
    "key": "1:oberon",
@@ -368,8 +368,8 @@
    },
    "name": "Oberon",
    "desc": "Moon of Uranus, where it is today, at true scale. Voyager 2 photographed its southern half in January 1986, but only blurrily.",
-   "img": "oberon-d713d786.jpg",
-   "tags": "c2a0d0a7f89c"
+   "img": "oberon-1bcfbb87.jpg",
+   "tags": "3f53a4369146"
   },
   "neptune": {
    "key": "1:neptune",
@@ -555,8 +555,8 @@
    },
    "name": "Dimorphos",
    "desc": "Moon of Didymos, where it is today, at true scale. DART hit it on 26 September 2022 and shortened its orbit from 11 h 55 min to 11 h 22 min: the first test of moving an asteroid.",
-   "img": "dimorphos-b04a2246.jpg",
-   "tags": "639f4d6bef62"
+   "img": "dimorphos-f1f98870.jpg",
+   "tags": "3a6719e7b23a"
   },
   "psyche": {
    "key": "1:psyche",

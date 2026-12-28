@@ -249,9 +249,15 @@ Resized, and cropped where noted; films cut, cropped and without sound. NASA's n
 - Earthrise: NASA. NASA image, not copyrighted in the US. https://images.nasa.gov/details/as08-14-2383.
 - The Blue Marble: NASA. NASA image, not copyrighted in the US. https://images.nasa.gov/details/as17-148-22727.
 - The Holy Land from space: NASA. NASA image, not copyrighted in the US. https://images.nasa.gov/details/s115e07595.
+- Ethiopia, Eritrea and the Red Sea: NASA. NASA image, not copyrighted in the US. https://images.nasa.gov/details/as17-148-22718.
+- Looking back at home: NASA. NASA image, not copyrighted in the US. https://images.nasa.gov/details/art002e008487.
+- The real Space Station: NASA. NASA image, not copyrighted in the US. https://images.nasa.gov/details/iss066e081311.
+- Repairing Hubble: NASA. NASA image, not copyrighted in the US. https://images.nasa.gov/details/9401028.
 - A man on the Moon: NASA. NASA image, not copyrighted in the US. https://images.nasa.gov/details/as11-40-5903. Edges trimmed.
 - A storm leaves the Sun: NASA/GSFC/SDO. NASA image, not copyrighted in the US. https://images.nasa.gov/details/GSFC_20171208_Archive_e001660.
 - The Sun's crown: P. Horálek/ESO. CC BY 4.0. https://www.eso.org/public/images/eso1912z/.
+- Mercury's north pole: ESA/BepiColombo/MTM. CC BY-SA 3.0 IGO. https://www.esa.int/media/mercury-s-shadowy-north-pole-revealed-by-m-cam-1.
+- The real ground of Venus: Venera 13 lander (Soviet Union); image supplied by NASA's NSSDCA. Public domain (NSSDCA). https://nssdc.gsfc.nasa.gov/imgcat/html/object_page/v13_vg261_262.html.
 - A blue sunset on Mars: NASA/JPL-Caltech/MSSS/Texas A&M Univ.. NASA image, not copyrighted in the US. https://images.nasa.gov/details/PIA19400.
 - A robot's selfie on Mars: NASA/JPL-Caltech/MSSS. NASA image, not copyrighted in the US. https://images.nasa.gov/details/PIA24542.
 - Jupiter from below: NASA/JPL-Caltech/SwRI/MSSS/Betsy Asher Hall/Gervasio Robles. NASA image, not copyrighted in the US. https://images.nasa.gov/details/PIA21641.
@@ -260,11 +266,28 @@ Resized, and cropped where noted; films cut, cropped and without sound. NASA's n
 - Saturn's great storm: NASA/JPL-Caltech/Space Science Institute. NASA image, not copyrighted in the US. https://images.nasa.gov/details/PIA12826.
 - Two moons and Saturn: NASA/JPL-Caltech/Space Science Institute. NASA image, not copyrighted in the US. https://images.nasa.gov/details/PIA14910.
 - Fountains of Enceladus: NASA/JPL/Space Science Institute. NASA image, not copyrighted in the US. https://images.nasa.gov/details/PIA11688.
+- Uranus and its rings: NASA, ESA, CSA, STScI, J. DePasquale (STScI). CC BY 4.0. https://esawebb.org/images/weic2310a/.
+- Miranda: NASA/JPL-Caltech. NASA image, not copyrighted in the US. https://images.nasa.gov/details/PIA18185.
+- Neptune and Triton: NASA, ESA, CSA, and STScI. CC BY 4.0. https://esawebb.org/images/weic2214a/.
 - Ice mountains on Pluto: NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute. NASA image, not copyrighted in the US. https://images.nasa.gov/details/PIA19947.
+- Eris: ESO/L. Calçada and Nick Risinger (skysurvey.org). CC BY 4.0. https://www.eso.org/public/images/eso1142a/.
+- Dinkinesh and Selam: NASA/Goddard/SwRI/Johns Hopkins APL/NOIRLab. NASA image, not copyrighted in the US. https://science.nasa.gov/solar-system/asteroids/dinkinesh/.
 - The great comet of 2007: S. Deiries/ESO. CC BY 4.0. https://www.eso.org/public/images/mc_naught34/.
 - Pale Blue Dot: NASA/JPL-Caltech. NASA image, not copyrighted in the US. https://images.nasa.gov/details/PIA23645.
 - Eta Carinae: NASA, ESA, N. Smith (University of Arizona, Tucson), and J. Morse (BoldlyGo Institute, New York). CC BY 4.0. https://esahubble.org/images/heic1912a/.
 - A smile in deep space: NASA & ESA. Acknowledgement: Judy Schmidt (geckzilla.org). CC BY 4.0. https://esahubble.org/images/potw1506a/.
+- Orion in the real sky: E. Slawik/NOIRLab/NSF/AURA/M. Zamani. CC BY 4.0. https://noirlab.edu/public/images/orion/.
+- Sunset on Proxima b: ESO/M. Kornmesser. CC BY 4.0. https://www.eso.org/public/images/eso1629a/.
+- Standing on TRAPPIST-1 f: NASA/JPL-Caltech. NASA image, not copyrighted in the US. https://images.nasa.gov/details/PIA21423.
+- A year of the Earth (film): NASA EPIC Team. Free to reuse with credit (NASA EPIC). https://epic.gsfc.nasa.gov/.
+- One month of the Moon (film): NASA's Scientific Visualization Studio/Ernie Wright. NASA image, not copyrighted in the US. https://science.nasa.gov/svs/moon-phase-and-libration-2027/.
+- Webb leaves us (film): ESA/Arianespace. CC BY 4.0. https://esawebb.org/videos/2110_035_BR_028/.
+- Saturn behind the fountains (film): NASA's Goddard Space Flight Center/Jenny McElligott, Michael Lentz. NASA image, not copyrighted in the US. https://science.nasa.gov/svs/enceladus/.
+- A flash of light in the dust (film): NASA, ESA, and H. Bond (STScI). NASA image, not copyrighted in the US. https://science.nasa.gov/svs/hubble-sees-rare-stellar-light-echo/.
+- Around a black hole (film): NASA's Goddard Space Flight Center/Jeremy Schnittman. NASA image, not copyrighted in the US. https://science.nasa.gov/svs/black-hole-accretion-disk-visualization/.
+- Into Andromeda (film): NASA, ESA, and M. Estacion and G. Bacon (STScI); acknowledgment: NASA, ESA, A. Mellinger, Digitized Sky Survey (STScI/AURA, Palomar/Caltech, and UKSTU/AAO), J. Dalcanton (University of Washington), the PHAT team, and R. Gendler. NASA image, not copyrighted in the US. https://science.nasa.gov/asset/hubble/zoom-into-m31-narrated/.
+- When two galaxies meet (film): NCSA, NASA, B. Robertson, L. Hernquist. NASA image, not copyrighted in the US. https://science.nasa.gov/svs/jwst-science-simulation-galaxy-collision/.
+- Sunset over Lalibela (on glory/nc-03-lights-seasons.html): Thomas Fuhrmann, SnowmanStudios. CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Ethiopia_-_sunset_at_Church_of_Saint_George,_Lalibela_02.jpg.
 - The Nile by night (film): Video courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center. NASA image, not copyrighted in the US. https://eol.jsc.nasa.gov/BeyondThePhotography/CrewEarthObservationsVideos/.
 - Over the southern lights (film): Video courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center. NASA image, not copyrighted in the US. https://eol.jsc.nasa.gov/BeyondThePhotography/CrewEarthObservationsVideos/.
 - The Moon passes Earth (film): NASA/NOAA. NASA image, not copyrighted in the US. https://svs.gsfc.nasa.gov/11971.
